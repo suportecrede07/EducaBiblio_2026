@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 include('../Controller/CConexao.php');
 include('../Controller/CLog_usu.php');
 require '../Controller/CGet_rec.php';
@@ -62,6 +62,12 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 			<a href="inicio.php">
 				<i class='fas fa-home'></i>
 				<span class="text">Início</span>
+			</a>
+		</li>
+		<li>
+			<a href="analise.php">
+				<i class="fas fa-chart-pie"></i>
+				<span class="text">Análise</span>
 			</a>
 		</li>
 		<li>
@@ -347,7 +353,7 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 				{ width: "16%", className: "text-start" }, // Data de empréstimo
 				{
 					width: "16%",
-					className: "text-start",
+					className: "text-center",
 					render: function (data) {
 						if (!data || String(data).trim() === '' || String(data).trim() === '--/--/----' || String(data).trim() === '-') {
 							return '<span class="text-em-aberto">Em aberto</span>';
@@ -357,7 +363,7 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 				}, // Data de devolução
 				{
 					width: "12%",
-					className: "text-start",
+					className: "text-center",
 					render: function (data) {
 						var texto = data ? String(data).trim() : '';
 						if (!texto || texto === '-') {

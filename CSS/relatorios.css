@@ -116,6 +116,7 @@ body {
    ========================================================== */
 table.data-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
     margin-top: 4px;
     background-color: #ffffff;
@@ -160,7 +161,8 @@ table.data-table td {
     border-left: 1px solid #f1f5f9;
     color: #000000;
     vertical-align: middle;
-    white-space: nowrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 table.data-table tbody tr:nth-child(even) td {
@@ -178,6 +180,7 @@ table.data-table tbody tr:nth-child(even) td {
     font-weight: 700;
     text-align: center;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .badge-ativo,
