@@ -233,7 +233,6 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 										<th>Autor</th>
 										<th>Editora</th>
 										<th>Tombo</th>
-										<th>Autor</th>
 										<th>Gênero</th>
 										<th>Idioma</th>
 										<th>Visualizar</th>
@@ -309,6 +308,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 											<option value="3">Espanhol</option>
 										</select>
 									</div>
+
 								</form>
 							</div>
 							<div class="modal-footer">

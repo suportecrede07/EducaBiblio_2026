@@ -25,11 +25,35 @@ if (isset($_GET['id'])) {
         $stmtDeleteEmprestimo->bindParam(':idLivro', $idLivro);
         $stmtDeleteEmprestimo->execute();
 
+        // Busca o ID do autor
+        $queryAutor = "SELECT autor_idAutor FROM livro WHERE idLivro = :idLivro";
+        $stmtAutor = $conn->prepare($queryAutor);
+        $stmtAutor->bindParam(':idLivro', $idLivro);
+        $stmtAutor->execute();
+
+        $idAutor = $stmtAutor->fetchColumn();
+
         // Exclui o livro
         $deleteLivroQuery = "DELETE FROM livro WHERE idLivro = :idLivro";
         $stmtDeleteLivro = $conn->prepare($deleteLivroQuery);
         $stmtDeleteLivro->bindParam(':idLivro', $idLivro);
         $stmtDeleteLivro->execute();
+
+        // Verifica se o autor ainda possui livros
+        $verificaAutor = "SELECT COUNT(*) FROM livro WHERE autor_idAutor = :idAutor";
+        $stmtAutor = $conn->prepare($verificaAutor);
+        $stmtAutor->bindParam(':idAutor', $idAutor);
+        $stmtAutor->execute();
+
+        $quantidadeLivros = $stmtAutor->fetchColumn();
+
+        // 4. Exclui o autor se não possuir outros livros
+        if ($quantidadeLivros == 0 && $idAutor !== false) {
+            $deleteAutor = "DELETE FROM autor WHERE idAutor = :idAutor";
+            $stmtAutor = $conn->prepare($deleteAutor);
+            $stmtAutor->bindParam(':idAutor', $idAutor);
+            $stmtAutor->execute();
+        }
 
         // Verifica se a exclusão do livro foi bem-sucedida
         if ($stmtDeleteLivro->rowCount() > 0) {
