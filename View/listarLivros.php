@@ -68,7 +68,7 @@
         $registro[] = !empty($NomeAutor) ? $NomeAutor : '-';
         $registro[] = $EditoraLivro;
         $registro[] = $Tombo;
-        $registro[] = $QuantidadeLivros;
+        $registro[] = $NomeAutor;
         $registro[] = $GeneroLivro;
         $registro[] = $IdiomaLivro;
         $registro[] = "<button type='button' class='btn btn-outline-primary' id='$idLivro' onclick='visLivro($idLivro)'><i class='fas fa-eye'></i></button>";

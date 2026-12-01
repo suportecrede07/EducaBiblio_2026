@@ -233,7 +233,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 										<th>Autor</th>
 										<th>Editora</th>
 										<th>Tombo</th>
-										<th>Quantidade</th>
+										<th>Autor</th>
 										<th>Gênero</th>
 										<th>Idioma</th>
 										<th>Visualizar</th>
@@ -308,11 +308,6 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 											<option value="2">Inglês</option>
 											<option value="3">Espanhol</option>
 										</select>
-									</div>
-
-									<div class="mb-3">
-										<label class="form-label">Quantidade:</label>
-										<input type="number" placeholder="Quantidade" name="QuantidadeLivros" id="cadQuantidadeLivros" class="form-control" min="1" value="1" autocomplete="off">
 									</div>
 								</form>
 							</div>
