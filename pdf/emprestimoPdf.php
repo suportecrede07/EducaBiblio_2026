@@ -94,7 +94,7 @@ if ($res && $res->num_rows > 0) {
             <tbody>";
 
     while ($row = $res->fetch_object()) {
-        $turma = !empty($row->AnoTurma) ? $row->AnoTurma . 'º ' . $row->NomeTurma : $row->NomeTurma;
+        $turma = !empty($row->AnoTurma) ? $row->AnoTurma . ' ' . $row->NomeTurma : $row->NomeTurma;
         $tombo = !empty($row->Tombo) ? $row->Tombo : '-';
 
         $html .= "<tr>";

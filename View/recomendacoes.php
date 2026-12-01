@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 include('../Controller/CConexao.php');
 
 // Verificar se o usuário está logado
@@ -16,7 +16,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<script src="../ArquivosExternos/icons.js"></script>
 	<link rel="shortcut icon" href="../img/icon1.png" type="image/x-icon">
-	<link rel="stylesheet" href="../CSS/style.css">
+	<link rel="stylesheet" href="../CSS/style.css?v=<?php echo filemtime('../CSS/style.css'); ?>">
 	<link rel="stylesheet" href="../lib/Bootstrap 2/bootstrap.min.css">
 
 	<title>EducaBiblio</title>
@@ -25,28 +25,24 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 	.pagination {
 		text-align: center;
 		margin-top: 15px;
-
 	}
 
 	.page-link {
 		display: inline-block;
-		padding: 5px 10px;
+		padding: 6px 12px;
 		margin: 2px;
-		border: 1px solid #333;
-		background-color: #fff;
-		color: #333;
+		border: var(--bordinha);
+		background-color: var(--light);
+		color: var(--cinzaEscuro);
 		text-decoration: none;
-		border-radius: 5px;
-		transition: background-color 0.3s, color 0.3s;
+		border-radius: 8px;
+		transition: background-color 0.2s, color 0.2s;
 	}
 
-	.page-link.active {
-		background-color: #333;
-		color: #fff;
-	}
-
+	.page-link.active,
 	.page-link:hover {
-		background-color: #333;
+		background-color: var(--verdePrincipal);
+		border-color: var(--verdePrincipal);
 		color: #fff;
 	}
 </style>
@@ -54,108 +50,115 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 <body>
 
 	<section id="sidebar">
-		<a href="#" class="brand">
-			<i class="fas fa-book"></i>
-			<span class="text">EducaBiblio</span>
-		</a>
-		<ul class="side-menu top">
-			<li>
-				<a href="inicio.php">
-					<i class='fas fa-home'></i>
-					<span class="text">Início</span>
-				</a>
-			</li>
-			<li>
-				<a href="livros.php">
-					<i class="fas fa-book"></i>
-					<span class="text">Livros</span>
-				</a>
-			</li>
-			<li>
-				<a href="emprestimos.php">
-					<i class="fas fa-undo"></i>
-					<span class="text">Empréstimos</span>
-				</a>
-			</li>
-			<li>
-				<a href="devolucao.php">
-					<i class="fas fa-arrow-left"></i>
-					<span class="text">Devoluções</span>
-				</a>
-			</li>
-			<li>
-				<a href="aluno.php">
-					<i class="fas fa-graduation-cap"></i>
-					<span class="text">Alunos</span>
-				</a>
-			</li>
-			<li>
-				<a href="prof.php">
-					<i class="fas fa-clipboard-list"></i>
-					<span class="text">Professores</span>
-				</a>
-			</li>
-			<li>
-				<a href="turma.php">
-					<i class="fas fa-users"></i>
-					<span class="text">Turma</span>
-				</a>
-			</li>
-			<li class="active">
-				<a href="recomendacoes.php">
-					<i class="fas fa-download"></i>
-					<span class="text">Recomendações</span>
-				</a>
-			</li>
-			<li>
-				<a href="usuarios.php">
-					<i class="fas fa-cogs"></i>
-					<span class="text">Usuários</span>
-				</a>
-			</li>
-		</ul>
-		<ul class="side-menu">
-			<li id='li-toggle-sidebar'>
-				<a href='#' id='btn-toggle-sidebar' style='cursor: pointer;'>
-					<i class='fas fa-chevron-left'></i>
-					<span class='text'>Recolher menu</span>
-				</a>
-			</li>
-			<li>
-				<a href="../Controller/CLogout.php" class="logout">
-					<i class="fas fa-sign-out-alt"></i>
-					<span class="text">Deslogar</span>
-				</a>
-			</li>
-		</ul>
-	</section>
+	<a href="inicio.php" class="brand">
+		<i class="fas fa-book"></i>
+		<span class="text">EducaBiblio</span>
+	</a>
+	<ul class="side-menu top">
+		<li>
+			<a href="inicio.php">
+				<i class='fas fa-home'></i>
+				<span class="text">Início</span>
+			</a>
+		</li>
+		<li>
+			<a href="livros.php">
+				<i class="fas fa-book"></i>
+				<span class="text">Livros</span>
+			</a>
+		</li>
+		<li>
+			<a href="emprestimos.php">
+				<i class="fas fa-undo"></i>
+				<span class="text">Empréstimos</span>
+			</a>
+		</li>
+		<li>
+			<a href="devolucao.php">
+				<i class="fas fa-arrow-left"></i>
+				<span class="text">Devoluções</span>
+			</a>
+		</li>
+		<li>
+			<a href="aluno.php">
+				<i class="fas fa-graduation-cap"></i>
+				<span class="text">Alunos</span>
+			</a>
+		</li>
+		<li>
+			<a href="prof.php">
+				<i class="fas fa-clipboard-list"></i>
+				<span class="text">Professores</span>
+			</a>
+		</li>
+		<li>
+			<a href="turma.php">
+				<i class="fas fa-users"></i>
+				<span class="text">Turma</span>
+			</a>
+		</li>
+		<li class="active">
+			<a href="recomendacoes.php">
+				<i class="fas fa-download"></i>
+				<span class="text">Recomendações</span>
+			</a>
+		</li>
+		<li>
+			<a href="usuarios.php">
+				<i class="fas fa-cogs"></i>
+				<span class="text">Usuários</span>
+			</a>
+		</li>
+	</ul>
+	<ul class="side-menu">
+		<li id="li-toggle-sidebar">
+			<a href="#" id="btn-toggle-sidebar" style="cursor: pointer;">
+				<i class="fas fa-chevron-left"></i>
+				<span class="text">Recolher menu</span>
+			</a>
+		</li>
+		<li>
+			<a href="../Controller/CLogout.php" class="logout">
+				<i class="fas fa-sign-out-alt"></i>
+				<span class="text">Deslogar</span>
+			</a>
+		</li>
+	</ul>
+</section>
 
 	<section id="content">
 		<nav>
-			<form action="#"></form>
+	<form action="#"></form>
 
-			<div class="icons">
-				<div id="menu-btn" class="fas fa-question" onclick="abrirPDFEmNovaAba()"></div>
-			</div>
+	<div class="icons">
+		<div id="menu-btn" class="fas fa-question" onclick="abrirPDFEmNovaAba()"></div>
+	</div>
 
-			<script>
-				function abrirPDFEmNovaAba() {
-					var urlDoPDF = "../ArquivosExternos/Manual.pdf";
-					window.open(urlDoPDF, '_blank');
-				}
-			</script>
-			<input type="checkbox" id="switch-mode" hidden>
-			<label for="switch-mode" class="switch-mode"></label>
-			<a href="#" class="profile">
-				<?php
-				require('../Controller/Utils.php');
+	<script>
+		function abrirPDFEmNovaAba() {
+			var urlDoPDF = "../ArquivosExternos/Manual.pdf";
+			window.open(urlDoPDF, '_blank');
+		}
+	</script>
 
-				$conexao = new CConexao();
-				$conn = $conexao->getConnection();
+	<input type="checkbox" id="switch-mode" class="switch-mode-input" aria-label="Tema escuro">
+	<label for="switch-mode" class="switch-mode">
+		<span class="switch-mode-thumb" aria-hidden="true">
+			<i class="fas fa-sun"></i>
+			<i class="fas fa-moon"></i>
+		</span>
+	</label>
 
-				?>
-			</a>
-		</nav>
+	<a href="#" class="profile">
+		<?php
+		require_once('../Controller/Utils.php');
+		if (!isset($conn) || !$conn) {
+			$conexao = new CConexao();
+			$conn = $conexao->getConnection();
+		}
+		?>
+	</a>
+</nav>
 
 		</head>
 
@@ -203,7 +206,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 				<div class="table-data">
 					<div class="order">
 						<div class="head">
-							<h3>Tabela de Recomendações</h3>
+							<h3>Recomendações</h3>
 							<button type="button" class="btn-editar-rec-topo" onclick="abrirNovaRec()">
 								<i class="fas fa-plus"></i> Nova Recomendação
 							</button>

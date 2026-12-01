@@ -31,8 +31,8 @@ function toggleSidebar() {
     // Obtém o estado atual da classe 'hide'
     const isSidebarHidden = sidebar.classList.contains("hide");
 
-    // Armazena o estado no localStorage
-    localStorage.setItem("sidebarHidden", JSON.stringify(isSidebarHidden));
+    // Armazena apenas na sessão atual para manter aberta por padrão ao entrar no site
+    sessionStorage.setItem("sidebarHidden", JSON.stringify(isSidebarHidden));
 }
 
 // Adiciona ouvinte de clique ao botão na própria barra lateral
@@ -48,16 +48,15 @@ if (menuBar) {
     menuBar.addEventListener("click", toggleSidebar);
 }
 
-// Recupera o estado armazenado no localStorage ao carregar a página
+// Garante barra lateral aberta por padrão ao entrar no site
 document.addEventListener("DOMContentLoaded", function() {
-    const storedSidebarHidden = localStorage.getItem("sidebarHidden");
+    localStorage.removeItem("sidebarHidden");
+    const storedSidebarHidden = sessionStorage.getItem("sidebarHidden");
 
-    // Se houver um estado armazenado, aplica-o à classe 'hide'
-    if (storedSidebarHidden !== null) {
-        const isSidebarHidden = JSON.parse(storedSidebarHidden);
-        if (isSidebarHidden) {
-            sidebar.classList.add("hide");
-        }
+    if (storedSidebarHidden === "true") {
+        sidebar.classList.add("hide");
+    } else {
+        sidebar.classList.remove("hide");
     }
 });
 

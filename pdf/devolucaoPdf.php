@@ -53,17 +53,17 @@ if ($res && $res->num_rows > 0) {
 
         <table class='data-table'>
             <thead>
-                <tr style='background-color: #b91c1c;'>
-                    <th style='background-color: #b91c1c; border-color: #b91c1c; width: 35%;'>Título do Livro</th>
-                    <th style='background-color: #b91c1c; border-color: #b91c1c; width: 28%;'>Leitor (Aluno / Professor)</th>
-                    <th style='background-color: #b91c1c; border-color: #b91c1c; width: 17%;'>Turma / Vínculo</th>
-                    <th class='center' style='background-color: #b91c1c; border-color: #b91c1c; width: 20%;'>Venceu em</th>
+                <tr style='background-color: #fee2e2;'>
+                    <th style='background-color: #fee2e2; color: #b91c1c; border-color: #fecaca; width: 35%;'>Título do Livro</th>
+                    <th style='background-color: #fee2e2; color: #b91c1c; border-color: #fecaca; width: 28%;'>Leitor (Aluno / Professor)</th>
+                    <th style='background-color: #fee2e2; color: #b91c1c; border-color: #fecaca; width: 17%;'>Turma / Vínculo</th>
+                    <th class='center' style='background-color: #fee2e2; color: #b91c1c; border-color: #fecaca; width: 20%;'>Venceu em</th>
                 </tr>
             </thead>
             <tbody>";
 
     while ($row = $res->fetch_object()) {
-        $turma = !empty($row->AnoTurma) ? $row->AnoTurma . 'º ' . $row->Turma : $row->Turma;
+        $turma = !empty($row->AnoTurma) ? $row->AnoTurma . ' ' . $row->Turma : $row->Turma;
 
         $html .= "<tr>";
         $html .= "<td><strong>" . htmlspecialchars($row->Livro) . "</strong></td>";

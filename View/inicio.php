@@ -27,7 +27,7 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<script src="../ArquivosExternos/icons.js"></script>
 	<link rel="shortcut icon" href="../img/icon1.png" type="image/x-icon">
-	<link rel="stylesheet" href="../CSS/style.css">
+	<link rel="stylesheet" href="../CSS/style.css?v=<?php echo filemtime('../CSS/style.css'); ?>">
 	<link rel="stylesheet" href="../lib/datatables/dataTables.dataTables.min.css">
 	<link rel="stylesheet" href="../CSS/darkPaginacao.css">
 	<style>
@@ -48,141 +48,120 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 		#TableHistorico tbody tr:hover {
 			background-color: transparent !important;
 		}
-
-		/* Garantia do botão PDF no formato pílula verde na ponta direita */
-		.pdf-button, #pdf-button, button.pdf-button {
-			margin-left: auto !important;
-			width: auto !important;
-			min-width: fit-content !important;
-			white-space: nowrap !important;
-			display: inline-flex !important;
-			align-items: center !important;
-			justify-content: center !important;
-			gap: 8px !important;
-			padding: 8px 18px !important;
-			border-radius: 20px !important;
-			height: 38px !important;
-			background-color: #28a745 !important;
-			color: #fff !important;
-			font-size: 14px !important;
-			font-weight: 600 !important;
-			border: none !important;
-			box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
-			cursor: pointer !important;
-		}
-		.pdf-button:hover, #pdf-button:hover, button.pdf-button:hover {
-			background-color: #218838 !important;
-			color: #fff !important;
-		}
 	</style>
 </head>
 
 <body>
-	<section id="sidebar" class="page-transition">
-		<a href="#" class="brand">
-			<i class="fas fa-book"></i>
-			<span class="text">EducaBiblio</span>
-		</a>
-		<ul class="side-menu top">
-			<li class="active">
-				<a href="inicio.php">
-					<i class='fas fa-home'></i>
-					<span class="text">Início</span>
-				</a>
-			</li>
-			<li>
-				<a href="livros.php">
-					<i class="fas fa-book"></i>
-					<span class="text">Livros</span>
-				</a>
-			</li>
-			<li>
-				<a href="emprestimos.php">
-					<i class="fas fa-undo"></i>
-					<span class="text">Empréstimos</span>
-				</a>
-			</li>
-			<li>
-				<a href="devolucao.php">
-					<i class="fas fa-arrow-left"></i>
-					<span class="text">Devoluções</span>
-				</a>
-			</li>
-			<li>
-				<a href="aluno.php">
-					<i class="fas fa-graduation-cap"></i>
-					<span class="text">Alunos</span>
-				</a>
-			</li>
-			<li>
-				<a href="prof.php">
-					<i class="fas fa-clipboard-list"></i>
-					<span class="text">Professores</span>
-				</a>
-			</li>
-			<li>
-				<a href="turma.php">
-					<i class="fas fa-users"></i>
-					<span class="text">Turma</span>
-				</a>
-			</li>
-			<li>
-				<a href="recomendacoes.php">
-					<i class="fas fa-download"></i>
-					<span class="text">Recomendações</span>
-				</a>
-			</li>
-			<li>
-				<a href="usuarios.php">
-					<i class="fas fa-cogs"></i>
-					<span class="text">Usuários</span>
-				</a>
-			</li>
-		</ul>
-		<ul class="side-menu">
-			<li id='li-toggle-sidebar'>
-				<a href='#' id='btn-toggle-sidebar' style='cursor: pointer;'>
-					<i class='fas fa-chevron-left'></i>
-					<span class='text'>Recolher menu</span>
-				</a>
-			</li>
-			<li>
-				<a href="../Controller/CLogout.php" class="logout">
-					<i class="fas fa-sign-out-alt"></i>
-					<span class="text">Deslogar</span>
-				</a>
-			</li>
-		</ul>
-	</section>
+	<section id="sidebar">
+	<a href="inicio.php" class="brand">
+		<i class="fas fa-book"></i>
+		<span class="text">EducaBiblio</span>
+	</a>
+	<ul class="side-menu top">
+		<li class="active">
+			<a href="inicio.php">
+				<i class='fas fa-home'></i>
+				<span class="text">Início</span>
+			</a>
+		</li>
+		<li>
+			<a href="livros.php">
+				<i class="fas fa-book"></i>
+				<span class="text">Livros</span>
+			</a>
+		</li>
+		<li>
+			<a href="emprestimos.php">
+				<i class="fas fa-undo"></i>
+				<span class="text">Empréstimos</span>
+			</a>
+		</li>
+		<li>
+			<a href="devolucao.php">
+				<i class="fas fa-arrow-left"></i>
+				<span class="text">Devoluções</span>
+			</a>
+		</li>
+		<li>
+			<a href="aluno.php">
+				<i class="fas fa-graduation-cap"></i>
+				<span class="text">Alunos</span>
+			</a>
+		</li>
+		<li>
+			<a href="prof.php">
+				<i class="fas fa-clipboard-list"></i>
+				<span class="text">Professores</span>
+			</a>
+		</li>
+		<li>
+			<a href="turma.php">
+				<i class="fas fa-users"></i>
+				<span class="text">Turma</span>
+			</a>
+		</li>
+		<li>
+			<a href="recomendacoes.php">
+				<i class="fas fa-download"></i>
+				<span class="text">Recomendações</span>
+			</a>
+		</li>
+		<li>
+			<a href="usuarios.php">
+				<i class="fas fa-cogs"></i>
+				<span class="text">Usuários</span>
+			</a>
+		</li>
+	</ul>
+	<ul class="side-menu">
+		<li id="li-toggle-sidebar">
+			<a href="#" id="btn-toggle-sidebar" style="cursor: pointer;">
+				<i class="fas fa-chevron-left"></i>
+				<span class="text">Recolher menu</span>
+			</a>
+		</li>
+		<li>
+			<a href="../Controller/CLogout.php" class="logout">
+				<i class="fas fa-sign-out-alt"></i>
+				<span class="text">Deslogar</span>
+			</a>
+		</li>
+	</ul>
+</section>
 
 	<section id="content">
 		<nav>
-			<form action="#"></form>
+	<form action="#"></form>
 
-			<div class="icons">
-				<div id="menu-btn" class="fas fa-question" onclick="abrirPDFEmNovaAba()"></div>
-			</div>
+	<div class="icons">
+		<div id="menu-btn" class="fas fa-question" onclick="abrirPDFEmNovaAba()"></div>
+	</div>
 
-			<script>
-				function abrirPDFEmNovaAba() {
-					var urlDoPDF = "../ArquivosExternos/Manual.pdf";
-					window.open(urlDoPDF, '_blank');
-				}
-			</script>
-			<input type="checkbox" id="switch-mode" hidden>
-			<label for="switch-mode" class="switch-mode"></label>
-			<a href="#" class="profile">
-				<?php
-				require('../Controller/Utils.php');
+	<script>
+		function abrirPDFEmNovaAba() {
+			var urlDoPDF = "../ArquivosExternos/Manual.pdf";
+			window.open(urlDoPDF, '_blank');
+		}
+	</script>
 
-				$conexao = new CConexao();
-				$conn = $conexao->getConnection();
+	<input type="checkbox" id="switch-mode" class="switch-mode-input" aria-label="Tema escuro">
+	<label for="switch-mode" class="switch-mode">
+		<span class="switch-mode-thumb" aria-hidden="true">
+			<i class="fas fa-sun"></i>
+			<i class="fas fa-moon"></i>
+		</span>
+	</label>
 
-				?>
-			</a>
-
-
-		</nav>
+	<a href="#" class="profile">
+		<?php
+		require_once('../Controller/Utils.php');
+		if (!isset($conn) || !$conn) {
+			$conexao = new CConexao();
+			$conn = $conexao->getConnection();
+		}
+		?>
+	</a>
+</nav>
 		<main>
 			<div class="head-title">
 				<div class="left">
@@ -201,10 +180,13 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 					</style>
 					<p>Seja bem-vindo(a) ao EducaBiblio!</p>
 				</div>
+				<a href="emprestimos.php" class="btn-cta-principal">
+					<i class="fas fa-plus"></i> Novo Empréstimo
+				</a>
 			</div>
 
 			<ul class="box-info">
-				<li class="card-alunos">
+				<li class="card-alunos" onclick="window.location.href='aluno.php'">
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">ALUNOS</span>
@@ -219,7 +201,7 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 						<span class="card-subtext">neste mês</span>
 					</div>
 				</li>
-				<li class="card-emprestimos">
+				<li class="card-emprestimos" onclick="window.location.href='emprestimos.php'">
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">EMPRÉSTIMOS</span>
@@ -234,7 +216,7 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 						<span class="card-subtext">vs mês anterior</span>
 					</div>
 				</li>
-				<li class="card-pendencias">
+				<li class="card-pendencias" onclick="window.location.href='pendentes.php'">
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">PENDÊNCIAS</span>
@@ -249,7 +231,7 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 						<span class="card-subtext">necessitam atenção</span>
 					</div>
 				</li>
-				<li class="card-acervo">
+				<li class="card-acervo" onclick="window.location.href='livros.php'">
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">ACERVO</span>
@@ -295,7 +277,10 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 			<div class="table-data">
 				<div class="order">
 					<div class="head">
-						<h3>Histórico de Empréstimos</h3>
+						<div>
+							<h3>Histórico de Empréstimos</h3>
+							<p class="table-subtitle">Últimas movimentações registradas no acervo</p>
+						</div>
 
 						<button class="pdf-button" id="pdf-button" aria-label="botão pdf" onclick="abrirAluno()">
 							<i class="fas fa-file-pdf"></i> Exportar Relatório PDF
@@ -327,7 +312,7 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 			</div>
 			<footer class="footer">
 
-				© Copyright 2023 por <span>EducaBiblio</span> | Todos os direitos reservados
+				© Copyright 2026 por <span>EducaBiblio</span> | Todos os direitos reservados
 
 			</footer>
 		</main>
@@ -352,15 +337,40 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 			serverSide: true,
 			autoWidth: false,
 			language: {
-				url: "../lib/pt_br.json"
+				url: "../lib/pt_br.json",
+				searchPlaceholder: "Buscar livro, aluno ou estado..."
 			},
 			columns: [
 				{ visible: false },                       // Id (oculto)
 				{ width: "30%", className: "text-start" }, // Livro
 				{ width: "26%", className: "text-start" }, // Nome do Leitor
 				{ width: "16%", className: "text-start" }, // Data de empréstimo
-				{ width: "16%", className: "text-start" }, // Data de devolução
-				{ width: "12%", className: "text-start" }  // Estado
+				{
+					width: "16%",
+					className: "text-start",
+					render: function (data) {
+						if (!data || String(data).trim() === '' || String(data).trim() === '--/--/----' || String(data).trim() === '-') {
+							return '<span class="text-em-aberto">Em aberto</span>';
+						}
+						return data;
+					}
+				}, // Data de devolução
+				{
+					width: "12%",
+					className: "text-start",
+					render: function (data) {
+						var texto = data ? String(data).trim() : '';
+						if (!texto || texto === '-') {
+							return '<span class="badge-estado badge-atrasado">Atrasado</span>';
+						}
+						var lower = texto.toLowerCase();
+						var cls = 'badge-ativo';
+						if (lower.indexOf('devolvido') !== -1) cls = 'badge-devolvido';
+						else if (lower.indexOf('pendente') !== -1) cls = 'badge-pendente';
+						else if (lower.indexOf('atrasado') !== -1) cls = 'badge-atrasado';
+						return '<span class="badge-estado ' + cls + '">' + texto + '</span>';
+					}
+				}  // Estado
 			],
 			columnDefs: [{
 				"defaultContent": "-",

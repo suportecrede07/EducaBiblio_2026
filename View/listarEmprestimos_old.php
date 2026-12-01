@@ -1,4 +1,4 @@
-<?php
+﻿<?php
     //Incluindo conexao com banco de dados
     include_once '../Controller/CConexao.php';
     $conexao = new CConexao();
@@ -72,7 +72,7 @@
         //$registro[] = "<a href='../Controller/CAlter_emprestimo.php?id={$row_Emp["idEmprestimo"]}'><button type='button' class='btn btn-outline-warning'' onclick='editEmp($idEmprestimo)'><i class='fas fa-pen'></i></button></a>";
         $registro[] = "<button type='button' class='btn btn-outline-info' id='$idEmprestimo' onclick='renovarEmp($idEmprestimo);renovar($idEmprestimo);'><i class='fas fa-clock'></i></button>";
         $registro[] = "<button type='button' class='btn btn-outline-danger' id='$idEmprestimo' onclick='excluirEmp($idEmprestimo)'><i class='fas fa-trash-alt'></i></button>";
-        /*$registro[] = "<button type='button' id='$idEmprestimo' class='edit-button' onclick='editEmp($idEmprestimo)'><i class='fas fa-pencil-alt'></i></button>";*/
+        /*$registro[] = "<button type='button' id='$idEmprestimo' class='edit-button' onclick='editEmp($idEmprestimo)'><i class='fas fa-pen'></i></button>";*/
 
         $dados[] = $registro;
     }

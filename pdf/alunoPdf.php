@@ -59,7 +59,7 @@ if ($res->num_rows > 0) {
             <tbody>";
 
     while ($row = $res->fetch_object()) {
-        $serie = !empty($row->AnoTurma) ? $row->AnoTurma . 'º Ano' : '-';
+        $serie = !empty($row->AnoTurma) ? $row->AnoTurma : '-';
         $turma = !empty($row->nomeTurma) ? $row->nomeTurma : '-';
         $email = !empty($row->EmailAluno) ? $row->EmailAluno : '-';
 

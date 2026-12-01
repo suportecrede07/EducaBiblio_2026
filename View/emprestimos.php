@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -39,7 +39,7 @@ $conn = $conexao->getConnection();
 	<script src="../ArquivosExternos/icons.js"></script>
 	<link rel="shortcut icon" href="../img/icon1.png" type="image/x-icon">
 	<link href="../lib/select2/select2.min.css" rel="stylesheet" id="select2" />
-	<link rel="stylesheet" href="../CSS/style.css">
+	<link rel="stylesheet" href="../CSS/style.css?v=<?php echo filemtime('../CSS/style.css'); ?>">
 	<link rel="stylesheet" href="../lib/Bootstrap 2/bootstrap.min.css">
 	<link rel="stylesheet" href="../lib/datatables/dataTables.dataTables.min.css">
 	<link rel="stylesheet" href="../CSS/darkPaginacao.css">
@@ -57,107 +57,115 @@ $conn = $conexao->getConnection();
 <body>
 
 	<section id="sidebar">
-		<a href="#" class="brand">
-			<i class="fas fa-book"></i>
-			<span class="text">EducaBiblio</span>
-		</a>
-		<ul class="side-menu top">
-			<li>
-				<a href="inicio.php">
-					<i class='fas fa-home'></i>
-					<span class="text">Início</span>
-				</a>
-			</li>
-			<li>
-				<a href="livros.php">
-					<i class="fas fa-book"></i>
-					<span class="text">Livros</span>
-				</a>
-			</li>
-			<li class="active">
-				<a href="emprestimos.php">
-					<i class="fas fa-undo"></i>
-					<span class="text">Empréstimos</span>
-				</a>
-			</li>
-			<li>
-				<a href="devolucao.php">
-					<i class="fas fa-arrow-left"></i>
-					<span class="text">Devoluções</span>
-				</a>
-			</li>
-			<li>
-				<a href="aluno.php">
-					<i class="fas fa-graduation-cap"></i>
-					<span class="text">Alunos</span>
-				</a>
-			</li>
-			<li>
-				<a href="prof.php">
-					<i class="fas fa-clipboard-list"></i>
-					<span class="text">Professores</span>
-				</a>
-			</li>
-			<li>
-				<a href="turma.php">
-					<i class="fas fa-users"></i>
-					<span class="text">Turma</span>
-				</a>
-			</li>
-			<li>
-				<a href="recomendacoes.php">
-					<i class="fas fa-download"></i>
-					<span class="text">Recomendações</span>
-				</a>
-			</li>
-			<li>
-				<a href="usuarios.php">
-					<i class="fas fa-cogs"></i>
-					<span class="text">Usuários</span>
-				</a>
-			</li>
-		</ul>
-		<ul class="side-menu">
-			<li id='li-toggle-sidebar'>
-				<a href='#' id='btn-toggle-sidebar' style='cursor: pointer;'>
-					<i class='fas fa-chevron-left'></i>
-					<span class='text'>Recolher menu</span>
-				</a>
-			</li>
-			<li>
-				<a href="../Controller/CLogout.php" class="logout">
-					<i class="fas fa-sign-out-alt"></i>
-					<span class="text">Deslogar</span>
-				</a>
-			</li>
-		</ul>
-	</section>
+	<a href="inicio.php" class="brand">
+		<i class="fas fa-book"></i>
+		<span class="text">EducaBiblio</span>
+	</a>
+	<ul class="side-menu top">
+		<li>
+			<a href="inicio.php">
+				<i class='fas fa-home'></i>
+				<span class="text">Início</span>
+			</a>
+		</li>
+		<li>
+			<a href="livros.php">
+				<i class="fas fa-book"></i>
+				<span class="text">Livros</span>
+			</a>
+		</li>
+		<li class="active">
+			<a href="emprestimos.php">
+				<i class="fas fa-undo"></i>
+				<span class="text">Empréstimos</span>
+			</a>
+		</li>
+		<li>
+			<a href="devolucao.php">
+				<i class="fas fa-arrow-left"></i>
+				<span class="text">Devoluções</span>
+			</a>
+		</li>
+		<li>
+			<a href="aluno.php">
+				<i class="fas fa-graduation-cap"></i>
+				<span class="text">Alunos</span>
+			</a>
+		</li>
+		<li>
+			<a href="prof.php">
+				<i class="fas fa-clipboard-list"></i>
+				<span class="text">Professores</span>
+			</a>
+		</li>
+		<li>
+			<a href="turma.php">
+				<i class="fas fa-users"></i>
+				<span class="text">Turma</span>
+			</a>
+		</li>
+		<li>
+			<a href="recomendacoes.php">
+				<i class="fas fa-download"></i>
+				<span class="text">Recomendações</span>
+			</a>
+		</li>
+		<li>
+			<a href="usuarios.php">
+				<i class="fas fa-cogs"></i>
+				<span class="text">Usuários</span>
+			</a>
+		</li>
+	</ul>
+	<ul class="side-menu">
+		<li id="li-toggle-sidebar">
+			<a href="#" id="btn-toggle-sidebar" style="cursor: pointer;">
+				<i class="fas fa-chevron-left"></i>
+				<span class="text">Recolher menu</span>
+			</a>
+		</li>
+		<li>
+			<a href="../Controller/CLogout.php" class="logout">
+				<i class="fas fa-sign-out-alt"></i>
+				<span class="text">Deslogar</span>
+			</a>
+		</li>
+	</ul>
+</section>
 
 	<section id="content">
 		<nav>
-			<form action="#"></form>
-			<div class="icons">
-				<div id="menu-btn" class="fas fa-question" onclick="abrirPDFEmNovaAba()"></div>
-			</div>
+	<form action="#"></form>
 
-			<script>
-				function abrirPDFEmNovaAba() {
-					var urlDoPDF = "../ArquivosExternos/Manual.pdf";
-					window.open(urlDoPDF, '_blank');
-				}
-			</script>
-			<input type="checkbox" id="switch-mode" hidden>
-			<label for="switch-mode" class="switch-mode"></label>
-			<a href="#" class="profile">
-				<?php
-				require('../Controller/Utils.php');
+	<div class="icons">
+		<div id="menu-btn" class="fas fa-question" onclick="abrirPDFEmNovaAba()"></div>
+	</div>
 
-				$conexao = new CConexao();
-				$conn = $conexao->getConnection();
+	<script>
+		function abrirPDFEmNovaAba() {
+			var urlDoPDF = "../ArquivosExternos/Manual.pdf";
+			window.open(urlDoPDF, '_blank');
+		}
+	</script>
 
-				?>
-			</a>
-		</nav>
+	<input type="checkbox" id="switch-mode" class="switch-mode-input" aria-label="Tema escuro">
+	<label for="switch-mode" class="switch-mode">
+		<span class="switch-mode-thumb" aria-hidden="true">
+			<i class="fas fa-sun"></i>
+			<i class="fas fa-moon"></i>
+		</span>
+	</label>
+
+	<a href="#" class="profile">
+		<?php
+		require_once('../Controller/Utils.php');
+		if (!isset($conn) || !$conn) {
+			$conexao = new CConexao();
+			$conn = $conexao->getConnection();
+		}
+		?>
+	</a>
+</nav>
 		</head>
 
 		<body>
@@ -208,7 +216,7 @@ $conn = $conexao->getConnection();
 				<div class="table-data">
 					<div class="order">
 						<div class="head">
-							<h3>Tabela de Empréstimos</h3>
+							<h3>Empréstimos</h3>
 							<button type="button" class="btn-cadastrar-emp" data-bs-toggle="modal" data-bs-target="#cadEmpModal">
 								<i class="fas fa-plus"></i> Novo Empréstimo
 							</button>
@@ -277,7 +285,7 @@ $conn = $conexao->getConnection();
 											$query = "SELECT IdTurma, AnodeInicio, AnoTurma, NomeTurma FROM turma";
 											$stmt = $conn->query($query);
 											while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-												echo "<option value='" . $row['IdTurma'] . "'>" . $row['AnoTurma'] . 'º ' . $row['NomeTurma'] . "</option>";
+												echo "<option value='" . $row['IdTurma'] . "'>" . $row['AnoTurma'] . ' - ' . $row['NomeTurma'] . "</option>";
 											}
 											?>
 										</select>
@@ -436,7 +444,7 @@ $conn = $conexao->getConnection();
 											$query = "SELECT IdTurma, AnodeInicio, AnoTurma, NomeTurma FROM turma";
 											$stmt = $conn->query($query);
 											while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-												echo "<option value='" . $row['IdTurma'] . "'>" . $row['AnoTurma'] . 'º ' . $row['NomeTurma'] . "</option>";
+												echo "<option value='" . $row['IdTurma'] . "'>" . $row['AnoTurma'] . ' - ' . $row['NomeTurma'] . "</option>";
 											}
 											?>
 										</select>

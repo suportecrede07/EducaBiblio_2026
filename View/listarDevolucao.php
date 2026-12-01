@@ -1,4 +1,4 @@
-<?php
+﻿<?php
     //Incluindo conexao com banco de dados
     include_once '../Controller/CConexao.php';
 

@@ -63,7 +63,7 @@ if ($res && $res->num_rows > 0) {
             <tbody>";
 
     while ($row = $res->fetch_object()) {
-        $turma = !empty($row->AnoTurma) ? $row->AnoTurma . 'º ' . $row->Turma : $row->Turma;
+        $turma = !empty($row->AnoTurma) ? $row->AnoTurma . ' ' . $row->Turma : $row->Turma;
 
         $html .= "<tr>";
         $html .= "<td><strong>" . htmlspecialchars($row->Livro) . "</strong></td>";
