@@ -23,6 +23,20 @@ $stmtGeneros = $conn->query("SELECT idGenero, NomeGenero FROM genero ORDER BY No
 if ($stmtGeneros) {
 	$generos = $stmtGeneros->fetchAll(PDO::FETCH_ASSOC);
 }
+
+// Carregar anos dos empréstimos para o filtro de livros mais lidos
+$anos = [];
+$stmtAnos = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo ORDER BY ano DESC");
+if ($stmtAnos) {
+	$anos = $stmtAnos->fetchAll(PDO::FETCH_COLUMN);
+}
+
+// Carregar séries (AnoTurma) para o filtro do ranking
+$series = [];
+$stmtSeries = $conn->query("SELECT DISTINCT AnoTurma FROM turma ORDER BY AnoTurma ASC");
+if ($stmtSeries) {
+	$series = $stmtSeries->fetchAll(PDO::FETCH_COLUMN);
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -172,6 +186,13 @@ if ($stmtGeneros) {
 					<option value="15">Exibir Top 15 Livros</option>
 					<option value="0">Exibir Todos</option>
 				</select>
+
+				<select id="filtroAnoLivros" class="analise-pill-select" aria-label="Filtrar livros por ano">
+					<option value="">Todos os Anos</option>
+					<?php foreach ($anos as $ano): ?>
+						<option value="<?= (int)$ano ?>"><?= (int)$ano ?></option>
+					<?php endforeach; ?>
+				</select>
 			</div>
 
 			<!-- Grid Principal: Livros Mais Lidos (Esquerda) + Radar de Gêneros (Direita) -->
@@ -232,6 +253,20 @@ if ($stmtGeneros) {
 					<option value="20">Exibir Top 20 Alunos</option>
 					<option value="50">Exibir Top 50 Alunos</option>
 					<option value="0">Exibir Todos</option>
+				</select>
+
+				<select id="filtroSerieRanking" class="analise-pill-select" aria-label="Filtrar ranking por série">
+					<option value="">Todas as Séries</option>
+					<?php foreach ($series as $serie): ?>
+						<option value="<?= htmlspecialchars($serie) ?>"><?= htmlspecialchars($serie) ?></option>
+					<?php endforeach; ?>
+				</select>
+
+				<select id="filtroAnoRanking" class="analise-pill-select" aria-label="Filtrar ranking por ano">
+					<option value="">Todos os Anos</option>
+					<?php foreach ($anos as $ano): ?>
+						<option value="<?= (int)$ano ?>"><?= (int)$ano ?></option>
+					<?php endforeach; ?>
 				</select>
 			</div>
 
@@ -399,13 +434,19 @@ if ($stmtGeneros) {
 		async function carregarAnalise() {
 			const genero = document.getElementById('filtroGeneroLivros').value;
 			const limiteLivros = document.getElementById('filtroQtdLivros').value;
+			const anoLivros = document.getElementById('filtroAnoLivros').value;
 			const turma = document.getElementById('filtroTurmaRanking').value;
+			const serieRanking = document.getElementById('filtroSerieRanking').value;
+			const anoRanking = document.getElementById('filtroAnoRanking').value;
 			const limiteRanking = document.getElementById('filtroQtdRanking').value;
 
 			const params = new URLSearchParams({
 				genero,
 				limite_livros: limiteLivros,
+				ano_livros: anoLivros,
 				turma,
+				serie_ranking: serieRanking,
+				ano_ranking: anoRanking,
 				limite_ranking: limiteRanking
 			});
 
@@ -419,7 +460,7 @@ if ($stmtGeneros) {
 			}
 		}
 
-		['filtroGeneroLivros', 'filtroQtdLivros', 'filtroTurmaRanking', 'filtroQtdRanking'].forEach(id => {
+		['filtroGeneroLivros', 'filtroQtdLivros', 'filtroAnoLivros', 'filtroTurmaRanking', 'filtroSerieRanking', 'filtroAnoRanking', 'filtroQtdRanking'].forEach(id => {
 			document.getElementById(id).addEventListener('change', carregarAnalise);
 		});
 
