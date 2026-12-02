@@ -34,7 +34,7 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 		/* Alinhamento à esquerda e espaçamento harmonioso sem linhas visíveis */
 		#TableHistorico th,
 		#TableHistorico td {
-			text-align: left !important;
+			text-align: center !important;
 			vertical-align: middle !important;
 			padding: 10px 14px !important;
 			border: none !important;
@@ -201,13 +201,55 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 					border-radius: 5px;
 					padding: 5px;
 				}
+
+				.filtro-ano-wrapper {
+					display: flex;
+					align-items: center;
+					gap: 10px;
+					flex-wrap: wrap;
+				}
+
+				.filtro-ano-select {
+					padding: 7px 12px;
+					border: 1px solid #cbd5e1;
+					border-radius: 8px;
+					background-color: #ffffff;
+					color: #1e293b;
+					font-size: 0.9rem;
+					font-weight: 500;
+					cursor: pointer;
+					outline: none;
+				}
+
+				.filtro-ano-select:focus {
+					border-color: #32cd32;
+				}
+
+				body.dark .filtro-ano-select {
+					background-color: #1e293b;
+					color: #f1f5f9;
+					border-color: #334155;
+				}
 			</style>
+			<?php
+			$anosDisponiveis = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo WHERE DataEmprestimo IS NOT NULL AND YEAR(DataEmprestimo) > 0 ORDER BY ano DESC")->fetchAll(PDO::FETCH_COLUMN);
+			?>
 			<div class="table-data">
 				<div class="order">
 					<div class="head">
 						<div>
 							<h3>Histórico de Empréstimos</h3>
 							<p class="table-subtitle">Últimas movimentações registradas no acervo</p>
+						</div>
+
+						<div class="filtro-ano-wrapper">
+							<label for="filtroAno" style="font-size: 0.9rem; font-weight: 600; margin: 0;">Ano:</label>
+							<select id="filtroAno" class="filtro-ano-select" aria-label="Filtrar por ano">
+								<option value="">Todos os anos</option>
+								<?php foreach ($anosDisponiveis as $ano): ?>
+									<option value="<?php echo (int) $ano; ?>"><?php echo (int) $ano; ?></option>
+								<?php endforeach; ?>
+							</select>
 						</div>
 
 					</div>
@@ -241,10 +283,13 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 
 
 	<script>
-		new DataTable('#TableHistorico', {
+		const tableHome = new DataTable('#TableHistorico', {
 			ajax: {
 				"url": '../View/listarHome.php',
 				"dataType": 'JSON',
+				"data": function(d) {
+					d.ano = $('#filtroAno').val();
+				},
 				"error": function() {
 					alert('Não há registros para sua pesquisa');
 				}
@@ -287,6 +332,10 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 				[10, 15, 25, 50, 100, -1],
 				[10, 15, 25, 50, 100, "Tudo"]
 			],
+		});
+
+		$('#filtroAno').on('change', function() {
+			tableHome.ajax.reload();
 		});
 	</script>
 	<script>

@@ -15,6 +15,12 @@ $getlivro = new GetLivro($conn);
 $livrosRecomendados = $getlivro->obterLivrosRecomendados();
 include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aqui
 include('../Controller/CInicio.php');
+
+$mostrarAlertaJaneiro = false;
+if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
+	$mostrarAlertaJaneiro = true;
+	unset($_SESSION['mostrar_alerta_janeiro']);
+}
 ?>
 
 
@@ -271,7 +277,39 @@ include('../Controller/CInicio.php');
 					border-radius: 5px;
 					padding: 5px;
 				}
+
+				.filtro-ano-wrapper {
+					display: flex;
+					align-items: center;
+					gap: 10px;
+					flex-wrap: wrap;
+				}
+
+				.filtro-ano-select {
+					padding: 7px 12px;
+					border: 1px solid #cbd5e1;
+					border-radius: 8px;
+					background-color: #ffffff;
+					color: #1e293b;
+					font-size: 0.9rem;
+					font-weight: 500;
+					cursor: pointer;
+					outline: none;
+				}
+
+				.filtro-ano-select:focus {
+					border-color: #32cd32;
+				}
+
+				body.dark .filtro-ano-select {
+					background-color: #1e293b;
+					color: #f1f5f9;
+					border-color: #334155;
+				}
 			</style>
+			<?php
+			$anosDisponiveis = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo WHERE DataEmprestimo IS NOT NULL AND YEAR(DataEmprestimo) > 0 ORDER BY ano DESC")->fetchAll(PDO::FETCH_COLUMN);
+			?>
 			<div class="table-data">
 				<div class="order">
 					<div class="head">
@@ -280,13 +318,24 @@ include('../Controller/CInicio.php');
 							<p class="table-subtitle">Últimas movimentações registradas no acervo</p>
 						</div>
 
-						<button class="pdf-button" id="pdf-button" aria-label="botão pdf" onclick="abrirAluno()">
-							<i class="fas fa-file-pdf"></i> Exportar Relatório PDF
-						</button>
+						<div class="filtro-ano-wrapper">
+							<label for="filtroAno" style="font-size: 0.9rem; font-weight: 600; margin: 0;">Ano:</label>
+							<select id="filtroAno" class="filtro-ano-select" aria-label="Filtrar por ano">
+								<option value="">Todos os anos</option>
+								<?php foreach ($anosDisponiveis as $ano): ?>
+									<option value="<?php echo (int) $ano; ?>"><?php echo (int) $ano; ?></option>
+								<?php endforeach; ?>
+							</select>
+
+							<button class="pdf-button" id="pdf-button" aria-label="botão pdf" onclick="abrirAluno()">
+								<i class="fas fa-file-pdf"></i> Exportar Relatório PDF
+							</button>
+						</div>
 
 						<script>
 							function abrirAluno() {
-								var urlDoPDF = "../pdf/historicoPdf.php";
+								var ano = document.getElementById('filtroAno')?.value || '';
+								var urlDoPDF = "../pdf/historicoPdf.php" + (ano ? "?ano=" + encodeURIComponent(ano) : "");
 								window.open(urlDoPDF, '_blank');
 							}
 						</script>
@@ -316,6 +365,103 @@ include('../Controller/CInicio.php');
 		</main>
 	</section>
 
+	<?php if ($mostrarAlertaJaneiro): ?>
+	<div id="modalAlertaJaneiro" class="alerta-janeiro-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloAlertaJaneiro">
+		<div class="alerta-janeiro-box">
+			<div class="alerta-janeiro-icone">
+				<i class="fas fa-exclamation-triangle"></i>
+			</div>
+			<h3 id="tituloAlertaJaneiro">Atenção: Atualização de Turmas</h3>
+			<p>
+				Início de ano letivo (Janeiro)! É necessário modificar as turmas de cada aluno no sistema antes de realizar novos empréstimos.
+			</p>
+			<div class="alerta-janeiro-acoes">
+				<button type="button" class="btn-alerta-fechar" onclick="document.getElementById('modalAlertaJaneiro').style.display='none'">Entendi</button>
+				<a href="aluno.php" class="btn-alerta-ir">Ir para Alunos</a>
+			</div>
+		</div>
+	</div>
+	<style>
+		.alerta-janeiro-overlay {
+			position: fixed;
+			inset: 0;
+			background: rgba(15, 23, 42, 0.65);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			z-index: 9999;
+			padding: 16px;
+		}
+		.alerta-janeiro-box {
+			background: #ffffff;
+			color: #1e293b;
+			max-width: 440px;
+			width: 100%;
+			border-radius: 16px;
+			padding: 28px 24px;
+			text-align: center;
+			box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+			border-top: 5px solid #f59e0b;
+		}
+		body.dark .alerta-janeiro-box {
+			background: #0f172a;
+			color: #f1f5f9;
+		}
+		.alerta-janeiro-icone {
+			width: 60px;
+			height: 60px;
+			margin: 0 auto 14px;
+			border-radius: 50%;
+			background: #fef3c7;
+			color: #d97706;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 28px;
+		}
+		.alerta-janeiro-box h3 {
+			margin: 0 0 10px;
+			font-size: 1.25rem;
+			font-weight: 700;
+		}
+		.alerta-janeiro-box p {
+			margin: 0 0 22px;
+			font-size: 0.95rem;
+			line-height: 1.5;
+			color: #475569;
+		}
+		body.dark .alerta-janeiro-box p {
+			color: #cbd5e1;
+		}
+		.alerta-janeiro-acoes {
+			display: flex;
+			justify-content: center;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+		.btn-alerta-fechar {
+			padding: 9px 18px;
+			border-radius: 8px;
+			border: 1px solid #cbd5e1;
+			background: transparent;
+			color: inherit;
+			font-weight: 600;
+			cursor: pointer;
+		}
+		.btn-alerta-ir {
+			padding: 9px 20px;
+			border-radius: 8px;
+			background: #32cd32;
+			color: #ffffff !important;
+			font-weight: 600;
+			text-decoration: none;
+		}
+		.btn-alerta-ir:hover {
+			background: #28a428;
+		}
+	</style>
+	<?php endif; ?>
+
 	<script src="../JS/script.js"></script>
 	<script src="../lib/jquery/jquery-3.7.1.min.js"></script>
 	<script src="../lib/datatables/dataTables.js"></script>
@@ -323,10 +469,13 @@ include('../Controller/CInicio.php');
 
 
 	<script>
-		new DataTable('#TableHistorico', {
+		const tableHistorico = new DataTable('#TableHistorico', {
 			ajax: {
 				"url": '../View/listarHistorico.php',
 				"dataType": 'JSON',
+				"data": function (d) {
+					d.ano = $('#filtroAno').val();
+				},
 				"error": function () {
 					alert('Não há registros para sua pesquisa');
 				}
@@ -376,6 +525,10 @@ include('../Controller/CInicio.php');
 				"targets": "_all"
 			}],
 			"lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "Tudo"]],
+		});
+
+		$('#filtroAno').on('change', function () {
+			tableHistorico.ajax.reload();
 		});
 	</script>
 </body>

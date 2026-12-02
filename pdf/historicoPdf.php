@@ -1,7 +1,9 @@
-﻿<?php
+<?php
 
 include 'config.php';
 date_default_timezone_set('America/Fortaleza');
+
+$anoFiltro = (isset($_GET['ano']) && $_GET['ano'] !== '') ? intval($_GET['ano']) : 0;
 
 $sql = "SELECT
 emprestimo.idEmprestimo,
@@ -21,10 +23,22 @@ FROM emprestimo
 LEFT JOIN aluno ON emprestimo.aluno_idAluno = aluno.idAluno
 LEFT JOIN prof ON emprestimo.prof_idProf = prof.idProf
 LEFT JOIN devolucao ON emprestimo.idEmprestimo = devolucao.emprestimo_idEmprestimo
-LEFT JOIN livro ON emprestimo.livro_idLivro = livro.idLivro
-ORDER BY emprestimo.DataEmprestimo DESC";
+LEFT JOIN livro ON emprestimo.livro_idLivro = livro.idLivro";
 
-$res = $conn->query($sql);
+if ($anoFiltro > 0) {
+    $sql .= " WHERE YEAR(emprestimo.DataEmprestimo) = ?";
+}
+
+$sql .= " ORDER BY emprestimo.DataEmprestimo DESC";
+
+if ($anoFiltro > 0) {
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("i", $anoFiltro);
+    $stmt->execute();
+    $res = $stmt->get_result();
+} else {
+    $res = $conn->query($sql);
+}
 
 if ($res && $res->num_rows > 0) {
     $dataHora = date('d/m/Y H:i');
@@ -55,7 +69,7 @@ if ($res && $res->num_rows > 0) {
         </div>
 
         <div class='report-intro'>
-            Histórico completo de <strong>todas as movimentações e devoluções</strong> efetuadas na biblioteca.
+            Histórico completo de <strong>todas as movimentações e devoluções</strong> efetuadas na biblioteca" . ($anoFiltro > 0 ? " no ano de <strong>{$anoFiltro}</strong>" : "") . ".
         </div>
 
         <table class='data-table'>

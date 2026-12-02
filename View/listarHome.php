@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 header('Content-Type: application/json; charset=utf-8');
 
 include_once '../Controller/CConexao.php';
@@ -14,14 +14,15 @@ try {
     $start = max(0, intval($dados_requisicao['start'] ?? 0));
     $length = intval($dados_requisicao['length'] ?? 10);
     $busca = trim($dados_requisicao['search']['value'] ?? '');
+    $ano = (isset($dados_requisicao['ano']) && $dados_requisicao['ano'] !== '') ? intval($dados_requisicao['ano']) : 0;
 
     // Mapeamento de colunas para ordenação segura (mesma ordem do <thead> em home.php)
     $colunasOrdenacao = [
         0 => 'id_livro',
         1 => 'nome_livro',
         2 => 'qtd_total',
-        3 => 'qtd_Emprestados',
-        4 => 'qtd_disponivel'
+        3 => 'qtd_disponivel',
+        4 => 'qtd_Emprestados'
     ];
 
     $orderColIndex = intval($dados_requisicao['order'][0]['column'] ?? 1);
@@ -48,21 +49,26 @@ try {
     $stmtFiltered->execute();
     $recordsFiltered = intval($stmtFiltered->fetch(PDO::FETCH_ASSOC)['total'] ?? 0);
 
+    $joinCondicao = "l.idLivro = e.livro_idLivro";
+    if ($ano > 0) {
+        $joinCondicao .= " AND YEAR(e.DataEmprestimo) = :ano";
+    }
+
     // Agrupa os livros pela repetição do NomeLivro na tabela livro:
     // - qtd_total: quantidade de registros (exemplares) com o mesmo nome no banco
-    // - qtd_Emprestados: soma dos empréstimos em aberto (StatusEmprestimo <> 2) desses exemplares
+    // - qtd_Emprestados: soma dos empréstimos em aberto (StatusEmprestimo <> 2) desses exemplares (filtrado por ano quando selecionado)
     // - qtd_disponivel: qtd_total - qtd_Emprestados
     $sql = "SELECT
                 MIN(l.idLivro) AS id_livro,
                 MIN(TRIM(l.NomeLivro)) AS nome_livro,
                 COUNT(DISTINCT l.idLivro) AS qtd_total,
+                COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_Emprestados,
                 GREATEST(
                     0,
                     COUNT(DISTINCT l.idLivro) - COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0)
-                ) AS qtd_disponivel,
-                COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_Emprestados
+                ) AS qtd_disponivel
             FROM livro l
-            LEFT JOIN emprestimo e ON l.idLivro = e.livro_idLivro
+            LEFT JOIN emprestimo e ON $joinCondicao
             $where
             GROUP BY LOWER(TRIM(l.NomeLivro))
             ORDER BY $orderBy $orderDir";
@@ -72,6 +78,10 @@ try {
     }
 
     $stmt = $conn->prepare($sql);
+
+    if ($ano > 0) {
+        $stmt->bindValue(':ano', $ano, PDO::PARAM_INT);
+    }
 
     if ($busca !== '') {
         $valorPesq = "%" . $busca . "%";
@@ -91,8 +101,8 @@ try {
             intval($row['id_livro']),
             $row['nome_livro'],
             intval($row['qtd_total']),
-            intval($row['qtd_Emprestados']),
-            intval($row['qtd_disponivel'])
+            intval($row['qtd_disponivel']),
+            intval($row['qtd_Emprestados'])
         ];
     }
 

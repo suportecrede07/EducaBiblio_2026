@@ -30,6 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $idUsuario = obterIdDoUsuario($conn, $username);
                 $_SESSION['id_usuario'] = $idUsuario;
 
+                // Verifica primeiro login em janeiro para exibir modal e ativar alertas dos alunos
+                require_once('../Controller/Calerta.php');
+                if (processarAlertaLoginJaneiro($conn)) {
+                    $_SESSION['mostrar_alerta_janeiro'] = true;
+                }
+
                 header("Location: ../View/inicio.php");
                 exit();
             } else {

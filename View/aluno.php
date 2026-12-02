@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 include('../Controller/CConexao.php');
 
 // Verificar se o usuário está logado
@@ -242,6 +242,7 @@ if ($conn) {
 									<th>Ano</th>
 									<th>Turma</th>
 									<th>Contato</th>
+									<th>Alerta</th>
 									<th>Editar</th>
 									<th>Excluir</th>
 									<th>Histórico</th>

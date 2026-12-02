@@ -1,85 +1,147 @@
 <?php
-    //Incluindo conexao com banco de dados
-    include_once '../Controller/CConexao.php';
+header('Content-Type: application/json; charset=utf-8');
+
+include_once '../Controller/CConexao.php';
+
+try {
     $conexao = new CConexao();
     $conn = $conexao->getConnection();
 
-    //Recebendo os dados da requisição
+    // Recebendo os dados da requisição do DataTables
     $dados_requisicao = $_REQUEST;
 
-    //Obtendo registros
-    $query_Quantidade_emprestimo = "SELECT COUNT(idEmprestimo) AS Quantidade_emp FROM emprestimo";
-    
-    $result_Quantidade_emprestimo = $conn->prepare($query_Quantidade_emprestimo);
+    $draw = intval($dados_requisicao['draw'] ?? 1);
+    $start = max(0, intval($dados_requisicao['start'] ?? 0));
+    $length = intval($dados_requisicao['length'] ?? 10);
+    $busca = trim($dados_requisicao['search']['value'] ?? '');
+    $ano = (isset($dados_requisicao['ano']) && $dados_requisicao['ano'] !== '') ? intval($dados_requisicao['ano']) : 0;
 
-    $result_Quantidade_emprestimo->execute();
-    $row_Quantidade_emprestimo = $result_Quantidade_emprestimo->fetch(PDO::FETCH_ASSOC);
-
-
-    $sql = "SELECT
-    livro.NomeLivro AS TituloLivro,
-    emprestimo.idEmprestimo,
-    aluno.NomeAluno AS NomeAluno,
-    prof.NomeProf AS NomeProfessor,
-    DATE_FORMAT(emprestimo.DataEmprestimo, '%d/%m/%Y') AS DataEmprestimoFormatada,
-    IFNULL(DATE_FORMAT(devolucao.DataDevolucao, '%d/%m/%Y'), '--/--/----') AS DataDevolucaoFormatada,
-    IFNULL(DATE_FORMAT(devolucao.DataDevolvida, '%d/%m/%Y'), '--/--/----') AS DataDevolvidaFormatada,
-    CASE
-        WHEN emprestimo.StatusEmprestimo = 1 THEN 'Ativo'
-        WHEN emprestimo.StatusEmprestimo = 2 THEN 'Devolvido'
-    END AS Estado
-FROM emprestimo
-LEFT JOIN aluno ON emprestimo.aluno_idAluno = aluno.idAluno
-INNER JOIN livro ON emprestimo.livro_idLivro = livro.idLivro
-LEFT JOIN prof ON emprestimo.prof_idProf = prof.idProf
-LEFT JOIN devolucao ON emprestimo.idEmprestimo = devolucao.emprestimo_idEmprestimo";
-
-    if(!empty($dados_requisicao['search']['value'])){
-        $sql .= " WHERE aluno.NomeAluno LIKE :nomeA ";
-        $sql .= " OR livro.NomeLivro LIKE :nomeL ";
-    }
-    
-    $sql .= " LIMIT :inicio , :quantidade";
-        
-    $result_emprestimo = $conn->prepare($sql);
-
-    $result_emprestimo->bindParam(':inicio',$dados_requisicao['start'],PDO::PARAM_INT);
-    $result_emprestimo->bindParam(':quantidade',$dados_requisicao['length'],PDO::PARAM_INT);
-
-    if(!empty($dados_requisicao['search']['value'])){
-        $valor_pesq = "%" . $dados_requisicao['search']['value'] . "%";
-        $result_emprestimo->bindParam(':nomeA', $valor_pesq, PDO::PARAM_STR);
-        $result_emprestimo->bindParam(':nomeL', $valor_pesq, PDO::PARAM_STR);
-    }
-
-    //Executar a Query
-    $result_emprestimo->execute();
-
-    while($row_emp = $result_emprestimo->fetch(PDO::FETCH_ASSOC)) {
-        //var_dump($row_Emp);
-        extract($row_emp);
-        $nomeExibido = !empty($NomeAluno) ? $NomeAluno : (!empty($NomeProfessor) ? $NomeProfessor : '-');
-        $registro = [];
-        $registro[] = $idEmprestimo;
-        $registro[] = $TituloLivro;
-        $registro[] = $nomeExibido;
-        $registro[] = $DataEmprestimoFormatada;
-        $registro[] = $DataDevolvidaFormatada;
-        $registro[] = $Estado;
-
-        $dados[] = $registro;
-    }
-    //var_dump($dados);
-
-    //Criando array de informações a serem retornadas para o JavaScript
-    $resultado =[
-        "draw" => intval($dados_requisicao['draw']),
-        "recordsTotal" => intval($row_Quantidade_emprestimo['Quantidade_emp']), //Quantidade de registros
-        "recordsFiltered" => intval($row_Quantidade_emprestimo['Quantidade_emp']), //Total de registros quando tiver pesquisa
-        "data" => $dados //Array de dados com o registro
+    // Mapeamento de colunas para ordenação segura (mesma ordem do <thead> em inicio.php)
+    $colunasOrdenacao = [
+        0 => 'e.idEmprestimo',
+        1 => 'l.NomeLivro',
+        2 => 'NomeLeitor',
+        3 => 'e.DataEmprestimo',
+        4 => 'd.DataDevolvida',
+        5 => 'Estado'
     ];
-    //var_dump($resultado);
 
-    $var = json_encode($resultado);
-    echo $var;
-?>
+    $orderColIndex = intval($dados_requisicao['order'][0]['column'] ?? 0);
+    $orderDir = (isset($dados_requisicao['order'][0]['dir']) && strtoupper($dados_requisicao['order'][0]['dir']) === 'ASC') ? 'ASC' : 'DESC';
+    $orderBy = $colunasOrdenacao[$orderColIndex] ?? 'e.idEmprestimo';
+
+    // Total de empréstimos registrados
+    $stmtTotal = $conn->prepare("SELECT COUNT(idEmprestimo) AS total FROM emprestimo");
+    $stmtTotal->execute();
+    $recordsTotal = intval($stmtTotal->fetch(PDO::FETCH_ASSOC)['total'] ?? 0);
+
+    $estadoExpr = "CASE
+        WHEN e.StatusEmprestimo = 1 THEN 'Ativo'
+        WHEN e.StatusEmprestimo = 2 THEN 'Devolvido'
+        WHEN e.StatusEmprestimo = 3 THEN 'Atrasado'
+        ELSE 'Ativo'
+    END";
+
+    // Condições de filtro (ano e pesquisa textual)
+    $condicoes = [];
+    if ($ano > 0) {
+        $condicoes[] = "YEAR(e.DataEmprestimo) = :ano";
+    }
+    if ($busca !== '') {
+        $condicoes[] = "(
+            l.NomeLivro LIKE :buscaLivro
+            OR a.NomeAluno LIKE :buscaAluno
+            OR p.NomeProf LIKE :buscaProf
+            OR ($estadoExpr) LIKE :buscaEstado
+        )";
+    }
+    $where = !empty($condicoes) ? (' WHERE ' . implode(' AND ', $condicoes)) : '';
+
+    // Total de registros filtrados
+    $sqlFiltered = "SELECT COUNT(e.idEmprestimo) AS total
+                    FROM emprestimo e
+                    LEFT JOIN aluno a ON e.aluno_idAluno = a.idAluno
+                    INNER JOIN livro l ON e.livro_idLivro = l.idLivro
+                    LEFT JOIN prof p ON e.prof_idProf = p.idProf
+                    $where";
+
+    $stmtFiltered = $conn->prepare($sqlFiltered);
+    if ($ano > 0) {
+        $stmtFiltered->bindValue(':ano', $ano, PDO::PARAM_INT);
+    }
+    if ($busca !== '') {
+        $valorPesq = "%" . $busca . "%";
+        $stmtFiltered->bindValue(':buscaLivro', $valorPesq, PDO::PARAM_STR);
+        $stmtFiltered->bindValue(':buscaAluno', $valorPesq, PDO::PARAM_STR);
+        $stmtFiltered->bindValue(':buscaProf', $valorPesq, PDO::PARAM_STR);
+        $stmtFiltered->bindValue(':buscaEstado', $valorPesq, PDO::PARAM_STR);
+    }
+    $stmtFiltered->execute();
+    $recordsFiltered = intval($stmtFiltered->fetch(PDO::FETCH_ASSOC)['total'] ?? 0);
+
+    // Consulta principal
+    $sql = "SELECT
+                e.idEmprestimo,
+                l.NomeLivro AS TituloLivro,
+                COALESCE(NULLIF(TRIM(a.NomeAluno), ''), NULLIF(TRIM(p.NomeProf), ''), '-') AS NomeLeitor,
+                DATE_FORMAT(e.DataEmprestimo, '%d/%m/%Y') AS DataEmprestimoFormatada,
+                IFNULL(DATE_FORMAT(d.DataDevolvida, '%d/%m/%Y'), '--/--/----') AS DataDevolvidaFormatada,
+                ($estadoExpr) AS Estado
+            FROM emprestimo e
+            LEFT JOIN aluno a ON e.aluno_idAluno = a.idAluno
+            INNER JOIN livro l ON e.livro_idLivro = l.idLivro
+            LEFT JOIN prof p ON e.prof_idProf = p.idProf
+            LEFT JOIN devolucao d ON e.idEmprestimo = d.emprestimo_idEmprestimo
+            $where
+            ORDER BY $orderBy $orderDir";
+
+    if ($length > 0) {
+        $sql .= " LIMIT :inicio, :quantidade";
+    }
+
+    $stmt = $conn->prepare($sql);
+    if ($ano > 0) {
+        $stmt->bindValue(':ano', $ano, PDO::PARAM_INT);
+    }
+    if ($busca !== '') {
+        $valorPesq = "%" . $busca . "%";
+        $stmt->bindValue(':buscaLivro', $valorPesq, PDO::PARAM_STR);
+        $stmt->bindValue(':buscaAluno', $valorPesq, PDO::PARAM_STR);
+        $stmt->bindValue(':buscaProf', $valorPesq, PDO::PARAM_STR);
+        $stmt->bindValue(':buscaEstado', $valorPesq, PDO::PARAM_STR);
+    }
+    if ($length > 0) {
+        $stmt->bindValue(':inicio', $start, PDO::PARAM_INT);
+        $stmt->bindValue(':quantidade', $length, PDO::PARAM_INT);
+    }
+
+    $stmt->execute();
+
+    $dados = [];
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $dados[] = [
+            intval($row['idEmprestimo']),
+            $row['TituloLivro'],
+            $row['NomeLeitor'],
+            $row['DataEmprestimoFormatada'],
+            $row['DataDevolvidaFormatada'],
+            $row['Estado']
+        ];
+    }
+
+    echo json_encode([
+        "draw" => $draw,
+        "recordsTotal" => $recordsTotal,
+        "recordsFiltered" => $recordsFiltered,
+        "data" => $dados
+    ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+} catch (Throwable $e) {
+    http_response_code(500);
+    echo json_encode([
+        "draw" => intval($_REQUEST['draw'] ?? 1),
+        "recordsTotal" => 0,
+        "recordsFiltered" => 0,
+        "data" => [],
+        "error" => $e->getMessage()
+    ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+}

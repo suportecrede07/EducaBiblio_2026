@@ -13,8 +13,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['Editar'])) {
                 $conexao = new CConexao();
                 $conn = $conexao->getConnection();
 
+                // Verifica se a turma do aluno foi alterada para remover o alerta
+                $stmtCheck = $conn->prepare("SELECT Turma_idTurma FROM aluno WHERE idAluno = :idAluno LIMIT 1");
+                $stmtCheck->bindParam(':idAluno', $idAluno, PDO::PARAM_INT);
+                $stmtCheck->execute();
+                $turmaAtual = $stmtCheck->fetchColumn();
+                $turmaMudou = ($turmaAtual !== false && intval($turmaAtual) !== intval($Turma_idTurma));
+
                 // Construa a consulta SQL para atualizar o aluno
-                $sql = "UPDATE aluno SET NomeAluno = :NomeAluno, EmailAluno = :EmailAluno, Turma_idTurma = :Turma_idTurma WHERE idAluno = :idAluno";
+                $sql = $turmaMudou
+                    ? "UPDATE aluno SET NomeAluno = :NomeAluno, EmailAluno = :EmailAluno, Turma_idTurma = :Turma_idTurma, alert = 0 WHERE idAluno = :idAluno"
+                    : "UPDATE aluno SET NomeAluno = :NomeAluno, EmailAluno = :EmailAluno, Turma_idTurma = :Turma_idTurma WHERE idAluno = :idAluno";
 
                 // Prepare a consulta
                 $stmt = $conn->prepare($sql);
