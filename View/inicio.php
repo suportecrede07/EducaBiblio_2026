@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 include('../Controller/CConexao.php');
 include('../Controller/CLog_usu.php');
 require '../Controller/CGet_rec.php';
@@ -15,6 +15,7 @@ $conn = $conexao->getConnection();
 $getlivro = new GetLivro($conn);
 $livrosRecomendados = $getlivro->obterLivrosRecomendados();
 include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aqui
+include('../Controller/CInicio.php');
 ?>
 
 
@@ -202,29 +203,29 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">ALUNOS</span>
-							<h3 class="card-number">286</h3>
+							<h3 class="card-number"><?php echo $totalAlunos; ?></h3>
 						</div>
 						<div class="card-icon card-icon-green">
 							<i class="fas fa-graduation-cap"></i>
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-green">↑ +12%</span>
-						<span class="card-subtext">neste mês</span>
+						<span class="card-tag tag-green"><?php echo $totalAlunos; ?></span>
+						<span class="card-subtext">cadastrados</span>
 					</div>
 				</li>
 				<li class="card-emprestimos" onclick="window.location.href='emprestimos.php'">
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">EMPRÉSTIMOS</span>
-							<h3 class="card-number">1707</h3>
+							<h3 class="card-number"><?php echo $totalEmprestimos; ?></h3>
 						</div>
 						<div class="card-icon card-icon-yellow">
 							<i class="fas fa-address-book"></i>
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-green">↑ +8.4%</span>
+						<span class="card-tag <?php echo $varEmprestimos['direcao'] === 'desceu' ? 'tag-orange' : 'tag-green'; ?>"><?php echo $varEmprestimos['texto']; ?></span>
 						<span class="card-subtext">vs mês anterior</span>
 					</div>
 				</li>
@@ -232,30 +233,30 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">PENDÊNCIAS</span>
-							<h3 class="card-number">58</h3>
+							<h3 class="card-number"><?php echo $totalPendencias; ?></h3>
 						</div>
 						<div class="card-icon card-icon-orange">
 							<i class="fas fa-users"></i>
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-orange">4 críticas</span>
-						<span class="card-subtext">necessitam atenção</span>
+						<span class="card-tag <?php echo $varPendencias['direcao'] === 'desceu' ? 'tag-green' : 'tag-orange'; ?>"><?php echo $varPendencias['texto']; ?></span>
+						<span class="card-subtext">vs mês anterior</span>
 					</div>
 				</li>
 				<li class="card-acervo" onclick="window.location.href='livros.php'">
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">ACERVO</span>
-							<h3 class="card-number">3579</h3>
+							<h3 class="card-number"><?php echo $totalLivros; ?></h3>
 						</div>
 						<div class="card-icon card-icon-purple">
 							<i class="fas fa-book"></i>
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-purple">+142</span>
-						<span class="card-subtext">novos títulos</span>
+						<span class="card-tag tag-purple"><?php echo $totalExemplares; ?></span>
+						<span class="card-subtext">exemplares</span>
 					</div>
 				</li>
 			</ul>
