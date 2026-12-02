@@ -9,34 +9,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 
 $conexao = new CConexao();
 $conn = $conexao->getConnection();
-
-// Carregar turmas para o filtro do ranking
-$turmas = [];
-$stmtTurmas = $conn->query("SELECT IdTurma, AnoTurma, NomeTurma FROM turma ORDER BY AnoTurma ASC, NomeTurma ASC");
-if ($stmtTurmas) {
-	$turmas = $stmtTurmas->fetchAll(PDO::FETCH_ASSOC);
-}
-
-// Carregar gêneros para o filtro de livros mais lidos
-$generos = [];
-$stmtGeneros = $conn->query("SELECT idGenero, NomeGenero FROM genero ORDER BY NomeGenero ASC");
-if ($stmtGeneros) {
-	$generos = $stmtGeneros->fetchAll(PDO::FETCH_ASSOC);
-}
-
-// Carregar anos dos empréstimos para o filtro de livros mais lidos
-$anos = [];
-$stmtAnos = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo ORDER BY ano DESC");
-if ($stmtAnos) {
-	$anos = $stmtAnos->fetchAll(PDO::FETCH_COLUMN);
-}
-
-// Carregar séries (AnoTurma) para o filtro do ranking
-$series = [];
-$stmtSeries = $conn->query("SELECT DISTINCT AnoTurma FROM turma ORDER BY AnoTurma ASC");
-if ($stmtSeries) {
-	$series = $stmtSeries->fetchAll(PDO::FETCH_COLUMN);
-}
+include('../Controller/CAnaliseFiltros.php');
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -207,8 +180,10 @@ if ($stmtSeries) {
 							<p class="analise-card-sub">Ranking das obras com maior volume de empréstimos</p>
 						</div>
 					</div>
-					<div class="chart-canvas-wrap" style="height: 310px;">
-						<canvas id="graficoLivros"></canvas>
+					<div style="max-height: 520px; overflow-y: auto; padding-right: 6px;">
+						<div id="wrapGraficoLivros" class="chart-canvas-wrap" style="height: 310px;">
+							<canvas id="graficoLivros"></canvas>
+						</div>
 					</div>
 				</div>
 
@@ -222,8 +197,10 @@ if ($stmtSeries) {
 							<p class="analise-card-sub">Equilíbrio de procura por categoria literária</p>
 						</div>
 					</div>
-					<div class="chart-canvas-wrap" style="height: 240px;">
-						<canvas id="graficoGenerosRadar"></canvas>
+					<div style="max-height: 460px; overflow-y: auto; padding-right: 6px;">
+						<div id="wrapGraficoGeneros" class="chart-canvas-wrap" style="height: 240px;">
+							<canvas id="graficoGenerosRadar"></canvas>
+						</div>
 					</div>
 					<div class="radar-stats">
 						<div class="radar-stat-row">
@@ -321,6 +298,7 @@ if ($stmtSeries) {
 			if (chartLivros) chartLivros.destroy();
 			const livros = data.livros || [];
 			document.getElementById('badgeTotalLivros').textContent = livros.length + (livros.length === 1 ? ' Livro' : ' Livros');
+			document.getElementById('wrapGraficoLivros').style.height = Math.max(300, livros.length * 30) + 'px';
 
 			const greenScale = ['#14532d', '#166534', '#15803d', '#16a34a', '#22c55e', '#10b981', '#059669'];
 
@@ -361,6 +339,7 @@ if ($stmtSeries) {
 			if (chartRadar) chartRadar.destroy();
 			const generos = data.generosRadar || [];
 			document.getElementById('badgeQtdGeneros').textContent = generos.length + ' GÊNEROS';
+			document.getElementById('wrapGraficoGeneros').style.height = Math.max(240, generos.length * 32) + 'px';
 			document.getElementById('statGenerosAtivos').textContent = generos.length;
 			document.getElementById('statGeneroLider').textContent = generos.length > 0
 				? `${generos[0].NomeGenero} (${generos[0].total})`
