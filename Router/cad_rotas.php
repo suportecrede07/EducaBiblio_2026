@@ -1,13 +1,12 @@
 <?php
 
-
-var_Dump($_POST);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['action']) && $_POST['action'] === 'Cadastrar') {
         include('../Controller/CCad_usu.php');
         $usuarioController = new UsuarioController();
         $usuarioController->salvarUsuario($_POST);
         header("Location: ../View/usuarios.php");
+        exit();
     } elseif (isset($_POST['action']) && $_POST['action'] === 'Entrar') {
         // Obtenha os dados do formulário
         $username = $_POST['UserUsuario'];
@@ -52,7 +51,7 @@ function verificarCredenciais($conn, $username, $password)
         $stmt->execute();
         $storedPassword = $stmt->fetch(PDO::FETCH_COLUMN);
 
-        if ($storedPassword === $password) {
+        if ($storedPassword && password_verify($password, $storedPassword)) {
             // Senha correta, autenticação bem-sucedida
             return true;
         } else {

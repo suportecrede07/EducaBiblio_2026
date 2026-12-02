@@ -1,7 +1,6 @@
 <?php
 
 require_once('../Controller/CAlter_usu.php'); // Inclua o arquivo que contém a classe CAlter_usu
-var_Dump($_POST);
 if (isset($_POST['Editar'])) {
     // Recupere os dados do formulário
     $idUsuario = $_POST['idUsuario'];
@@ -30,8 +29,8 @@ if (isset($_POST['Editar'])) {
     $resultado = $alteracaoUsuario->atualizarUsuario($idUsuario, $UserUsuario, $NomeUsuario, $EmailUsuario, $SenhaUsuario, $fotoUsuario, $caminhoFoto);
 
     if ($resultado) {
-        echo "Usuário atualizado com sucesso!";
-        header("Location: ../view/usuarios.php");
+        header("Location: ../View/usuarios.php");
+        exit();
     } else {
         echo "Falha ao atualizar o usuário.";
     }

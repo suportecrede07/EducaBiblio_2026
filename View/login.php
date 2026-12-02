@@ -96,7 +96,13 @@
           </div>
           <div class="input-field">
             <i class="fas fa-lock"></i>
-            <input type="password" id="SenhaUsuario" name="SenhaUsuario" placeholder="Senha" autocomplete="off" />
+            <input type="password" id="CadSenhaUsuario" name="SenhaUsuario" placeholder="Senha" required autocomplete="off" />
+            <i class="fas fa-eye toggle-password-icon" onclick="toggleCadSenha('CadSenhaUsuario', this)"></i>
+          </div>
+          <div class="input-field">
+            <i class="fas fa-check-circle"></i>
+            <input type="password" id="CadConfirmarSenha" name="ConfirmarSenha" placeholder="Confirmar Senha" required autocomplete="off" />
+            <i class="fas fa-eye toggle-password-icon" onclick="toggleCadSenha('CadConfirmarSenha', this)"></i>
           </div>
           <input type="submit" name="action" value="Cadastrar" class="btn" />
 
@@ -143,6 +149,35 @@
   </div>
   <script src="../JS/login.js"></script>
   <script>
+    function toggleCadSenha(inputId, icon) {
+      var input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    document.querySelector('.sign-up-form')?.addEventListener('submit', function(e) {
+      var senha = document.getElementById('CadSenhaUsuario').value;
+      var confirma = document.getElementById('CadConfirmarSenha').value;
+      if (senha.length < 4) {
+        alert('A senha deve ter no mínimo 4 caracteres.');
+        e.preventDefault();
+        return;
+      }
+      if (senha !== confirma) {
+        alert('As senhas não coincidem. Verifique e tente novamente.');
+        e.preventDefault();
+        return;
+      }
+    });
+
     // Função para esconder a mensagem de erro após 5 segundos
     setTimeout(function() {
       var errorMessage = document.querySelector('.error-message');

@@ -10,8 +10,14 @@ class CAlter_usu
             $conexao = new CConexao();
             $conn = $conexao->getConnection();
 
-            // Construa a consulta SQL para atualizar o usuário
-            $sql = "UPDATE usuario SET UserUsuario = :UserUsuario, NomeUsuario = :NomeUsuario, EmailUsuario = :EmailUsuario, SenhaUsuario = :SenhaUsuario, FotoUsuario = :FotoUsuario, camfoto = :caminhoFoto WHERE idUsuario = :idUsuario";
+            if (!empty($SenhaUsuario)) {
+                $senhaHash = (password_get_info($SenhaUsuario)['algo'] === null)
+                    ? password_hash($SenhaUsuario, PASSWORD_DEFAULT)
+                    : $SenhaUsuario;
+                $sql = "UPDATE usuario SET UserUsuario = :UserUsuario, NomeUsuario = :NomeUsuario, EmailUsuario = :EmailUsuario, SenhaUsuario = :SenhaUsuario, FotoUsuario = :FotoUsuario, camfoto = :caminhoFoto WHERE idUsuario = :idUsuario";
+            } else {
+                $sql = "UPDATE usuario SET UserUsuario = :UserUsuario, NomeUsuario = :NomeUsuario, EmailUsuario = :EmailUsuario, FotoUsuario = :FotoUsuario, camfoto = :caminhoFoto WHERE idUsuario = :idUsuario";
+            }
 
             // Prepare a consulta
             $stmt = $conn->prepare($sql);
@@ -20,7 +26,9 @@ class CAlter_usu
             $stmt->bindParam(':UserUsuario', $UserUsuario);
             $stmt->bindParam(':NomeUsuario', $NomeUsuario);
             $stmt->bindParam(':EmailUsuario', $EmailUsuario);
-            $stmt->bindParam(':SenhaUsuario', $SenhaUsuario);
+            if (!empty($SenhaUsuario)) {
+                $stmt->bindParam(':SenhaUsuario', $senhaHash);
+            }
             $stmt->bindParam(':FotoUsuario', $FotoUsuario);
             $stmt->bindParam(':caminhoFoto', $caminhoFoto);
             $stmt->bindParam(':idUsuario', $idUsuario);

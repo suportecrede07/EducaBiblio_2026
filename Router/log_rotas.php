@@ -112,9 +112,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $dadosUsuario = $stmtUser->fetch(PDO::FETCH_ASSOC);
             $nomeDestinatario = $dadosUsuario['NomeUsuario'] ?? ($dadosUsuario['UserUsuario'] ?? '');
 
+            $senhaHash = password_hash($novaSenha, PASSWORD_DEFAULT);
+
             $sql = "UPDATE usuario SET SenhaUsuario = :senha WHERE EmailUsuario = :email";
             $stmt = $conn->prepare($sql);
-            $stmt->bindParam(':senha', $novaSenha);
+            $stmt->bindParam(':senha', $senhaHash);
             $stmt->bindParam(':email', $email);
 
             if ($stmt->execute()) {
@@ -153,11 +155,25 @@ function verificarCredenciais($conn, $username, $password)
         $stmt->execute();
         $storedPassword = $stmt->fetch(PDO::FETCH_COLUMN);
 
-        if ($storedPassword === $password) {
-            return true;
-        } else {
+        if (!$storedPassword) {
             return false;
         }
+
+        if (password_verify($password, $storedPassword)) {
+            return true;
+        }
+
+        // Compatibilidade caso haja senha antiga sem hash: valida e atualiza para hash
+        if (password_get_info($storedPassword)['algo'] === null && hash_equals($storedPassword, $password)) {
+            $novoHash = password_hash($password, PASSWORD_DEFAULT);
+            $upd = $conn->prepare("UPDATE usuario SET SenhaUsuario = :hash WHERE UserUsuario = :username");
+            $upd->bindParam(':hash', $novoHash);
+            $upd->bindParam(':username', $username);
+            $upd->execute();
+            return true;
+        }
+
+        return false;
     } catch (PDOException $e) {
         // Erro na conexão ou consulta SQL
         echo "Erro: " . $e->getMessage();

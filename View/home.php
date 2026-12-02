@@ -217,8 +217,8 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 								<th>Id</th>
 								<th>Nome</th>
 								<th>Quantidade total</th>
-								<th>Quantidade que pode ser emprestado</th>
 								<th>Quantos estão emprestados</th>
+								<th>Quantidade que pode ser emprestado</th>
 							</tr>
 						</thead>
 					</table>

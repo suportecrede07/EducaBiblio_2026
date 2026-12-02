@@ -22,27 +22,28 @@ class UsuarioController
 
         // Validação dos campos
         if (empty($nome) || empty($usuario) || empty($email) || empty($senha)) {
-            echo "Preencha todos os campos.";
-            return;
+            return false;
+        }
+
+        // Validação de confirmação de senha quando enviada pelo formulário
+        if (isset($postData['ConfirmarSenha']) && $senha !== $postData['ConfirmarSenha']) {
+            return false;
         }
 
         // Validação do email
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            echo "Informe um email válido.";
-            return;
+            return false;
         }
 
         // Verifica se o email já está em uso
         if ($this->emailJaEmUso($email)) {
-            echo "Este email já está em uso.";
-            return;
+            return false;
         }
 
         // Gera o hash da senha
         $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
         try {
-
             // Insere o usuário no banco de dados
             $sql = "INSERT INTO usuario 
                     (UserUsuario, NomeUsuario, EmailUsuario, SenhaUsuario) 
@@ -55,22 +56,10 @@ class UsuarioController
             $stmt->bindParam(':email', $email);
             $stmt->bindParam(':senha', $senhaHash);
 
-            if ($stmt->execute()) {
-
-                header("Location: ../View/inicio.php");
-                exit();
-
-            } else {
-
-                echo "Ocorreu um erro ao salvar o usuário.";
-
-            }
-
+            return $stmt->execute();
         } catch (PDOException $e) {
-
             error_log("Erro ao cadastrar usuário: " . $e->getMessage());
-            echo "Não foi possível cadastrar o usuário.";
-
+            return false;
         }
     }
 

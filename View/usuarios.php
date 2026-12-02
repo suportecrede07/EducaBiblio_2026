@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 include('../Controller/CConexao.php');
 
 // Verificar se o usuário está logado
@@ -431,8 +431,19 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 
 						<div class="mb-3">
 							<label for="SenhaUsuario" class="form-label">Senha</label>
-							<input type="password" class="form-control" name="SenhaUsuario" id="SenhaUsuario" placeholder="Digite a senha" required autocomplete="off">
+							<div class="position-relative">
+								<input type="password" class="form-control" name="SenhaUsuario" id="SenhaUsuario" placeholder="Digite a senha" required autocomplete="off" style="padding-right: 40px;">
+								<i class="fas fa-eye toggle-password-modal" onclick="toggleSenhaModal('SenhaUsuario', this)" aria-label="Mostrar ou ocultar senha" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6c757d; z-index: 5;"></i>
+							</div>
 							<small id="senhaHelp" class="text-muted" style="display:none; font-size: 12px;">Preencha a senha para atualizar.</small>
+						</div>
+
+						<div class="mb-3">
+							<label for="ConfirmarSenhaUsuario" class="form-label">Confirmar Senha</label>
+							<div class="position-relative">
+								<input type="password" class="form-control" name="ConfirmarSenha" id="ConfirmarSenhaUsuario" placeholder="Confirme a senha" required autocomplete="off" style="padding-right: 40px;">
+								<i class="fas fa-eye toggle-password-modal" onclick="toggleSenhaModal('ConfirmarSenhaUsuario', this)" aria-label="Mostrar ou ocultar confirmação de senha" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6c757d; z-index: 5;"></i>
+							</div>
 						</div>
 
 						<div class="mb-3">
@@ -472,6 +483,31 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 		return modalUsuarioInstancia;
 	}
 
+	function toggleSenhaModal(inputId, icon) {
+		var input = document.getElementById(inputId);
+		if (!input) return;
+		if (input.type === 'password') {
+			input.type = 'text';
+			if (icon) {
+				icon.classList.remove('fa-eye');
+				icon.classList.add('fa-eye-slash');
+			}
+		} else {
+			input.type = 'password';
+			if (icon) {
+				icon.classList.remove('fa-eye-slash');
+				icon.classList.add('fa-eye');
+			}
+		}
+	}
+
+	function resetarCamposSenhaModal() {
+		$('#SenhaUsuario, #ConfirmarSenhaUsuario').each(function() {
+			this.type = 'password';
+		});
+		$('#modalUsuario .toggle-password-modal').removeClass('fa-eye-slash').addClass('fa-eye');
+	}
+
 	function abrirNovoUsuario() {
 		$('#modalUsuarioLabel').text('Cadastrar Usuário');
 		$('#formUsuario').attr('action', '../Router/cad_rotas.php');
@@ -479,6 +515,8 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 		$('#NomeUsuario').val('');
 		$('#UserUsuario').val('');
 		$('#SenhaUsuario').val('').attr('required', true);
+		$('#ConfirmarSenhaUsuario').val('').attr('required', true);
+		resetarCamposSenhaModal();
 		$('#senhaHelp').hide();
 		$('#EmailUsuario').val('');
 		$('#FotoUsuario').val('');
@@ -516,6 +554,8 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 			$('#UserUsuario').val(usuario);
 			$('#EmailUsuario').val(email);
 			$('#SenhaUsuario').val('').attr('required', true);
+			$('#ConfirmarSenhaUsuario').val('').attr('required', true);
+			resetarCamposSenhaModal();
 			$('#senhaHelp').show();
 			$('#FotoUsuario').val('');
 			$('#btnSalvarUsuario').attr('name', 'Editar').val('Editar').text('Salvar Alterações').removeClass('btn-success').addClass('btn-primary');
@@ -525,6 +565,22 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 				modal.show();
 			} else {
 				$('#modalUsuario').modal('show');
+			}
+		});
+
+		// Validação de confirmação de senha no modal
+		$('#formUsuario').on('submit', function(e) {
+			var senha = $('#SenhaUsuario').val();
+			var confirma = $('#ConfirmarSenhaUsuario').val();
+			if (senha.length < 4) {
+				alert('A senha deve ter no mínimo 4 caracteres.');
+				e.preventDefault();
+				return false;
+			}
+			if (senha !== confirma) {
+				alert('As senhas não coincidem. Digite novamente.');
+				e.preventDefault();
+				return false;
 			}
 		});
 

@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 header('Content-Type: application/json; charset=utf-8');
 
 include_once '../Controller/CConexao.php';
@@ -17,19 +17,19 @@ try {
 
     // Mapeamento de colunas para ordenação segura (mesma ordem do <thead> em home.php)
     $colunasOrdenacao = [
-        0 => 'l.idLivro',
-        1 => 'l.NomeLivro',
-        2 => 'l.Quantidadelivros',
-        3 => 'qtd_disponivel',
-        4 => 'qtd_Emprestados'
+        0 => 'id_livro',
+        1 => 'nome_livro',
+        2 => 'qtd_total',
+        3 => 'qtd_Emprestados',
+        4 => 'qtd_disponivel'
     ];
 
     $orderColIndex = intval($dados_requisicao['order'][0]['column'] ?? 1);
     $orderDir = (isset($dados_requisicao['order'][0]['dir']) && strtoupper($dados_requisicao['order'][0]['dir']) === 'DESC') ? 'DESC' : 'ASC';
-    $orderBy = $colunasOrdenacao[$orderColIndex] ?? 'l.NomeLivro';
+    $orderBy = $colunasOrdenacao[$orderColIndex] ?? 'nome_livro';
 
-    // Total de livros cadastrados no sistema
-    $stmtTotal = $conn->prepare("SELECT COUNT(idLivro) AS total FROM livro");
+    // Total de títulos únicos (agrupados pela repetição do nome do livro)
+    $stmtTotal = $conn->prepare("SELECT COUNT(DISTINCT LOWER(TRIM(NomeLivro))) AS total FROM livro");
     $stmtTotal->execute();
     $recordsTotal = intval($stmtTotal->fetch(PDO::FETCH_ASSOC)['total'] ?? 0);
 
@@ -40,7 +40,7 @@ try {
     }
 
     // Total de registros filtrados
-    $stmtFiltered = $conn->prepare("SELECT COUNT(l.idLivro) AS total FROM livro l" . $where);
+    $stmtFiltered = $conn->prepare("SELECT COUNT(DISTINCT LOWER(TRIM(l.NomeLivro))) AS total FROM livro l" . $where);
     if ($busca !== '') {
         $valorPesq = "%" . $busca . "%";
         $stmtFiltered->bindValue(':busca', $valorPesq, PDO::PARAM_STR);
@@ -48,21 +48,23 @@ try {
     $stmtFiltered->execute();
     $recordsFiltered = intval($stmtFiltered->fetch(PDO::FETCH_ASSOC)['total'] ?? 0);
 
-    // Lista todos os livros do sistema, calcula quantos estão emprestados/pendentes de devolução (StatusEmprestimo <> 2)
-    // e quantos ainda podem ser emprestados (Quantidade total - Quantidade emprestada em aberto)
+    // Agrupa os livros pela repetição do NomeLivro na tabela livro:
+    // - qtd_total: quantidade de registros (exemplares) com o mesmo nome no banco
+    // - qtd_Emprestados: soma dos empréstimos em aberto (StatusEmprestimo <> 2) desses exemplares
+    // - qtd_disponivel: qtd_total - qtd_Emprestados
     $sql = "SELECT
-                l.idLivro AS id_livro,
-                l.NomeLivro AS nome_livro,
-                COALESCE(l.Quantidadelivros, 0) AS qtd_total,
+                MIN(l.idLivro) AS id_livro,
+                MIN(TRIM(l.NomeLivro)) AS nome_livro,
+                COUNT(DISTINCT l.idLivro) AS qtd_total,
                 GREATEST(
                     0,
-                    COALESCE(l.Quantidadelivros, 0) - COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0)
+                    COUNT(DISTINCT l.idLivro) - COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0)
                 ) AS qtd_disponivel,
                 COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_Emprestados
             FROM livro l
             LEFT JOIN emprestimo e ON l.idLivro = e.livro_idLivro
             $where
-            GROUP BY l.idLivro, l.NomeLivro, l.Quantidadelivros
+            GROUP BY LOWER(TRIM(l.NomeLivro))
             ORDER BY $orderBy $orderDir";
 
     if ($length > 0) {
@@ -89,8 +91,8 @@ try {
             intval($row['id_livro']),
             $row['nome_livro'],
             intval($row['qtd_total']),
-            intval($row['qtd_disponivel']),
-            intval($row['qtd_Emprestados'])
+            intval($row['qtd_Emprestados']),
+            intval($row['qtd_disponivel'])
         ];
     }
 

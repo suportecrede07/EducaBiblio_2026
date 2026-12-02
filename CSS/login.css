@@ -138,7 +138,8 @@ form.sign-in-form {
     color: #00cc00;
 }
 
-.input-field #togglePassword {
+.input-field #togglePassword,
+.input-field .toggle-password-icon {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -146,6 +147,12 @@ form.sign-in-form {
     color: #acacac;
     transition: 0.5s;
     right: 25px;
+    z-index: 2;
+}
+
+.input-field:has(.toggle-password-icon) input,
+.input-field:has(#togglePassword) input {
+    padding-right: 48px;
 }
 
 .input-field .show-password #togglePassword {
