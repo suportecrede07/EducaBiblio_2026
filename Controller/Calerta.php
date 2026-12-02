@@ -11,6 +11,53 @@ function VerificarAlerta(): bool
 }
 
 /**
+ * Conta quantos alunos ainda estão com o alerta ativo (alert = 1).
+ */
+function contarAlunosComAlerta(PDO $conn): int
+{
+    try {
+        return (int) $conn->query("SELECT COUNT(*) FROM aluno WHERE alert = 1")->fetchColumn();
+    } catch (PDOException $e) {
+        return 0;
+    }
+}
+
+/**
+ * Define se a coluna e os avisos de alerta devem ser exibidos:
+ * apenas no período de janeiro e enquanto houver alunos com alert = 1.
+ */
+function deveMostrarColunaAlerta(PDO $conn): bool
+{
+    return VerificarAlerta() && contarAlunosComAlerta($conn) > 0;
+}
+
+/**
+ * Retorna o ícone de alerta para o item "Alunos" do menu lateral
+ * quando estiver no período de janeiro e houver alunos pendentes.
+ */
+function renderIconeAlertaMenu(?PDO $conn = null): string
+{
+    if (!VerificarAlerta()) {
+        return '';
+    }
+
+    try {
+        if (!$conn) {
+            require_once __DIR__ . '/CConexao.php';
+            $conexao = new CConexao();
+            $conn = $conexao->getConnection();
+        }
+        if ($conn && contarAlunosComAlerta($conn) > 0) {
+            return '<i class="fas fa-exclamation-triangle" title="Existem alunos pendentes de atualização de ano e turma" style="color: #f59e0b; margin-left: auto; margin-right: 12px; font-size: 14px;"></i>';
+        }
+    } catch (Throwable $e) {
+        return '';
+    }
+
+    return '';
+}
+
+/**
  * Garante a existência da tabela de controle anual de alerta e,
  * no primeiro login do mês de janeiro do ano corrente, ativa o alerta
  * nos alunos (alert = 1) e sinaliza que o modal deve ser exibido.

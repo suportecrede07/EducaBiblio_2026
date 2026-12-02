@@ -76,7 +76,13 @@ if (empty($dados['idAluno'])) {
     }
 
     if ($edit_Alunos->execute()) {
-        $retorna = ['status' => true, 'msg' => '<div class="alert alert-success" role="alert">Aluno editado com sucesso</div>'];
+        require_once '../Controller/Calerta.php';
+        $alertasRestantes = contarAlunosComAlerta($conn);
+        $retorna = [
+            'status' => true,
+            'msg' => '<div class="alert alert-success" role="alert">Aluno editado com sucesso</div>',
+            'alertas_restantes' => $alertasRestantes
+        ];
     } else {
         $retorna = ['status' => false, 'msg' =>'<div class="alert alert-danger" role="alert">Erro: Aluno não editado com sucesso</div>'];
     }

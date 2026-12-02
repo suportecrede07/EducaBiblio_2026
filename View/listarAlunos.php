@@ -1,7 +1,9 @@
 <?php
 include_once '../Controller/CConexao.php';
+require_once '../Controller/Calerta.php';
 $conexao = new CConexao();
 $conn = $conexao->getConnection();
+$mostrarColunaAlerta = deveMostrarColunaAlerta($conn);
 
 $dados_requisicao = $_REQUEST;
 
@@ -66,19 +68,20 @@ $dados = [];
 $iconeAlertaSvg = "data:image/svg+xml;utf8," . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="#f59e0b" d="M1 21h22L12 2 1 21z"/><path fill="#ffffff" d="M13 18h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>');
 while ($row_al = $result_Alunos->fetch(PDO::FETCH_ASSOC)) {
     extract($row_al);
-    $colunaAlerta = (intval($alert) === 1)
-        ? "<img src='$iconeAlertaSvg' alt='Alerta de turma' title='É necessário atualizar a turma deste aluno' style='width:24px;height:24px;display:inline-block;'>"
-        : "";
     $registro = [];
     $registro[] = $idAluno;
     $registro[] = $NomeAluno;
     $registro[] = $AnoTurma;
     $registro[] = $nomeTurma;
     $registro[] = $EmailAluno;
-    $registro[] = $colunaAlerta;
     $registro[] = "<button type='button' class='btn btn-outline-warning' id='$idAluno' onclick='editAluno($idAluno)'><i class='fas fa-pen'></i></button>";
     $registro[] = "<button type='button' class='btn btn-outline-danger' id='$idAluno' onclick='excluirAluno($idAluno)'><i class='fas fa-trash-alt'></i></button>";
     $registro[] = "<button type='button' class='btn btn-outline-primary' id='$idAluno' onclick='pdfHistoricoAluno($idAluno)'><i class='fas fa-file-pdf'></i></button>";
+    if ($mostrarColunaAlerta) {
+        $registro[] = (intval($alert) === 1)
+            ? "<img src='$iconeAlertaSvg' alt='Alerta de turma' title='É necessário atualizar a turma deste aluno' style='width:24px;height:24px;display:inline-block;'>"
+            : "";
+    }
     $dados[] = $registro;
 }
 

@@ -1,5 +1,6 @@
 <?php
 include('../Controller/CConexao.php');
+require_once('../Controller/Calerta.php');
 
 // Verificar se o usuário está logado
 if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
@@ -8,6 +9,8 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 }
 
 $turma = [];
+$totalAlertasAlunos = 0;
+$mostrarColunaAlerta = false;
 $conexao = new CConexao();
 $conn = $conexao->getConnection();
 if ($conn) {
@@ -17,6 +20,8 @@ if ($conn) {
 			$turma[$rowTurma['IdTurma']] = $rowTurma['AnoTurma'] . ' - ' . $rowTurma['NomeTurma'];
 		}
 	}
+	$totalAlertasAlunos = contarAlunosComAlerta($conn);
+	$mostrarColunaAlerta = deveMostrarColunaAlerta($conn);
 }
 
 ?>
@@ -93,6 +98,9 @@ if ($conn) {
 			<a href="aluno.php">
 				<i class="fas fa-graduation-cap"></i>
 				<span class="text">Alunos</span>
+				<?php if ($mostrarColunaAlerta): ?>
+					<i class="fas fa-exclamation-triangle alerta-menu-aluno" title="Existem alunos pendentes de atualização de ano e turma" style="color: #f59e0b; margin-left: auto; margin-right: 12px; font-size: 14px;"></i>
+				<?php endif; ?>
 			</a>
 		</li>
 		<li>
@@ -221,6 +229,12 @@ if ($conn) {
 							</div>
 
 						</div>
+						<?php if ($mostrarColunaAlerta): ?>
+						<div id="bannerAlertaTurmas" class="alert alert-warning d-flex align-items-center gap-3 mb-2" role="alert">
+							<i class="fas fa-exclamation-triangle" style="color: #d97706;"> </i>
+							<span><strong> Atenção:</strong> Ainda há <strong id="qtdAlertasPendentes"><?php echo $totalAlertasAlunos; ?></strong> aluno(s) com o ano e a turma pendentes de atualização.</span>
+						</div>
+						<?php endif; ?>
 						<select id="filtroTurma" class="form-control" aria-label="Filtro por turma">
 							<option value="" selected>Selecione uma Turma</option>
 							<?php foreach ($turma as $idTurma => $nomeTurma) { ?>
@@ -242,10 +256,12 @@ if ($conn) {
 									<th>Ano</th>
 									<th>Turma</th>
 									<th>Contato</th>
-									<th>Alerta</th>
 									<th>Editar</th>
 									<th>Excluir</th>
 									<th>Histórico</th>
+									<?php if ($mostrarColunaAlerta): ?>
+										<th>Alerta</th>
+									<?php endif; ?>
 								</tr>
 							</thead>
 						</table>
@@ -415,6 +431,16 @@ if ($conn) {
 				document.getElementById("msgAlertErroEdit").innerHTML = "";
 				formEditAlunos.reset();
 				editModal.hide();
+				if (typeof resposta['alertas_restantes'] !== 'undefined') {
+					if (resposta['alertas_restantes'] <= 0) {
+						location.reload();
+						return;
+					}
+					const elQtd = document.getElementById("qtdAlertasPendentes");
+					if (elQtd) {
+						elQtd.textContent = resposta['alertas_restantes'];
+					}
+				}
 				listarDataTables = $('#TableAlunos').DataTable();
 				listarDataTables.draw();
 			} else {

@@ -15,6 +15,9 @@ $conn = $conexao->getConnection();
 $getlivro = new GetLivro($conn);
 $livrosRecomendados = $getlivro->obterLivrosRecomendados();
 include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aqui
+require_once('../Controller/Calerta.php');
+
+$mostrarAlertaAlunosMenu = $conn ? deveMostrarColunaAlerta($conn) : false;
 ?>
 
 
@@ -101,6 +104,9 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 				<a href="aluno.php">
 					<i class="fas fa-graduation-cap"></i>
 					<span class="text">Alunos</span>
+					<?php if ($mostrarAlertaAlunosMenu): ?>
+						<i class="fas fa-exclamation-triangle" title="Existem alunos pendentes de atualização de ano e turma" style="color: #f59e0b; margin-left: auto; margin-right: 12px; font-size: 14px;"></i>
+					<?php endif; ?>
 				</a>
 			</li>
 			<li>

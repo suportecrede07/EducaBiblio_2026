@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 // Inclua o arquivo de conexão ao banco de dados.
 include '../Controller/CConexao.php';
 include '../Controller/CPendencias.php';
@@ -81,6 +81,7 @@ $conn = $conexao->getConnection();
 			<a href="aluno.php">
 				<i class="fas fa-graduation-cap"></i>
 				<span class="text">Alunos</span>
+				<?php require_once('../Controller/Calerta.php'); echo renderIconeAlertaMenu($conn ?? null); ?>
 			</a>
 		</li>
 		<li>

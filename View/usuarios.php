@@ -123,6 +123,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 			<a href="aluno.php">
 				<i class="fas fa-graduation-cap"></i>
 				<span class="text">Alunos</span>
+				<?php require_once('../Controller/Calerta.php'); echo renderIconeAlertaMenu($conn ?? null); ?>
 			</a>
 		</li>
 		<li>
