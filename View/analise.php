@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 include('../Controller/CConexao.php');
 
 // Verificar se o usuário está logado
@@ -10,119 +10,19 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 $conexao = new CConexao();
 $conn = $conexao->getConnection();
 
-// 1. Totais por Status de Empréstimo (1 = Ativo, 2 = Devolvido, 3 = Pendente)
-$ativos = 0;
-$devolvidos = 0;
-$pendentes = 0;
-$totalEmprestimos = 0;
-
-$stmtStatus = $conn->query("SELECT StatusEmprestimo, COUNT(*) AS total FROM emprestimo GROUP BY StatusEmprestimo");
-if ($stmtStatus) {
-	while ($row = $stmtStatus->fetch(PDO::FETCH_ASSOC)) {
-		$st = (int)$row['StatusEmprestimo'];
-		$cnt = (int)$row['total'];
-		$totalEmprestimos += $cnt;
-		if ($st === 1) $ativos = $cnt;
-		elseif ($st === 2) $devolvidos = $cnt;
-		elseif ($st === 3) $pendentes = $cnt;
-	}
-}
-
-// 2. Livros mais lidos (Top 6)
-$livrosLabels = [];
-$livrosData = [];
-$stmtLivros = $conn->query("
-	SELECT l.NomeLivro, COUNT(e.idEmprestimo) AS total
-	FROM emprestimo e
-	INNER JOIN livro l ON e.livro_idLivro = l.idLivro
-	GROUP BY l.idLivro, l.NomeLivro
-	ORDER BY total DESC
-	LIMIT 6
-");
-if ($stmtLivros) {
-	while ($row = $stmtLivros->fetch(PDO::FETCH_ASSOC)) {
-		$livrosLabels[] = $row['NomeLivro'];
-		$livrosData[] = (int)$row['total'];
-	}
-}
-
-// 3. Turmas que mais leem
-$turmasLabels = [];
-$turmasData = [];
-$stmtTurmas = $conn->query("
-	SELECT CONCAT(t.AnoTurma, ' - ', t.NomeTurma) AS turmaNome, COUNT(e.idEmprestimo) AS total
-	FROM emprestimo e
-	INNER JOIN aluno a ON e.aluno_idAluno = a.idAluno
-	INNER JOIN turma t ON a.Turma_idTurma = t.IdTurma
-	GROUP BY t.IdTurma, t.AnoTurma, t.NomeTurma
-	ORDER BY total DESC
-	LIMIT 8
-");
+// Carregar turmas para o filtro do ranking
+$turmas = [];
+$stmtTurmas = $conn->query("SELECT IdTurma, AnoTurma, NomeTurma FROM turma ORDER BY AnoTurma ASC, NomeTurma ASC");
 if ($stmtTurmas) {
-	while ($row = $stmtTurmas->fetch(PDO::FETCH_ASSOC)) {
-		$turmasLabels[] = $row['turmaNome'];
-		$turmasData[] = (int)$row['total'];
-	}
+	$turmas = $stmtTurmas->fetchAll(PDO::FETCH_ASSOC);
 }
 
-// 4. Gêneros mais requisitados nos empréstimos
-$generosReqLabels = [];
-$generosReqData = [];
-$stmtGenReq = $conn->query("
-	SELECT g.NomeGenero, COUNT(e.idEmprestimo) AS total
-	FROM emprestimo e
-	INNER JOIN livro l ON e.livro_idLivro = l.idLivro
-	INNER JOIN genero g ON l.Genero_idGenero = g.idGenero
-	GROUP BY g.idGenero, g.NomeGenero
-	ORDER BY total DESC
-	LIMIT 6
-");
-if ($stmtGenReq) {
-	while ($row = $stmtGenReq->fetch(PDO::FETCH_ASSOC)) {
-		$generosReqLabels[] = $row['NomeGenero'];
-		$generosReqData[] = (int)$row['total'];
-	}
+// Carregar gêneros para o filtro de livros mais lidos
+$generos = [];
+$stmtGeneros = $conn->query("SELECT idGenero, NomeGenero FROM genero ORDER BY NomeGenero ASC");
+if ($stmtGeneros) {
+	$generos = $stmtGeneros->fetchAll(PDO::FETCH_ASSOC);
 }
-
-// 5. Gênero + Livros (Acervo por Gênero)
-$acervoGenLabels = [];
-$acervoGenData = [];
-$stmtAcervoGen = $conn->query("
-	SELECT g.NomeGenero, COALESCE(SUM(l.QuantidadeLivros), COUNT(l.idLivro)) AS total
-	FROM genero g
-	LEFT JOIN livro l ON l.Genero_idGenero = g.idGenero
-	GROUP BY g.idGenero, g.NomeGenero
-	HAVING total > 0
-	ORDER BY total DESC
-");
-if ($stmtAcervoGen) {
-	while ($row = $stmtAcervoGen->fetch(PDO::FETCH_ASSOC)) {
-		$acervoGenLabels[] = $row['NomeGenero'];
-		$acervoGenData[] = (int)$row['total'];
-	}
-}
-
-// 6. Ranking dos alunos que mais leem por turma
-$rankingAlunos = [];
-$listaTurmasFiltro = [];
-$stmtRanking = $conn->query("
-	SELECT a.NomeAluno, CONCAT(t.AnoTurma, ' - ', t.NomeTurma) AS turmaNome, COUNT(e.idEmprestimo) AS total
-	FROM emprestimo e
-	INNER JOIN aluno a ON e.aluno_idAluno = a.idAluno
-	INNER JOIN turma t ON a.Turma_idTurma = t.IdTurma
-	GROUP BY a.idAluno, a.NomeAluno, t.IdTurma, t.AnoTurma, t.NomeTurma
-	ORDER BY total DESC, a.NomeAluno ASC
-	LIMIT 30
-");
-if ($stmtRanking) {
-	while ($row = $stmtRanking->fetch(PDO::FETCH_ASSOC)) {
-		$rankingAlunos[] = $row;
-		if (!in_array($row['turmaNome'], $listaTurmasFiltro, true)) {
-			$listaTurmasFiltro[] = $row['turmaNome'];
-		}
-	}
-}
-sort($listaTurmasFiltro);
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -139,18 +39,18 @@ sort($listaTurmasFiltro);
 
 <body>
 	<section id="sidebar">
-		<a href="inicio.php" class="brand">
+		<a href="home.php" class="brand">
 			<i class="fas fa-book"></i>
 			<span class="text">EducaBiblio</span>
 		</a>
 		<ul class="side-menu top">
-					<li>
-			<a href="home.php">
-				<i class="fas fa-home"></i>
-				<span class="text">Início</span>
-			</a>
-		</li>
-<li>
+			<li>
+				<a href="home.php">
+					<i class="fas fa-home"></i>
+					<span class="text">Início</span>
+				</a>
+			</li>
+			<li>
 				<a href="inicio.php">
 					<i class='fas fa-database'></i>
 					<span class="text">Dados</span>
@@ -256,175 +156,101 @@ sort($listaTurmasFiltro);
 		</nav>
 
 		<main>
-			<div class="head-title">
-				<div class="left">
-					<h1>Análise do Sistema</h1>
-					<p>Indicadores reais de circulação, acervo e engajamento por turma</p>
-				</div>
+			<!-- Filtros dos Gráficos Superiores -->
+			<div class="analise-filters-bar">
+				<select id="filtroGeneroLivros" class="analise-pill-select" aria-label="Filtrar livros por gênero">
+					<option value="">Todos os Gêneros</option>
+					<?php foreach ($generos as $g): ?>
+						<option value="<?= (int)$g['idGenero'] ?>"><?= htmlspecialchars($g['NomeGenero']) ?></option>
+					<?php endforeach; ?>
+				</select>
+
+				<select id="filtroQtdLivros" class="analise-pill-select" aria-label="Quantidade de livros">
+					<option value="5">Exibir Top 5 Livros</option>
+					<option value="7" selected>Exibir Top 7 Livros</option>
+					<option value="10">Exibir Top 10 Livros</option>
+					<option value="15">Exibir Top 15 Livros</option>
+					<option value="0">Exibir Todos</option>
+				</select>
 			</div>
 
-			<!-- 4 KPIs Reais -->
-			<ul class="box-info">
-				<li class="card-alunos" onclick="window.location.href='devolvidos.php'">
-					<div class="card-top">
-						<div class="card-title-group">
-							<span class="card-label">DEVOLVIDOS</span>
-							<h3 class="card-number"><?= $devolvidos ?></h3>
-						</div>
-						<div class="card-icon card-icon-green">
-							<i class="fas fa-check-circle"></i>
-						</div>
-					</div>
-					<div class="card-bottom">
-						<span class="card-tag tag-green">Concluídos</span>
-						<span class="card-subtext">no sistema</span>
-					</div>
-				</li>
-
-				<li class="card-emprestimos" onclick="window.location.href='ativos.php'">
-					<div class="card-top">
-						<div class="card-title-group">
-							<span class="card-label">ATIVOS</span>
-							<h3 class="card-number"><?= $ativos ?></h3>
-						</div>
-						<div class="card-icon card-icon-yellow">
-							<i class="fas fa-book-reader"></i>
+			<!-- Grid Principal: Livros Mais Lidos (Esquerda) + Radar de Gêneros (Direita) -->
+			<div class="analise-grid">
+				<div class="analise-card">
+					<div class="analise-card-head">
+						<div>
+							<h3 class="analise-card-title">
+								Os Livros Mais Lidos
+								<span class="analise-badge" id="badgeTotalLivros">Top 7</span>
+							</h3>
+							<p class="analise-card-sub">Ranking das obras com maior volume de empréstimos</p>
 						</div>
 					</div>
-					<div class="card-bottom">
-						<span class="card-tag tag-green">No prazo</span>
-						<span class="card-subtext">em circulação</span>
-					</div>
-				</li>
-
-				<li class="card-pendencias" onclick="window.location.href='pendentes.php'">
-					<div class="card-top">
-						<div class="card-title-group">
-							<span class="card-label">PENDENTES</span>
-							<h3 class="card-number"><?= $pendentes ?></h3>
-						</div>
-						<div class="card-icon card-icon-orange">
-							<i class="fas fa-exclamation-triangle"></i>
-						</div>
-					</div>
-					<div class="card-bottom">
-						<span class="card-tag tag-orange">Atenção</span>
-						<span class="card-subtext">aguardando devolução</span>
-					</div>
-				</li>
-
-				<li class="card-acervo" onclick="window.location.href='emprestimos.php'">
-					<div class="card-top">
-						<div class="card-title-group">
-							<span class="card-label">TOTAL EMPRÉSTIMOS</span>
-							<h3 class="card-number"><?= $totalEmprestimos ?></h3>
-						</div>
-						<div class="card-icon card-icon-purple">
-							<i class="fas fa-layer-group"></i>
-						</div>
-					</div>
-					<div class="card-bottom">
-						<span class="card-tag tag-purple">Histórico</span>
-						<span class="card-subtext">movimentações</span>
-					</div>
-				</li>
-			</ul>
-
-			<!-- Grid de Gráficos -->
-			<div class="charts-grid">
-				<div class="chart-card">
-					<div class="chart-card-header">
-						<h3>Situação dos Empréstimos</h3>
-						<span>Devolvidos vs. Ativos vs. Pendentes</span>
-					</div>
-					<div class="chart-canvas-wrap">
-						<canvas id="graficoStatus"></canvas>
-					</div>
-				</div>
-
-				<div class="chart-card">
-					<div class="chart-card-header">
-						<h3>Os Livros Mais Lidos</h3>
-						<span>Top obras mais emprestadas</span>
-					</div>
-					<div class="chart-canvas-wrap">
+					<div class="chart-canvas-wrap" style="height: 310px;">
 						<canvas id="graficoLivros"></canvas>
 					</div>
 				</div>
 
-				<div class="chart-card">
-					<div class="chart-card-header">
-						<h3>Turmas que Mais Leem</h3>
-						<span>Total de empréstimos por turma</span>
+				<div class="analise-card">
+					<div class="analise-card-head">
+						<div>
+							<h3 class="analise-card-title">
+								Gêneros Mais Requisitados
+								<span class="analise-badge" id="badgeQtdGeneros">Radar</span>
+							</h3>
+							<p class="analise-card-sub">Equilíbrio de procura por categoria literária</p>
+						</div>
 					</div>
-					<div class="chart-canvas-wrap">
-						<canvas id="graficoTurmas"></canvas>
+					<div class="chart-canvas-wrap" style="height: 240px;">
+						<canvas id="graficoGenerosRadar"></canvas>
 					</div>
-				</div>
-
-				<div class="chart-card">
-					<div class="chart-card-header">
-						<h3>Gêneros Mais Requisitados</h3>
-						<span>Preferência dos leitores</span>
-					</div>
-					<div class="chart-canvas-wrap">
-						<canvas id="graficoGeneros"></canvas>
-					</div>
-				</div>
-
-				<div class="chart-card full-width">
-					<div class="chart-card-header">
-						<h3>Gênero + Livros (Acervo por Gênero)</h3>
-						<span>Quantidade de exemplares cadastrados por categoria</span>
-					</div>
-					<div class="chart-canvas-wrap">
-						<canvas id="graficoAcervo"></canvas>
+					<div class="radar-stats">
+						<div class="radar-stat-row">
+							<span>Gênero Líder:</span>
+							<strong class="highlight" id="statGeneroLider">-</strong>
+						</div>
+						<div class="radar-stat-row">
+							<span>Gêneros com Empréstimos:</span>
+							<strong id="statGenerosAtivos">0</strong>
+						</div>
 					</div>
 				</div>
 			</div>
 
-			<!-- Ranking dos Alunos que Mais Leem -->
-			<div class="table-data" style="margin-top: 24px;">
-				<div class="order">
-					<div class="head">
-						<div>
-							<h3>Ranking de Alunos Leitores</h3>
-							<p class="table-subtitle">Alunos com maior número de empréstimos por turma</p>
-						</div>
-						<select id="filtroRankingTurma" class="form-select" style="width: auto; min-width: 220px;">
-							<option value="todas">Todas as turmas</option>
-							<?php foreach ($listaTurmasFiltro as $tNome): ?>
-								<option value="<?= htmlspecialchars($tNome) ?>"><?= htmlspecialchars($tNome) ?></option>
-							<?php endforeach; ?>
-						</select>
-					</div>
+			<!-- Filtros do Ranking de Alunos -->
+			<div class="analise-filters-bar">
+				<select id="filtroTurmaRanking" class="analise-pill-select" aria-label="Filtrar ranking por turma">
+					<option value="">Todas as Turmas (Ranking)</option>
+					<?php foreach ($turmas as $t): ?>
+						<option value="<?= (int)$t['IdTurma'] ?>"><?= htmlspecialchars($t['AnoTurma'] . ' - ' . $t['NomeTurma']) ?></option>
+					<?php endforeach; ?>
+				</select>
 
-					<table class="dataTable" id="tabelaRanking" style="width: 100%;">
-						<thead>
-							<tr>
-								<th style="width: 10%;">Posição</th>
-								<th style="width: 45%;">Aluno</th>
-								<th style="width: 30%;">Turma</th>
-								<th style="width: 15%;">Livros Lidos</th>
-							</tr>
-						</thead>
-						<tbody>
-							<?php if (count($rankingAlunos) > 0): ?>
-								<?php foreach ($rankingAlunos as $idx => $al): ?>
-									<tr data-turma="<?= htmlspecialchars($al['turmaNome']) ?>">
-										<td><strong>#<?= $idx + 1 ?></strong></td>
-										<td><strong><?= htmlspecialchars($al['NomeAluno']) ?></strong></td>
-										<td><?= htmlspecialchars($al['turmaNome']) ?></td>
-										<td><span class="badge-estado badge-devolvido"><?= (int)$al['total'] ?></span></td>
-									</tr>
-								<?php endforeach; ?>
-							<?php else: ?>
-								<tr>
-									<td colspan="4" style="text-align: center;">Nenhum empréstimo de aluno registrado ainda.</td>
-								</tr>
-							<?php endif; ?>
-						</tbody>
-					</table>
+				<select id="filtroQtdRanking" class="analise-pill-select" aria-label="Quantidade de alunos no ranking">
+					<option value="5">Exibir Top 5 Alunos</option>
+					<option value="10" selected>Exibir Top 10 Alunos</option>
+					<option value="20">Exibir Top 20 Alunos</option>
+					<option value="50">Exibir Top 50 Alunos</option>
+					<option value="0">Exibir Todos</option>
+				</select>
+			</div>
+
+			<!-- Card de Ranking de Alunos -->
+			<div class="analise-card">
+				<div class="analise-card-head">
+					<div>
+						<h3 class="analise-card-title">
+							Ranking Geral dos Alunos Leitores
+							<span class="analise-badge" id="badgeQtdRanking">10 Alunos</span>
+						</h3>
+						<p class="analise-card-sub">Classificação dos alunos que mais leem em cada turma</p>
+					</div>
+				</div>
+
+				<div class="ranking-list" id="rankingListContainer">
+					<div class="ranking-item">
+						<span class="analise-card-sub">Carregando ranking...</span>
+					</div>
 				</div>
 			</div>
 
@@ -436,168 +262,172 @@ sort($listaTurmasFiltro);
 
 	<script src="../JS/script.js"></script>
 	<script>
-		// Filtro do Ranking por Turma
-		document.getElementById('filtroRankingTurma').addEventListener('change', function () {
-			const turmaSel = this.value;
-			const rows = document.querySelectorAll('#tabelaRanking tbody tr[data-turma]');
-			let pos = 1;
-			rows.forEach(row => {
-				if (turmaSel === 'todas' || row.getAttribute('data-turma') === turmaSel) {
-					row.style.display = '';
-					row.querySelector('td:first-child strong').textContent = '#' + pos++;
-				} else {
-					row.style.display = 'none';
-				}
-			});
-		});
+		let chartLivros = null;
+		let chartRadar = null;
+		let ultimoPayload = null;
 
-		// Dados do PHP
-		const dadosStatus = [<?= $devolvidos ?>, <?= $ativos ?>, <?= $pendentes ?>];
-		const livrosLabels = <?= json_encode($livrosLabels, JSON_UNESCAPED_UNICODE) ?>;
-		const livrosData = <?= json_encode($livrosData) ?>;
-		const turmasLabels = <?= json_encode($turmasLabels, JSON_UNESCAPED_UNICODE) ?>;
-		const turmasData = <?= json_encode($turmasData) ?>;
-		const genReqLabels = <?= json_encode($generosReqLabels, JSON_UNESCAPED_UNICODE) ?>;
-		const genReqData = <?= json_encode($generosReqData) ?>;
-		const acervoGenLabels = <?= json_encode($acervoGenLabels, JSON_UNESCAPED_UNICODE) ?>;
-		const acervoGenData = <?= json_encode($acervoGenData) ?>;
-
-		const charts = [];
-
-		function getThemeColors() {
+		function getThemePalette() {
 			const isDark = document.body.classList.contains('dark');
 			return {
 				text: isDark ? '#E2E8F0' : '#1E293B',
-				grid: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.25)'
+				muted: isDark ? '#94A3B8' : '#475569',
+				grid: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.25)',
+				barColor: isDark ? '#32CD32' : '#16A34A',
+				radarFill: isDark ? 'rgba(50, 205, 50, 0.22)' : 'rgba(22, 163, 74, 0.22)',
+				radarBorder: isDark ? '#32CD32' : '#16A34A'
 			};
 		}
 
-		function renderCharts() {
-			charts.forEach(c => c.destroy());
-			charts.length = 0;
+		function renderAll(data) {
+			ultimoPayload = data;
+			const pal = getThemePalette();
 
-			const theme = getThemeColors();
+			// 1. Livros Mais Lidos (Barras Horizontais)
+			if (chartLivros) chartLivros.destroy();
+			const livros = data.livros || [];
+			document.getElementById('badgeTotalLivros').textContent = livros.length + (livros.length === 1 ? ' Livro' : ' Livros');
 
-			// 1. Situação dos Empréstimos (Doughnut)
-			charts.push(new Chart(document.getElementById('graficoStatus'), {
-				type: 'doughnut',
-				data: {
-					labels: ['Devolvidos', 'Ativos', 'Pendentes'],
-					datasets: [{
-						data: dadosStatus,
-						backgroundColor: ['#16A34A', '#3B82F6', '#EF4444'],
-						borderWidth: 0
-					}]
-				},
-				options: {
-					responsive: true,
-					maintainAspectRatio: false,
-					plugins: {
-						legend: { position: 'bottom', labels: { color: theme.text, padding: 16 } }
-					}
-				}
-			}));
-
-			// 2. Livros Mais Lidos (Horizontal Bar)
-			charts.push(new Chart(document.getElementById('graficoLivros'), {
+			chartLivros = new Chart(document.getElementById('graficoLivros'), {
 				type: 'bar',
 				data: {
-					labels: livrosLabels,
+					labels: livros.map(l => l.NomeLivro),
 					datasets: [{
 						label: 'Empréstimos',
-						data: livrosData,
-						backgroundColor: '#32cd32',
-						borderRadius: 6
+						data: livros.map(l => parseInt(l.total, 10)),
+						backgroundColor: pal.barColor,
+						borderRadius: 999,
+						barThickness: 18
 					}]
 				},
 				options: {
 					indexAxis: 'y',
 					responsive: true,
 					maintainAspectRatio: false,
-					plugins: { legend: { display: false } },
+					plugins: {
+						legend: { display: false }
+					},
 					scales: {
-						x: { beginAtZero: true, ticks: { precision: 0, color: theme.text }, grid: { color: theme.grid } },
-						y: { ticks: { color: theme.text }, grid: { display: false } }
+						x: {
+							beginAtZero: true,
+							ticks: { precision: 0, color: pal.text },
+							grid: { color: pal.grid }
+						},
+						y: {
+							ticks: { color: pal.text, font: { weight: '600' } },
+							grid: { display: false }
+						}
 					}
 				}
-			}));
+			});
 
-			// 3. Turmas que Mais Leem (Bar)
-			charts.push(new Chart(document.getElementById('graficoTurmas'), {
-				type: 'bar',
+			// 2. Gêneros Mais Requisitados (Radar)
+			if (chartRadar) chartRadar.destroy();
+			const generos = data.generosRadar || [];
+			document.getElementById('badgeQtdGeneros').textContent = generos.length + ' GÊNEROS';
+			document.getElementById('statGenerosAtivos').textContent = generos.length;
+			document.getElementById('statGeneroLider').textContent = generos.length > 0
+				? `${generos[0].NomeGenero} (${generos[0].total})`
+				: '-';
+
+			chartRadar = new Chart(document.getElementById('graficoGenerosRadar'), {
+				type: 'radar',
 				data: {
-					labels: turmasLabels,
+					labels: generos.map(g => g.NomeGenero),
 					datasets: [{
 						label: 'Empréstimos',
-						data: turmasData,
-						backgroundColor: '#3B82F6',
-						borderRadius: 6
-					}]
-				},
-				options: {
-					responsive: true,
-					maintainAspectRatio: false,
-					plugins: { legend: { display: false } },
-					scales: {
-						y: { beginAtZero: true, ticks: { precision: 0, color: theme.text }, grid: { color: theme.grid } },
-						x: { ticks: { color: theme.text }, grid: { display: false } }
-					}
-				}
-			}));
-
-			// 4. Gêneros Mais Requisitados (Doughnut)
-			charts.push(new Chart(document.getElementById('graficoGeneros'), {
-				type: 'doughnut',
-				data: {
-					labels: genReqLabels,
-					datasets: [{
-						data: genReqData,
-						backgroundColor: ['#16A34A', '#3B82F6', '#F59E0B', '#8B5CF6', '#EC4899', '#14B8A6'],
-						borderWidth: 0
+						data: generos.map(g => parseInt(g.total, 10)),
+						backgroundColor: pal.radarFill,
+						borderColor: pal.radarBorder,
+						pointBackgroundColor: pal.radarBorder,
+						pointBorderColor: '#ffffff',
+						borderWidth: 2
 					}]
 				},
 				options: {
 					responsive: true,
 					maintainAspectRatio: false,
 					plugins: {
-						legend: { position: 'bottom', labels: { color: theme.text, padding: 14 } }
-					}
-				}
-			}));
-
-			// 5. Gênero + Livros (Acervo por Gênero)
-			charts.push(new Chart(document.getElementById('graficoAcervo'), {
-				type: 'bar',
-				data: {
-					labels: acervoGenLabels,
-					datasets: [{
-						label: 'Exemplares no Acervo',
-						data: acervoGenData,
-						backgroundColor: '#6366F1',
-						borderRadius: 6
-					}]
-				},
-				options: {
-					responsive: true,
-					maintainAspectRatio: false,
-					plugins: { legend: { display: false } },
+						legend: { display: false }
+					},
 					scales: {
-						y: { beginAtZero: true, ticks: { precision: 0, color: theme.text }, grid: { color: theme.grid } },
-						x: { ticks: { color: theme.text }, grid: { display: false } }
+						r: {
+							beginAtZero: true,
+							ticks: { precision: 0, color: pal.muted, backdropColor: 'transparent' },
+							grid: { color: pal.grid },
+							angleLines: { color: pal.grid },
+							pointLabels: { color: pal.text, font: { size: 11, weight: '600' } }
+						}
 					}
 				}
-			}));
+			});
+
+			// 3. Ranking de Alunos
+			const ranking = data.ranking || [];
+			document.getElementById('badgeQtdRanking').textContent = ranking.length + (ranking.length === 1 ? ' Aluno' : ' Alunos');
+			const container = document.getElementById('rankingListContainer');
+
+			if (ranking.length === 0) {
+				container.innerHTML = '<div class="ranking-item"><span class="analise-card-sub">Nenhum empréstimo registrado para este filtro.</span></div>';
+				return;
+			}
+
+			container.innerHTML = ranking.map((al, idx) => {
+				const pos = String(idx + 1).padStart(2, '0');
+				const badgeTxt = idx < 3 ? 'Destaque' : 'Leitor Ativo';
+				const badgeCls = idx < 3 ? 'badge-devolvido' : 'badge-ativo';
+				return `
+					<div class="ranking-item">
+						<div class="ranking-left">
+							<div class="ranking-pos">${pos}</div>
+							<div>
+								<div class="ranking-info-name">${al.NomeAluno}</div>
+								<div class="ranking-info-sub">${al.turmaNome}</div>
+							</div>
+						</div>
+						<div class="ranking-right">
+							<div class="ranking-score">${al.total}</div>
+							<span class="badge-estado ${badgeCls}">${badgeTxt}</span>
+						</div>
+					</div>
+				`;
+			}).join('');
 		}
 
-		renderCharts();
+		async function carregarAnalise() {
+			const genero = document.getElementById('filtroGeneroLivros').value;
+			const limiteLivros = document.getElementById('filtroQtdLivros').value;
+			const turma = document.getElementById('filtroTurmaRanking').value;
+			const limiteRanking = document.getElementById('filtroQtdRanking').value;
 
-		// Atualiza cores dos gráficos ao alternar Modo Claro/Escuro
+			const params = new URLSearchParams({
+				genero,
+				limite_livros: limiteLivros,
+				turma,
+				limite_ranking: limiteRanking
+			});
+
+			try {
+				const resp = await fetch('../Controller/CAnalise.php?' + params.toString());
+				if (!resp.ok) throw new Error('Falha ao carregar análise');
+				const data = await resp.json();
+				renderAll(data);
+			} catch (err) {
+				console.error(err);
+			}
+		}
+
+		['filtroGeneroLivros', 'filtroQtdLivros', 'filtroTurmaRanking', 'filtroQtdRanking'].forEach(id => {
+			document.getElementById(id).addEventListener('change', carregarAnalise);
+		});
+
 		const switchEl = document.getElementById('switch-mode');
 		if (switchEl) {
-			switchEl.addEventListener('change', function () {
-				setTimeout(renderCharts, 50);
+			switchEl.addEventListener('change', () => {
+				if (ultimoPayload) setTimeout(() => renderAll(ultimoPayload), 50);
 			});
 		}
+
+		carregarAnalise();
 	</script>
 </body>
 

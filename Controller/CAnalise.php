@@ -1,0 +1,94 @@
+<?php
+header('Content-Type: application/json; charset=utf-8');
+require_once('CConexao.php');
+
+if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
+    http_response_code(401);
+    echo json_encode(['error' => 'Não autorizado']);
+    exit();
+}
+
+$conexao = new CConexao();
+$conn = $conexao->getConnection();
+
+$turmaId = isset($_GET['turma']) && $_GET['turma'] !== '' ? intval($_GET['turma']) : 0;
+$limiteRanking = isset($_GET['limite_ranking']) ? intval($_GET['limite_ranking']) : 10;
+if ($limiteRanking < 0) $limiteRanking = 10;
+
+$generoId = isset($_GET['genero']) && $_GET['genero'] !== '' ? intval($_GET['genero']) : 0;
+$limiteLivros = isset($_GET['limite_livros']) ? intval($_GET['limite_livros']) : 7;
+if ($limiteLivros < 0) $limiteLivros = 7;
+
+// 1. Ranking geral dos alunos que mais leem em cada turma
+$sqlRanking = "
+    SELECT a.NomeAluno, CONCAT(t.AnoTurma, ' - ', t.NomeTurma) AS turmaNome, COUNT(e.idEmprestimo) AS total
+    FROM emprestimo e
+    INNER JOIN aluno a ON e.aluno_idAluno = a.idAluno
+    INNER JOIN turma t ON a.Turma_idTurma = t.IdTurma
+";
+if ($turmaId > 0) {
+    $sqlRanking .= " WHERE t.IdTurma = :turmaId ";
+}
+$sqlRanking .= "
+    GROUP BY a.idAluno, a.NomeAluno, t.IdTurma, t.AnoTurma, t.NomeTurma
+    ORDER BY total DESC, a.NomeAluno ASC
+";
+if ($limiteRanking > 0) {
+    $sqlRanking .= " LIMIT :limite ";
+}
+
+$stmtRanking = $conn->prepare($sqlRanking);
+if ($turmaId > 0) {
+    $stmtRanking->bindValue(':turmaId', $turmaId, PDO::PARAM_INT);
+}
+if ($limiteRanking > 0) {
+    $stmtRanking->bindValue(':limite', $limiteRanking, PDO::PARAM_INT);
+}
+$stmtRanking->execute();
+$ranking = $stmtRanking->fetchAll(PDO::FETCH_ASSOC);
+
+// 2. Livros mais lidos (com filtro por gênero e quantidade)
+$sqlLivros = "
+    SELECT l.NomeLivro, g.NomeGenero, COUNT(e.idEmprestimo) AS total
+    FROM emprestimo e
+    INNER JOIN livro l ON e.livro_idLivro = l.idLivro
+    INNER JOIN genero g ON l.Genero_idGenero = g.idGenero
+";
+if ($generoId > 0) {
+    $sqlLivros .= " WHERE g.idGenero = :generoId ";
+}
+$sqlLivros .= "
+    GROUP BY l.idLivro, l.NomeLivro, g.NomeGenero
+    ORDER BY total DESC, l.NomeLivro ASC
+";
+if ($limiteLivros > 0) {
+    $sqlLivros .= " LIMIT :limite ";
+}
+
+$stmtLivros = $conn->prepare($sqlLivros);
+if ($generoId > 0) {
+    $stmtLivros->bindValue(':generoId', $generoId, PDO::PARAM_INT);
+}
+if ($limiteLivros > 0) {
+    $stmtLivros->bindValue(':limite', $limiteLivros, PDO::PARAM_INT);
+}
+$stmtLivros->execute();
+$livros = $stmtLivros->fetchAll(PDO::FETCH_ASSOC);
+
+// 3. Tipo de gênero mais requisitado (Radar)
+$sqlGeneros = "
+    SELECT g.NomeGenero, COUNT(e.idEmprestimo) AS total
+    FROM genero g
+    LEFT JOIN livro l ON l.Genero_idGenero = g.idGenero
+    LEFT JOIN emprestimo e ON e.livro_idLivro = l.idLivro
+    GROUP BY g.idGenero, g.NomeGenero
+    ORDER BY total DESC, g.NomeGenero ASC
+";
+$stmtGeneros = $conn->query($sqlGeneros);
+$generosRadar = $stmtGeneros ? $stmtGeneros->fetchAll(PDO::FETCH_ASSOC) : [];
+
+echo json_encode([
+    'ranking' => $ranking,
+    'livros' => $livros,
+    'generosRadar' => $generosRadar
+], JSON_UNESCAPED_UNICODE);
