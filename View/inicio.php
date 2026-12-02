@@ -177,22 +177,7 @@ include('../Controller/CInicio.php');
 </nav>
 		<main>
 			<div class="head-title">
-				<div class="left">
-					<h1>Olá, <b><?php
-								if (isset($_SESSION['usuario_logado']) && $_SESSION['usuario_logado'] === true) {
-									$nomeDoUsuario = $_SESSION['nomeDoUsuario'];
-									echo $nomeDoUsuario; // Exibe o nome do usuário
-								} else {
-									// Usuário não está logado, redireciona ou exibe uma mensagem de erro
-								}
-								?> 👋</b>!</h1>
-					<style type="text/css">
-						b {
-							color: #32CD32;
-						}
-					</style>
-					<p>Seja bem-vindo(a) ao EducaBiblio!</p>
-				</div>
+				<div class="left"></div>
 				<a href="emprestimos.php" class="btn-cta-principal">
 					<i class="fas fa-plus"></i> Novo Empréstimo
 				</a>
