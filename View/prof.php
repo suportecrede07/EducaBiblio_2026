@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 include('../Controller/CConexao.php');
 
 // Verificar se o usuário está logado
@@ -43,10 +43,22 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 		<span class="text">EducaBiblio</span>
 	</a>
 	<ul class="side-menu top">
-		<li>
-			<a href="inicio.php">
-				<i class='fas fa-home'></i>
+				<li>
+			<a href="home.php">
+				<i class="fas fa-home"></i>
 				<span class="text">Início</span>
+			</a>
+		</li>
+<li>
+			<a href="inicio.php">
+				<i class='fas fa-database'></i>
+				<span class="text">Dados</span>
+			</a>
+		</li>
+		<li>
+			<a href="analise.php">
+				<i class="fas fa-chart-pie"></i>
+				<span class="text">Análise</span>
 			</a>
 		</li>
 		<li>

@@ -58,10 +58,16 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 		<span class="text">EducaBiblio</span>
 	</a>
 	<ul class="side-menu top">
-		<li class="active">
-			<a href="inicio.php">
-				<i class='fas fa-home'></i>
+				<li>
+			<a href="home.php">
+				<i class="fas fa-home"></i>
 				<span class="text">Início</span>
+			</a>
+		</li>
+<li class="active">
+			<a href="inicio.php">
+				<i class='fas fa-database'></i>
+				<span class="text">Dados</span>
 			</a>
 		</li>
 		<li>
