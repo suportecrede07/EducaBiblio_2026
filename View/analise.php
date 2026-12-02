@@ -287,6 +287,8 @@ if ($stmtGeneros) {
 			const livros = data.livros || [];
 			document.getElementById('badgeTotalLivros').textContent = livros.length + (livros.length === 1 ? ' Livro' : ' Livros');
 
+			const greenScale = ['#14532d', '#166534', '#15803d', '#16a34a', '#22c55e', '#10b981', '#059669'];
+
 			chartLivros = new Chart(document.getElementById('graficoLivros'), {
 				type: 'bar',
 				data: {
@@ -294,7 +296,7 @@ if ($stmtGeneros) {
 					datasets: [{
 						label: 'Empréstimos',
 						data: livros.map(l => parseInt(l.total, 10)),
-						backgroundColor: pal.barColor,
+						backgroundColor: livros.map((_, i) => greenScale[i % greenScale.length]),
 						borderRadius: 999,
 						barThickness: 18
 					}]
@@ -330,32 +332,33 @@ if ($stmtGeneros) {
 				: '-';
 
 			chartRadar = new Chart(document.getElementById('graficoGenerosRadar'), {
-				type: 'radar',
+				type: 'bar',
 				data: {
 					labels: generos.map(g => g.NomeGenero),
 					datasets: [{
 						label: 'Empréstimos',
 						data: generos.map(g => parseInt(g.total, 10)),
-						backgroundColor: pal.radarFill,
-						borderColor: pal.radarBorder,
-						pointBackgroundColor: pal.radarBorder,
-						pointBorderColor: '#ffffff',
-						borderWidth: 2
+						backgroundColor: generos.map((_, i) => greenScale[i % greenScale.length]),
+						borderRadius: 999,
+						barThickness: 18
 					}]
 				},
 				options: {
+					indexAxis: 'y',
 					responsive: true,
 					maintainAspectRatio: false,
 					plugins: {
 						legend: { display: false }
 					},
 					scales: {
-						r: {
+						x: {
 							beginAtZero: true,
-							ticks: { precision: 0, color: pal.muted, backdropColor: 'transparent' },
-							grid: { color: pal.grid },
-							angleLines: { color: pal.grid },
-							pointLabels: { color: pal.text, font: { size: 11, weight: '600' } }
+							ticks: { precision: 0, color: pal.text },
+							grid: { color: pal.grid }
+						},
+						y: {
+							ticks: { color: pal.text, font: { weight: '600', size: 12 } },
+							grid: { display: false }
 						}
 					}
 				}

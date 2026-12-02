@@ -3110,7 +3110,7 @@ body.dark .chart-card-header span {
 
 .analise-grid {
     display: grid;
-    grid-template-columns: 1.45fr 1fr;
+    grid-template-columns: 1fr;
     gap: 20px;
     margin-bottom: 24px;
 }
@@ -3367,4 +3367,58 @@ body.dark input[type="search"]:focus {
     padding-top: 30px !important;
     padding-bottom: 30px !important;
     line-height: 1.5 !important; 
+}
+
+
+/* ==========================================================
+   BOTÃO FECHAR (X) DOS MODAIS / FORMULÁRIOS
+   ========================================================== */
+.modal-header .btn-close,
+button.btn-close {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #f8fafc !important;
+    color: #64748b !important;
+    font-size: 1.25rem !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.modal-header .btn-close:hover,
+button.btn-close:hover {
+    background: #fee2e2 !important;
+    border-color: #fecaca !important;
+    color: #ef4444 !important;
+    transform: scale(1.06);
+}
+
+.modal-header .btn-close:active,
+button.btn-close:active {
+    transform: scale(0.95);
+}
+
+body.dark .modal-header .btn-close,
+body.dark button.btn-close {
+    background: #141b2d !important;
+    border-color: #243047 !important;
+    color: #94a3b8 !important;
+}
+
+body.dark .modal-header .btn-close:hover,
+body.dark button.btn-close:hover {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(239, 68, 68, 0.45) !important;
+    color: #f87171 !important;
 }
