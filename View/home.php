@@ -15,6 +15,7 @@ $conn = $conexao->getConnection();
 $getlivro = new GetLivro($conn);
 $livrosRecomendados = $getlivro->obterLivrosRecomendados();
 include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aqui
+include('../Controller/CInicio.php');
 ?>
 
 
@@ -234,6 +235,54 @@ include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aq
 			<?php
 			$anosDisponiveis = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo WHERE DataEmprestimo IS NOT NULL AND YEAR(DataEmprestimo) > 0 ORDER BY ano DESC")->fetchAll(PDO::FETCH_COLUMN);
 			?>
+			<ul class="box-info" style="margin-bottom: 24px;">
+				<li class="card-acervo" onclick="window.location.href='livros.php'">
+					<div class="card-top">
+						<div class="card-title-group">
+							<span class="card-label">QUANTIDADE TOTAL</span>
+							<h3 class="card-number"><?php echo $totalExemplares; ?></h3>
+						</div>
+						<div class="card-icon card-icon-purple">
+							<i class="fas fa-book"></i>
+						</div>
+					</div>
+					<div class="card-bottom">
+						<span class="card-tag tag-purple"><?php echo $totalLivros; ?></span>
+						<span class="card-subtext">títulos no acervo</span>
+					</div>
+				</li>
+				<li class="card-pendencias" onclick="window.location.href='pendentes.php'">
+					<div class="card-top">
+						<div class="card-title-group">
+							<span class="card-label">EMPRESTADOS AGORA</span>
+							<h3 class="card-number"><?php echo $totalPendencias; ?></h3>
+						</div>
+						<div class="card-icon card-icon-orange">
+							<i class="fas fa-book-reader"></i>
+						</div>
+					</div>
+					<div class="card-bottom">
+						<span class="card-tag tag-orange"><?php echo $totalAtrasados; ?></span>
+						<span class="card-subtext">em atraso</span>
+					</div>
+				</li>
+				<li class="card-emprestimos" onclick="window.location.href='emprestimos.php'">
+					<div class="card-top">
+						<div class="card-title-group">
+							<span class="card-label">JÁ EMPRESTADOS</span>
+							<h3 class="card-number"><?php echo $totalEmprestimos; ?></h3>
+						</div>
+						<div class="card-icon card-icon-yellow">
+							<i class="fas fa-history"></i>
+						</div>
+					</div>
+					<div class="card-bottom">
+						<span class="card-tag tag-green"><?php echo $totalDevolvidos; ?></span>
+						<span class="card-subtext">devolvidos</span>
+					</div>
+				</li>
+			</ul>
+
 			<div class="table-data">
 				<div class="order">
 					<div class="head">
