@@ -248,6 +248,8 @@ if ($conn) {
 							}
 						</script>
 
+						<span id="msgAlerta"></span>
+
 						<table id="TableAlunos" style="width:100%">
 							<thead>
 								<tr>
