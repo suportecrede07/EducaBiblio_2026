@@ -26,19 +26,19 @@ include('../Controller/CAnaliseFiltros.php');
 
 <body>
 	<section id="sidebar">
-		<a href="home.php" class="brand">
+		<a href="inicio.php" class="brand">
 			<i class="fas fa-book"></i>
 			<span class="text">EducaBiblio</span>
 		</a>
 		<ul class="side-menu top">
 			<li>
-				<a href="home.php">
+				<a href="inicio.php">
 					<i class="fas fa-home"></i>
 					<span class="text">Início</span>
 				</a>
 			</li>
 			<li>
-				<a href="inicio.php">
+				<a href="dados.php">
 					<i class='fas fa-database'></i>
 					<span class="text">Dados</span>
 				</a>

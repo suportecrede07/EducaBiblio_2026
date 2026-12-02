@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nomeDoUsuario = obterNomeDoUsuario($conn, $username);
             $_SESSION['nomeDoUsuario'] = $nomeDoUsuario;
 
-            header("Location: ../inicio.php");
+            header("Location: ../View/inicio.php");
             exit();
         } else {
             // Credenciais incorretas, exiba uma mensagem de erro
