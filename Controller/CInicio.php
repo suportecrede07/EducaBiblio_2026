@@ -2,7 +2,9 @@
 // Dados dinâmicos dos cards da página inicial
 $totalAlunos = (int) $conn->query("SELECT COUNT(*) FROM aluno")->fetchColumn();
 $totalEmprestimos = (int) $conn->query("SELECT COUNT(*) FROM emprestimo")->fetchColumn();
+$totalDevolvidos = (int) $conn->query("SELECT COUNT(*) FROM emprestimo WHERE StatusEmprestimo = 2")->fetchColumn();
 $totalPendencias = (int) $conn->query("SELECT COUNT(*) FROM emprestimo WHERE StatusEmprestimo IN (1, 3)")->fetchColumn();
+$totalAtrasados = (int) $conn->query("SELECT COUNT(*) FROM emprestimo WHERE StatusEmprestimo = 3")->fetchColumn();
 $totalLivros = (int) $conn->query("SELECT COUNT(*) FROM livro")->fetchColumn();
 $totalExemplares = (int) $conn->query("SELECT COALESCE(SUM(Quantidadelivros), 0) FROM livro")->fetchColumn();
 

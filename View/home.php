@@ -1,22 +1,57 @@
 <?php
 include('../Controller/CConexao.php');
+include('../Controller/CLog_usu.php');
+require '../Controller/CGet_rec.php';
 
 // Verificar se o usuário está logado
 if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
-	header("Location: ../View/login.php");
+	header("Location: ../login.php"); // Redirecionar para a página de login se não estiver logado
 	exit();
 }
+
+
+$conexao = new CConexao();
+$conn = $conexao->getConnection();
+$getlivro = new GetLivro($conn);
+$livrosRecomendados = $getlivro->obterLivrosRecomendados();
+include('../Controller/CPendencias.php'); // Inclua o arquivo CPendencias.php aqui
 ?>
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
-	<title>EducaBiblio - Início</title>
+	<title>EducaBiblio</title>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<script src="../ArquivosExternos/icons.js"></script>
 	<link rel="shortcut icon" href="../img/icon1.png" type="image/x-icon">
 	<link rel="stylesheet" href="../CSS/style.css?v=<?php echo filemtime('../CSS/style.css'); ?>">
+	<link rel="stylesheet" href="../lib/datatables/dataTables.dataTables.min.css">
+	<link rel="stylesheet" href="../CSS/darkPaginacao.css">
+	<style>
+		/* Alinhamento à esquerda e espaçamento harmonioso sem linhas visíveis */
+		#TableHistorico th,
+		#TableHistorico td {
+			text-align: left !important;
+			vertical-align: middle !important;
+			padding: 10px 14px !important;
+			border: none !important;
+		}
+
+		#TableHistorico thead th {
+			text-align: left !important;
+		}
+
+		#TableHistorico tbody tr {
+			border: none !important;
+		}
+
+		#TableHistorico tbody tr:hover {
+			background-color: transparent !important;
+		}
+	</style>
 </head>
 
 <body>
@@ -133,15 +168,136 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 			</label>
 
 			<a href="#" class="profile">
-				<?php require_once('../Controller/Utils.php'); ?>
+				<?php
+				require_once('../Controller/Utils.php');
+				if (!isset($conn) || !$conn) {
+					$conexao = new CConexao();
+					$conn = $conexao->getConnection();
+				}
+				?>
 			</a>
 		</nav>
-
 		<main>
+			<style>
+				/* Esconde as setas para campos de entrada numérica */
+				input[type=number]::-webkit-inner-spin-button,
+				input[type=number]::-webkit-outer-spin-button {
+					-webkit-appearance: none;
+					margin: 0;
+				}
+
+				input[type=number] {
+					-moz-appearance: textfield;
+					/* Firefox */
+				}
+
+
+
+				.searchInput {
+					width: 20% !important;
+					height: 30px;
+					background-color: #f2f2f2;
+					border: 1px solid #ccc;
+					border-radius: 5px;
+					padding: 5px;
+				}
+			</style>
+			<div class="table-data">
+				<div class="order">
+					<div class="head">
+						<div>
+							<h3>Histórico de Empréstimos</h3>
+							<p class="table-subtitle">Últimas movimentações registradas no acervo</p>
+						</div>
+
+					</div>
+					<table id="TableHistorico" style="width:100%">
+						<thead>
+							<tr>
+								<th>Id</th>
+								<th>Nome</th>
+								<th>Quantidade total</th>
+								<th>Quantidade que pode ser emprestado</th>
+								<th>Quantos estão emprestados</th>
+							</tr>
+						</thead>
+					</table>
+
+				</div>
+
+			</div>
+			<footer class="footer">
+
+				© Copyright 2026 por <span>EducaBiblio</span> | Todos os direitos reservados
+
+			</footer>
 		</main>
 	</section>
 
 	<script src="../JS/script.js"></script>
+	<script src="../lib/jquery/jquery-3.7.1.min.js"></script>
+	<script src="../lib/datatables/dataTables.js"></script>
+	<script src="../lib/Bootstrap 2/bootstrap.bundle.min.js"></script>
+
+
+	<script>
+		new DataTable('#TableHistorico', {
+			ajax: {
+				"url": '../View/listarHome.php',
+				"dataType": 'JSON',
+				"error": function() {
+					alert('Não há registros para sua pesquisa');
+				}
+			},
+			processing: true,
+			serverSide: true,
+			autoWidth: false,
+			language: {
+				url: "../lib/pt_br.json",
+				searchPlaceholder: "Buscar livro..."
+			},
+			order: [
+				[1, 'asc']
+			],
+			columns: [{
+					visible: false
+				}, // Id (oculto)
+				{
+					width: "40%",
+					className: "text-start"
+				}, // Nome do livro
+				{
+					width: "20%",
+					className: "text-start"
+				}, // Quantidade total
+				{
+					width: "20%",
+					className: "text-start"
+				}, // Quantidade que pode ser emprestado
+				{
+					width: "20%",
+					className: "text-start"
+				} // Quantos estão emprestados / pendentes
+			],
+			columnDefs: [{
+				"defaultContent": "-",
+				"targets": "_all"
+			}],
+			"lengthMenu": [
+				[10, 15, 25, 50, 100, -1],
+				[10, 15, 25, 50, 100, "Tudo"]
+			],
+		});
+	</script>
+	<script>
+		$('#searchInput').on('keyup', function() {
+			const value = $(this).val().toLowerCase();
+
+			$('table tbody tr').filter(function() {
+				$(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+			});
+		});
+	</script>
 </body>
 
 </html>

@@ -1,11 +1,10 @@
 <?php
 include('../Controller/CConexao.php');
-include('../Controller/CLog_usu.php');
 require '../Controller/CGet_rec.php';
 
 // Verificar se o usuário está logado
 if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true) {
-	header("Location: ../login.php"); // Redirecionar para a página de login se não estiver logado
+	header("Location: login.php"); // Redirecionar para a página de login se não estiver logado
 	exit();
 }
 
@@ -177,22 +176,7 @@ include('../Controller/CInicio.php');
 </nav>
 		<main>
 			<div class="head-title">
-				<div class="left">
-					<h1>Olá, <b><?php
-								if (isset($_SESSION['usuario_logado']) && $_SESSION['usuario_logado'] === true) {
-									$nomeDoUsuario = $_SESSION['nomeDoUsuario'];
-									echo $nomeDoUsuario; // Exibe o nome do usuário
-								} else {
-									// Usuário não está logado, redireciona ou exibe uma mensagem de erro
-								}
-								?> 👋</b>!</h1>
-					<style type="text/css">
-						b {
-							color: #32CD32;
-						}
-					</style>
-					<p>Seja bem-vindo(a) ao EducaBiblio!</p>
-				</div>
+				<div class="left"></div>
 				<a href="emprestimos.php" class="btn-cta-principal">
 					<i class="fas fa-plus"></i> Novo Empréstimo
 				</a>
@@ -225,8 +209,8 @@ include('../Controller/CInicio.php');
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag <?php echo $varEmprestimos['direcao'] === 'desceu' ? 'tag-orange' : 'tag-green'; ?>"><?php echo $varEmprestimos['texto']; ?></span>
-						<span class="card-subtext">vs mês anterior</span>
+						<span class="card-tag tag-green"><?php echo $totalDevolvidos; ?></span>
+						<span class="card-subtext">devolvidos</span>
 					</div>
 				</li>
 				<li class="card-pendencias" onclick="window.location.href='pendentes.php'">
@@ -240,8 +224,8 @@ include('../Controller/CInicio.php');
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag <?php echo $varPendencias['direcao'] === 'desceu' ? 'tag-green' : 'tag-orange'; ?>"><?php echo $varPendencias['texto']; ?></span>
-						<span class="card-subtext">vs mês anterior</span>
+						<span class="card-tag tag-orange"><?php echo $totalAtrasados; ?></span>
+						<span class="card-subtext">em atraso</span>
 					</div>
 				</li>
 				<li class="card-acervo" onclick="window.location.href='livros.php'">
@@ -273,6 +257,7 @@ include('../Controller/CInicio.php');
 
 				input[type=number] {
 					-moz-appearance: textfield;
+					appearance: textfield;
 					/* Firefox */
 				}
 
@@ -349,6 +334,7 @@ include('../Controller/CInicio.php');
 			processing: true,
 			serverSide: true,
 			autoWidth: false,
+			order: [[0, 'desc']],
 			language: {
 				url: "../lib/pt_br.json",
 				searchPlaceholder: "Buscar livro, aluno ou estado..."
@@ -390,15 +376,6 @@ include('../Controller/CInicio.php');
 				"targets": "_all"
 			}],
 			"lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "Tudo"]],
-		});
-	</script>
-	<script>
-		$('#searchInput').on('keyup', function() {
-			const value = $(this).val().toLowerCase();
-
-			$('table tbody tr').filter(function() {
-				$(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
-			});
 		});
 	</script>
 </body>
