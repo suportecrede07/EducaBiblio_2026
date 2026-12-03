@@ -251,7 +251,7 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				<li class="card-acervo" onclick="window.location.href='livros.php'">
 					<div class="card-top">
 						<div class="card-title-group">
-							<span class="card-label">QUANTIDADE TOTAL</span>
+							<span class="card-label">TOTAL DE LIVROS</span>
 							<h3 class="card-number" id="cardQtdTotal"><?php echo $totalExemplares; ?></h3>
 						</div>
 						<div class="card-icon card-icon-purple">
@@ -259,23 +259,32 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-purple" id="cardQtdTitulos"><?php echo $totalLivros; ?></span>
-						<span class="card-subtext">títulos no acervo</span>
+						<span class="card-tag" style="visibility: hidden;">&nbsp;</span>
 					</div>
 				</li>
 				<li class="card-pendencias" onclick="window.location.href='pendentes.php'">
 					<div class="card-top">
 						<div class="card-title-group">
-							<span class="card-label">EMPRESTADOS AGORA</span>
-							<h3 class="card-number" id="cardEmprestadosAgora"><?php echo $totalPendencias; ?></h3>
+							<span class="card-label">EMPRÉSTIMOS</span>
+							<h3 class="card-number" id="cardEmprestimosAno"><?php echo $totalEmprestimos; ?></h3>
 						</div>
 						<div class="card-icon card-icon-orange">
 							<i class="fas fa-book-reader"></i>
 						</div>
 					</div>
-					<div class="card-bottom">
-						<span class="card-tag tag-orange" id="cardAtrasados"><?php echo $totalAtrasados; ?></span>
-						<span class="card-subtext">em atraso</span>
+					<div class="card-bottom" style="flex-wrap: wrap; gap: 10px;">
+						<span style="display: inline-flex; align-items: center; gap: 5px;">
+							<span class="card-tag tag-orange" id="cardPendentes"><?php echo $totalAtrasados; ?></span>
+							<span class="card-subtext">pendente</span>
+						</span>
+						<span style="display: inline-flex; align-items: center; gap: 5px;">
+							<span class="card-tag tag-purple" id="cardAtivos"><?php echo $totalAtivos; ?></span>
+							<span class="card-subtext">ativos</span>
+						</span>
+						<span style="display: inline-flex; align-items: center; gap: 5px;">
+							<span class="card-tag tag-green" id="cardDisponiveis"><?php echo $totalDevolvidos; ?></span>
+							<span class="card-subtext">devolvidos</span>
+						</span>
 					</div>
 				</li>
 				<li class="card-alunos" onclick="window.location.href='emprestimos.php'">
@@ -318,7 +327,7 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 							<tr>
 								<th>Id</th>
 								<th>Nome</th>
-								<th>Quantidade total</th>
+								<th>TOTAL DE LIVROS</th>
 								<th>Quantos estão emprestados</th>
 								<th>Quantidade que pode ser emprestado</th>
 							</tr>
@@ -493,10 +502,10 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 
 		$('#TableHistorico').on('xhr.dt', function(e, settings, json) {
 			if (json && json.cards) {
-				$('#cardQtdTotal').text(json.cards.totalExemplares);
-				$('#cardQtdTitulos').text(json.cards.totalLivros);
-				$('#cardEmprestadosAgora').text(json.cards.totalEmprestadosAgora);
-				$('#cardAtrasados').text(json.cards.totalAtrasados);
+				$('#cardEmprestimosAno').text(json.cards.totalEmprestimos);
+				$('#cardPendentes').text(json.cards.totalPendentes);
+				$('#cardAtivos').text(json.cards.totalAtivos);
+				$('#cardDisponiveis').text(json.cards.totalDisponiveis);
 				$('#cardPodeSerEmprestado').text(json.cards.totalPodeSerEmprestado);
 				$('#cardTotalExemplaresRodape').text(json.cards.totalExemplares);
 			}

@@ -69,16 +69,16 @@ try {
 
     // Agrupa os livros pela repetição do NomeLivro na tabela livro:
     // - qtd_total: quantidade de registros (exemplares) com o mesmo nome no banco
-    // - qtd_Emprestados: soma dos empréstimos em aberto (StatusEmprestimo <> 2) desses exemplares (filtrado por ano quando selecionado)
-    // - qtd_disponivel: qtd_total - qtd_Emprestados
+    // - qtd_Emprestados: soma dos empréstimos pendentes e ativos (StatusEmprestimo IN (0, 1, 3))
+    // - qtd_disponivel: qtd_total - qtd_Emprestados (subtraindo somente pendentes e ativos)
     $sql = "SELECT
                 MIN(l.idLivro) AS id_livro,
                 MIN(TRIM(l.NomeLivro)) AS nome_livro,
                 COUNT(DISTINCT l.idLivro) AS qtd_total,
-                COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_Emprestados,
+                COALESCE(SUM(CASE WHEN e.StatusEmprestimo IN (0, 1, 3) THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_Emprestados,
                 GREATEST(
                     0,
-                    COUNT(DISTINCT l.idLivro) - COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0)
+                    COUNT(DISTINCT l.idLivro) - COALESCE(SUM(CASE WHEN e.StatusEmprestimo IN (0, 1, 3) THEN e.Quantidade_emp ELSE 0 END), 0)
                 ) AS qtd_disponivel
             FROM livro l
             LEFT JOIN emprestimo e ON $joinCondicao
@@ -120,46 +120,25 @@ try {
         ];
     }
 
-    // Calcula os totais para os cards de inicio.php respeitando o filtro de ano
-    $whereAnoOnly = '';
-    if ($ano > 0) {
-        $whereAnoOnly = " WHERE EXISTS (
-            SELECT 1
-            FROM livro l2
-            INNER JOIN emprestimo e2 ON l2.idLivro = e2.livro_idLivro
-            WHERE LOWER(TRIM(l2.NomeLivro)) = LOWER(TRIM(l.NomeLivro))
-              AND YEAR(e2.DataEmprestimo) = :anoWhere
-        )";
-    }
+    // Valor fixo do 1º card (total de exemplares cadastrados no sistema)
+    $totalFixoCard1 = intval($conn->query("SELECT COUNT(*) FROM livro")->fetchColumn() ?? 0);
 
-    $sqlCards = "SELECT
-                    COUNT(*) AS totalLivros,
-                    COALESCE(SUM(qtd_total), 0) AS totalExemplares,
-                    COALESCE(SUM(qtd_Emprestados), 0) AS totalEmprestadosAgora,
-                    COALESCE(SUM(qtd_atrasados), 0) AS totalAtrasados,
-                    COALESCE(SUM(qtd_disponivel), 0) AS totalPodeSerEmprestado
-                FROM (
-                    SELECT
-                        COUNT(DISTINCT l.idLivro) AS qtd_total,
-                        COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_Emprestados,
-                        COALESCE(SUM(CASE WHEN e.StatusEmprestimo = 3 THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_atrasados,
-                        GREATEST(
-                            0,
-                            COUNT(DISTINCT l.idLivro) - COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0)
-                        ) AS qtd_disponivel
-                    FROM livro l
-                    LEFT JOIN emprestimo e ON $joinCondicao
-                    $whereAnoOnly
-                    GROUP BY LOWER(TRIM(l.NomeLivro))
-                ) AS resumo";
-
-    $stmtCards = $conn->prepare($sqlCards);
+    // Totais de empréstimos do ano selecionado para o 2º e 3º cards
+    $sqlCardEmp = "SELECT
+                        COUNT(*) AS totalEmprestimos,
+                        COALESCE(SUM(CASE WHEN StatusEmprestimo = 3 THEN 1 ELSE 0 END), 0) AS totalPendentes,
+                        COALESCE(SUM(CASE WHEN StatusEmprestimo IN (0, 1) THEN 1 ELSE 0 END), 0) AS totalAtivos,
+                        COALESCE(SUM(CASE WHEN StatusEmprestimo = 2 THEN 1 ELSE 0 END), 0) AS totalDisponiveis,
+                        COALESCE(SUM(CASE WHEN StatusEmprestimo IN (0, 1, 3) THEN Quantidade_emp ELSE 0 END), 0) AS qtdEmprestadaAberta
+                   FROM emprestimo" . ($ano > 0 ? " WHERE YEAR(DataEmprestimo) = :anoEmp" : "");
+    $stmtCardEmp = $conn->prepare($sqlCardEmp);
     if ($ano > 0) {
-        $stmtCards->bindValue(':anoJoin', $ano, PDO::PARAM_INT);
-        $stmtCards->bindValue(':anoWhere', $ano, PDO::PARAM_INT);
+        $stmtCardEmp->bindValue(':anoEmp', $ano, PDO::PARAM_INT);
     }
-    $stmtCards->execute();
-    $cardsRow = $stmtCards->fetch(PDO::FETCH_ASSOC);
+    $stmtCardEmp->execute();
+    $cardEmpRow = $stmtCardEmp->fetch(PDO::FETCH_ASSOC);
+
+    $totalPodeSerEmprestadoCard3 = max(0, $totalFixoCard1 - intval($cardEmpRow['qtdEmprestadaAberta'] ?? 0));
 
     echo json_encode([
         "draw" => $draw,
@@ -167,11 +146,12 @@ try {
         "recordsFiltered" => $recordsFiltered,
         "data" => $dados,
         "cards" => [
-            "totalLivros" => intval($cardsRow['totalLivros'] ?? 0),
-            "totalExemplares" => intval($cardsRow['totalExemplares'] ?? 0),
-            "totalEmprestadosAgora" => intval($cardsRow['totalEmprestadosAgora'] ?? 0),
-            "totalAtrasados" => intval($cardsRow['totalAtrasados'] ?? 0),
-            "totalPodeSerEmprestado" => intval($cardsRow['totalPodeSerEmprestado'] ?? 0)
+            "totalEmprestimos" => intval($cardEmpRow['totalEmprestimos'] ?? 0),
+            "totalPendentes" => intval($cardEmpRow['totalPendentes'] ?? 0),
+            "totalAtivos" => intval($cardEmpRow['totalAtivos'] ?? 0),
+            "totalDisponiveis" => intval($cardEmpRow['totalDisponiveis'] ?? 0),
+            "totalExemplares" => $totalFixoCard1,
+            "totalPodeSerEmprestado" => $totalPodeSerEmprestadoCard3
         ]
     ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
 } catch (Throwable $e) {
