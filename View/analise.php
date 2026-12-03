@@ -405,7 +405,7 @@ include('../Controller/CAnaliseFiltros.php');
 					datasets: [{
 						label: 'Empréstimos',
 						data: generos.map(g => parseInt(g.total, 10)),
-						backgroundColor: generos.map((_, i) => greenScale[i % greenScale.length]),
+						backgroundColor: generos.map((_, i) => gerarDegradeVerde(i, generos.length)),
 						borderRadius: 999,
 						barThickness: 18
 					}]
