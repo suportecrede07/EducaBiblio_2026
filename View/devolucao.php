@@ -192,6 +192,7 @@ $conn = $conexao->getConnection();
                                 white-space: nowrap;
                             }
                         </style>
+                        <div style="overflow-x: auto; width: 100%;">
                         <table id="TableDev" style="width:100%">
 								<thead>
 									<tr>
@@ -209,6 +210,7 @@ $conn = $conexao->getConnection();
 									</tr>
 								</thead>
 							</table>
+                        </div>
                     </div>
 
                 </div>
@@ -303,7 +305,6 @@ $conn = $conexao->getConnection();
         },
         processing: true,
         serverSide: true,
-        scrollX: true,
         language: {
             url: "../lib/pt_br.json"
         },
