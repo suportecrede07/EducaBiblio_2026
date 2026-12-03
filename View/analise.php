@@ -186,6 +186,12 @@ include('../Controller/CAnaliseFiltros.php');
 							<canvas id="graficoLivros"></canvas>
 						</div>
 					</div>
+					<div id="wrapCarregarMaisLivros" style="display: none; text-align: center; margin-top: 10px;">
+						<button type="button" id="btnCarregarMaisLivros" class="analise-badge" style="cursor: pointer; border: none; padding: 6px 14px;">
+							Carregar mais (+50)
+						</button>
+						<span id="infoCarregarMaisLivros" style="font-size: 12px; margin-left: 8px; opacity: 0.75;"></span>
+					</div>
 				</div>
 
 				<div class="analise-card">
@@ -295,30 +301,51 @@ include('../Controller/CAnaliseFiltros.php');
 			ultimoPayload = data;
 			const pal = getThemePalette();
 
-			// 1. Livros Mais Lidos (Barras Horizontais)
+			// 1. Livros Mais Lidos (Barras Horizontais com carregamento incremental)
 			if (chartLivros) chartLivros.destroy();
 			const livros = data.livros || [];
+			const LIVROS_PAGE_SIZE = 50;
+			let livrosVisiveisCount = Math.min(livros.length, LIVROS_PAGE_SIZE);
+			const isManyBooks = livros.length > 300;
+			const rowHeight = isManyBooks ? 22 : 30;
+			const maxCanvasHeight = 15000;
+
 			document.getElementById('badgeTotalLivros').textContent = livros.length + (livros.length === 1 ? ' Livro' : ' Livros');
-			document.getElementById('wrapGraficoLivros').style.height = Math.max(300, livros.length * 30) + 'px';
 
 			const greenScale = ['#14532d', '#166534', '#15803d', '#16a34a', '#22c55e', '#10b981', '#059669'];
+
+			function atualizarBotaoCarregarMais() {
+				const wrapBtn = document.getElementById('wrapCarregarMaisLivros');
+				const info = document.getElementById('infoCarregarMaisLivros');
+				if (livrosVisiveisCount < livros.length) {
+					wrapBtn.style.display = 'block';
+					info.textContent = `Mostrando ${livrosVisiveisCount} de ${livros.length}`;
+				} else {
+					wrapBtn.style.display = 'none';
+				}
+			}
+
+			const livrosIniciais = livros.slice(0, livrosVisiveisCount);
+			document.getElementById('wrapGraficoLivros').style.height = Math.min(maxCanvasHeight, Math.max(300, livrosIniciais.length * rowHeight)) + 'px';
 
 			chartLivros = new Chart(document.getElementById('graficoLivros'), {
 				type: 'bar',
 				data: {
-					labels: livros.map(l => l.NomeLivro),
+					labels: livrosIniciais.map(l => l.NomeLivro),
 					datasets: [{
 						label: 'Empréstimos',
-						data: livros.map(l => parseInt(l.total, 10)),
-						backgroundColor: livros.map((_, i) => greenScale[i % greenScale.length]),
+						data: livrosIniciais.map(l => parseInt(l.total, 10)),
+						backgroundColor: livrosIniciais.map((_, i) => greenScale[i % greenScale.length]),
 						borderRadius: 999,
-						barThickness: 18
+						barThickness: isManyBooks ? 14 : 18
 					}]
 				},
 				options: {
 					indexAxis: 'y',
 					responsive: true,
 					maintainAspectRatio: false,
+					animation: livros.length > 50 ? false : undefined,
+					devicePixelRatio: isManyBooks ? 1 : (window.devicePixelRatio || 1),
 					plugins: {
 						legend: { display: false }
 					},
@@ -329,12 +356,29 @@ include('../Controller/CAnaliseFiltros.php');
 							grid: { color: pal.grid }
 						},
 						y: {
-							ticks: { color: pal.text, font: { weight: '600' } },
+							ticks: {
+								autoSkip: false,
+								color: pal.text,
+								font: { weight: '600', size: isManyBooks ? 11 : 12 }
+							},
 							grid: { display: false }
 						}
 					}
 				}
 			});
+
+			atualizarBotaoCarregarMais();
+			document.getElementById('btnCarregarMaisLivros').onclick = function () {
+				livrosVisiveisCount = Math.min(livros.length, livrosVisiveisCount + LIVROS_PAGE_SIZE);
+				const slice = livros.slice(0, livrosVisiveisCount);
+				document.getElementById('wrapGraficoLivros').style.height = Math.min(maxCanvasHeight, Math.max(300, slice.length * rowHeight)) + 'px';
+				chartLivros.data.labels = slice.map(l => l.NomeLivro);
+				chartLivros.data.datasets[0].data = slice.map(l => parseInt(l.total, 10));
+				chartLivros.data.datasets[0].backgroundColor = slice.map((_, i) => greenScale[i % greenScale.length]);
+				chartLivros.resize();
+				chartLivros.update('none');
+				atualizarBotaoCarregarMais();
+			};
 
 			// 2. Gêneros Mais Requisitados (Radar)
 			if (chartRadar) chartRadar.destroy();
