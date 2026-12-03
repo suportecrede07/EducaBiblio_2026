@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     //Incluindo conexao com banco de dados
     include_once '../Controller/CConexao.php';
 
@@ -18,6 +18,7 @@
     
     $sqlAlunos = "SELECT e.idEmprestimo AS ID, 
     COALESCE(a.NomeAluno, p.Nomeprof) AS Leitor, 
+    COALESCE(a.EmailAluno, p.EmailProf) AS Contato,
     COALESCE(a.idAluno, p.idprof) AS idLeitor,
     COALESCE(ta.NomeTurma, tp.NomeTurma) AS Turma, 
     ta.AnoTurma AS Ano,
@@ -87,6 +88,7 @@
         $registro[] = $ID;
         $registro[] = $Tombo;
         $registro[] = $Leitor;
+        $registro[] = !empty($Contato) ? $Contato : '-';
         $registro[] = $Ano;
         $registro[] = $Turma;
         $registro[] = $Livro;

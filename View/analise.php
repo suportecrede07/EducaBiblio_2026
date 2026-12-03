@@ -312,7 +312,15 @@ include('../Controller/CAnaliseFiltros.php');
 
 			document.getElementById('badgeTotalLivros').textContent = livros.length + (livros.length === 1 ? ' Livro' : ' Livros');
 
-			const greenScale = ['#14532d', '#166534', '#15803d', '#16a34a', '#22c55e', '#10b981', '#059669'];
+			const corBaseVerde = { h: 142, s: 72, l: 22 }; // Verde base forte
+			function gerarDegradeVerde(index, total) {
+				if (total <= 1) return `hsl(${corBaseVerde.h}, ${corBaseVerde.s}%, ${corBaseVerde.l}%)`;
+				const t = index / (total - 1);
+				const h = Math.round(corBaseVerde.h + t * 8);  // 142 -> 150 (mantém verde puro)
+				const s = Math.round(corBaseVerde.s - t * 4);  // 72% -> 68%
+				const l = Math.round(corBaseVerde.l + t * 26); // 22% -> 48% (sem ficar neon/menta)
+				return `hsl(${h}, ${s}%, ${l}%)`;
+			}
 
 			function atualizarBotaoCarregarMais() {
 				const wrapBtn = document.getElementById('wrapCarregarMaisLivros');
@@ -335,7 +343,7 @@ include('../Controller/CAnaliseFiltros.php');
 					datasets: [{
 						label: 'Empréstimos',
 						data: livrosIniciais.map(l => parseInt(l.total, 10)),
-						backgroundColor: livrosIniciais.map((_, i) => greenScale[i % greenScale.length]),
+						backgroundColor: livrosIniciais.map((_, i) => gerarDegradeVerde(i, livrosIniciais.length)),
 						borderRadius: 999,
 						barThickness: isManyBooks ? 14 : 18
 					}]
@@ -374,7 +382,7 @@ include('../Controller/CAnaliseFiltros.php');
 				document.getElementById('wrapGraficoLivros').style.height = Math.min(maxCanvasHeight, Math.max(300, slice.length * rowHeight)) + 'px';
 				chartLivros.data.labels = slice.map(l => l.NomeLivro);
 				chartLivros.data.datasets[0].data = slice.map(l => parseInt(l.total, 10));
-				chartLivros.data.datasets[0].backgroundColor = slice.map((_, i) => greenScale[i % greenScale.length]);
+				chartLivros.data.datasets[0].backgroundColor = slice.map((_, i) => gerarDegradeVerde(i, slice.length));
 				chartLivros.resize();
 				chartLivros.update('none');
 				atualizarBotaoCarregarMais();

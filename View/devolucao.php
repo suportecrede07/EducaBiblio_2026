@@ -185,12 +185,20 @@ $conn = $conexao->getConnection();
                             </script>
                         </div>
                         <span id="msgAlerta"></span>
+                        <style>
+                            #TableDev th,
+                            #TableDev td {
+                                padding: 12px 16px !important;
+                                white-space: nowrap;
+                            }
+                        </style>
                         <table id="TableDev" style="width:100%">
 								<thead>
 									<tr>
 										<th>ID</th>
                                         <th>Tombo</th>
 										<th>Leitor</th>
+										<th>Contato</th>
                                         <th>Ano</th>
 										<th>Turma</th>
 										<th>Livro</th>
@@ -295,6 +303,7 @@ $conn = $conexao->getConnection();
         },
         processing: true,
         serverSide: true,
+        scrollX: true,
         language: {
             url: "../lib/pt_br.json"
         },
