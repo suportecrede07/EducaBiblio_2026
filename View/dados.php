@@ -214,14 +214,14 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">EMPRÉSTIMOS</span>
-							<h3 class="card-number"><?php echo $totalEmprestimos; ?></h3>
+							<h3 class="card-number" id="cardDadosEmprestimos"><?php echo $totalEmprestimos; ?></h3>
 						</div>
 						<div class="card-icon card-icon-yellow">
 							<i class="fas fa-address-book"></i>
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-green"><?php echo $totalDevolvidos; ?></span>
+						<span class="card-tag tag-green" id="cardDadosDevolvidos"><?php echo $totalDevolvidos; ?></span>
 						<span class="card-subtext">devolvidos</span>
 					</div>
 				</li>
@@ -229,14 +229,14 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">PENDÊNCIAS</span>
-							<h3 class="card-number"><?php echo $totalPendencias; ?></h3>
+							<h3 class="card-number" id="cardDadosPendencias"><?php echo $totalPendencias; ?></h3>
 						</div>
 						<div class="card-icon card-icon-orange">
 							<i class="fas fa-users"></i>
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-orange"><?php echo $totalAtrasados; ?></span>
+						<span class="card-tag tag-orange" id="cardDadosAtrasados"><?php echo $totalAtrasados; ?></span>
 						<span class="card-subtext">em atraso</span>
 					</div>
 				</li>
@@ -314,7 +314,7 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				}
 			</style>
 			<?php
-			$anosDisponiveis = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo WHERE DataEmprestimo IS NOT NULL AND YEAR(DataEmprestimo) > 0 ORDER BY ano DESC")->fetchAll(PDO::FETCH_COLUMN);
+			$anosDisponiveis = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo WHERE DataEmprestimo IS NOT NULL AND YEAR(DataEmprestimo) >= 2000 ORDER BY ano DESC")->fetchAll(PDO::FETCH_COLUMN);
 			?>
 			<div class="table-data">
 				<div class="order">
@@ -531,6 +531,15 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				"targets": "_all"
 			}],
 			"lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "Tudo"]],
+		});
+
+		$('#TableHistorico').on('xhr.dt', function (e, settings, json) {
+			if (json && json.cards) {
+				$('#cardDadosEmprestimos').text(json.cards.totalEmprestimos);
+				$('#cardDadosDevolvidos').text(json.cards.totalDevolvidos);
+				$('#cardDadosPendencias').text(json.cards.totalPendencias);
+				$('#cardDadosAtrasados').text(json.cards.totalAtrasados);
+			}
 		});
 
 		$('#filtroAno').on('change', function () {

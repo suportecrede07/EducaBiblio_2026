@@ -16,13 +16,13 @@ try {
     $busca = trim($dados_requisicao['search']['value'] ?? '');
     $ano = (isset($dados_requisicao['ano']) && $dados_requisicao['ano'] !== '') ? intval($dados_requisicao['ano']) : 0;
 
-    // Mapeamento de colunas para ordenação segura (mesma ordem do <thead> em home.php)
+    // Mapeamento de colunas para ordenação segura (mesma ordem do <thead> em inicio.php)
     $colunasOrdenacao = [
         0 => 'id_livro',
         1 => 'nome_livro',
         2 => 'qtd_total',
-        3 => 'qtd_disponivel',
-        4 => 'qtd_Emprestados'
+        3 => 'qtd_Emprestados',
+        4 => 'qtd_disponivel'
     ];
 
     $orderColIndex = intval($dados_requisicao['order'][0]['column'] ?? 1);
@@ -34,11 +34,21 @@ try {
     $stmtTotal->execute();
     $recordsTotal = intval($stmtTotal->fetch(PDO::FETCH_ASSOC)['total'] ?? 0);
 
-    // Filtro de pesquisa
-    $where = '';
+    // Condições de filtro (busca textual e ano)
+    $condicoes = [];
     if ($busca !== '') {
-        $where = " WHERE l.NomeLivro LIKE :busca ";
+        $condicoes[] = "l.NomeLivro LIKE :busca";
     }
+    if ($ano > 0) {
+        $condicoes[] = "EXISTS (
+            SELECT 1
+            FROM livro l2
+            INNER JOIN emprestimo e2 ON l2.idLivro = e2.livro_idLivro
+            WHERE LOWER(TRIM(l2.NomeLivro)) = LOWER(TRIM(l.NomeLivro))
+              AND YEAR(e2.DataEmprestimo) = :anoWhere
+        )";
+    }
+    $where = !empty($condicoes) ? (' WHERE ' . implode(' AND ', $condicoes)) : '';
 
     // Total de registros filtrados
     $stmtFiltered = $conn->prepare("SELECT COUNT(DISTINCT LOWER(TRIM(l.NomeLivro))) AS total FROM livro l" . $where);
@@ -46,12 +56,15 @@ try {
         $valorPesq = "%" . $busca . "%";
         $stmtFiltered->bindValue(':busca', $valorPesq, PDO::PARAM_STR);
     }
+    if ($ano > 0) {
+        $stmtFiltered->bindValue(':anoWhere', $ano, PDO::PARAM_INT);
+    }
     $stmtFiltered->execute();
     $recordsFiltered = intval($stmtFiltered->fetch(PDO::FETCH_ASSOC)['total'] ?? 0);
 
     $joinCondicao = "l.idLivro = e.livro_idLivro";
     if ($ano > 0) {
-        $joinCondicao .= " AND YEAR(e.DataEmprestimo) = :ano";
+        $joinCondicao .= " AND YEAR(e.DataEmprestimo) = :anoJoin";
     }
 
     // Agrupa os livros pela repetição do NomeLivro na tabela livro:
@@ -80,7 +93,8 @@ try {
     $stmt = $conn->prepare($sql);
 
     if ($ano > 0) {
-        $stmt->bindValue(':ano', $ano, PDO::PARAM_INT);
+        $stmt->bindValue(':anoJoin', $ano, PDO::PARAM_INT);
+        $stmt->bindValue(':anoWhere', $ano, PDO::PARAM_INT);
     }
 
     if ($busca !== '') {
@@ -101,16 +115,64 @@ try {
             intval($row['id_livro']),
             $row['nome_livro'],
             intval($row['qtd_total']),
-            intval($row['qtd_disponivel']),
-            intval($row['qtd_Emprestados'])
+            intval($row['qtd_Emprestados']),
+            intval($row['qtd_disponivel'])
         ];
     }
+
+    // Calcula os totais para os cards de inicio.php respeitando o filtro de ano
+    $whereAnoOnly = '';
+    if ($ano > 0) {
+        $whereAnoOnly = " WHERE EXISTS (
+            SELECT 1
+            FROM livro l2
+            INNER JOIN emprestimo e2 ON l2.idLivro = e2.livro_idLivro
+            WHERE LOWER(TRIM(l2.NomeLivro)) = LOWER(TRIM(l.NomeLivro))
+              AND YEAR(e2.DataEmprestimo) = :anoWhere
+        )";
+    }
+
+    $sqlCards = "SELECT
+                    COUNT(*) AS totalLivros,
+                    COALESCE(SUM(qtd_total), 0) AS totalExemplares,
+                    COALESCE(SUM(qtd_Emprestados), 0) AS totalEmprestadosAgora,
+                    COALESCE(SUM(qtd_atrasados), 0) AS totalAtrasados,
+                    COALESCE(SUM(qtd_disponivel), 0) AS totalPodeSerEmprestado
+                FROM (
+                    SELECT
+                        COUNT(DISTINCT l.idLivro) AS qtd_total,
+                        COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_Emprestados,
+                        COALESCE(SUM(CASE WHEN e.StatusEmprestimo = 3 THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_atrasados,
+                        GREATEST(
+                            0,
+                            COUNT(DISTINCT l.idLivro) - COALESCE(SUM(CASE WHEN e.StatusEmprestimo <> 2 THEN e.Quantidade_emp ELSE 0 END), 0)
+                        ) AS qtd_disponivel
+                    FROM livro l
+                    LEFT JOIN emprestimo e ON $joinCondicao
+                    $whereAnoOnly
+                    GROUP BY LOWER(TRIM(l.NomeLivro))
+                ) AS resumo";
+
+    $stmtCards = $conn->prepare($sqlCards);
+    if ($ano > 0) {
+        $stmtCards->bindValue(':anoJoin', $ano, PDO::PARAM_INT);
+        $stmtCards->bindValue(':anoWhere', $ano, PDO::PARAM_INT);
+    }
+    $stmtCards->execute();
+    $cardsRow = $stmtCards->fetch(PDO::FETCH_ASSOC);
 
     echo json_encode([
         "draw" => $draw,
         "recordsTotal" => $recordsTotal,
         "recordsFiltered" => $recordsFiltered,
-        "data" => $dados
+        "data" => $dados,
+        "cards" => [
+            "totalLivros" => intval($cardsRow['totalLivros'] ?? 0),
+            "totalExemplares" => intval($cardsRow['totalExemplares'] ?? 0),
+            "totalEmprestadosAgora" => intval($cardsRow['totalEmprestadosAgora'] ?? 0),
+            "totalAtrasados" => intval($cardsRow['totalAtrasados'] ?? 0),
+            "totalPodeSerEmprestado" => intval($cardsRow['totalPodeSerEmprestado'] ?? 0)
+        ]
     ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
 } catch (Throwable $e) {
     http_response_code(500);

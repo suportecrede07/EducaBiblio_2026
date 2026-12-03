@@ -245,21 +245,21 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				}
 			</style>
 			<?php
-			$anosDisponiveis = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo WHERE DataEmprestimo IS NOT NULL AND YEAR(DataEmprestimo) > 0 ORDER BY ano DESC")->fetchAll(PDO::FETCH_COLUMN);
+			$anosDisponiveis = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo WHERE DataEmprestimo IS NOT NULL AND YEAR(DataEmprestimo) >= 2000 ORDER BY ano DESC")->fetchAll(PDO::FETCH_COLUMN);
 			?>
 			<ul class="box-info" style="margin-bottom: 24px;">
 				<li class="card-acervo" onclick="window.location.href='livros.php'">
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">QUANTIDADE TOTAL</span>
-							<h3 class="card-number"><?php echo $totalExemplares; ?></h3>
+							<h3 class="card-number" id="cardQtdTotal"><?php echo $totalExemplares; ?></h3>
 						</div>
 						<div class="card-icon card-icon-purple">
 							<i class="fas fa-book"></i>
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-purple"><?php echo $totalLivros; ?></span>
+						<span class="card-tag tag-purple" id="cardQtdTitulos"><?php echo $totalLivros; ?></span>
 						<span class="card-subtext">títulos no acervo</span>
 					</div>
 				</li>
@@ -267,30 +267,30 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 					<div class="card-top">
 						<div class="card-title-group">
 							<span class="card-label">EMPRESTADOS AGORA</span>
-							<h3 class="card-number"><?php echo $totalPendencias; ?></h3>
+							<h3 class="card-number" id="cardEmprestadosAgora"><?php echo $totalPendencias; ?></h3>
 						</div>
 						<div class="card-icon card-icon-orange">
 							<i class="fas fa-book-reader"></i>
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-orange"><?php echo $totalAtrasados; ?></span>
+						<span class="card-tag tag-orange" id="cardAtrasados"><?php echo $totalAtrasados; ?></span>
 						<span class="card-subtext">em atraso</span>
 					</div>
 				</li>
-				<li class="card-emprestimos" onclick="window.location.href='emprestimos.php'">
+				<li class="card-alunos" onclick="window.location.href='emprestimos.php'">
 					<div class="card-top">
 						<div class="card-title-group">
-							<span class="card-label">JÁ EMPRESTADOS</span>
-							<h3 class="card-number"><?php echo $totalEmprestimos; ?></h3>
+							<span class="card-label">QUANTIDADE QUE PODE SER EMPRESTADA</span>
+							<h3 class="card-number" id="cardPodeSerEmprestado"><?php echo $totalPodeSerEmprestado; ?></h3>
 						</div>
-						<div class="card-icon card-icon-yellow">
-							<i class="fas fa-history"></i>
+						<div class="card-icon card-icon-green">
+							<i class="fas fa-book-open"></i>
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-green"><?php echo $totalDevolvidos; ?></span>
-						<span class="card-subtext">devolvidos</span>
+						<span class="card-tag tag-green" id="cardTotalExemplaresRodape"><?php echo $totalExemplares; ?></span>
+						<span class="card-subtext">exemplares no total</span>
 					</div>
 				</li>
 			</ul>
@@ -299,8 +299,7 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				<div class="order">
 					<div class="head">
 						<div>
-							<h3>Histórico de Empréstimos</h3>
-							<p class="table-subtitle">Últimas movimentações registradas no acervo</p>
+							<h3>Inicio</h3>
 						</div>
 
 						<div class="filtro-ano-wrapper">
@@ -476,11 +475,11 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				{
 					width: "20%",
 					className: "text-start"
-				}, // Quantidade que pode ser emprestado
+				}, // Quantos estão emprestados
 				{
 					width: "20%",
 					className: "text-start"
-				} // Quantos estão emprestados / pendentes
+				} // Quantidade que pode ser emprestado
 			],
 			columnDefs: [{
 				"defaultContent": "-",
@@ -490,6 +489,17 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				[10, 15, 25, 50, 100, -1],
 				[10, 15, 25, 50, 100, "Tudo"]
 			],
+		});
+
+		$('#TableHistorico').on('xhr.dt', function(e, settings, json) {
+			if (json && json.cards) {
+				$('#cardQtdTotal').text(json.cards.totalExemplares);
+				$('#cardQtdTitulos').text(json.cards.totalLivros);
+				$('#cardEmprestadosAgora').text(json.cards.totalEmprestadosAgora);
+				$('#cardAtrasados').text(json.cards.totalAtrasados);
+				$('#cardPodeSerEmprestado').text(json.cards.totalPodeSerEmprestado);
+				$('#cardTotalExemplaresRodape').text(json.cards.totalExemplares);
+			}
 		});
 
 		$('#filtroAno').on('change', function() {

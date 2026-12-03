@@ -129,11 +129,32 @@ try {
         ];
     }
 
+    // Totais para os cards de dados.php filtrados por ano
+    $whereAnoCards = $ano > 0 ? " WHERE YEAR(DataEmprestimo) = :ano" : "";
+    $sqlCards = "SELECT
+                    COUNT(*) AS totalEmprestimos,
+                    COALESCE(SUM(CASE WHEN StatusEmprestimo = 2 THEN 1 ELSE 0 END), 0) AS totalDevolvidos,
+                    COALESCE(SUM(CASE WHEN StatusEmprestimo IN (1, 3) THEN 1 ELSE 0 END), 0) AS totalPendencias,
+                    COALESCE(SUM(CASE WHEN StatusEmprestimo = 3 THEN 1 ELSE 0 END), 0) AS totalAtrasados
+                FROM emprestimo" . $whereAnoCards;
+    $stmtCards = $conn->prepare($sqlCards);
+    if ($ano > 0) {
+        $stmtCards->bindValue(':ano', $ano, PDO::PARAM_INT);
+    }
+    $stmtCards->execute();
+    $cardsRow = $stmtCards->fetch(PDO::FETCH_ASSOC);
+
     echo json_encode([
         "draw" => $draw,
         "recordsTotal" => $recordsTotal,
         "recordsFiltered" => $recordsFiltered,
-        "data" => $dados
+        "data" => $dados,
+        "cards" => [
+            "totalEmprestimos" => intval($cardsRow['totalEmprestimos'] ?? 0),
+            "totalDevolvidos" => intval($cardsRow['totalDevolvidos'] ?? 0),
+            "totalPendencias" => intval($cardsRow['totalPendencias'] ?? 0),
+            "totalAtrasados" => intval($cardsRow['totalAtrasados'] ?? 0)
+        ]
     ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
 } catch (Throwable $e) {
     http_response_code(500);
