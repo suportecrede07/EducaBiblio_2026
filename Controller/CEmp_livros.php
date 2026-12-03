@@ -22,6 +22,17 @@ class CEmprestimoController
                 $conexao = new CConexao();
                 $conn = $conexao->getConnection();
 
+                // 📌 Verificar se o aluno possui alerta pendente (ano/turma não atualizados)
+                $stmtAlerta = $conn->prepare("SELECT alert FROM aluno WHERE idAluno = :alunoId LIMIT 1");
+                $stmtAlerta->bindParam(':alunoId', $alunoId, PDO::PARAM_INT);
+                $stmtAlerta->execute();
+                $alunoAlert = (int) $stmtAlerta->fetchColumn();
+
+                if ($alunoAlert === 1) {
+                    header("Location: ../View/aluno.php?editar_alerta=" . $alunoId);
+                    exit;
+                }
+
                 // 📌 Verificar se aluno já tem empréstimo ativo
                 $sqlVerificaAtivo = "
                 SELECT COUNT(*) as ativos 

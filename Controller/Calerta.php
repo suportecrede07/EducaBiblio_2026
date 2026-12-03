@@ -24,23 +24,20 @@ function contarAlunosComAlerta(PDO $conn): int
 
 /**
  * Define se a coluna e os avisos de alerta devem ser exibidos:
- * apenas no período de janeiro e enquanto houver alunos com alert = 1.
+ * permanece ativo enquanto houver pelo menos um aluno com alert = 1,
+ * independentemente do mês.
  */
 function deveMostrarColunaAlerta(PDO $conn): bool
 {
-    return VerificarAlerta() && contarAlunosComAlerta($conn) > 0;
+    return contarAlunosComAlerta($conn) > 0;
 }
 
 /**
  * Retorna o ícone de alerta para o item "Alunos" do menu lateral
- * quando estiver no período de janeiro e houver alunos pendentes.
+ * enquanto houver alunos com alert = 1, independentemente do mês.
  */
 function renderIconeAlertaMenu(?PDO $conn = null): string
 {
-    if (!VerificarAlerta()) {
-        return '';
-    }
-
     try {
         if (!$conn) {
             require_once __DIR__ . '/CConexao.php';

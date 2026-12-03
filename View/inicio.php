@@ -243,6 +243,17 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 					color: #f1f5f9;
 					border-color: #334155;
 				}
+
+				#content main .box-info li .card-bottom .card-tag {
+					font-size: 15px !important;
+					padding: 5px 14px !important;
+					font-weight: 700 !important;
+				}
+
+				#content main .box-info li .card-bottom .card-subtext {
+					font-size: 15px !important;
+					font-weight: 500 !important;
+				}
 			</style>
 			<?php
 			$anosDisponiveis = $conn->query("SELECT DISTINCT YEAR(DataEmprestimo) AS ano FROM emprestimo WHERE DataEmprestimo IS NOT NULL AND YEAR(DataEmprestimo) >= 2000 ORDER BY ano DESC")->fetchAll(PDO::FETCH_COLUMN);
@@ -265,7 +276,7 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				<li class="card-pendencias" onclick="window.location.href='pendentes.php'">
 					<div class="card-top">
 						<div class="card-title-group">
-							<span class="card-label">EMPRÉSTIMOS</span>
+							<span class="card-label">TOTAL DE EMPRÉSTIMOS</span>
 							<h3 class="card-number" id="cardEmprestimosAno"><?php echo $totalEmprestimos; ?></h3>
 						</div>
 						<div class="card-icon card-icon-orange">
@@ -290,7 +301,7 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				<li class="card-alunos" onclick="window.location.href='emprestimos.php'">
 					<div class="card-top">
 						<div class="card-title-group">
-							<span class="card-label">QUANTIDADE QUE PODE SER EMPRESTADA</span>
+							<span class="card-label">LIVROS DISPONIVEIS</span>
 							<h3 class="card-number" id="cardPodeSerEmprestado"><?php echo $totalPodeSerEmprestado; ?></h3>
 						</div>
 						<div class="card-icon card-icon-green">
@@ -298,8 +309,7 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-green" id="cardTotalExemplaresRodape"><?php echo $totalExemplares; ?></span>
-						<span class="card-subtext">exemplares no total</span>
+						<span class="card-tag" style="visibility: hidden;">&nbsp;</span>
 					</div>
 				</li>
 			</ul>

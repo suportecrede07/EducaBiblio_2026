@@ -409,6 +409,23 @@ if ($conn) {
 			alert(resposta['msg']);
 		}
 	}
+
+	<?php if (isset($_GET['editar_alerta']) && intval($_GET['editar_alerta']) > 0): ?>
+	(function() {
+		var abrirEdicaoAlerta = function() {
+			editAluno(<?php echo intval($_GET['editar_alerta']); ?>);
+			var msgEl = document.getElementById('msgAlertErroEdit');
+			if (msgEl) {
+				msgEl.innerHTML = '<div class="alert alert-warning" role="alert">Empréstimo bloqueado: atualize o ano e a turma deste aluno antes de realizar um empréstimo.</div>';
+			}
+		};
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', abrirEdicaoAlerta);
+		} else {
+			abrirEdicaoAlerta();
+		}
+	})();
+	<?php endif; ?>
 </script>
 
 <!-- Salvando informações no banco de dados -->

@@ -20,6 +20,7 @@ try {
         if ($stmt) {
             $stmt->execute();
             $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            $pendentesParaEmail = [];
 
             foreach ($result as $row) {
                 $dataEmprestimo = $row['DataEmprestimo'];
@@ -30,7 +31,8 @@ try {
 
                 // Comparar as datas corretamente
                 if (empty($dataDevolvido) && ($dataAtualUsuario > $dataDevolucao)) {
-                    $sqlUpdate = "UPDATE emprestimo SET StatusEmprestimo = 3 WHERE idEmprestimo = :idEmprestimo"; // Atrasado
+                    $sqlUpdate = "UPDATE emprestimo SET StatusEmprestimo = 3 WHERE idEmprestimo = :idEmprestimo"; // Atrasado / Pendente
+                    $pendentesParaEmail[] = (int) $idEmprestimo;
                 } elseif (empty($dataDevolvido)) {
                     $sqlUpdate = "UPDATE emprestimo SET StatusEmprestimo = 1 WHERE idEmprestimo = :idEmprestimo"; // Em dia
                 } else {
@@ -45,6 +47,12 @@ try {
                 } else {
                     echo "Erro na preparação da atualização.";
                 }
+            }
+
+            // Envia e-mail para alunos com empréstimos pendentes ainda não notificados
+            if (!empty($pendentesParaEmail)) {
+                require_once __DIR__ . '/../Router/EnvioEmail.php';
+                notificarAlunosPendentesPorEmail($conn, $pendentesParaEmail);
             }
         } else {
             echo "Erro na execução da consulta.";
