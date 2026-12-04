@@ -14,7 +14,16 @@ try {
     $start = max(0, intval($dados_requisicao['start'] ?? 0));
     $length = intval($dados_requisicao['length'] ?? 10);
     $busca = trim($dados_requisicao['search']['value'] ?? '');
-    $ano = (isset($dados_requisicao['ano']) && $dados_requisicao['ano'] !== '') ? intval($dados_requisicao['ano']) : 0;
+    $dataRaw = trim((string) ($dados_requisicao['data'] ?? ''));
+    $dataFiltro = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataRaw) ? $dataRaw : '';
+    $dataInicioRaw = trim((string) ($dados_requisicao['data_inicio'] ?? ''));
+    $dataFimRaw = trim((string) ($dados_requisicao['data_fim'] ?? ''));
+    $dataInicio = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataInicioRaw) ? $dataInicioRaw : '';
+    $dataFim = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataFimRaw) ? $dataFimRaw : '';
+    $usarPeriodo = ($dataInicio !== '' && $dataFim !== '');
+    if ($usarPeriodo && $dataInicio > $dataFim) {
+        [$dataInicio, $dataFim] = [$dataFim, $dataInicio];
+    }
 
     // Mapeamento de colunas para ordenação segura (mesma ordem do <thead> em inicio.php)
     $colunasOrdenacao = [
@@ -34,18 +43,26 @@ try {
     $stmtTotal->execute();
     $recordsTotal = intval($stmtTotal->fetch(PDO::FETCH_ASSOC)['total'] ?? 0);
 
-    // Condições de filtro (busca textual e ano)
+    // Condições de filtro (busca textual e data exata ou período)
     $condicoes = [];
     if ($busca !== '') {
         $condicoes[] = "l.NomeLivro LIKE :busca";
     }
-    if ($ano > 0) {
+    if ($usarPeriodo) {
         $condicoes[] = "EXISTS (
             SELECT 1
             FROM livro l2
             INNER JOIN emprestimo e2 ON l2.idLivro = e2.livro_idLivro
             WHERE LOWER(TRIM(l2.NomeLivro)) = LOWER(TRIM(l.NomeLivro))
-              AND YEAR(e2.DataEmprestimo) = :anoWhere
+              AND DATE(e2.DataEmprestimo) BETWEEN :dataInicioWhere AND :dataFimWhere
+        )";
+    } elseif ($dataFiltro !== '') {
+        $condicoes[] = "EXISTS (
+            SELECT 1
+            FROM livro l2
+            INNER JOIN emprestimo e2 ON l2.idLivro = e2.livro_idLivro
+            WHERE LOWER(TRIM(l2.NomeLivro)) = LOWER(TRIM(l.NomeLivro))
+              AND DATE(e2.DataEmprestimo) = :dataWhere
         )";
     }
     $where = !empty($condicoes) ? (' WHERE ' . implode(' AND ', $condicoes)) : '';
@@ -56,15 +73,20 @@ try {
         $valorPesq = "%" . $busca . "%";
         $stmtFiltered->bindValue(':busca', $valorPesq, PDO::PARAM_STR);
     }
-    if ($ano > 0) {
-        $stmtFiltered->bindValue(':anoWhere', $ano, PDO::PARAM_INT);
+    if ($usarPeriodo) {
+        $stmtFiltered->bindValue(':dataInicioWhere', $dataInicio, PDO::PARAM_STR);
+        $stmtFiltered->bindValue(':dataFimWhere', $dataFim, PDO::PARAM_STR);
+    } elseif ($dataFiltro !== '') {
+        $stmtFiltered->bindValue(':dataWhere', $dataFiltro, PDO::PARAM_STR);
     }
     $stmtFiltered->execute();
     $recordsFiltered = intval($stmtFiltered->fetch(PDO::FETCH_ASSOC)['total'] ?? 0);
 
     $joinCondicao = "l.idLivro = e.livro_idLivro";
-    if ($ano > 0) {
-        $joinCondicao .= " AND YEAR(e.DataEmprestimo) = :anoJoin";
+    if ($usarPeriodo) {
+        $joinCondicao .= " AND DATE(e.DataEmprestimo) BETWEEN :dataInicioJoin AND :dataFimJoin";
+    } elseif ($dataFiltro !== '') {
+        $joinCondicao .= " AND DATE(e.DataEmprestimo) = :dataJoin";
     }
 
     // Agrupa os livros pela repetição do NomeLivro na tabela livro:
@@ -92,9 +114,14 @@ try {
 
     $stmt = $conn->prepare($sql);
 
-    if ($ano > 0) {
-        $stmt->bindValue(':anoJoin', $ano, PDO::PARAM_INT);
-        $stmt->bindValue(':anoWhere', $ano, PDO::PARAM_INT);
+    if ($usarPeriodo) {
+        $stmt->bindValue(':dataInicioJoin', $dataInicio, PDO::PARAM_STR);
+        $stmt->bindValue(':dataFimJoin', $dataFim, PDO::PARAM_STR);
+        $stmt->bindValue(':dataInicioWhere', $dataInicio, PDO::PARAM_STR);
+        $stmt->bindValue(':dataFimWhere', $dataFim, PDO::PARAM_STR);
+    } elseif ($dataFiltro !== '') {
+        $stmt->bindValue(':dataJoin', $dataFiltro, PDO::PARAM_STR);
+        $stmt->bindValue(':dataWhere', $dataFiltro, PDO::PARAM_STR);
     }
 
     if ($busca !== '') {
@@ -123,17 +150,26 @@ try {
     // Valor fixo do 1º card (total de exemplares cadastrados no sistema)
     $totalFixoCard1 = intval($conn->query("SELECT COUNT(*) FROM livro")->fetchColumn() ?? 0);
 
-    // Totais de empréstimos do ano selecionado para o 2º e 3º cards
+    // Totais de empréstimos da data ou período selecionado para o 2º e 3º cards
+    $whereCardEmp = '';
+    if ($usarPeriodo) {
+        $whereCardEmp = " WHERE DATE(DataEmprestimo) BETWEEN :dataInicioEmp AND :dataFimEmp";
+    } elseif ($dataFiltro !== '') {
+        $whereCardEmp = " WHERE DATE(DataEmprestimo) = :dataEmp";
+    }
     $sqlCardEmp = "SELECT
                         COUNT(*) AS totalEmprestimos,
                         COALESCE(SUM(CASE WHEN StatusEmprestimo = 3 THEN 1 ELSE 0 END), 0) AS totalPendentes,
                         COALESCE(SUM(CASE WHEN StatusEmprestimo IN (0, 1) THEN 1 ELSE 0 END), 0) AS totalAtivos,
                         COALESCE(SUM(CASE WHEN StatusEmprestimo = 2 THEN 1 ELSE 0 END), 0) AS totalDisponiveis,
                         COALESCE(SUM(CASE WHEN StatusEmprestimo IN (0, 1, 3) THEN Quantidade_emp ELSE 0 END), 0) AS qtdEmprestadaAberta
-                   FROM emprestimo" . ($ano > 0 ? " WHERE YEAR(DataEmprestimo) = :anoEmp" : "");
+                   FROM emprestimo" . $whereCardEmp;
     $stmtCardEmp = $conn->prepare($sqlCardEmp);
-    if ($ano > 0) {
-        $stmtCardEmp->bindValue(':anoEmp', $ano, PDO::PARAM_INT);
+    if ($usarPeriodo) {
+        $stmtCardEmp->bindValue(':dataInicioEmp', $dataInicio, PDO::PARAM_STR);
+        $stmtCardEmp->bindValue(':dataFimEmp', $dataFim, PDO::PARAM_STR);
+    } elseif ($dataFiltro !== '') {
+        $stmtCardEmp->bindValue(':dataEmp', $dataFiltro, PDO::PARAM_STR);
     }
     $stmtCardEmp->execute();
     $cardEmpRow = $stmtCardEmp->fetch(PDO::FETCH_ASSOC);

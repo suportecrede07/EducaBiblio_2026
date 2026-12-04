@@ -54,6 +54,10 @@ try {
                 require_once __DIR__ . '/../Router/EnvioEmail.php';
                 notificarAlunosPendentesPorEmail($conn, $pendentesParaEmail);
             }
+
+            // Verifica e executa backup automático caso o período configurado tenha vencido
+            require_once __DIR__ . '/CBackup.php';
+            processarBackupAutomatico($conn);
         } else {
             echo "Erro na execução da consulta.";
         }

@@ -72,9 +72,8 @@
           <input type="submit" name="action" value="Entrar" class="btn solid" />
 
           <div class="logos-container">
-            <img src="../img/crede07.1.png" alt="Logo 1" />
-            <img src="../img/logoCE.png" alt="Logo 2" />
-            <img src="../img/logoCaninde.png" alt="Logo 3" />
+            <img src="../img/crede07.1.png" alt="Logo Crede 07" />
+            <img src="../img/logoCE.png" alt="Logo Ceará" />
           </div>
           <p class="direitos"> © TODOS OS DIREITOS RESERVADOS - EDUCABIBLIO </p>
         </form>
@@ -108,9 +107,8 @@
 
 
           <div class="logos-container">
-            <img src="../img/crede07.1.png" alt="Logo 1" />
-            <img src="../img/logoCE.png" alt="Logo 2" />
-            <img src="../img/logoCaninde.png" alt="Logo 3" />
+            <img src="../img/crede07.1.png" alt="Logo Crede 07" />
+            <img src="../img/logoCE.png" alt="Logo Ceará" />
           </div>
 
           <p class="direitos">© TODOS OS DIREITOS RESERVADOS - EDUCABIBLIO</p>

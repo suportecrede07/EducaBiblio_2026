@@ -127,8 +127,8 @@ if ($etapa === 'redefinir' && (empty($emailValidado) || empty($tokenConfirmado))
     }
 
     .logos-container img {
-      max-width: 110px;
-      max-height: 65px;
+      max-width: 175px;
+      max-height: 95px;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -342,7 +342,6 @@ if ($etapa === 'redefinir' && (empty($emailValidado) || empty($tokenConfirmado))
         <div class="logos-container" style="margin-top: 25px;">
           <img src="../img/crede07.1.png" alt="Logo Crede 07" />
           <img src="../img/logoCE.png" alt="Logo Ceará" />
-          <img src="../img/logoCaninde.png" alt="Logo Canindé" />
         </div>
 
         <p class="direitos">© TODOS OS DIREITOS RESERVADOS - EDUCABIBLIO</p>

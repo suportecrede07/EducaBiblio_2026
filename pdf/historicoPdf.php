@@ -3,7 +3,16 @@
 include 'config.php';
 date_default_timezone_set('America/Fortaleza');
 
-$anoFiltro = (isset($_GET['ano']) && $_GET['ano'] !== '') ? intval($_GET['ano']) : 0;
+$dataRaw = isset($_GET['data']) ? trim((string) $_GET['data']) : '';
+$dataFiltro = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataRaw) ? $dataRaw : '';
+$dataInicioRaw = isset($_GET['data_inicio']) ? trim((string) $_GET['data_inicio']) : '';
+$dataFimRaw = isset($_GET['data_fim']) ? trim((string) $_GET['data_fim']) : '';
+$dataInicio = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataInicioRaw) ? $dataInicioRaw : '';
+$dataFim = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataFimRaw) ? $dataFimRaw : '';
+$usarPeriodo = ($dataInicio !== '' && $dataFim !== '');
+if ($usarPeriodo && $dataInicio > $dataFim) {
+    [$dataInicio, $dataFim] = [$dataFim, $dataInicio];
+}
 
 $sql = "SELECT
 emprestimo.idEmprestimo,
@@ -25,15 +34,22 @@ LEFT JOIN prof ON emprestimo.prof_idProf = prof.idProf
 LEFT JOIN devolucao ON emprestimo.idEmprestimo = devolucao.emprestimo_idEmprestimo
 LEFT JOIN livro ON emprestimo.livro_idLivro = livro.idLivro";
 
-if ($anoFiltro > 0) {
-    $sql .= " WHERE YEAR(emprestimo.DataEmprestimo) = ?";
+if ($usarPeriodo) {
+    $sql .= " WHERE DATE(emprestimo.DataEmprestimo) BETWEEN ? AND ?";
+} elseif ($dataFiltro !== '') {
+    $sql .= " WHERE DATE(emprestimo.DataEmprestimo) = ?";
 }
 
 $sql .= " ORDER BY emprestimo.DataEmprestimo DESC";
 
-if ($anoFiltro > 0) {
+if ($usarPeriodo) {
     $stmt = $conn->prepare($sql);
-    $stmt->bind_param("i", $anoFiltro);
+    $stmt->bind_param("ss", $dataInicio, $dataFim);
+    $stmt->execute();
+    $res = $stmt->get_result();
+} elseif ($dataFiltro !== '') {
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $dataFiltro);
     $stmt->execute();
     $res = $stmt->get_result();
 } else {

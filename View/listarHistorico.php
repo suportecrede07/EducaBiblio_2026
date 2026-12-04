@@ -14,7 +14,16 @@ try {
     $start = max(0, intval($dados_requisicao['start'] ?? 0));
     $length = intval($dados_requisicao['length'] ?? 10);
     $busca = trim($dados_requisicao['search']['value'] ?? '');
-    $ano = (isset($dados_requisicao['ano']) && $dados_requisicao['ano'] !== '') ? intval($dados_requisicao['ano']) : 0;
+    $dataRaw = trim((string) ($dados_requisicao['data'] ?? ''));
+    $dataFiltro = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataRaw) ? $dataRaw : '';
+    $dataInicioRaw = trim((string) ($dados_requisicao['data_inicio'] ?? ''));
+    $dataFimRaw = trim((string) ($dados_requisicao['data_fim'] ?? ''));
+    $dataInicio = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataInicioRaw) ? $dataInicioRaw : '';
+    $dataFim = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataFimRaw) ? $dataFimRaw : '';
+    $usarPeriodo = ($dataInicio !== '' && $dataFim !== '');
+    if ($usarPeriodo && $dataInicio > $dataFim) {
+        [$dataInicio, $dataFim] = [$dataFim, $dataInicio];
+    }
 
     // Mapeamento de colunas para ordenação segura (mesma ordem do <thead> em inicio.php)
     $colunasOrdenacao = [
@@ -42,10 +51,12 @@ try {
         ELSE 'Ativo'
     END";
 
-    // Condições de filtro (ano e pesquisa textual)
+    // Condições de filtro (data exata ou período e pesquisa textual)
     $condicoes = [];
-    if ($ano > 0) {
-        $condicoes[] = "YEAR(e.DataEmprestimo) = :ano";
+    if ($usarPeriodo) {
+        $condicoes[] = "DATE(e.DataEmprestimo) BETWEEN :dataInicio AND :dataFim";
+    } elseif ($dataFiltro !== '') {
+        $condicoes[] = "DATE(e.DataEmprestimo) = :dataFiltro";
     }
     if ($busca !== '') {
         $condicoes[] = "(
@@ -66,8 +77,11 @@ try {
                     $where";
 
     $stmtFiltered = $conn->prepare($sqlFiltered);
-    if ($ano > 0) {
-        $stmtFiltered->bindValue(':ano', $ano, PDO::PARAM_INT);
+    if ($usarPeriodo) {
+        $stmtFiltered->bindValue(':dataInicio', $dataInicio, PDO::PARAM_STR);
+        $stmtFiltered->bindValue(':dataFim', $dataFim, PDO::PARAM_STR);
+    } elseif ($dataFiltro !== '') {
+        $stmtFiltered->bindValue(':dataFiltro', $dataFiltro, PDO::PARAM_STR);
     }
     if ($busca !== '') {
         $valorPesq = "%" . $busca . "%";
@@ -100,8 +114,11 @@ try {
     }
 
     $stmt = $conn->prepare($sql);
-    if ($ano > 0) {
-        $stmt->bindValue(':ano', $ano, PDO::PARAM_INT);
+    if ($usarPeriodo) {
+        $stmt->bindValue(':dataInicio', $dataInicio, PDO::PARAM_STR);
+        $stmt->bindValue(':dataFim', $dataFim, PDO::PARAM_STR);
+    } elseif ($dataFiltro !== '') {
+        $stmt->bindValue(':dataFiltro', $dataFiltro, PDO::PARAM_STR);
     }
     if ($busca !== '') {
         $valorPesq = "%" . $busca . "%";
@@ -129,17 +146,25 @@ try {
         ];
     }
 
-    // Totais para os cards de dados.php filtrados por ano
-    $whereAnoCards = $ano > 0 ? " WHERE YEAR(DataEmprestimo) = :ano" : "";
+    // Totais para os cards de dados.php filtrados por data exata ou período
+    $whereDataCards = '';
+    if ($usarPeriodo) {
+        $whereDataCards = " WHERE DATE(DataEmprestimo) BETWEEN :dataInicio AND :dataFim";
+    } elseif ($dataFiltro !== '') {
+        $whereDataCards = " WHERE DATE(DataEmprestimo) = :dataFiltro";
+    }
     $sqlCards = "SELECT
                     COUNT(*) AS totalEmprestimos,
                     COALESCE(SUM(CASE WHEN StatusEmprestimo = 2 THEN 1 ELSE 0 END), 0) AS totalDevolvidos,
                     COALESCE(SUM(CASE WHEN StatusEmprestimo IN (1, 3) THEN 1 ELSE 0 END), 0) AS totalPendencias,
                     COALESCE(SUM(CASE WHEN StatusEmprestimo = 3 THEN 1 ELSE 0 END), 0) AS totalAtrasados
-                FROM emprestimo" . $whereAnoCards;
+                FROM emprestimo" . $whereDataCards;
     $stmtCards = $conn->prepare($sqlCards);
-    if ($ano > 0) {
-        $stmtCards->bindValue(':ano', $ano, PDO::PARAM_INT);
+    if ($usarPeriodo) {
+        $stmtCards->bindValue(':dataInicio', $dataInicio, PDO::PARAM_STR);
+        $stmtCards->bindValue(':dataFim', $dataFim, PDO::PARAM_STR);
+    } elseif ($dataFiltro !== '') {
+        $stmtCards->bindValue(':dataFiltro', $dataFiltro, PDO::PARAM_STR);
     }
     $stmtCards->execute();
     $cardsRow = $stmtCards->fetch(PDO::FETCH_ASSOC);

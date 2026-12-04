@@ -189,12 +189,14 @@ $conn = $conexao->getConnection();
 										<th>ID</th>
                                         <th>Tombo</th>
 										<th>Leitor</th>
+										<th>Contato</th>
                                         <th>Ano</th>
 										<th>Turma</th>
 										<th>Livro</th>
 										<th>Data para devolução</th>
                                         <th>Data devolvido</th>
 										<th>Estado</th>
+										<th>Cobrança</th>
 										<th>Devolvido</th>
 									</tr>
 								</thead>
@@ -281,11 +283,19 @@ $conn = $conexao->getConnection();
 	}
 </script>
 
+<?php include_once __DIR__ . '/includes/filtro_data_modal.php'; ?>
+<?php include_once __DIR__ . '/includes/cobranca_modal.php'; ?>
+
 <script>
-    new DataTable('#TableDev', {
+    const tableDev = new DataTable('#TableDev', {
         ajax: {
             "url": '../View/listarPendentes.php',
             "dataType": 'JSON',
+            "data": function (d) {
+                d.data = (window.filtroDataAtivo && window.filtroDataAtivo.modo === 'especifica') ? window.filtroDataAtivo.data : '';
+                d.data_inicio = (window.filtroDataAtivo && window.filtroDataAtivo.modo === 'periodo') ? window.filtroDataAtivo.inicio : '';
+                d.data_fim = (window.filtroDataAtivo && window.filtroDataAtivo.modo === 'periodo') ? window.filtroDataAtivo.fim : '';
+            },
             "error": function () {
                 alert('Não há registros para sua pesquisa');
             }
@@ -301,6 +311,11 @@ $conn = $conexao->getConnection();
             "className": "dt-body-center"
         }],
         "lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "Tudo"]],
+        initComplete: function () {
+            if (typeof inicializarFiltroDataTabela === 'function') {
+                inicializarFiltroDataTabela(tableDev, '#TableDev_wrapper');
+            }
+        }
     });
 </script>
 </body>

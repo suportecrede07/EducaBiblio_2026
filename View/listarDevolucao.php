@@ -7,6 +7,16 @@
 
     //Recebendo os dados da requisição
     $dados_requisicao = $_REQUEST;
+    $dataRaw = trim((string) ($dados_requisicao['data'] ?? ''));
+    $dataFiltro = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataRaw) ? $dataRaw : '';
+    $dataInicioRaw = trim((string) ($dados_requisicao['data_inicio'] ?? ''));
+    $dataFimRaw = trim((string) ($dados_requisicao['data_fim'] ?? ''));
+    $dataInicio = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataInicioRaw) ? $dataInicioRaw : '';
+    $dataFim = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataFimRaw) ? $dataFimRaw : '';
+    $usarPeriodo = ($dataInicio !== '' && $dataFim !== '');
+    if ($usarPeriodo && $dataInicio > $dataFim) {
+        [$dataInicio, $dataFim] = [$dataFim, $dataInicio];
+    }
 
     //Obtendo registros
     $query_Quantidade_Emp = "SELECT COUNT(idEmprestimo) AS Quantidade_emp FROM emprestimo";
@@ -27,7 +37,12 @@
     DATE_FORMAT(e.DataEmprestimo, '%d/%m/%Y') AS DataEmprestimoFormatada,
     IFNULL(DATE_FORMAT(d.DataDevolucao, '%d/%m/%Y'), '--/--/----') AS DataDevolucaoFormatada,
     IFNULL(DATE_FORMAT(d.DataDevolvida, '%d/%m/%Y'), '--/--/----') AS DataDevolvidaFormatada,
-    e.StatusEmprestimo as Estado
+    e.StatusEmprestimo as Estado,
+    DATE_FORMAT(e.DataCobranca, '%d/%m/%Y') AS DataCobrancaFormatada,
+    CASE
+        WHEN e.DataCobranca IS NOT NULL AND DATEDIFF(CURDATE(), e.DataCobranca) < 7 THEN 1
+        ELSE 0
+    END AS CobrancaAtiva
     FROM emprestimo e
     LEFT JOIN aluno a ON e.aluno_idAluno = a.idAluno
     LEFT JOIN prof p ON e.prof_idprof = p.idprof
@@ -37,11 +52,17 @@
     LEFT JOIN devolucao d ON e.idEmprestimo = d.emprestimo_idEmprestimo
     ";
 
+    $condicoes = [];
     if(!empty($dados_requisicao['search']['value'])){
-        $sqlAlunos .= " WHERE l.NomeLivro like :livro ";
-        $sqlAlunos .= " OR l.Tombo like :tombo ";
-        $sqlAlunos .= " OR a.NomeAluno like :leitor ";
-        $sqlAlunos .= " OR p.NomeProf like :leitor2 ";
+        $condicoes[] = "(l.NomeLivro like :livro OR l.Tombo like :tombo OR a.NomeAluno like :leitor OR p.NomeProf like :leitor2)";
+    }
+    if ($usarPeriodo) {
+        $condicoes[] = "DATE(d.DataDevolucao) BETWEEN :dataInicio AND :dataFim";
+    } elseif ($dataFiltro !== '') {
+        $condicoes[] = "DATE(d.DataDevolucao) = :dataFiltro";
+    }
+    if (!empty($condicoes)) {
+        $sqlAlunos .= " WHERE " . implode(" AND ", $condicoes);
     }
 
     $sqlAlunos .= " ORDER BY ID desc LIMIT :inicio , :quantidade";
@@ -59,8 +80,15 @@
         $result_Emprestimos->bindParam(':leitor', $valor_pesq, PDO::PARAM_STR);
         $result_Emprestimos->bindParam(':leitor2', $valor_pesq, PDO::PARAM_STR);
     }
+    if ($usarPeriodo) {
+        $result_Emprestimos->bindValue(':dataInicio', $dataInicio, PDO::PARAM_STR);
+        $result_Emprestimos->bindValue(':dataFim', $dataFim, PDO::PARAM_STR);
+    } elseif ($dataFiltro !== '') {
+        $result_Emprestimos->bindValue(':dataFiltro', $dataFiltro, PDO::PARAM_STR);
+    }
 
     $result_Emprestimos->execute();
+    $dados = [];
 
     while($row_Emp = $result_Emprestimos->fetch(PDO::FETCH_ASSOC)) {
         $estado = "";
@@ -95,6 +123,15 @@
         $registro[] = $DataDevolucaoFormatada;
         $registro[] = $DataDevolvidaFormatada;
         $registro[] = "<span class='$classeCSS'> $estado </span>";
+        if (intval($Estado) === 3) {
+            if (intval($CobrancaAtiva) === 1 && !empty($DataCobrancaFormatada)) {
+                $registro[] = "<span class='badge-cobrado' title='Cobrança ativa por 7 dias'><i class='fas fa-check-circle'></i> Cobrado em $DataCobrancaFormatada</span>";
+            } else {
+                $registro[] = "<button type='button' class='btn-cobrar' onclick='abrirModalCobranca($ID)' title='Registrar cobrança'><i class='fas fa-bell'></i> Cobrar</button>";
+            }
+        } else {
+            $registro[] = "-";
+        }
         $registro[] = "<button class='btn btn-outline-primary' onclick='devolver($ID)' id='$ID'><i class='fa fa-check' aria-hidden='true'></i></button>";
 
         

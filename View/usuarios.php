@@ -267,6 +267,375 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 					color: #fff;
 				}
 
+				.btn-backup-usuario {
+					background-color: #2563eb;
+					color: #fff;
+					border: none;
+					height: 38px;
+					padding: 0 16px;
+					border-radius: 6px;
+					cursor: pointer;
+					font-weight: 600;
+					display: inline-flex;
+					align-items: center;
+					gap: 6px;
+					transition: background 0.2s ease;
+				}
+
+				.btn-backup-usuario:hover {
+					background-color: #1d4ed8;
+					color: #fff;
+				}
+
+				#modalBackup .modal-footer {
+					display: flex;
+					flex-wrap: wrap;
+					align-items: center;
+					justify-content: space-between;
+					gap: 8px;
+				}
+
+				#btnBackupAgora {
+					width: auto !important;
+					min-width: auto !important;
+					max-width: none !important;
+					height: 38px !important;
+					padding: 0 14px !important;
+					border-radius: 6px !important;
+					display: inline-flex !important;
+					align-items: center !important;
+					justify-content: center !important;
+					gap: 6px !important;
+					white-space: nowrap !important;
+					background-color: transparent !important;
+					border: 1.5px solid #2563eb !important;
+					color: #2563eb !important;
+					font-size: 14px !important;
+					font-weight: 600 !important;
+					box-shadow: none !important;
+					transition: all 0.2s ease !important;
+				}
+
+				#btnBackupAgora:hover {
+					background-color: #2563eb !important;
+					color: #ffffff !important;
+				}
+
+				body.dark #btnBackupAgora {
+					border-color: #60a5fa !important;
+					color: #60a5fa !important;
+				}
+
+				body.dark #btnBackupAgora:hover {
+					background-color: #2563eb !important;
+					border-color: #2563eb !important;
+					color: #ffffff !important;
+				}
+
+				#btnProcurarPasta {
+					width: auto !important;
+					min-width: auto !important;
+					max-width: none !important;
+					height: 40px !important;
+					padding: 0 14px !important;
+					border-radius: 8px !important;
+					display: inline-flex !important;
+					align-items: center !important;
+					gap: 7px !important;
+					white-space: nowrap !important;
+					font-weight: 600 !important;
+					font-size: 13.5px !important;
+					background-color: #f8fafc !important;
+					border: 1.5px solid #cbd5e1 !important;
+					color: #1e293b !important;
+					transition: all 0.2s ease !important;
+				}
+
+				#btnProcurarPasta:hover {
+					background-color: #e2e8f0 !important;
+					border-color: #94a3b8 !important;
+					color: #0f172a !important;
+				}
+
+				#modalBackup .modal-dialog {
+					max-width: 720px;
+				}
+
+				#modalBackup .modal-content {
+					border-radius: 16px;
+					border: 1px solid #e2e8f0;
+					box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+				}
+
+				#modalBackup .modal-header {
+					padding: 18px 24px;
+					border-bottom: 1px solid #e2e8f0;
+				}
+
+				#modalBackup .modal-title {
+					font-size: 1.2rem;
+					font-weight: 700;
+					display: flex;
+					align-items: center;
+					gap: 8px;
+				}
+
+				#modalBackup .modal-body {
+					padding: 20px 24px;
+				}
+
+				#modalBackup .backup-card-sec {
+					padding: 16px 18px;
+					border-radius: 12px;
+					border: 1px solid #e2e8f0;
+					background-color: #f8fafc;
+					margin-bottom: 16px;
+				}
+
+				#modalBackup .backup-card-sec.drive-sec {
+					background-color: #eff6ff;
+					border-color: #bfdbfe;
+				}
+
+				#modalBackup .backup-grid-2 {
+					display: grid;
+					grid-template-columns: 1fr 1fr;
+					gap: 12px;
+				}
+
+				@media (max-width: 600px) {
+					#modalBackup .backup-grid-2 {
+						grid-template-columns: 1fr;
+					}
+				}
+
+				#modalBackup .form-control,
+				#modalBackup .form-select {
+					height: 40px;
+					border-radius: 8px;
+					font-size: 14px;
+				}
+
+				#modalBackup .modal-footer {
+					padding: 16px 24px;
+					border-top: 1px solid #e2e8f0;
+				}
+
+				body.dark #modalBackup .modal-content {
+					background-color: #1e293b;
+					color: #f8fafc;
+					border-color: #334155;
+				}
+
+				body.dark #modalBackup .modal-header,
+				body.dark #modalBackup .modal-footer {
+					border-color: #334155;
+				}
+
+				body.dark #modalBackup .backup-card-sec {
+					background-color: #0f172a;
+					border-color: #334155;
+				}
+
+				body.dark #modalBackup .backup-card-sec.drive-sec {
+					background-color: rgba(37, 99, 235, 0.12);
+					border-color: rgba(59, 130, 246, 0.35);
+				}
+
+				body.dark #modalBackup .form-control,
+				body.dark #modalBackup .form-select {
+					background-color: #1e293b;
+					border-color: #475569;
+					color: #f8fafc;
+				}
+
+				body.dark #btnProcurarPasta {
+					background-color: #1e293b !important;
+					border-color: #475569 !important;
+					color: #f1f5f9 !important;
+				}
+
+				body.dark #btnProcurarPasta:hover {
+					background-color: #334155 !important;
+					border-color: #64748b !important;
+				}
+
+				.backup-info-box {
+					background-color: #f8fafc;
+					border: 1px solid #e2e8f0;
+					color: #475569;
+					border-radius: 10px;
+					padding: 12px 14px;
+					font-size: 13px;
+				}
+
+				body.dark .backup-info-box {
+					background-color: #0f172a;
+					border-color: #334155;
+					color: #cbd5e1;
+				}
+
+				#modalSeletorPasta {
+					z-index: 1065 !important;
+					background: rgba(15, 23, 42, 0.55);
+				}
+
+				#modalSeletorPasta .modal-dialog {
+					max-width: 600px;
+				}
+
+				#modalSeletorPasta .modal-title {
+					display: flex;
+					align-items: center;
+					gap: 8px;
+					font-weight: 700;
+				}
+
+				#modalSeletorPasta .btn-atalho-pasta {
+					width: auto !important;
+					min-width: auto !important;
+					max-width: none !important;
+					height: 32px !important;
+					padding: 0 12px !important;
+					border-radius: 999px !important;
+					display: inline-flex !important;
+					align-items: center !important;
+					justify-content: center !important;
+					gap: 6px !important;
+					white-space: nowrap !important;
+					font-size: 12.5px !important;
+					font-weight: 600 !important;
+					box-shadow: none !important;
+					background-color: #f1f5f9 !important;
+					border: 1px solid #cbd5e1 !important;
+					color: #1e293b !important;
+					margin: 0 !important;
+				}
+
+				#modalSeletorPasta .btn-atalho-pasta:hover {
+					background-color: #e2e8f0 !important;
+					color: #0f172a !important;
+				}
+
+				#modalSeletorPasta #btnPastaVoltar {
+					width: 38px !important;
+					min-width: 38px !important;
+					max-width: 38px !important;
+					height: 38px !important;
+					padding: 0 !important;
+					border-radius: 8px !important;
+					display: inline-flex !important;
+					align-items: center !important;
+					justify-content: center !important;
+					box-shadow: none !important;
+					background-color: #f8fafc !important;
+					border: 1.5px solid #cbd5e1 !important;
+					color: #334155 !important;
+					margin: 0 !important;
+				}
+
+				#modalSeletorPasta #btnCriarNovaPasta {
+					width: auto !important;
+					min-width: auto !important;
+					max-width: none !important;
+					height: 38px !important;
+					padding: 0 14px !important;
+					border-radius: 8px !important;
+					display: inline-flex !important;
+					align-items: center !important;
+					justify-content: center !important;
+					gap: 6px !important;
+					white-space: nowrap !important;
+					font-size: 13px !important;
+					font-weight: 600 !important;
+					box-shadow: none !important;
+					background-color: transparent !important;
+					border: 1.5px solid #2563eb !important;
+					color: #2563eb !important;
+					margin: 0 !important;
+				}
+
+				#modalSeletorPasta #btnCriarNovaPasta:hover {
+					background-color: #2563eb !important;
+					color: #ffffff !important;
+				}
+
+				body.dark #modalSeletorPasta .btn-atalho-pasta {
+					background-color: #0f172a !important;
+					border-color: #475569 !important;
+					color: #e2e8f0 !important;
+				}
+
+				body.dark #modalSeletorPasta .btn-atalho-pasta:hover {
+					background-color: #334155 !important;
+					color: #ffffff !important;
+				}
+
+				body.dark #modalSeletorPasta #btnPastaVoltar {
+					background-color: #0f172a !important;
+					border-color: #475569 !important;
+					color: #e2e8f0 !important;
+				}
+
+				body.dark #modalSeletorPasta #btnCriarNovaPasta {
+					border-color: #60a5fa !important;
+					color: #60a5fa !important;
+				}
+
+				body.dark #modalSeletorPasta #btnCriarNovaPasta:hover {
+					background-color: #2563eb !important;
+					border-color: #2563eb !important;
+					color: #ffffff !important;
+				}
+
+				#modalSeletorPasta .lista-pastas-box {
+					max-height: 270px;
+					overflow-y: auto;
+					border: 1px solid #e2e8f0;
+					border-radius: 10px;
+					background: #ffffff;
+				}
+
+				#modalSeletorPasta .pasta-item {
+					display: flex;
+					align-items: center;
+					gap: 10px;
+					padding: 10px 14px;
+					cursor: pointer;
+					border-bottom: 1px solid #f1f5f9;
+					font-size: 14px;
+					color: #1e293b;
+					transition: background 0.15s ease;
+				}
+
+				#modalSeletorPasta .pasta-item:hover {
+					background: #eff6ff;
+				}
+
+				#modalSeletorPasta .pasta-item:last-child {
+					border-bottom: none;
+				}
+
+				body.dark #modalSeletorPasta .modal-content {
+					background-color: #1e293b;
+					color: #f8fafc;
+					border-color: #334155;
+				}
+
+				body.dark #modalSeletorPasta .lista-pastas-box {
+					background: #0f172a;
+					border-color: #334155;
+				}
+
+				body.dark #modalSeletorPasta .pasta-item {
+					color: #f1f5f9;
+					border-bottom-color: #1e293b;
+				}
+
+				body.dark #modalSeletorPasta .pasta-item:hover {
+					background: #1e293b;
+				}
+
 				.head-acoes {
 					display: flex;
 					align-items: center;
@@ -319,6 +688,9 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 							<div class="head-acoes">
 								<button type="button" class="btn-cadastrar-usuario" onclick="abrirNovoUsuario()">
 									<i class="fas fa-plus"></i> Cadastrar Usuário
+								</button>
+								<button type="button" class="btn-backup-usuario" onclick="abrirModalBackup()">
+									<i class="fas fa-database"></i> BackUp
 								</button>
 								<input type="text" id="searchInput" class="searchInput" placeholder="Pesquisar...">
 								<button class="pdf-button" id="pdf-button" aria-label="botão pdf" onclick="abrirAluno()">
@@ -485,6 +857,132 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 		</div>
 	</div>
 
+	<!-- Modal de Configuração de BackUp do Banco de Dados -->
+	<div class="modal fade" id="modalBackup" tabindex="-1" aria-labelledby="modalBackupLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="modalBackupLabel"><i class="fas fa-database text-primary"></i> Configurar BackUp do Banco</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="font-size: 1.2rem; cursor: pointer;">&times;</button>
+				</div>
+				<form id="formBackup">
+					<div class="modal-body">
+						<div id="msgBackupModal"></div>
+
+						<div class="backup-card-sec">
+							<label for="backupCaminhoDestino" class="form-label fw-semibold mb-2">
+								<i class="fas fa-desktop me-1"></i> Pasta no Computador (.sql)
+							</label>
+							<div style="display: flex; gap: 8px; align-items: center;">
+								<input type="text" class="form-control" id="backupCaminhoDestino" name="caminho_destino" placeholder="Ex: C:\xampp\htdocs\EducaBiblio\backups ou G:\Meu Drive\Backups" required style="flex: 1;">
+								<button type="button" id="btnProcurarPasta" title="Selecionar pasta no computador ou Google Drive Desktop">
+									<i class="fas fa-folder-open"></i> Selecionar Pasta
+								</button>
+							</div>
+							<small class="text-muted d-block mt-2">Clique no ícone de pasta para escolher uma pasta no PC (ou a pasta do Google Drive Desktop, ex: <code>G:\Meu Drive\...</code>).</small>
+						</div>
+
+						<div class="backup-card-sec drive-sec">
+							<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+								<label class="form-label m-0 fw-semibold">
+									<i class="fab fa-google-drive text-primary me-1"></i> Caminho no Google Drive (Opcional)
+								</label>
+								<a href="javascript:void(0)" id="btnAjudaDrive" style="font-size: 13px; font-weight: 600; text-decoration: underline;">Como configurar</a>
+							</div>
+							<div class="backup-grid-2">
+								<div>
+									<label for="backupDrivePastaId" class="form-label small mb-1">Link ou ID da pasta no Google Drive</label>
+									<input type="text" class="form-control" id="backupDrivePastaId" name="drive_pasta_id" placeholder="https://drive.google.com/drive/folders/...">
+								</div>
+								<div>
+									<label for="backupDriveWebhookUrl" class="form-label small mb-1">URL do Web App (Google Apps Script)</label>
+									<input type="url" class="form-control" id="backupDriveWebhookUrl" name="drive_webhook_url" placeholder="https://script.google.com/macros/s/.../exec">
+								</div>
+							</div>
+							<div id="ajudaDriveBox" class="mt-3 p-3 rounded bg-white border small text-dark" style="display: none; font-size: 12.5px;">
+								<strong>Para enviar direto para a nuvem do Google Drive:</strong>
+								<ol class="mb-2 ps-3 mt-1">
+									<li>Acesse <strong>script.google.com</strong> &rarr; <em>Novo projeto</em>.</li>
+									<li>Cole o código abaixo, salve e clique em <strong>Implantar &rarr; Nova implantação &rarr; App da Web</strong> (Acesso: <em>Qualquer pessoa</em>):</li>
+								</ol>
+								<pre class="p-2 mb-2 bg-light border rounded" style="font-size: 11.5px; white-space: pre-wrap; word-break: break-word;">function doPost(e){
+  var d = JSON.parse(e.postData.contents);
+  var blob = Utilities.newBlob(Utilities.base64Decode(d.content), d.mimeType || 'application/sql', d.filename);
+  var folder = d.folderId ? DriveApp.getFolderById(d.folderId) : DriveApp.getRootFolder();
+  folder.createFile(blob);
+  return ContentService.createTextOutput(JSON.stringify({status:true})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+								<span>Copie a URL gerada e cole no campo ao lado.</span>
+							</div>
+						</div>
+
+						<div class="backup-card-sec mb-0">
+							<div class="backup-grid-2" style="align-items: center;">
+								<div>
+									<label for="backupPeriodo" class="form-label fw-semibold mb-1">Período do BackUp automático</label>
+									<select class="form-select form-control" id="backupPeriodo" name="periodo" required>
+										<option value="1h">A cada 1 hora</option>
+										<option value="6h">A cada 6 horas</option>
+										<option value="12h">A cada 12 horas</option>
+										<option value="diario" selected>Diário (a cada 24 horas)</option>
+										<option value="semanal">Semanal (a cada 7 dias)</option>
+										<option value="mensal">Mensal (a cada 30 dias)</option>
+									</select>
+								</div>
+								<div class="form-check pt-3">
+									<input class="form-check-input" type="checkbox" id="backupAtivo" checked>
+									<label class="form-check-label fw-semibold" for="backupAtivo">
+										Ativar backup automático periódico
+									</label>
+								</div>
+							</div>
+						</div>
+
+						<div id="infoUltimoBackup" class="mt-3 backup-info-box" style="display: none;"></div>
+					</div>
+					<div class="modal-footer" style="justify-content: space-between;">
+						<button type="button" class="btn btn-outline-primary" id="btnBackupAgora">
+							<i class="fas fa-download"></i> Fazer BackUp Agora
+						</button>
+						<div style="display: flex; gap: 8px;">
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+							<button type="submit" class="btn btn-primary" id="btnSalvarBackup">Salvar Configuração</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal Navegador de Pastas do Computador -->
+	<div class="modal fade" id="modalSeletorPasta" tabindex="-1" aria-labelledby="modalSeletorPastaLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="modalSeletorPastaLabel"><i class="fas fa-folder-open text-primary me-2"></i>Selecionar Pasta no Computador</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar" style="font-size: 1.2rem; cursor: pointer;">&times;</button>
+				</div>
+				<div class="modal-body">
+					<div id="atalhosPastas" class="d-flex flex-wrap gap-2 mb-2"></div>
+					<div class="d-flex gap-2 align-items-center mb-2">
+						<button type="button" class="btn btn-sm btn-outline-secondary" id="btnPastaVoltar" title="Subir um nível" style="width:auto!important;height:36px!important;padding:0 10px!important;">
+							<i class="fas fa-arrow-up"></i>
+						</button>
+						<input type="text" class="form-control form-control-sm" id="caminhoPastaAtual" readonly style="flex:1;height:36px;">
+						<button type="button" class="btn btn-sm btn-outline-primary" id="btnCriarNovaPasta" title="Criar nova pasta aqui" style="width:auto!important;height:36px!important;padding:0 10px!important;white-space:nowrap;">
+							<i class="fas fa-folder-plus"></i> Nova
+						</button>
+					</div>
+					<div id="listaPastasContainer" class="lista-pastas-box"></div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+					<button type="button" class="btn btn-primary" id="btnConfirmarPasta">Selecionar Esta Pasta</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<!-- Aviso de confirmação de exclusão fora da tabela para não ser cortado/sobreposto -->
 	<div class="popup" id="popup">
 		<img src="../img/decisao.png" alt="Aviso" aria-label="popup decisão">
@@ -503,6 +1001,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 
 <script>
 	var modalUsuarioInstancia = null;
+	var modalBackupInstancia = null;
 
 	function getModalUsuario() {
 		if (!modalUsuarioInstancia && typeof bootstrap !== 'undefined') {
@@ -510,6 +1009,61 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 			modalUsuarioInstancia = new bootstrap.Modal(modalEl);
 		}
 		return modalUsuarioInstancia;
+	}
+
+	function getModalBackup() {
+		if (!modalBackupInstancia && typeof bootstrap !== 'undefined') {
+			var modalEl = document.getElementById('modalBackup');
+			modalBackupInstancia = new bootstrap.Modal(modalEl);
+		}
+		return modalBackupInstancia;
+	}
+
+	function atualizarInfoUltimoBackup(dados) {
+		var box = $('#infoUltimoBackup');
+		if (!dados || !dados.ultimo_backup) {
+			box.hide().html('');
+			return;
+		}
+		var html = '<strong>Último backup:</strong> ' + $('<div>').text(dados.ultimo_backup).html();
+		if (dados.ultimo_arquivo) {
+			html += '<br><strong>Arquivo:</strong> ' + $('<div>').text(dados.ultimo_arquivo).html();
+		}
+		if (dados.ultimo_status) {
+			html += '<br><strong>Status local:</strong> ' + $('<div>').text(dados.ultimo_status).html();
+		}
+		if (dados.ultimo_drive_status) {
+			html += '<br><strong>Google Drive:</strong> ' + $('<div>').text(dados.ultimo_drive_status).html();
+		}
+		box.html(html).show();
+	}
+
+	function abrirModalBackup() {
+		$('#msgBackupModal').html('');
+		$('#ajudaDriveBox').hide();
+		$.getJSON('../Controller/CBackup.php', { acao: 'obter' }, function(resp) {
+			if (resp && resp.status && resp.dados) {
+				$('#backupCaminhoDestino').val(resp.dados.caminho_destino || '');
+				$('#backupDrivePastaId').val(resp.dados.drive_pasta_id || '');
+				$('#backupDriveWebhookUrl').val(resp.dados.drive_webhook_url || '');
+				$('#backupPeriodo').val(resp.dados.periodo || 'diario');
+				$('#backupAtivo').prop('checked', String(resp.dados.ativo) !== '0');
+				atualizarInfoUltimoBackup(resp.dados);
+			}
+			var modal = getModalBackup();
+			if (modal) {
+				modal.show();
+			} else {
+				$('#modalBackup').modal('show');
+			}
+		}).fail(function() {
+			var modal = getModalBackup();
+			if (modal) {
+				modal.show();
+			} else {
+				$('#modalBackup').modal('show');
+			}
+		});
 	}
 
 	function toggleSenhaModal(inputId, icon) {
@@ -611,6 +1165,161 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 				e.preventDefault();
 				return false;
 			}
+		});
+
+		// Mostrar/ocultar ajuda do Google Drive
+		$('#btnAjudaDrive').on('click', function() {
+			$('#ajudaDriveBox').slideToggle(150);
+		});
+
+		// Abrir navegador de pastas do computador no modal
+		var modalSeletorPastaInst = null;
+		var pastaAtualNavegacao = '';
+		var pastaPaiNavegacao = '';
+
+		function carregarPastasNavegacao(caminho) {
+			$('#listaPastasContainer').html('<div class="p-3 text-center text-muted">Carregando pastas...</div>');
+			$.getJSON('../Controller/CBackup.php', { acao: 'listar_pastas', caminho: caminho || '' }, function(resp) {
+				if (!resp || !resp.status) {
+					$('#listaPastasContainer').html('<div class="p-3 text-center text-danger">Não foi possível listar as pastas.</div>');
+					return;
+				}
+				pastaAtualNavegacao = resp.caminho || '';
+				pastaPaiNavegacao = resp.pai || '';
+				$('#caminhoPastaAtual').val(pastaAtualNavegacao);
+				$('#btnPastaVoltar').prop('disabled', !pastaPaiNavegacao);
+
+				var atalhosHtml = '';
+				if (Array.isArray(resp.unidades)) {
+					resp.unidades.forEach(function(u) {
+						atalhosHtml += '<button type="button" class="btn-atalho-pasta" data-caminho="' + $('<div>').text(u).html() + '"><i class="fas fa-hdd"></i> ' + $('<div>').text(u).html() + '</button>';
+					});
+				}
+				if (Array.isArray(resp.atalhos)) {
+					resp.atalhos.forEach(function(a) {
+						atalhosHtml += '<button type="button" class="btn-atalho-pasta" data-caminho="' + $('<div>').text(a.caminho).html() + '"><i class="fas fa-folder"></i> ' + $('<div>').text(a.nome).html() + '</button>';
+					});
+				}
+				$('#atalhosPastas').html(atalhosHtml);
+
+				if (!resp.pastas || resp.pastas.length === 0) {
+					$('#listaPastasContainer').html('<div class="p-3 text-center text-muted">Nenhuma subpasta aqui. Você pode selecionar esta pasta ou criar uma nova.</div>');
+					return;
+				}
+
+				var html = '';
+				resp.pastas.forEach(function(p) {
+					html += '<div class="pasta-item" data-caminho="' + $('<div>').text(p.caminho).html() + '"><i class="fas fa-folder text-warning"></i><span>' + $('<div>').text(p.nome).html() + '</span></div>';
+				});
+				$('#listaPastasContainer').html(html);
+			}).fail(function() {
+				$('#listaPastasContainer').html('<div class="p-3 text-center text-danger">Erro ao acessar pastas do computador.</div>');
+			});
+		}
+
+		$('#btnProcurarPasta').on('click', function() {
+			var caminhoInicial = $('#backupCaminhoDestino').val().trim();
+			if (!modalSeletorPastaInst && typeof bootstrap !== 'undefined') {
+				modalSeletorPastaInst = new bootstrap.Modal(document.getElementById('modalSeletorPasta'));
+			}
+			carregarPastasNavegacao(caminhoInicial);
+			if (modalSeletorPastaInst) {
+				modalSeletorPastaInst.show();
+			} else {
+				$('#modalSeletorPasta').modal('show');
+			}
+		});
+
+		$(document).on('click', '#listaPastasContainer .pasta-item, #atalhosPastas .btn-atalho-pasta', function() {
+			carregarPastasNavegacao($(this).data('caminho'));
+		});
+
+		$('#btnPastaVoltar').on('click', function() {
+			if (pastaPaiNavegacao) {
+				carregarPastasNavegacao(pastaPaiNavegacao);
+			}
+		});
+
+		$('#btnCriarNovaPasta').on('click', function() {
+			var nome = prompt('Digite o nome da nova pasta:');
+			if (!nome || !nome.trim()) return;
+			$.post('../Controller/CBackup.php', {
+				acao: 'criar_pasta',
+				caminho_pai: pastaAtualNavegacao,
+				nome_pasta: nome.trim()
+			}, function(resp) {
+				if (resp && resp.status && resp.caminho) {
+					carregarPastasNavegacao(resp.caminho);
+				} else {
+					alert((resp && resp.msg) ? resp.msg : 'Erro ao criar pasta.');
+				}
+			}, 'json');
+		});
+
+		$('#btnConfirmarPasta').on('click', function() {
+			if (pastaAtualNavegacao) {
+				$('#backupCaminhoDestino').val(pastaAtualNavegacao);
+			}
+			if (modalSeletorPastaInst) {
+				modalSeletorPastaInst.hide();
+			} else {
+				$('#modalSeletorPasta').modal('hide');
+			}
+		});
+
+		// Salvar configuração do BackUp automático
+		$('#formBackup').on('submit', function(e) {
+			e.preventDefault();
+			var btn = $('#btnSalvarBackup');
+			btn.prop('disabled', true).text('Salvando...');
+			$('#msgBackupModal').html('');
+
+			$.post('../Controller/CBackup.php', {
+				acao: 'salvar',
+				caminho_destino: $('#backupCaminhoDestino').val().trim(),
+				drive_pasta_id: $('#backupDrivePastaId').val().trim(),
+				drive_webhook_url: $('#backupDriveWebhookUrl').val().trim(),
+				periodo: $('#backupPeriodo').val(),
+				ativo: $('#backupAtivo').is(':checked') ? 1 : 0
+			}, function(resp) {
+				if (resp && resp.status) {
+					$('#msgBackupModal').html('<div class="alert alert-success">' + $('<div>').text(resp.msg).html() + '</div>');
+					atualizarInfoUltimoBackup(resp.dados);
+				} else {
+					var erro = (resp && resp.msg) ? resp.msg : 'Erro ao salvar configuração de backup.';
+					$('#msgBackupModal').html('<div class="alert alert-danger">' + $('<div>').text(erro).html() + '</div>');
+				}
+			}, 'json').fail(function() {
+				$('#msgBackupModal').html('<div class="alert alert-danger">Erro de comunicação ao salvar configuração.</div>');
+			}).always(function() {
+				btn.prop('disabled', false).text('Salvar Configuração');
+			});
+		});
+
+		// Executar BackUp imediato
+		$('#btnBackupAgora').on('click', function() {
+			var btn = $(this);
+			btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Gerando...');
+			$('#msgBackupModal').html('');
+
+			$.post('../Controller/CBackup.php', {
+				acao: 'executar_agora',
+				caminho_destino: $('#backupCaminhoDestino').val().trim(),
+				drive_pasta_id: $('#backupDrivePastaId').val().trim(),
+				drive_webhook_url: $('#backupDriveWebhookUrl').val().trim()
+			}, function(resp) {
+				if (resp && resp.status) {
+					$('#msgBackupModal').html('<div class="alert alert-success">' + $('<div>').text(resp.msg).html() + '</div>');
+					atualizarInfoUltimoBackup(resp.dados);
+				} else {
+					var erro = (resp && resp.msg) ? resp.msg : 'Erro ao gerar backup.';
+					$('#msgBackupModal').html('<div class="alert alert-danger">' + $('<div>').text(erro).html() + '</div>');
+				}
+			}, 'json').fail(function() {
+				$('#msgBackupModal').html('<div class="alert alert-danger">Erro de comunicação ao gerar backup.</div>');
+			}).always(function() {
+				btn.prop('disabled', false).html('<i class="fas fa-download"></i> Fazer BackUp Agora');
+			});
 		});
 
 		// Pesquisa na tabela

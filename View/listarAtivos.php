@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     //Incluindo conexao com banco de dados
     include_once '../Controller/CConexao.php';
 
@@ -7,6 +7,16 @@
 
     //Recebendo os dados da requisição
     $dados_requisicao = $_REQUEST;
+    $dataRaw = trim((string) ($dados_requisicao['data'] ?? ''));
+    $dataFiltro = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataRaw) ? $dataRaw : '';
+    $dataInicioRaw = trim((string) ($dados_requisicao['data_inicio'] ?? ''));
+    $dataFimRaw = trim((string) ($dados_requisicao['data_fim'] ?? ''));
+    $dataInicio = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataInicioRaw) ? $dataInicioRaw : '';
+    $dataFim = preg_match('/^\d{4}-\d{2}-\d{2}$/', $dataFimRaw) ? $dataFimRaw : '';
+    $usarPeriodo = ($dataInicio !== '' && $dataFim !== '');
+    if ($usarPeriodo && $dataInicio > $dataFim) {
+        [$dataInicio, $dataFim] = [$dataFim, $dataInicio];
+    }
 
     //Obtendo registros
     $query_Quantidade_Emp = "SELECT COUNT(idEmprestimo) AS Quantidade_emp FROM emprestimo";
@@ -18,6 +28,7 @@
     
     $sqlAlunos = "SELECT e.idEmprestimo AS ID, 
     COALESCE(a.NomeAluno, p.Nomeprof) AS Leitor, 
+    COALESCE(a.EmailAluno, p.EmailProf) AS Contato,
     COALESCE(a.idAluno, p.idprof) AS idLeitor,
     COALESCE(ta.NomeTurma, tp.NomeTurma) AS Turma, 
     ta.AnoTurma AS Ano,
@@ -40,6 +51,11 @@
     if(!empty($dados_requisicao['search']['value'])){
         $sqlAlunos .= " AND l.NomeLivro like :livro ";
     }
+    if ($usarPeriodo) {
+        $sqlAlunos .= " AND DATE(d.DataDevolucao) BETWEEN :dataInicio AND :dataFim ";
+    } elseif ($dataFiltro !== '') {
+        $sqlAlunos .= " AND DATE(d.DataDevolucao) = :dataFiltro ";
+    }
 
     $sqlAlunos .= " ORDER BY ID desc LIMIT :inicio , :quantidade";
 
@@ -53,8 +69,15 @@
         $valor_pesq = "%" . $dados_requisicao['search']['value'] . "%";
         $result_Emprestimos->bindParam(':livro', $valor_pesq, PDO::PARAM_STR);
     }
+    if ($usarPeriodo) {
+        $result_Emprestimos->bindValue(':dataInicio', $dataInicio, PDO::PARAM_STR);
+        $result_Emprestimos->bindValue(':dataFim', $dataFim, PDO::PARAM_STR);
+    } elseif ($dataFiltro !== '') {
+        $result_Emprestimos->bindValue(':dataFiltro', $dataFiltro, PDO::PARAM_STR);
+    }
 
     $result_Emprestimos->execute();
+    $dados = [];
 
     while($row_Emp = $result_Emprestimos->fetch(PDO::FETCH_ASSOC)) {
         $estado = "";
@@ -82,6 +105,7 @@
         $registro[] = $ID;
         $registro[] = $Tombo;
         $registro[] = $Leitor;
+        $registro[] = !empty($Contato) ? $Contato : '-';
         $registro[] = $Ano;
         $registro[] = $Turma;
         $registro[] = $Livro;
