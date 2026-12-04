@@ -22,6 +22,64 @@ include('../Controller/CAnaliseFiltros.php');
 	<link rel="shortcut icon" href="../img/icon1.png" type="image/x-icon">
 	<link rel="stylesheet" href="../CSS/style.css?v=<?php echo filemtime('../CSS/style.css'); ?>">
 	<script src="../JS/chart.umd.js"></script>
+	<style>
+		.analise-card {
+			min-width: 0;
+			max-width: 100%;
+			overflow: hidden;
+		}
+		.chart-canvas-wrap {
+			width: 100%;
+			max-width: 100%;
+			overflow: hidden;
+		}
+		.btn-expand-card {
+			background: transparent;
+			border: 1px solid rgba(148, 163, 184, 0.35);
+			color: inherit;
+			border-radius: 8px;
+			width: 34px;
+			height: 34px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: background-color 0.2s ease, transform 0.2s ease;
+			flex-shrink: 0;
+		}
+		.btn-expand-card:hover {
+			background: rgba(22, 163, 74, 0.12);
+			transform: scale(1.05);
+		}
+		.analise-card.card-fullscreen {
+			position: fixed !important;
+			inset: 0 !important;
+			z-index: 9999 !important;
+			width: 100vw !important;
+			height: 100vh !important;
+			max-width: none !important;
+			margin: 0 !important;
+			border-radius: 0 !important;
+			overflow-y: auto !important;
+			padding: 24px 32px !important;
+			background: #ffffff;
+			box-sizing: border-box;
+		}
+		body.dark .analise-card.card-fullscreen {
+			background: #0f172a;
+		}
+		.analise-card.card-fullscreen > div[style*="max-height"] {
+			max-height: calc(100vh - 150px) !important;
+		}
+		.fullscreen-nav-group {
+			display: none;
+			align-items: center;
+			gap: 6px;
+		}
+		.analise-card.card-fullscreen .fullscreen-nav-group {
+			display: inline-flex;
+		}
+	</style>
 </head>
 
 <body>
@@ -180,6 +238,13 @@ include('../Controller/CAnaliseFiltros.php');
 							</h3>
 							<p class="analise-card-sub">Ranking das obras com maior volume de empréstimos</p>
 						</div>
+						<div style="display: inline-flex; align-items: center; gap: 6px;">
+						<span class="fullscreen-nav-group">
+							<button type="button" class="btn-expand-card" onclick="navegarCardFullscreen(-1)" title="Anterior"><i class="fas fa-chevron-left"></i></button>
+							<button type="button" class="btn-expand-card" onclick="navegarCardFullscreen(1)" title="Próximo"><i class="fas fa-chevron-right"></i></button>
+						</span>
+						<button type="button" class="btn-expand-card" onclick="toggleCardFullscreen(this)" title="Expandir"><i class="fas fa-expand"></i></button>
+					</div>
 					</div>
 					<div style="max-height: 520px; overflow-y: auto; padding-right: 6px;">
 						<div id="wrapGraficoLivros" class="chart-canvas-wrap" style="height: 310px;">
@@ -203,6 +268,13 @@ include('../Controller/CAnaliseFiltros.php');
 							</h3>
 							<p class="analise-card-sub">Equilíbrio de procura por categoria literária</p>
 						</div>
+						<div style="display: inline-flex; align-items: center; gap: 6px;">
+						<span class="fullscreen-nav-group">
+							<button type="button" class="btn-expand-card" onclick="navegarCardFullscreen(-1)" title="Anterior"><i class="fas fa-chevron-left"></i></button>
+							<button type="button" class="btn-expand-card" onclick="navegarCardFullscreen(1)" title="Próximo"><i class="fas fa-chevron-right"></i></button>
+						</span>
+						<button type="button" class="btn-expand-card" onclick="toggleCardFullscreen(this)" title="Expandir"><i class="fas fa-expand"></i></button>
+					</div>
 					</div>
 					<div style="max-height: 460px; overflow-y: auto; padding-right: 6px;">
 						<div id="wrapGraficoGeneros" class="chart-canvas-wrap" style="height: 240px;">
@@ -264,11 +336,60 @@ include('../Controller/CAnaliseFiltros.php');
 						</h3>
 						<p class="analise-card-sub">Classificação dos alunos que mais leem em cada turma</p>
 					</div>
+					<div style="display: inline-flex; align-items: center; gap: 6px;">
+						<span class="fullscreen-nav-group">
+							<button type="button" class="btn-expand-card" onclick="navegarCardFullscreen(-1)" title="Anterior"><i class="fas fa-chevron-left"></i></button>
+							<button type="button" class="btn-expand-card" onclick="navegarCardFullscreen(1)" title="Próximo"><i class="fas fa-chevron-right"></i></button>
+						</span>
+						<button type="button" class="btn-expand-card" onclick="toggleCardFullscreen(this)" title="Expandir"><i class="fas fa-expand"></i></button>
+					</div>
 				</div>
 
 				<div class="ranking-list" id="rankingListContainer">
 					<div class="ranking-item">
 						<span class="analise-card-sub">Carregando ranking...</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Filtros do Ranking de Turmas -->
+			<div class="analise-filters-bar" style="margin-top: 20px;">
+				<select id="filtroSerieTurmas" class="analise-pill-select" aria-label="Filtrar turmas por série">
+					<option value="">Todas as Séries</option>
+					<?php foreach ($series as $serie): ?>
+						<option value="<?= htmlspecialchars($serie) ?>"><?= htmlspecialchars($serie) ?></option>
+					<?php endforeach; ?>
+				</select>
+
+				<select id="filtroAnoTurmas" class="analise-pill-select" aria-label="Filtrar turmas por ano">
+					<option value="">Todos os Anos</option>
+					<?php foreach ($anos as $ano): ?>
+						<option value="<?= (int)$ano ?>"><?= (int)$ano ?></option>
+					<?php endforeach; ?>
+				</select>
+			</div>
+
+			<!-- Card de Ranking de Turmas -->
+			<div class="analise-card" style="margin-top: 20px;">
+				<div class="analise-card-head">
+					<div>
+						<h3 class="analise-card-title">
+							Ranking de Turmas
+							<span class="analise-badge" id="badgeQtdTurmas">0 Turmas</span>
+						</h3>
+						<p class="analise-card-sub">Turmas com maior volume de empréstimos</p>
+					</div>
+					<div style="display: inline-flex; align-items: center; gap: 6px;">
+						<span class="fullscreen-nav-group">
+							<button type="button" class="btn-expand-card" onclick="navegarCardFullscreen(-1)" title="Anterior"><i class="fas fa-chevron-left"></i></button>
+							<button type="button" class="btn-expand-card" onclick="navegarCardFullscreen(1)" title="Próximo"><i class="fas fa-chevron-right"></i></button>
+						</span>
+						<button type="button" class="btn-expand-card" onclick="toggleCardFullscreen(this)" title="Expandir"><i class="fas fa-expand"></i></button>
+					</div>
+				</div>
+				<div class="ranking-list" id="rankingTurmasContainer">
+					<div class="ranking-item">
+						<span class="analise-card-sub">Carregando ranking de turmas...</span>
 					</div>
 				</div>
 			</div>
@@ -438,29 +559,58 @@ include('../Controller/CAnaliseFiltros.php');
 
 			if (ranking.length === 0) {
 				container.innerHTML = '<div class="ranking-item"><span class="analise-card-sub">Nenhum empréstimo registrado para este filtro.</span></div>';
-				return;
-			}
-
-			container.innerHTML = ranking.map((al, idx) => {
-				const pos = String(idx + 1).padStart(2, '0');
-				const badgeTxt = idx < 3 ? 'Destaque' : 'Leitor Ativo';
-				const badgeCls = idx < 3 ? 'badge-devolvido' : 'badge-ativo';
-				return `
-					<div class="ranking-item">
-						<div class="ranking-left">
-							<div class="ranking-pos">${pos}</div>
-							<div>
-								<div class="ranking-info-name">${al.NomeAluno}</div>
-								<div class="ranking-info-sub">${al.turmaNome}</div>
+			} else {
+				container.innerHTML = ranking.map((al, idx) => {
+					const pos = String(idx + 1).padStart(2, '0');
+					const badgeTxt = idx < 3 ? 'Destaque' : 'Leitor Ativo';
+					const badgeCls = idx < 3 ? 'badge-devolvido' : 'badge-ativo';
+					return `
+						<div class="ranking-item">
+							<div class="ranking-left">
+								<div class="ranking-pos">${pos}</div>
+								<div>
+									<div class="ranking-info-name">${al.NomeAluno}</div>
+									<div class="ranking-info-sub">${al.turmaNome}</div>
+								</div>
+							</div>
+							<div class="ranking-right">
+								<div class="ranking-score">${al.total}</div>
+								<span class="badge-estado ${badgeCls}">${badgeTxt}</span>
 							</div>
 						</div>
-						<div class="ranking-right">
-							<div class="ranking-score">${al.total}</div>
-							<span class="badge-estado ${badgeCls}">${badgeTxt}</span>
+					`;
+				}).join('');
+			}
+
+			// 4. Ranking de Turmas
+			const turmasData = data.rankingTurmas || [];
+			document.getElementById('badgeQtdTurmas').textContent = turmasData.length + (turmasData.length === 1 ? ' Turma' : ' Turmas');
+			const turmasContainer = document.getElementById('rankingTurmasContainer');
+
+			if (turmasData.length === 0) {
+				turmasContainer.innerHTML = '<div class="ranking-item"><span class="analise-card-sub">Nenhuma turma registrada.</span></div>';
+			} else {
+				turmasContainer.innerHTML = turmasData.map((t, idx) => {
+					const pos = String(idx + 1).padStart(2, '0');
+					const badgeTxt = idx < 3 ? 'Destaque' : 'Turma Ativa';
+					const badgeCls = idx < 3 ? 'badge-devolvido' : 'badge-ativo';
+					return `
+						<div class="ranking-item">
+							<div class="ranking-left">
+								<div class="ranking-pos">${pos}</div>
+								<div>
+									<div class="ranking-info-name">${t.AnoTurma} - ${t.NomeTurma}</div>
+									<div class="ranking-info-sub">${t.total} ${parseInt(t.total, 10) === 1 ? 'empréstimo' : 'empréstimos'}</div>
+								</div>
+							</div>
+							<div class="ranking-right">
+								<div class="ranking-score">${t.total}</div>
+								<span class="badge-estado ${badgeCls}">${badgeTxt}</span>
+							</div>
 						</div>
-					</div>
-				`;
-			}).join('');
+					`;
+				}).join('');
+			}
 		}
 
 		async function carregarAnalise() {
@@ -479,7 +629,9 @@ include('../Controller/CAnaliseFiltros.php');
 				turma,
 				serie_ranking: serieRanking,
 				ano_ranking: anoRanking,
-				limite_ranking: limiteRanking
+				limite_ranking: limiteRanking,
+				serie_turmas: document.getElementById('filtroSerieTurmas').value,
+				ano_turmas: document.getElementById('filtroAnoTurmas').value
 			});
 
 			try {
@@ -492,7 +644,7 @@ include('../Controller/CAnaliseFiltros.php');
 			}
 		}
 
-		['filtroGeneroLivros', 'filtroQtdLivros', 'filtroAnoLivros', 'filtroTurmaRanking', 'filtroSerieRanking', 'filtroAnoRanking', 'filtroQtdRanking'].forEach(id => {
+		['filtroGeneroLivros', 'filtroQtdLivros', 'filtroAnoLivros', 'filtroTurmaRanking', 'filtroSerieRanking', 'filtroAnoRanking', 'filtroQtdRanking', 'filtroSerieTurmas', 'filtroAnoTurmas'].forEach(id => {
 			document.getElementById(id).addEventListener('change', carregarAnalise);
 		});
 
@@ -502,6 +654,83 @@ include('../Controller/CAnaliseFiltros.php');
 				if (ultimoPayload) setTimeout(() => renderAll(ultimoPayload), 50);
 			});
 		}
+
+		function getFilterBarForCard(card) {
+			const cards = Array.from(document.querySelectorAll('.analise-card'));
+			const idx = cards.indexOf(card);
+			const bars = document.querySelectorAll('.analise-filters-bar');
+			if (idx === 0 || idx === 1) return bars[0] || null;
+			if (idx === 2) return bars[1] || null;
+			if (idx === 3) return bars[2] || null;
+			return null;
+		}
+
+		function toggleCardFullscreen(btn) {
+			const card = btn.closest('.analise-card');
+			if (!card) return;
+			const isFullscreen = card.classList.toggle('card-fullscreen');
+			const icon = btn.querySelector('i');
+			if (icon) {
+				icon.className = isFullscreen ? 'fas fa-compress' : 'fas fa-expand';
+			}
+			btn.title = isFullscreen ? 'Fechar tela cheia' : 'Expandir';
+			document.body.style.overflow = isFullscreen ? 'hidden' : '';
+
+			const filterBar = card._activeFilterBar || getFilterBarForCard(card);
+			if (filterBar) {
+				if (isFullscreen) {
+					if (!filterBar._placeholder) {
+						filterBar._placeholder = document.createComment('filter-bar-placeholder');
+						filterBar.parentNode.insertBefore(filterBar._placeholder, filterBar);
+					}
+					card._activeFilterBar = filterBar;
+					const head = card.querySelector('.analise-card-head');
+					if (head) head.insertAdjacentElement('afterend', filterBar);
+				} else {
+					if (filterBar._placeholder && filterBar._placeholder.parentNode) {
+						filterBar._placeholder.parentNode.insertBefore(filterBar, filterBar._placeholder);
+					}
+					card._activeFilterBar = null;
+				}
+			}
+
+			setTimeout(() => {
+				if (!isFullscreen) {
+					window.scrollTo({ left: 0 });
+					if (ultimoPayload) renderAll(ultimoPayload);
+				} else {
+					window.dispatchEvent(new Event('resize'));
+					if (chartLivros) chartLivros.resize();
+					if (chartRadar) chartRadar.resize();
+				}
+			}, 80);
+		}
+
+		function navegarCardFullscreen(dir) {
+			const cards = Array.from(document.querySelectorAll('.analise-card'));
+			const currentIdx = cards.findIndex(c => c.classList.contains('card-fullscreen'));
+			if (currentIdx === -1 || cards.length <= 1) return;
+
+			const currentBtn = cards[currentIdx].querySelector('.btn-expand-card[onclick*="toggleCardFullscreen"]');
+			if (currentBtn) toggleCardFullscreen(currentBtn);
+
+			const nextIdx = (currentIdx + dir + cards.length) % cards.length;
+			const nextBtn = cards[nextIdx].querySelector('.btn-expand-card[onclick*="toggleCardFullscreen"]');
+			if (nextBtn) toggleCardFullscreen(nextBtn);
+		}
+
+		document.addEventListener('keydown', (e) => {
+			const openCard = document.querySelector('.analise-card.card-fullscreen');
+			if (!openCard) return;
+			if (e.key === 'Escape') {
+				const btn = openCard.querySelector('.btn-expand-card[onclick*="toggleCardFullscreen"]');
+				if (btn) toggleCardFullscreen(btn);
+			} else if (e.key === 'ArrowRight') {
+				navegarCardFullscreen(1);
+			} else if (e.key === 'ArrowLeft') {
+				navegarCardFullscreen(-1);
+			}
+		});
 
 		carregarAnalise();
 	</script>

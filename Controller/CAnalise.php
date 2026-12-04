@@ -116,8 +116,41 @@ $sqlGeneros = "
 $stmtGeneros = $conn->query($sqlGeneros);
 $generosRadar = $stmtGeneros ? $stmtGeneros->fetchAll(PDO::FETCH_ASSOC) : [];
 
+// 4. Ranking de turmas que mais leem
+$serieTurmas = isset($_GET['serie_turmas']) ? trim($_GET['serie_turmas']) : '';
+$anoTurmas = isset($_GET['ano_turmas']) && $_GET['ano_turmas'] !== '' ? intval($_GET['ano_turmas']) : 0;
+
+$joinEmpTurmas = "e.aluno_idAluno = a.idAluno";
+if ($anoTurmas > 0) {
+    $joinEmpTurmas .= " AND YEAR(e.DataEmprestimo) = :anoTurmas";
+}
+
+$sqlTurmas = "
+    SELECT t.IdTurma, t.AnoTurma, t.NomeTurma, COUNT(e.idEmprestimo) AS total
+    FROM turma t
+    LEFT JOIN aluno a ON a.Turma_idTurma = t.IdTurma
+    LEFT JOIN emprestimo e ON $joinEmpTurmas
+";
+if ($serieTurmas !== '') {
+    $sqlTurmas .= " WHERE t.AnoTurma = :serieTurmas ";
+}
+$sqlTurmas .= "
+    GROUP BY t.IdTurma, t.AnoTurma, t.NomeTurma
+    ORDER BY total DESC, t.AnoTurma ASC, t.NomeTurma ASC
+";
+$stmtTurmas = $conn->prepare($sqlTurmas);
+if ($anoTurmas > 0) {
+    $stmtTurmas->bindValue(':anoTurmas', $anoTurmas, PDO::PARAM_INT);
+}
+if ($serieTurmas !== '') {
+    $stmtTurmas->bindValue(':serieTurmas', $serieTurmas, PDO::PARAM_STR);
+}
+$stmtTurmas->execute();
+$rankingTurmas = $stmtTurmas->fetchAll(PDO::FETCH_ASSOC);
+
 echo json_encode([
     'ranking' => $ranking,
     'livros' => $livros,
-    'generosRadar' => $generosRadar
+    'generosRadar' => $generosRadar,
+    'rankingTurmas' => $rankingTurmas
 ], JSON_UNESCAPED_UNICODE);
