@@ -367,6 +367,13 @@ include('../Controller/CAnaliseFiltros.php');
 						<option value="<?= (int)$ano ?>"><?= (int)$ano ?></option>
 					<?php endforeach; ?>
 				</select>
+
+				<select id="filtroQtdTurmas" class="analise-pill-select" aria-label="Quantidade de turmas no ranking">
+					<option value="0" selected>Exibir Todas</option>
+					<option value="3">Exibir Top 3 Turmas</option>
+					<option value="5">Exibir Top 5 Turmas</option>
+					<option value="10">Exibir Top 10 Turmas</option>
+				</select>
 			</div>
 
 			<!-- Card de Ranking de Turmas -->
@@ -631,7 +638,8 @@ include('../Controller/CAnaliseFiltros.php');
 				ano_ranking: anoRanking,
 				limite_ranking: limiteRanking,
 				serie_turmas: document.getElementById('filtroSerieTurmas').value,
-				ano_turmas: document.getElementById('filtroAnoTurmas').value
+				ano_turmas: document.getElementById('filtroAnoTurmas').value,
+				limite_turmas: document.getElementById('filtroQtdTurmas').value
 			});
 
 			try {
@@ -644,7 +652,7 @@ include('../Controller/CAnaliseFiltros.php');
 			}
 		}
 
-		['filtroGeneroLivros', 'filtroQtdLivros', 'filtroAnoLivros', 'filtroTurmaRanking', 'filtroSerieRanking', 'filtroAnoRanking', 'filtroQtdRanking', 'filtroSerieTurmas', 'filtroAnoTurmas'].forEach(id => {
+		['filtroGeneroLivros', 'filtroQtdLivros', 'filtroAnoLivros', 'filtroTurmaRanking', 'filtroSerieRanking', 'filtroAnoRanking', 'filtroQtdRanking', 'filtroSerieTurmas', 'filtroAnoTurmas', 'filtroQtdTurmas'].forEach(id => {
 			document.getElementById(id).addEventListener('change', carregarAnalise);
 		});
 

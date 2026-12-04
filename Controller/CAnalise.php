@@ -119,6 +119,8 @@ $generosRadar = $stmtGeneros ? $stmtGeneros->fetchAll(PDO::FETCH_ASSOC) : [];
 // 4. Ranking de turmas que mais leem
 $serieTurmas = isset($_GET['serie_turmas']) ? trim($_GET['serie_turmas']) : '';
 $anoTurmas = isset($_GET['ano_turmas']) && $_GET['ano_turmas'] !== '' ? intval($_GET['ano_turmas']) : 0;
+$limiteTurmas = isset($_GET['limite_turmas']) ? intval($_GET['limite_turmas']) : 0;
+if ($limiteTurmas < 0) $limiteTurmas = 0;
 
 $joinEmpTurmas = "e.aluno_idAluno = a.idAluno";
 if ($anoTurmas > 0) {
@@ -138,12 +140,18 @@ $sqlTurmas .= "
     GROUP BY t.IdTurma, t.AnoTurma, t.NomeTurma
     ORDER BY total DESC, t.AnoTurma ASC, t.NomeTurma ASC
 ";
+if ($limiteTurmas > 0) {
+    $sqlTurmas .= " LIMIT :limiteTurmas ";
+}
 $stmtTurmas = $conn->prepare($sqlTurmas);
 if ($anoTurmas > 0) {
     $stmtTurmas->bindValue(':anoTurmas', $anoTurmas, PDO::PARAM_INT);
 }
 if ($serieTurmas !== '') {
     $stmtTurmas->bindValue(':serieTurmas', $serieTurmas, PDO::PARAM_STR);
+}
+if ($limiteTurmas > 0) {
+    $stmtTurmas->bindValue(':limiteTurmas', $limiteTurmas, PDO::PARAM_INT);
 }
 $stmtTurmas->execute();
 $rankingTurmas = $stmtTurmas->fetchAll(PDO::FETCH_ASSOC);
