@@ -70,6 +70,25 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 		.edit-button:hover .fas {
 			color: #ffffff !important;
 		}
+
+		/* Garante que o aviso de exclusão fique centralizado e acima da tabela */
+		#popup {
+			position: fixed !important;
+			top: 50% !important;
+			left: 50% !important;
+			right: auto !important;
+			transform: translate(-50%, -50%) scale(0.85) !important;
+			z-index: 10000 !important;
+			pointer-events: none;
+			box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35) !important;
+		}
+
+		#popup.opened {
+			transform: translate(-50%, -50%) scale(1) !important;
+			opacity: 1 !important;
+			pointer-events: auto;
+			z-index: 10000 !important;
+		}
 	</style>
 
 	<title>EducaBiblio</title>
@@ -367,7 +386,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 										echo "<td><img src='" . htmlspecialchars($row["camfoto"]) . "' alt='Imagem do usuário' /></td>";
 										echo "<td><button class='btn btn-outline-warning edit-button' data-id='$row[idUsuario]'><i class='fas fa-pen'></i></button></td>";
 
-										echo "<td><div class='container' style='display:inline-block;'><button class='delete-button' type='button' onclick='handlePopup(true)' aria-label='botão excluir'><i class='fas fa-trash-alt'></i></button><div class='popup' id='popup'><img src='../img/decisao.png' aria-label='popup decisão'><h2 class='title'>Aviso!</h2><p class='desc'>Deseja mesmo excluir?</p><button class='close-popup-button' type='button' onclick='handlePopup(false)'>Fechar</button><a href='../Controller/CExcluir_usuario.php?id={$row["idUsuario"]}'><button class='close-popup-button'>Excluir</button></a></div></div></td>";
+										echo "<td><button class='delete-button' type='button' aria-label='botão excluir'><i class='fas fa-trash-alt'></i></button></td>";
 										echo "</tr>";
 									}
 
@@ -464,6 +483,15 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 				</form>
 			</div>
 		</div>
+	</div>
+
+	<!-- Aviso de confirmação de exclusão fora da tabela para não ser cortado/sobreposto -->
+	<div class="popup" id="popup">
+		<img src="../img/decisao.png" alt="Aviso" aria-label="popup decisão">
+		<h2 class="title">Aviso!</h2>
+		<p class="desc">Deseja mesmo excluir?</p>
+		<button class="close-popup-button" type="button" onclick="handlePopup(false)">Fechar</button>
+		<a href="#"><button class="close-popup-button" type="button">Excluir</button></a>
 	</div>
 
 </body>

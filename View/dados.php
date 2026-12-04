@@ -194,7 +194,204 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				</a>
 			</div>
 
-			<ul class="box-info">
+			<style>
+				#content main .box-info.box-info-dados {
+					display: grid;
+					grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+					gap: 20px;
+					margin-bottom: 24px;
+				}
+
+				#content main .box-info.box-info-dados li {
+					position: relative;
+					overflow: hidden;
+					padding: 22px 24px;
+					min-height: 168px;
+					border-radius: 16px;
+					background: #ffffff;
+					border: 1px solid #e2e8f0;
+					box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+					transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+					cursor: pointer;
+				}
+
+				#content main .box-info.box-info-dados li::before {
+					content: '';
+					position: absolute;
+					top: 0;
+					left: 0;
+					right: 0;
+					height: 4px;
+				}
+
+				#content main .box-info.box-info-dados li.card-alunos::before {
+					background: linear-gradient(90deg, #10b981, #34d399);
+				}
+
+				#content main .box-info.box-info-dados li.card-emprestimos::before {
+					background: linear-gradient(90deg, #eab308, #facc15);
+				}
+
+				#content main .box-info.box-info-dados li.card-pendencias::before {
+					background: linear-gradient(90deg, #f97316, #fb923c);
+				}
+
+				#content main .box-info.box-info-dados li.card-acervo::before {
+					background: linear-gradient(90deg, #6366f1, #818cf8);
+				}
+
+				#content main .box-info.box-info-dados li:hover {
+					transform: translateY(-3px);
+					box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+					border-color: #cbd5e1;
+				}
+
+				#content main .box-info.box-info-dados li .card-top {
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					gap: 16px;
+				}
+
+				#content main .box-info.box-info-dados li .card-label {
+					display: block;
+					font-size: 12px;
+					font-weight: 700;
+					letter-spacing: 0.06em;
+					color: #64748b;
+					text-transform: uppercase;
+					margin-bottom: 8px;
+				}
+
+				#content main .box-info.box-info-dados li .card-number {
+					font-size: 40px;
+					font-weight: 800;
+					line-height: 1.05;
+					letter-spacing: -0.02em;
+					font-variant-numeric: tabular-nums;
+					color: #0f172a;
+					margin: 0;
+				}
+
+				#content main .box-info.box-info-dados li .card-icon {
+					width: 58px;
+					height: 58px;
+					border-radius: 16px;
+					font-size: 24px;
+					margin-top: 0;
+					flex-shrink: 0;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+				}
+
+				#content main .box-info.box-info-dados li .card-bottom {
+					margin-top: 18px;
+					padding-top: 14px;
+					border-top: 1px solid #f1f5f9;
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					flex-wrap: wrap;
+					gap: 8px;
+				}
+
+				#content main .box-info.box-info-dados li .card-arrow-hint {
+					font-size: 13px;
+					color: #94a3b8;
+					transition: color 0.2s ease, transform 0.2s ease;
+				}
+
+				#content main .box-info.box-info-dados li:hover .card-arrow-hint {
+					color: #0f172a;
+					transform: translateX(2px);
+				}
+
+				#content main .box-info.box-info-dados li .status-pill {
+					display: inline-flex;
+					align-items: center;
+					gap: 6px;
+					padding: 5px 11px;
+					border-radius: 999px;
+					font-size: 13px;
+					font-weight: 600;
+					line-height: 1.2;
+				}
+
+				#content main .box-info.box-info-dados li .status-pill .pill-count {
+					font-weight: 800;
+					font-variant-numeric: tabular-nums;
+				}
+
+				#content main .box-info.box-info-dados li .status-pill.pill-green {
+					background: #ecfdf5;
+					color: #047857;
+					border: 1px solid #a7f3d0;
+				}
+
+				#content main .box-info.box-info-dados li .status-pill.pill-orange {
+					background: #fef2f2;
+					color: #b91c1c;
+					border: 1px solid #fecaca;
+				}
+
+				#content main .box-info.box-info-dados li .status-pill.pill-purple {
+					background: #eef2ff;
+					color: #4338ca;
+					border: 1px solid #c7d2fe;
+				}
+
+				body.dark #content main .box-info.box-info-dados li {
+					background: #1e293b;
+					border-color: #334155;
+					box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+				}
+
+				body.dark #content main .box-info.box-info-dados li:hover {
+					border-color: #475569;
+					box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+				}
+
+				body.dark #content main .box-info.box-info-dados li .card-label {
+					color: #94a3b8;
+				}
+
+				body.dark #content main .box-info.box-info-dados li .card-number {
+					color: #f8fafc;
+				}
+
+				body.dark #content main .box-info.box-info-dados li .card-bottom {
+					border-top-color: #334155;
+				}
+
+				body.dark #content main .box-info.box-info-dados li .card-arrow-hint {
+					color: #64748b;
+				}
+
+				body.dark #content main .box-info.box-info-dados li:hover .card-arrow-hint {
+					color: #f8fafc;
+				}
+
+				body.dark #content main .box-info.box-info-dados li .status-pill.pill-green {
+					background: rgba(16, 185, 129, 0.16);
+					color: #6ee7b7;
+					border-color: rgba(16, 185, 129, 0.35);
+				}
+
+				body.dark #content main .box-info.box-info-dados li .status-pill.pill-orange {
+					background: rgba(239, 68, 68, 0.16);
+					color: #fca5a5;
+					border-color: rgba(239, 68, 68, 0.35);
+				}
+
+				body.dark #content main .box-info.box-info-dados li .status-pill.pill-purple {
+					background: rgba(99, 102, 241, 0.18);
+					color: #a5b4fc;
+					border-color: rgba(99, 102, 241, 0.35);
+				}
+			</style>
+
+			<ul class="box-info box-info-dados">
 				<li class="card-alunos" onclick="window.location.href='aluno.php'">
 					<div class="card-top">
 						<div class="card-title-group">
@@ -206,8 +403,11 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-green"><?php echo $totalAlunos; ?></span>
-						<span class="card-subtext">cadastrados</span>
+						<span class="status-pill pill-green">
+							<span class="pill-count"><?php echo $totalAlunos; ?></span>
+							<span>cadastrados</span>
+						</span>
+						<i class="fas fa-arrow-right card-arrow-hint"></i>
 					</div>
 				</li>
 				<li class="card-emprestimos" onclick="window.location.href='emprestimos.php'">
@@ -221,8 +421,11 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-green" id="cardDadosDevolvidos"><?php echo $totalDevolvidos; ?></span>
-						<span class="card-subtext">devolvidos</span>
+						<span class="status-pill pill-green">
+							<span class="pill-count" id="cardDadosDevolvidos"><?php echo $totalDevolvidos; ?></span>
+							<span>devolvidos</span>
+						</span>
+						<i class="fas fa-arrow-right card-arrow-hint"></i>
 					</div>
 				</li>
 				<li class="card-pendencias" onclick="window.location.href='pendentes.php'">
@@ -236,8 +439,11 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-orange" id="cardDadosAtrasados"><?php echo $totalAtrasados; ?></span>
-						<span class="card-subtext">em atraso</span>
+						<span class="status-pill pill-orange">
+							<span class="pill-count" id="cardDadosAtrasados"><?php echo $totalAtrasados; ?></span>
+							<span>em atraso</span>
+						</span>
+						<i class="fas fa-arrow-right card-arrow-hint"></i>
 					</div>
 				</li>
 				<li class="card-acervo" onclick="window.location.href='livros.php'">
@@ -251,8 +457,11 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 						</div>
 					</div>
 					<div class="card-bottom">
-						<span class="card-tag tag-purple"><?php echo $totalExemplares; ?></span>
-						<span class="card-subtext">exemplares</span>
+						<span class="status-pill pill-purple">
+							<span class="pill-count"><?php echo $totalExemplares; ?></span>
+							<span>exemplares</span>
+						</span>
+						<i class="fas fa-arrow-right card-arrow-hint"></i>
 					</div>
 				</li>
 			</ul>

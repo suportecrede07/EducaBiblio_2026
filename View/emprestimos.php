@@ -534,6 +534,46 @@ $conn = $conexao->getConnection();
 
 
 
+				<!-- Modal Editar Aluno (Alerta de Ano/Turma) -->
+				<div class="modal fade" id="editAlunoAlertaModal" tabindex="-1" aria-labelledby="editAlunoAlertaModalLabel" aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<h5 class="modal-title" id="editAlunoAlertaModalLabel">Atualizar Dados do Aluno</h5>
+								<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="font-size: 1.2rem; cursor: pointer;">&times;</button>
+							</div>
+							<div class="modal-body">
+								<span id="msgAlertErroEditAlunoAlerta"></span>
+								<form method="POST" id="form-edit-aluno-alerta" action="../Modais/editarAluno.php">
+									<div class="mb-3">
+										<input type="text" class="form-control" name="idAluno" id="alertaEditIdAluno" required autocomplete="off" readonly>
+									</div>
+									<div class="mb-3">
+										<label class="form-label">Nome do Aluno:</label>
+										<input type="text" class="form-control" name="NomeAluno" id="alertaEditNomeAluno" required autocomplete="off">
+									</div>
+									<div class="mb-3">
+										<label class="form-label">Ano:</label>
+										<input type="text" class="form-control" name="AnoTurma" id="alertaEditAnoTurma" required autocomplete="off">
+									</div>
+									<div class="mb-3">
+										<label class="form-label">Turma:</label>
+										<input type="text" class="form-control" name="nomeTurma" id="alertaEditNomeTurma" required autocomplete="off">
+									</div>
+									<div class="mb-3">
+										<label class="form-label">Contato / E-mail:</label>
+										<input type="text" class="form-control" name="contatoTurma" id="alertaEditContatoTurma" autocomplete="off">
+									</div>
+								</form>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+								<button type="submit" class="btn btn-warning" form="form-edit-aluno-alerta" value="Salvar">Salvar Alterações</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
 				<div class="footer">
 					<footer>
 
@@ -555,6 +595,79 @@ $conn = $conexao->getConnection();
 <script src="../lib/datatables/dataTables.js"></script>
 <script src="../lib/Bootstrap 2/bootstrap.bundle.min.js"></script>
 <script src="../lib/select2/select2.min.js"></script>
+
+<?php if (isset($_GET['editar_alerta']) && intval($_GET['editar_alerta']) > 0): ?>
+<script>
+	(function() {
+		const idAlunoAlerta = <?php echo intval($_GET['editar_alerta']); ?>;
+		const modalEl = document.getElementById('editAlunoAlertaModal');
+		const modalInst = modalEl ? new bootstrap.Modal(modalEl) : null;
+		const msgErroEl = document.getElementById('msgAlertErroEditAlunoAlerta');
+		const formEl = document.getElementById('form-edit-aluno-alerta');
+
+		async function abrirModalEditarAlunoAlerta() {
+			try {
+				const resp = await fetch('../Modais/visualizarAlunos.php?idAluno=' + idAlunoAlerta);
+				const data = await resp.json();
+				if (data && data.status && data.dados) {
+					document.getElementById('alertaEditIdAluno').value = data.dados.idAluno || '';
+					document.getElementById('alertaEditNomeAluno').value = data.dados.NomeAluno || '';
+					document.getElementById('alertaEditAnoTurma').value = data.dados.AnoTurma || '';
+					document.getElementById('alertaEditNomeTurma').value = data.dados.nomeTurma || '';
+					document.getElementById('alertaEditContatoTurma').value = data.dados.EmailAluno || '';
+					if (msgErroEl) {
+						msgErroEl.innerHTML = '<div class="alert alert-warning" role="alert">Empréstimo bloqueado: atualize o ano e a turma deste aluno antes de realizar um empréstimo.</div>';
+					}
+					if (modalInst) {
+						modalInst.show();
+					}
+				} else if (data && data.msg) {
+					alert(data.msg);
+				}
+			} catch (err) {
+				console.error('Erro ao carregar dados do aluno:', err);
+			}
+		}
+
+		if (formEl) {
+			formEl.addEventListener('submit', async function(e) {
+				e.preventDefault();
+				const formData = new FormData(formEl);
+				const resp = await fetch('../Modais/editarAluno.php', {
+					method: 'POST',
+					body: formData
+				});
+				const resultado = await resp.json();
+				if (resultado && resultado.status) {
+					const msgPrincipal = document.getElementById('msgAlerta');
+					if (msgPrincipal) {
+						msgPrincipal.innerHTML = resultado.msg;
+					}
+					if (msgErroEl) {
+						msgErroEl.innerHTML = '';
+					}
+					if (modalInst) {
+						modalInst.hide();
+					}
+					if (window.history && window.history.replaceState) {
+						const url = new URL(window.location.href);
+						url.searchParams.delete('editar_alerta');
+						window.history.replaceState({}, document.title, url.toString());
+					}
+				} else if (msgErroEl && resultado && resultado.msg) {
+					msgErroEl.innerHTML = resultado.msg;
+				}
+			});
+		}
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', abrirModalEditarAlunoAlerta);
+		} else {
+			abrirModalEditarAlunoAlerta();
+		}
+	})();
+</script>
+<?php endif; ?>
 
 
 <script>

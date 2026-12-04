@@ -4,16 +4,65 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Verifica se o e-mail foi validado na sessão ou recebido para redefinição
-$emailValidado = $_SESSION['recuperar_email'] ?? '';
-$etapa = isset($_SESSION['recuperar_etapa']) ? $_SESSION['recuperar_etapa'] : 'identificacao';
-
 // Se o usuário clicar em reiniciar/voltar
 if (isset($_GET['nova_consulta'])) {
     unset($_SESSION['recuperar_email']);
     unset($_SESSION['recuperar_etapa']);
+    unset($_SESSION['recuperar_token']);
     header("Location: recuperarLogin.php");
     exit();
+}
+
+// Validação do token recebido ao clicar no botão "Confirmar" do e-mail
+if (isset($_GET['token']) && trim($_GET['token']) !== '') {
+    $tokenRecebido = trim($_GET['token']);
+    require_once('../Controller/CConexao.php');
+    $conexaoObj = new CConexao();
+    $conn = $conexaoObj->getConnection();
+
+    $tokenValido = false;
+    if ($conn) {
+        try {
+            $stmtToken = $conn->prepare("
+                SELECT email
+                FROM recuperacao_senha_tokens
+                WHERE token = :token AND usado = 0 AND expira_em >= NOW()
+                LIMIT 1
+            ");
+            $stmtToken->bindParam(':token', $tokenRecebido);
+            $stmtToken->execute();
+            $registroToken = $stmtToken->fetch(PDO::FETCH_ASSOC);
+
+            if ($registroToken) {
+                $_SESSION['recuperar_email'] = $registroToken['email'];
+                $_SESSION['recuperar_token'] = $tokenRecebido;
+                $_SESSION['recuperar_etapa'] = 'redefinir';
+                $_SESSION['msg_sucesso'] = "E-mail confirmado com sucesso! Agora defina sua nova senha.";
+                $tokenValido = true;
+            }
+        } catch (PDOException $e) {
+            error_log("Erro ao validar token de recuperação: " . $e->getMessage());
+        }
+    }
+
+    if (!$tokenValido) {
+        unset($_SESSION['recuperar_email'], $_SESSION['recuperar_etapa'], $_SESSION['recuperar_token']);
+        $_SESSION['msg_erro'] = "Link de confirmação inválido ou expirado. Solicite um novo e-mail.";
+    }
+
+    header("Location: recuperarLogin.php");
+    exit();
+}
+
+// Verifica se o e-mail foi validado na sessão ou recebido para redefinição
+$emailValidado = $_SESSION['recuperar_email'] ?? '';
+$tokenConfirmado = $_SESSION['recuperar_token'] ?? '';
+$etapa = isset($_SESSION['recuperar_etapa']) ? $_SESSION['recuperar_etapa'] : 'identificacao';
+
+// Garante que a etapa de redefinição só fique ativa com token confirmado
+if ($etapa === 'redefinir' && (empty($emailValidado) || empty($tokenConfirmado))) {
+    $etapa = 'identificacao';
+    unset($_SESSION['recuperar_etapa'], $_SESSION['recuperar_email'], $_SESSION['recuperar_token']);
 }
 ?>
 <!DOCTYPE html>
@@ -190,10 +239,10 @@ if (isset($_GET['nova_consulta'])) {
           </div>
         <?php endif; ?>
 
-        <?php if ($etapa !== 'redefinir'): ?>
-          <!-- ETAPA 1: Verificação de E-mail no banco -->
+        <?php if ($etapa === 'identificacao'): ?>
+          <!-- ETAPA 1: Verificação de E-mail no banco e envio de confirmação -->
           <p class="subtituloRecuperar">
-            Digite o e-mail cadastrado na sua conta para verificar os dados no sistema.
+            Digite o e-mail cadastrado na sua conta. Enviaremos um e-mail com o botão <strong>Confirmar</strong> para liberar a redefinição de senha.
           </p>
 
           <form action="../Router/log_rotas.php" method="POST" style="width: 100%; padding: 0; display: flex; flex-direction: column; align-items: center;">
@@ -204,8 +253,22 @@ if (isset($_GET['nova_consulta'])) {
               <input type="email" name="EmailUsuario" id="EmailUsuario" placeholder="E-mail cadastrado" required autocomplete="off" />
             </div>
 
-            <input type="submit" value="Continuar" class="btn solid" style="margin-top: 15px;" />
+            <input type="submit" value="Enviar Confirmação" class="btn solid" style="margin-top: 15px;" />
           </form>
+
+        <?php elseif ($etapa === 'aguardando_confirmacao'): ?>
+          <!-- ETAPA 2: Aguardando clique no botão Confirmar no e-mail -->
+          <div class="info-usuario-encontrado">
+            E-mail de confirmação enviado para: <strong><?php echo htmlspecialchars($emailValidado); ?></strong>
+          </div>
+
+          <p class="subtituloRecuperar">
+            Acesse sua caixa de entrada (ou pasta de Spam) e clique no botão <strong>Confirmar</strong> dentro do e-mail para liberar a criação da nova senha.
+          </p>
+
+          <a href="recuperarLogin.php?nova_consulta=1" class="btn solid" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 10px;">
+            Tentar outro e-mail
+          </a>
 
         <?php else: ?>
           <!-- ETAPA 2: Redefinição de Senha -->

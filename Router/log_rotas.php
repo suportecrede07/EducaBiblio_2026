@@ -61,16 +61,61 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $conn = $conexaoObj->getConnection();
 
         try {
-            $sql = "SELECT idUsuario, EmailUsuario FROM usuario WHERE EmailUsuario = :email LIMIT 1";
+            $sql = "SELECT idUsuario, EmailUsuario, NomeUsuario, UserUsuario FROM usuario WHERE EmailUsuario = :email LIMIT 1";
             $stmt = $conn->prepare($sql);
             $stmt->bindParam(':email', $email);
             $stmt->execute();
             $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
             if ($usuario) {
-                // E-mail encontrado no banco: avança para a etapa de redefinição
-                $_SESSION['recuperar_email'] = $usuario['EmailUsuario'];
-                $_SESSION['recuperar_etapa'] = 'redefinir';
+                $conn->exec("
+                    CREATE TABLE IF NOT EXISTS recuperacao_senha_tokens (
+                        id INT AUTO_INCREMENT PRIMARY KEY,
+                        id_usuario INT NOT NULL,
+                        email VARCHAR(255) NOT NULL,
+                        token VARCHAR(64) NOT NULL UNIQUE,
+                        expira_em DATETIME NOT NULL,
+                        usado TINYINT(1) NOT NULL DEFAULT 0,
+                        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci
+                ");
+
+                // Invalida tokens anteriores ainda não utilizados para este e-mail
+                $stmtInvalida = $conn->prepare("UPDATE recuperacao_senha_tokens SET usado = 1 WHERE email = :email AND usado = 0");
+                $stmtInvalida->bindParam(':email', $usuario['EmailUsuario']);
+                $stmtInvalida->execute();
+
+                $token = bin2hex(random_bytes(32));
+                $expiraEm = date('Y-m-d H:i:s', time() + 1800);
+
+                $stmtToken = $conn->prepare("
+                    INSERT INTO recuperacao_senha_tokens (id_usuario, email, token, expira_em)
+                    VALUES (:id_usuario, :email, :token, :expira_em)
+                ");
+                $stmtToken->bindValue(':id_usuario', (int) $usuario['idUsuario'], PDO::PARAM_INT);
+                $stmtToken->bindValue(':email', $usuario['EmailUsuario']);
+                $stmtToken->bindValue(':token', $token);
+                $stmtToken->bindValue(':expira_em', $expiraEm);
+                $stmtToken->execute();
+
+                $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+                $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+                $basePath = rtrim(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/Router/log_rotas.php')), '/\\');
+                $linkConfirmacao = $scheme . '://' . $host . $basePath . '/View/recuperarLogin.php?token=' . urlencode($token);
+
+                $nomeDestinatario = $usuario['NomeUsuario'] ?? ($usuario['UserUsuario'] ?? '');
+                require_once __DIR__ . '/EnvioEmail.php';
+                $resEnvio = enviarEmailConfirmacaoRecuperacao($usuario['EmailUsuario'], $nomeDestinatario, $linkConfirmacao);
+
+                if ($resEnvio['sucesso']) {
+                    unset($_SESSION['recuperar_token']);
+                    $_SESSION['recuperar_email'] = $usuario['EmailUsuario'];
+                    $_SESSION['recuperar_etapa'] = 'aguardando_confirmacao';
+                    $_SESSION['msg_sucesso'] = "Enviamos um e-mail com o botão de confirmação para " . htmlspecialchars($usuario['EmailUsuario']) . ". Clique em \"Confirmar\" no e-mail para liberar a redefinição de senha.";
+                } else {
+                    $_SESSION['msg_erro'] = "Não foi possível enviar o e-mail de confirmação. Tente novamente em instantes.";
+                }
+
                 header("Location: ../View/recuperarLogin.php");
                 exit();
             } else {
@@ -86,11 +131,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } elseif (isset($_POST['action']) && $_POST['action'] === 'SalvarNovaSenha') {
         $email = $_SESSION['recuperar_email'] ?? '';
+        $token = $_SESSION['recuperar_token'] ?? '';
+        $etapaAtual = $_SESSION['recuperar_etapa'] ?? '';
         $novaSenha = $_POST['NovaSenhaUsuario'] ?? '';
         $confirmaSenha = $_POST['ConfirmarSenha'] ?? '';
 
-        if (empty($email)) {
-            $_SESSION['msg_erro'] = "Sessão expirada. Por favor, informe seu e-mail novamente.";
+        if (empty($email) || empty($token) || $etapaAtual !== 'redefinir') {
+            unset($_SESSION['recuperar_email'], $_SESSION['recuperar_etapa'], $_SESSION['recuperar_token']);
+            $_SESSION['msg_erro'] = "Confirmação por e-mail obrigatória. Solicite um novo link de confirmação.";
             header("Location: ../View/recuperarLogin.php");
             exit();
         }
@@ -111,6 +159,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $conn = $conexaoObj->getConnection();
 
         try {
+            // Valida se o token confirmado continua válido e não utilizado
+            $stmtValida = $conn->prepare("
+                SELECT id FROM recuperacao_senha_tokens
+                WHERE token = :token AND email = :email AND usado = 0 AND expira_em >= NOW()
+                LIMIT 1
+            ");
+            $stmtValida->bindParam(':token', $token);
+            $stmtValida->bindParam(':email', $email);
+            $stmtValida->execute();
+            $tokenValido = $stmtValida->fetch(PDO::FETCH_ASSOC);
+
+            if (!$tokenValido) {
+                unset($_SESSION['recuperar_email'], $_SESSION['recuperar_etapa'], $_SESSION['recuperar_token']);
+                $_SESSION['msg_erro'] = "O link de confirmação expirou ou já foi utilizado. Solicite um novo e-mail.";
+                header("Location: ../View/recuperarLogin.php");
+                exit();
+            }
+
             // Obtém o nome do usuário antes de atualizar para personalizar o e-mail
             $stmtUser = $conn->prepare("SELECT NomeUsuario, UserUsuario FROM usuario WHERE EmailUsuario = :email LIMIT 1");
             $stmtUser->bindParam(':email', $email);
@@ -126,6 +192,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bindParam(':email', $email);
 
             if ($stmt->execute()) {
+                $stmtUsaToken = $conn->prepare("UPDATE recuperacao_senha_tokens SET usado = 1 WHERE token = :token");
+                $stmtUsaToken->bindParam(':token', $token);
+                $stmtUsaToken->execute();
+
                 // Envia o e-mail de confirmação usando EnvioEmail.php
                 require_once __DIR__ . '/EnvioEmail.php';
                 enviarEmailSenhaRedefinida($email, $nomeDestinatario);
@@ -133,6 +203,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Limpa os dados de recuperação da sessão
                 unset($_SESSION['recuperar_email']);
                 unset($_SESSION['recuperar_etapa']);
+                unset($_SESSION['recuperar_token']);
 
                 $_SESSION['sucesso_login'] = "Senha redefinida com sucesso! Um e-mail de confirmação foi enviado para sua caixa de entrada.";
                 header("Location: ../View/login.php?redefinido=1");

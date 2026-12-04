@@ -87,6 +87,71 @@ function enviarEmailSenhaRedefinida($destinatarioEmail, $destinatarioNome = '')
 }
 
 /**
+ * Envia o e-mail com botão de confirmação para liberar a redefinição de senha.
+ *
+ * @param string $destinatarioEmail
+ * @param string $destinatarioNome
+ * @param string $linkConfirmacao
+ * @return array ['sucesso' => bool, 'erro' => string|null]
+ */
+function enviarEmailConfirmacaoRecuperacao(string $destinatarioEmail, string $destinatarioNome, string $linkConfirmacao): array
+{
+    if (!filter_var($destinatarioEmail, FILTER_VALIDATE_EMAIL)) {
+        return ['sucesso' => false, 'erro' => 'E-mail inválido.'];
+    }
+
+    try {
+        $mail = criarMailerEducaBiblio();
+        $mail->addAddress($destinatarioEmail, $destinatarioNome);
+
+        $mail->isHTML(true);
+        $mail->Subject = 'Confirme a redefinição de senha - EducaBiblio';
+
+        $cumprimento = !empty($destinatarioNome) ? htmlspecialchars($destinatarioNome) : 'Usuário';
+        $linkEscapado = htmlspecialchars($linkConfirmacao, ENT_QUOTES, 'UTF-8');
+
+        $mail->Body = '
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff;">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h2 style="color: #228b22; margin: 0;">EducaBiblio</h2>
+                    <p style="color: #666; font-size: 14px; margin-top: 4px;">Sistema de Gestão Bibliotecária</p>
+                </div>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
+                <p style="font-size: 16px; color: #333;">Olá, <strong>' . $cumprimento . '</strong>!</p>
+                <p style="font-size: 15px; color: #555; line-height: 1.6;">
+                    Recebemos uma solicitação para redefinir a senha da sua conta no <strong>EducaBiblio</strong>.
+                    Para continuar e cadastrar uma nova senha, clique no botão abaixo:
+                </p>
+                <div style="text-align: center; margin: 28px 0;">
+                    <a href="' . $linkEscapado . '" style="display: inline-block; background-color: #228b22; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 16px; padding: 14px 32px; border-radius: 8px;">
+                        Confirmar
+                    </a>
+                </div>
+                <p style="font-size: 13px; color: #777; line-height: 1.5;">
+                    Este link é válido por <strong>30 minutos</strong>. Se o botão não funcionar, copie e cole o endereço abaixo no seu navegador:<br>
+                    <a href="' . $linkEscapado . '" style="color: #228b22; word-break: break-all;">' . $linkEscapado . '</a>
+                </p>
+                <p style="font-size: 13px; color: #888; margin-top: 20px;">
+                    Se você não solicitou a alteração de senha, ignore este e-mail. Sua senha atual permanecerá a mesma.
+                </p>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;">
+                <p style="font-size: 12px; color: #aaa; text-align: center; margin: 0;">
+                    © ' . date('Y') . ' EducaBiblio - Todos os direitos reservados.
+                </p>
+            </div>
+        ';
+
+        $mail->AltBody = "Olá, {$cumprimento}!\n\nRecebemos uma solicitação para redefinir sua senha no EducaBiblio.\nAcesse o link abaixo para confirmar e liberar a redefinição (válido por 30 minutos):\n{$linkConfirmacao}\n\nSe não foi você, ignore este e-mail.";
+
+        $mail->send();
+        return ['sucesso' => true, 'erro' => null];
+    } catch (Exception $e) {
+        error_log("Erro ao enviar e-mail de confirmação pelo EnvioEmail.php: " . $e->getMessage());
+        return ['sucesso' => false, 'erro' => $e->getMessage()];
+    }
+}
+
+/**
  * Envia um e-mail informando ao aluno que ele possui empréstimo(s) pendente(s) e quais livros são.
  *
  * @param string $destinatarioEmail
@@ -160,13 +225,23 @@ function enviarEmailLivroPendente(string $destinatarioEmail, string $nomeAluno, 
 
 /**
  * Busca alunos com empréstimos pendentes (StatusEmprestimo = 3) ainda não notificados por e-mail,
- * agrupa os livros por aluno e envia a notificação quando o aluno possui e-mail válido.
+ * agrupa os livros por aluno e envia a notificação um por vez (por padrão 1 por execução)
+ * para evitar sobrecarga no servidor SMTP.
  */
-function notificarAlunosPendentesPorEmail(PDO $conn, array $idsEmprestimo = []): int
+function notificarAlunosPendentesPorEmail(PDO $conn, array $idsEmprestimo = [], int $limitePorExecucao = 1): int
 {
     $enviados = 0;
+    $lockAdquirido = false;
+    $limitePorExecucao = max(1, $limitePorExecucao);
 
     try {
+        // Evita disparos simultâneos caso mais de uma página carregue ao mesmo tempo
+        $stmtLock = $conn->query("SELECT GET_LOCK('educabiblio_envio_pendente', 0)");
+        $lockAdquirido = ((int) $stmtLock->fetchColumn()) === 1;
+        if (!$lockAdquirido) {
+            return 0;
+        }
+
         $conn->exec("
             CREATE TABLE IF NOT EXISTS email_pendencia_notificacoes (
                 emprestimo_id INT NOT NULL PRIMARY KEY,
@@ -196,7 +271,8 @@ function notificarAlunosPendentesPorEmail(PDO $conn, array $idsEmprestimo = []):
                 WHERE e.StatusEmprestimo = 3
                   AND n.emprestimo_id IS NULL
                   AND a.EmailAluno LIKE '%@%'
-                  $filtroIds";
+                  $filtroIds
+                ORDER BY a.idAluno ASC, e.idEmprestimo ASC";
 
         $stmt = $conn->prepare($sql);
         $stmt->execute($idsLimpos);
@@ -215,6 +291,9 @@ function notificarAlunosPendentesPorEmail(PDO $conn, array $idsEmprestimo = []):
             }
             $idAluno = (int) $row['idAluno'];
             if (!isset($porAluno[$idAluno])) {
+                if (count($porAluno) >= $limitePorExecucao) {
+                    continue;
+                }
                 $porAluno[$idAluno] = [
                     'email' => $email,
                     'nome' => trim((string) $row['NomeAluno']),
@@ -232,6 +311,9 @@ function notificarAlunosPendentesPorEmail(PDO $conn, array $idsEmprestimo = []):
         $stmtReg = $conn->prepare("INSERT IGNORE INTO email_pendencia_notificacoes (emprestimo_id) VALUES (:id)");
 
         foreach ($porAluno as $dadosAluno) {
+            if ($enviados >= $limitePorExecucao) {
+                break;
+            }
             $res = enviarEmailLivroPendente($dadosAluno['email'], $dadosAluno['nome'], $dadosAluno['livros']);
             if ($res['sucesso']) {
                 foreach ($dadosAluno['emprestimos'] as $idEmp) {
@@ -239,10 +321,19 @@ function notificarAlunosPendentesPorEmail(PDO $conn, array $idsEmprestimo = []):
                     $stmtReg->execute();
                 }
                 $enviados++;
+            } else {
+                break;
             }
         }
     } catch (Throwable $e) {
         error_log("Erro ao processar notificações de pendência por e-mail: " . $e->getMessage());
+    } finally {
+        if ($lockAdquirido) {
+            try {
+                $conn->query("SELECT RELEASE_LOCK('educabiblio_envio_pendente')");
+            } catch (Throwable $ignored) {
+            }
+        }
     }
 
     return $enviados;

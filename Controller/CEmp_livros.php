@@ -29,7 +29,7 @@ class CEmprestimoController
                 $alunoAlert = (int) $stmtAlerta->fetchColumn();
 
                 if ($alunoAlert === 1) {
-                    header("Location: ../View/aluno.php?editar_alerta=" . $alunoId);
+                    header("Location: ../View/emprestimos.php?editar_alerta=" . $alunoId);
                     exit;
                 }
 
