@@ -7,7 +7,7 @@ date_default_timezone_set('America/Fortaleza');
  */
 function VerificarAlerta(): bool
 {
-    return date('m') === '12';
+    return date('m') === '01';
 }
 
 /**
