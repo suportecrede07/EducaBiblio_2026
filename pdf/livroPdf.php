@@ -2,8 +2,11 @@
 
 include 'config.php';
 date_default_timezone_set('America/Fortaleza');
+ini_set('memory_limit', '1024M');
+set_time_limit(120); // evita timeout de 30s do Apache/PHP
 
-$sql = "SELECT
+// Selecione apenas as colunas realmente usadas no PDF e evite duplicatas
+$sql = "SELECT DISTINCT
             livro.idLivro,
             livro.Tombo,
             livro.NomeLivro,
@@ -11,12 +14,6 @@ $sql = "SELECT
             livro.IBSMLivro,
             livro.QuantidadeLivros,
             genero.NomeGenero AS GeneroLivro,
-            idioma.Idioma AS IdiomaLivro,
-            livro.FotoLivro,
-            livro.CaminhoFotoLivro,
-            livro.LocalLivro,
-            livro.PrateleiraLivro,
-            livro.ColunaLivro,
             autor.NomeAutor
         FROM
             livro
@@ -24,14 +21,28 @@ $sql = "SELECT
             genero ON livro.Genero_idGenero = genero.idGenero
         LEFT JOIN
             autor ON livro.autor_idAutor = autor.idAutor
-        LEFT JOIN
-            idioma ON livro.Idioma_idIdioma = idioma.idIdioma";
+        ORDER BY livro.NomeLivro ASC";
 
 $res = $conn->query($sql);
 
-if ($res->num_rows > 0) {
+if ($res && $res->num_rows > 0) {
     $dataHora = date('d/m/Y H:i');
     $css = file_get_contents('../CSS/relatorios.css');
+
+    $cabecalhoTabela = "
+        <table class='data-table' style='margin-bottom: 0; border-collapse: separate; border-spacing: 0;'>
+            <thead>
+                <tr>
+                    <th style='width: 25%;'>Título da Obra</th>
+                    <th style='width: 18%;'>Autor</th>
+                    <th class='center' style='width: 10%;'>Tombo</th>
+                    <th style='width: 15%;'>Editora</th>
+                    <th style='width: 12%;'>ISBN / CDD</th>
+                    <th style='width: 12%;'>Gênero</th>
+                    <th class='center' style='width: 8%;'>Qtd</th>
+                </tr>
+            </thead>
+            <tbody>";
 
     $html = "<html>
     <head>
@@ -39,6 +50,9 @@ if ($res->num_rows > 0) {
         <title>EducaBiblio - Catálogo de Livros</title>
         <style>
             $css
+            /* Garante que o Dompdf não trave no reflow de tabelas grandes */
+            .data-table { table-layout: fixed; width: 100%; border-collapse: separate !important; }
+            .data-table td, .data-table th { word-wrap: break-word; overflow-wrap: break-word; }
         </style>
     </head>
     <body>
@@ -60,22 +74,16 @@ if ($res->num_rows > 0) {
         <div class='report-intro'>
             Abaixo estão listadas todas as <strong>obras cadastradas no acervo</strong>, com identificação de autor, tombo, gênero, editora e quantidade disponível.
         </div>
+        {$cabecalhoTabela}";
 
-        <table class='data-table'>
-            <thead>
-                <tr>
-                    <th style='width: 25%;'>Título da Obra</th>
-                    <th style='width: 18%;'>Autor</th>
-                    <th class='center' style='width: 10%;'>Tombo</th>
-                    <th style='width: 15%;'>Editora</th>
-                    <th style='width: 12%;'>ISBN / CDD</th>
-                    <th style='width: 12%;'>Gênero</th>
-                    <th class='center' style='width: 8%;'>Qtd</th>
-                </tr>
-            </thead>
-            <tbody>";
+    $contador = 0;
 
     while ($row = $res->fetch_object()) {
+        // A cada 100 linhas, fecha a tabela atual e abre outra para aliviar a memória do Dompdf
+        if ($contador > 0 && $contador % 100 === 0) {
+            $html .= "</tbody></table>" . $cabecalhoTabela;
+        }
+
         $autor = !empty($row->NomeAutor) ? $row->NomeAutor : '-';
         $tombo = !empty($row->Tombo) ? $row->Tombo : '-';
         $editora = !empty($row->EditoraLivro) ? $row->EditoraLivro : '-';
@@ -92,6 +100,8 @@ if ($res->num_rows > 0) {
         $html .= "<td>" . htmlspecialchars($genero) . "</td>";
         $html .= "<td class='center'><strong>" . htmlspecialchars($qtd) . "</strong></td>";
         $html .= "</tr>";
+
+        $contador++;
     }
 
     $html .= "</tbody>
@@ -116,8 +126,9 @@ use Dompdf\Dompdf;
 require_once 'dompdf/autoload.inc.php';
 
 $dompdf = new Dompdf();
-$dompdf->loadHtml($html);
 $dompdf->set_option('defaultFont', 'Helvetica');
+$dompdf->set_option('isRemoteEnabled', false); // acelera e economiza memória se não há imagens externas
+$dompdf->loadHtml($html);
 $dompdf->setPaper('A4', 'landscape');
 $dompdf->render();
 $dompdf->stream("Relatorio_Livros.pdf", array("Attachment" => false));
