@@ -11,10 +11,10 @@ if (isset($_GET['turmaId'])) {
 
     if ($turmaId === '0') {
         // Se o ID da turma for 0 (professores)
-        $query = "SELECT idProf AS id, NomeProf AS Nome FROM prof";
+        $query = "SELECT idProf AS id, NomeProf AS Nome FROM prof ORDER BY TRIM(NomeProf) ASC";
     } else {
         // Se não, buscar alunos da turma especificada
-        $query = "SELECT idAluno AS id, NomeAluno AS Nome FROM aluno WHERE Turma_idTurma = :turmaId";
+        $query = "SELECT idAluno AS id, NomeAluno AS Nome FROM aluno WHERE Turma_idTurma = :turmaId ORDER BY TRIM(NomeAluno) ASC";
     }
 
     $stmt = $conn->prepare($query);
