@@ -1356,7 +1356,8 @@ table.dataTable thead th {
     text-transform: uppercase !important;
     letter-spacing: 0.4px !important;
     line-height: 1.35 !important;
-    padding: 20px 20px !important;
+    padding: 14px 12px !important;
+    white-space: nowrap;
     border-top: none !important;
     border-left: none !important;
     border-right: none !important;
@@ -1402,7 +1403,7 @@ body.dark #content main .table-data .order select {
 
 #content main .table-data .order table tbody td,
 table.dataTable tbody td {
-    padding: 18px 20px !important;
+    padding: 12px 12px !important;
     text-align: left !important;
     vertical-align: middle !important;
     border-top: none !important;
@@ -1424,6 +1425,18 @@ body.dark table.dataTable tbody td {
 #content main .table-data .order table tbody tr:last-child td,
 table.dataTable tbody tr:last-child td {
     border-bottom: none !important;
+}
+
+.dt-layout-table {
+    width: 100%;
+    overflow-x: auto !important;
+}
+
+#content main .table-data .order table td .status,
+#content main .table-data .order table td .badge-cobrado,
+#content main .table-data .order table td .btn-cobrar,
+#content main .table-data .order table td button {
+    white-space: nowrap;
 }
 
 #content main .table-data .order table tbody tr:nth-child(even) td,

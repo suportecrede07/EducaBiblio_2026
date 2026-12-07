@@ -28,7 +28,8 @@
     
     $sqlAlunos = "SELECT e.idEmprestimo AS ID, 
     COALESCE(a.NomeAluno, p.Nomeprof) AS Leitor, 
-    COALESCE(a.EmailAluno, p.EmailProf) AS Contato,
+    COALESCE(a.ContatoAluno, p.EmailProf) AS Contato,
+    COALESCE(a.EmailAluno, p.EmailProf) AS Email,
     COALESCE(a.idAluno, p.idprof) AS idLeitor,
     COALESCE(ta.NomeTurma, tp.NomeTurma) AS Turma, 
     ta.AnoTurma AS Ano,
@@ -108,6 +109,10 @@
                 $estado = "Devolvido";
                 $classeCSS = "status completed";
                 break;
+            case 4:
+                $estado = "Extraviado";
+                $classeCSS = "status pending";
+                break;
         }
 
         //var_dump($row_Emp);
@@ -117,6 +122,7 @@
         $registro[] = $Tombo;
         $registro[] = $Leitor;
         $registro[] = !empty($Contato) ? $Contato : '-';
+        $registro[] = !empty($Email) ? $Email : '-';
         $registro[] = $Ano;
         $registro[] = $Turma;
         $registro[] = $Livro;
@@ -132,7 +138,8 @@
         } else {
             $registro[] = "-";
         }
-        $registro[] = "<button class='btn btn-outline-primary' onclick='devolver($ID)' id='$ID'><i class='fa fa-check' aria-hidden='true'></i></button>";
+        $registro[] = "<button class='btn btn-outline-primary' onclick='devolver($ID)' id='$ID' title='Marcar como devolvido'><i class='fa fa-check' aria-hidden='true'></i></button> "
+            . "<button class='btn btn-extraviar' onclick='extraviar($ID)' title='Marcar como extraviado'><i class='fa fa-book' aria-hidden='true'></i></button>";
 
         
         $dados[] = $registro;

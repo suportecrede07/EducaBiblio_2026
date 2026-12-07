@@ -690,35 +690,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 				{ width: "5%",  className: "text-center" }
 			],
 			columnDefs: [{ "defaultContent": "-", "targets": "_all" }],
-			"lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "Tudo"]],
-			initComplete: function () {
-				const $searchBox = $('#TableLivros_wrapper .dt-search, #TableLivros_wrapper .dataTables_filter').first();
-				if ($searchBox.length && !$('#btnAgendaFiltro').length) {
-					const $agenda = $(`
-						<div class="agenda-filtro-wrapper">
-							<button type="button" id="btnAgendaFiltro" class="btn-agenda-filtro" title="Filtrar por data" aria-label="Filtrar por data">
-								<i class="fas fa-calendar-alt"></i>
-							</button>
-							<span id="chipDataAtiva" class="chip-data-ativa" style="display: none;">
-								<span id="textoDataAtiva"></span>
-								<button type="button" id="btnLimparData" title="Limpar data" aria-label="Limpar filtro de data">&times;</button>
-							</span>
-						</div>
-					`);
-					$searchBox.prepend($agenda);
-
-					$('#btnAgendaFiltro').on('click', abrirModalFiltroData);
-
-					$('#btnLimparData').on('click', function () {
-						filtroDataAtivo.modo = '';
-						filtroDataAtivo.data = '';
-						filtroDataAtivo.inicio = '';
-						filtroDataAtivo.fim = '';
-						atualizarChipFiltroData();
-						listarDataTables.ajax.reload();
-					});
-				}
-			}
+			"lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "Tudo"]]
 		});
 
 		// Lógica do Modal

@@ -3,7 +3,7 @@ include('../Controller/CConexao.php');
 
 class CCad_aluno
 {
-    public function cadastrarAluno($nome, $email, $idTurma)
+    public function cadastrarAluno($nome, $email, $idTurma, $emailContato = null)
     {
         // Conecte-se ao banco de dados
         $conexao = new CConexao();
@@ -17,10 +17,11 @@ class CCad_aluno
 
             if ($verificarTurma->rowCount() > 0) {
                 // A turma existe, então podemos prosseguir com a inserção do aluno
-                $stmt = $conn->prepare("INSERT INTO aluno (NomeAluno, EmailAluno, Turma_idTurma) VALUES (?, ?, ?)");
+                $stmt = $conn->prepare("INSERT INTO aluno (NomeAluno, ContatoAluno, EmailAluno, Turma_idTurma) VALUES (?, ?, ?, ?)");
                 $stmt->bindParam(1, $nome);
                 $stmt->bindParam(2, $email);
-                $stmt->bindParam(3, $idTurma);
+                $stmt->bindParam(3, $emailContato);
+                $stmt->bindParam(4, $idTurma);
 
                 if ($stmt->execute()) {
                     echo "Aluno cadastrado com sucesso!";

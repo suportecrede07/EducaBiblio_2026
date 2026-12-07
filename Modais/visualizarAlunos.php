@@ -11,6 +11,7 @@
         aluno.NomeAluno,
         aluno.idAluno AS idAluno,
         aluno.Turma_idTurma,
+        aluno.ContatoAluno,
         aluno.EmailAluno,
         'aluno' AS tipo,
         turma.nomeTurma,

@@ -20,28 +20,42 @@ $result_Quantidade_Alunos = $conn->prepare($query_Quantidade_Alunos);
 $result_Quantidade_Alunos->execute();
 $row_Quantidade_Alunos = $result_Quantidade_Alunos->fetch(PDO::FETCH_ASSOC);
 
-// Consulta principal
+// Se houver pesquisa, adiciona filtro
+$wherePesq = $where;
+if (!empty($dados_requisicao['search']['value'])) {
+    $valor_pesq = "%" . $dados_requisicao['search']['value'] . "%";
+    if ($wherePesq == "") {
+        $wherePesq .= " WHERE (aluno.NomeAluno LIKE :NomeAluno OR aluno.idAluno LIKE :idAluno)";
+    } else {
+        $wherePesq .= " AND (aluno.NomeAluno LIKE :NomeAluno OR aluno.idAluno LIKE :idAluno)";
+    }
+}
+
+$sqlCountFiltered = "SELECT COUNT(aluno.idAluno) FROM aluno $wherePesq";
+$stmtCountFiltered = $conn->prepare($sqlCountFiltered);
+if (!empty($_GET['turma']) && $_GET['turma'] != "0" && $_GET['turma'] != "   ") {
+    $stmtCountFiltered->bindParam(':turma', $turma, PDO::PARAM_INT);
+}
+if (!empty($dados_requisicao['search']['value'])) {
+    $stmtCountFiltered->bindParam(':NomeAluno', $valor_pesq, PDO::PARAM_STR);
+    $stmtCountFiltered->bindParam(':idAluno', $valor_pesq, PDO::PARAM_STR);
+}
+$stmtCountFiltered->execute();
+$recordsFiltered = (int) $stmtCountFiltered->fetchColumn();
+
 $sql = "SELECT 
             aluno.NomeAluno,
             aluno.idAluno,
             aluno.Turma_idTurma,
             aluno.EmailAluno,
+            aluno.ContatoAluno,
             aluno.alert,
+            aluno.ativo,
             turma.nomeTurma,
             turma.AnoTurma
         FROM aluno
         LEFT JOIN turma ON aluno.Turma_idTurma = turma.idTurma
-        $where";
-
-// Se houver pesquisa, adiciona filtro
-if (!empty($dados_requisicao['search']['value'])) {
-    $valor_pesq = "%" . $dados_requisicao['search']['value'] . "%";
-    if ($where == "") {
-        $sql .= " WHERE aluno.NomeAluno LIKE :NomeAluno OR aluno.idAluno LIKE :idAluno";
-    } else {
-        $sql .= " AND (aluno.NomeAluno LIKE :NomeAluno OR aluno.idAluno LIKE :idAluno)";
-    }
-}
+        $wherePesq";
 
 // Ordenação e paginação
 $sql .= " ORDER BY aluno.NomeAluno LIMIT :inicio , :quantidade";
@@ -73,7 +87,13 @@ while ($row_al = $result_Alunos->fetch(PDO::FETCH_ASSOC)) {
     $registro[] = $NomeAluno;
     $registro[] = $AnoTurma;
     $registro[] = $nomeTurma;
-    $registro[] = $EmailAluno;
+    $registro[] = !empty($ContatoAluno) ? $ContatoAluno : '-';
+    $registro[] = !empty($EmailAluno) ? $EmailAluno : '-';
+    $isAtivo = !isset($ativo) || intval($ativo) === 1;
+    $statusBtn = $isAtivo
+        ? "<button type='button' class='btn btn-sm btn-success' onclick='alternarStatusAluno($idAluno, 1)' title='Clique para marcar como Inativo'>Ativo</button>"
+        : "<button type='button' class='btn btn-sm btn-secondary' onclick='alternarStatusAluno($idAluno, 0)' title='Clique para reativar'>Inativo</button>";
+    $registro[] = $statusBtn;
     $registro[] = "<button type='button' class='btn btn-outline-warning' id='$idAluno' onclick='editAluno($idAluno)'><i class='fas fa-pen'></i></button>";
     $registro[] = "<button type='button' class='btn btn-outline-danger' id='$idAluno' onclick='excluirAluno($idAluno)'><i class='fas fa-trash-alt'></i></button>";
     $registro[] = "<button type='button' class='btn btn-outline-primary' id='$idAluno' onclick='pdfHistoricoAluno($idAluno)'><i class='fas fa-file-pdf'></i></button>";
@@ -88,7 +108,7 @@ while ($row_al = $result_Alunos->fetch(PDO::FETCH_ASSOC)) {
 $resultado = [
     "draw" => intval($dados_requisicao['draw']),
     "recordsTotal" => intval($row_Quantidade_Alunos['Quantidade_al']),
-    "recordsFiltered" => intval($row_Quantidade_Alunos['Quantidade_al']),
+    "recordsFiltered" => $recordsFiltered,
     "data" => $dados
 ];
 

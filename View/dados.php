@@ -189,9 +189,6 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 		<main>
 			<div class="head-title">
 				<div class="left"></div>
-				<a href="emprestimos.php" class="btn-cta-principal">
-					<i class="fas fa-plus"></i> Novo Empréstimo
-				</a>
 			</div>
 
 			<style>

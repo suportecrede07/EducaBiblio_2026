@@ -17,7 +17,7 @@ $conn = $conexao->getConnection();
 if (isset($_GET['msg'])) {
 	$mensagens = [
 		'sucesso' => "✅ Empréstimo realizado com sucesso!",
-		'emprestimo_ativo_bloqueado' => "🚫 Este aluno já possui um empréstimo ativo. Não é permitido fazer outro.",
+		'emprestimo_ativo_bloqueado' => "🚫 Este aluno já possui um empréstimo ativo ou pendente. Não é permitido fazer outro.",
 		'erro' => "❌ Ocorreu um erro ao registrar o empréstimo."
 	];
 
@@ -614,7 +614,7 @@ $conn = $conexao->getConnection();
 					document.getElementById('alertaEditNomeAluno').value = data.dados.NomeAluno || '';
 					document.getElementById('alertaEditAnoTurma').value = data.dados.AnoTurma || '';
 					document.getElementById('alertaEditNomeTurma').value = data.dados.nomeTurma || '';
-					document.getElementById('alertaEditContatoTurma').value = data.dados.EmailAluno || '';
+					document.getElementById('alertaEditContatoTurma').value = data.dados.ContatoAluno || '';
 					if (msgErroEl) {
 						msgErroEl.innerHTML = '<div class="alert alert-warning" role="alert">Empréstimo bloqueado: atualize o ano e a turma deste aluno antes de realizar um empréstimo.</div>';
 					}
@@ -885,6 +885,13 @@ $conn = $conexao->getConnection();
 			document.getElementById("dataAtual").innerText = obterDataAtual();
 			const dataDevolucaoFormatada = formatarData(resposta['dados'].DataDevolucao);
 			document.getElementById("viewDataDev").innerHTML = dataDevolucaoFormatada;
+
+			const hojeMais7 = new Date();
+			hojeMais7.setDate(hojeMais7.getDate() + 7);
+			const yyyy = hojeMais7.getFullYear();
+			const mm = String(hojeMais7.getMonth() + 1).padStart(2, '0');
+			const dd = String(hojeMais7.getDate()).padStart(2, '0');
+			document.getElementById("DataDev").value = `${yyyy}-${mm}-${dd}`;
 		} else {
 			alert(resposta['msg']);
 		}

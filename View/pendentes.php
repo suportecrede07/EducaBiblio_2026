@@ -189,7 +189,8 @@ $conn = $conexao->getConnection();
 										<th>ID</th>
                                         <th>Tombo</th>
 										<th>Leitor</th>
-										<th>Contato</th>
+										<th>Número</th>
+										<th>E-mail</th>
                                         <th>Ano</th>
 										<th>Turma</th>
 										<th>Livro</th>
@@ -305,11 +306,18 @@ $conn = $conexao->getConnection();
         language: {
             url: "../lib/pt_br.json"
         },
-        columnDefs: [{
-            "defaultContent": "-",
-            "targets": "_all",
-            "className": "dt-body-center"
-        }],
+        columnDefs: [
+            {
+                "targets": 0,
+                "visible": false,
+                "searchable": false
+            },
+            {
+                "defaultContent": "-",
+                "targets": "_all",
+                "className": "dt-body-center"
+            }
+        ],
         "lengthMenu": [[10, 15, 25, 50, 100, -1], [10, 15, 25, 50, 100, "Tudo"]],
         initComplete: function () {
             if (typeof inicializarFiltroDataTabela === 'function') {

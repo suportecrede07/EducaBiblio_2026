@@ -1,6 +1,6 @@
-﻿<?php
-
+<?php
 include 'config.php';
+require_once 'fpdf_relatorio.php';
 date_default_timezone_set('America/Fortaleza');
 
 $sql = "SELECT
@@ -12,83 +12,31 @@ $sql = "SELECT
 
 $res = $conn->query($sql);
 
-if ($res->num_rows > 0) {
-    $dataHora = date('d/m/Y H:i');
-    $css = file_get_contents('../CSS/relatorios.css');
+$pdf = new EducaBiblioPDF('P', 'mm', 'A4');
+$pdf->tituloRelatorio = 'Relatório de Turmas';
+$pdf->subtituloRodape = 'Relatório Institucional de Turmas';
+$pdf->AddPage();
 
-    $html = "<html>
-    <head>
-        <meta charset='UTF-8'>
-        <title>EducaBiblio - Relatório de Turmas</title>
-        <style>
-            $css
-        </style>
-    </head>
-    <body>
-        <div class='header-wrapper'>
-            <table class='header-table'>
-                <tr>
-                    <td class='header-title-box'>
-                        <div class='header-system-name'>EducaBiblio</div>
-                        <div class='header-subtitle'>Sistema de Gestão Bibliotecária e Leitura</div>
-                    </td>
-                    <td class='header-report-badge'>
-                        <div class='report-badge-title'>Relatório de Turmas</div>
-                        <div class='report-date'>Emitido em: {$dataHora}</div>
-                    </td>
-                </tr>
-            </table>
-        </div>
+if ($res && $res->num_rows > 0) {
+    $pdf->desenharIntro('Abaixo estão listadas todas as turmas cadastradas na instituição, divididas por ano e período de início.');
+    $pdf->configurarTabela(
+        ['Série / Ano', 'Identificação da Turma', 'Ano de Início'],
+        [36, 99, 45],
+        ['C', 'L', 'C']
+    );
 
-        <div class='report-intro'>
-            Abaixo estão listadas todas as <strong>turmas cadastradas</strong> na instituição, divididas por ano e período de início.
-        </div>
-
-        <table class='data-table'>
-            <thead>
-                <tr>
-                    <th class='center' style='width: 20%;'>Série / Ano</th>
-                    <th>Identificação da Turma</th>
-                    <th class='center' style='width: 25%;'>Ano de Início</th>
-                </tr>
-            </thead>
-            <tbody>";
-
+    $zebra = false;
     while ($row = $res->fetch_object()) {
         $serie = !empty($row->AnoTurma) ? $row->AnoTurma : '-';
         $inicio = !empty($row->AnodeInicio) ? $row->AnodeInicio : '-';
 
-        $html .= "<tr>";
-        $html .= "<td class='center'><strong>" . htmlspecialchars($serie) . "</strong></td>";
-        $html .= "<td>" . htmlspecialchars($row->NomeTurma) . "</td>";
-        $html .= "<td class='center'>" . htmlspecialchars($inicio) . "</td>";
-        $html .= "</tr>";
+        $pdf->adicionarLinha([$serie, $row->NomeTurma, $inicio], $zebra);
+        $zebra = !$zebra;
     }
-
-    $html .= "</tbody>
-        </table>
-
-        <div class='footer-wrapper'>
-            <table class='footer-table'>
-                <tr>
-                    <td>Governo do Estado do Ceará &bull; Secretaria da Educação &bull; EducaBiblio</td>
-                    <td class='footer-right'>Relatório Institucional de Turmas</td>
-                </tr>
-            </table>
-        </div>
-    </body>
-    </html>";
 } else {
-    $html = "<div style='font-family: Arial; padding: 20px; text-align: center; color: #666;'><h3>Não há turmas cadastradas a serem exibidas.</h3></div>";
+    $pdf->SetFont('Helvetica', 'B', 11);
+    $pdf->SetTextColor(102, 102, 102);
+    $pdf->Cell(0, 15, $pdf->txt('Não há turmas cadastradas a serem exibidas.'), 0, 1, 'C');
 }
 
-use Dompdf\Dompdf;
-
-require_once 'dompdf/autoload.inc.php';
-
-$dompdf = new Dompdf();
-$dompdf->loadHtml($html);
-$dompdf->set_option('defaultFont', 'Helvetica');
-$dompdf->setPaper('A4', 'portrait');
-$dompdf->render();
-$dompdf->stream("Relatorio_Turmas.pdf", array("Attachment" => false));
+$pdf->Output('I', 'Relatorio_Turmas.pdf');

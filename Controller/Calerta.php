@@ -16,10 +16,27 @@ function VerificarAlerta(): bool
 function contarAlunosComAlerta(PDO $conn): int
 {
     try {
-        return (int) $conn->query("SELECT COUNT(*) FROM aluno WHERE alert = 1")->fetchColumn();
+        return (int) $conn->query("SELECT COUNT(*) FROM aluno WHERE alert = 1 AND ativo = 1")->fetchColumn();
     } catch (PDOException $e) {
         return 0;
     }
+}
+
+/**
+ * Inativa alunos do 3º ano quando chega janeiro do ano seguinte.
+ */
+function inativarAlunosTerceiroAno(PDO $conn, int $anoAtual): int
+{
+    $sql = "UPDATE aluno a
+            INNER JOIN turma t ON a.Turma_idTurma = t.IdTurma
+            SET a.ativo = 0, a.alert = 0
+            WHERE a.ativo = 1
+              AND TRIM(t.AnoTurma) LIKE '3%'
+              AND (t.AnodeInicio IS NULL OR t.AnodeInicio < :anoAtual)";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(':anoAtual', $anoAtual, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->rowCount();
 }
 
 /**
@@ -74,8 +91,9 @@ function processarAlertaLoginJaneiro(PDO $conn): bool
         $registro = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$registro) {
-            // Primeiro acesso em janeiro deste ano: marca todos os alunos com alert = 1 e registra exibição
-            $conn->exec("UPDATE aluno SET alert = 1");
+            // Primeiro acesso em janeiro deste ano: inativa concluintes do 3º ano e marca ativos com alert = 1
+            inativarAlunosTerceiroAno($conn, $anoAtual);
+            $conn->exec("UPDATE aluno SET alert = 1 WHERE ativo = 1");
 
             $ins = $conn->prepare("INSERT INTO alerta_anual (ano, exibido_login, ativado_alunos) VALUES (:ano, 1, 1)");
             $ins->bindValue(':ano', $anoAtual, PDO::PARAM_INT);
@@ -85,7 +103,8 @@ function processarAlertaLoginJaneiro(PDO $conn): bool
         }
 
         if (intval($registro['ativado_alunos']) === 0) {
-            $conn->exec("UPDATE aluno SET alert = 1");
+            inativarAlunosTerceiroAno($conn, $anoAtual);
+            $conn->exec("UPDATE aluno SET alert = 1 WHERE ativo = 1");
             $updAtiv = $conn->prepare("UPDATE alerta_anual SET ativado_alunos = 1 WHERE ano = :ano");
             $updAtiv->bindValue(':ano', $anoAtual, PDO::PARAM_INT);
             $updAtiv->execute();

@@ -28,7 +28,8 @@
     
     $sqlAlunos = "SELECT e.idEmprestimo AS ID, 
     COALESCE(a.NomeAluno, p.Nomeprof) AS Leitor, 
-    COALESCE(a.EmailAluno, p.EmailProf) AS Contato,
+    COALESCE(a.ContatoAluno, p.EmailProf) AS Contato,
+    COALESCE(a.EmailAluno, p.EmailProf) AS Email,
     COALESCE(a.idAluno, p.idprof) AS idLeitor,
     COALESCE(ta.NomeTurma, tp.NomeTurma) AS Turma, 
     ta.AnoTurma AS Ano,
@@ -111,6 +112,7 @@
         $registro[] = $Tombo;
         $registro[] = $Leitor;
         $registro[] = !empty($Contato) ? $Contato : '-';
+        $registro[] = !empty($Email) ? $Email : '-';
         $registro[] = $Ano;
         $registro[] = $Turma;
         $registro[] = $Livro;

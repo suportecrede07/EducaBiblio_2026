@@ -6,12 +6,13 @@ $totalDevolvidos = (int) $conn->query("SELECT COUNT(*) FROM emprestimo WHERE Sta
 $totalAtivos = (int) $conn->query("SELECT COUNT(*) FROM emprestimo WHERE StatusEmprestimo IN (0, 1)")->fetchColumn();
 $totalPendencias = (int) $conn->query("SELECT COUNT(*) FROM emprestimo WHERE StatusEmprestimo IN (1, 3)")->fetchColumn();
 $totalAtrasados = (int) $conn->query("SELECT COUNT(*) FROM emprestimo WHERE StatusEmprestimo = 3")->fetchColumn();
+$totalExtraviados = (int) $conn->query("SELECT COUNT(*) FROM emprestimo WHERE StatusEmprestimo = 4")->fetchColumn();
 $totalLivros = (int) $conn->query("SELECT COUNT(DISTINCT LOWER(TRIM(NomeLivro))) FROM livro")->fetchColumn();
 $totalExemplares = (int) $conn->query("SELECT COUNT(*) FROM livro")->fetchColumn();
 $totalPodeSerEmprestado = max(0, $totalExemplares - (int) $conn->query("
 	SELECT COALESCE(SUM(Quantidade_emp), 0)
 	FROM emprestimo
-	WHERE StatusEmprestimo IN (0, 1, 3)
+	WHERE StatusEmprestimo IN (0, 1, 3, 4)
 ")->fetchColumn());
 
 $empMesAtual = (int) $conn->query("SELECT COUNT(*) FROM emprestimo WHERE YEAR(DataEmprestimo) = YEAR(CURDATE()) AND MONTH(DataEmprestimo) = MONTH(CURDATE())")->fetchColumn();

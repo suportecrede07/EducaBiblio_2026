@@ -8,20 +8,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['Editar'])) {
     if (
         isset($_POST['idAluno']) && 
         isset($_POST['NomeAluno']) && 
-        isset($_POST['EmailAluno']) && 
         isset($_POST['Turma_idTurma'])
     ) {
         // Atribui os valores enviados via POST a variáveis
         $idAluno = $_POST['idAluno'];
         $NomeAluno = $_POST['NomeAluno'];
-        $EmailAluno = $_POST['EmailAluno'];
+        $ContatoAluno = $_POST['ContatoAluno'] ?? ($_POST['EmailAluno'] ?? '');
+        $EmailAluno = isset($_POST['ContatoAluno']) ? ($_POST['EmailAluno'] ?? null) : null;
         $Turma_idTurma = $_POST['Turma_idTurma'];
 
         // Cria uma instância da classe responsável pelas operações com alunos
         $alteracaoAluno = new CAlter_aluno();
 
         // Chama o método para atualizar o aluno pelo ID
-        $resultado = $alteracaoAluno->atualizarAluno($idAluno, $NomeAluno, $EmailAluno, $Turma_idTurma);
+        $resultado = $alteracaoAluno->atualizarAluno($idAluno, $NomeAluno, $ContatoAluno, $Turma_idTurma, $EmailAluno);
 
         if ($resultado) {
             echo "Aluno atualizado com sucesso!";

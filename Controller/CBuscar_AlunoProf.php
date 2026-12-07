@@ -14,7 +14,7 @@ if (isset($_GET['turmaId'])) {
         $query = "SELECT idProf AS id, NomeProf AS Nome FROM prof ORDER BY TRIM(NomeProf) ASC";
     } else {
         // Se não, buscar alunos da turma especificada
-        $query = "SELECT idAluno AS id, NomeAluno AS Nome FROM aluno WHERE Turma_idTurma = :turmaId ORDER BY TRIM(NomeAluno) ASC";
+        $query = "SELECT idAluno AS id, NomeAluno AS Nome FROM aluno WHERE Turma_idTurma = :turmaId AND ativo = 1 ORDER BY TRIM(NomeAluno) ASC";
     }
 
     $stmt = $conn->prepare($query);

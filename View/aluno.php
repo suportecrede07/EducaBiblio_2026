@@ -257,7 +257,9 @@ if ($conn) {
 									<th>Nome</th>
 									<th>Ano</th>
 									<th>Turma</th>
-									<th>Contato</th>
+									<th>Número</th>
+									<th>E-mail</th>
+									<th>Status</th>
 									<th>Editar</th>
 									<th>Excluir</th>
 									<th>Histórico</th>
@@ -288,8 +290,13 @@ if ($conn) {
 									</div>
 
 									<div class="mb-3">
-										<label class="form-label">Contato / E-mail:</label>
-										<input type="text" id="EmailAluno" name="EmailAluno" placeholder="Contato do Aluno" class="form-control" autocomplete="off">
+										<label class="form-label">Número:</label>
+										<input type="text" id="ContatoAluno" name="ContatoAluno" placeholder="Número do Aluno" class="form-control" autocomplete="off">
+									</div>
+
+									<div class="mb-3">
+										<label class="form-label">E-mail:</label>
+										<input type="email" id="EmailAluno" name="EmailAluno" placeholder="E-mail do Aluno" class="form-control" autocomplete="off">
 									</div>
 
 									<div class="mb-3">
@@ -342,8 +349,12 @@ if ($conn) {
 										<input type="text" class="form-control" name="nomeTurma" id="editNomeTurma" required autocomplete="off">
 									</div>
 									<div class="mb-3">
-										<label for="form-control">Contato:</label>
+										<label for="form-control">Número:</label>
 										<input type="text" class="form-control" name="contatoTurma" id="editContatoTurma"  autocomplete="off">
+									</div>
+									<div class="mb-3">
+										<label for="form-control">E-mail:</label>
+										<input type="email" class="form-control" name="emailContato" id="editEmailContato" autocomplete="off">
 									</div>
 
 								</form>
@@ -404,7 +415,8 @@ if ($conn) {
 			document.getElementById("editNomeAluno").value = resposta['dados'].NomeAluno;
 			document.getElementById("editAnoTurma").value = resposta['dados'].AnoTurma;
 			document.getElementById("editNomeTurma").value = resposta['dados'].nomeTurma;
-			document.getElementById("editContatoTurma").value = resposta['dados'].EmailAluno;
+			document.getElementById("editContatoTurma").value = resposta['dados'].ContatoAluno || '';
+			document.getElementById("editEmailContato").value = resposta['dados'].EmailAluno || '';
 		} else {
 			alert(resposta['msg']);
 		}
@@ -537,6 +549,24 @@ if ($conn) {
 	$('#filtroTurma').on('change', function() {
 		tabelaAlunos.ajax.reload(); // recarrega os dados conforme a turma
 	});
+
+	async function alternarStatusAluno(id, statusAtual) {
+		const acao = statusAtual === 1 ? 'inativar (saiu da escola)' : 'reativar';
+		if (!confirm(`Deseja realmente ${acao} este aluno?`)) {
+			return;
+		}
+		try {
+			const resp = await fetch(`../Controller/CAlter_status_aluno.php?id=${id}`);
+			const json = await resp.json();
+			if (json && json.sucesso) {
+				tabelaAlunos.ajax.reload(null, false);
+			} else {
+				alert('Não foi possível alterar o status do aluno.');
+			}
+		} catch (e) {
+			alert('Erro ao alterar o status do aluno.');
+		}
+	}
 </script>
 
 </body>

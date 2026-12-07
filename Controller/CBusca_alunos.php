@@ -7,7 +7,7 @@ if (isset($_GET['turmaId'])) {
     $conexao = new CConexao();
     $conn = $conexao->getConnection();
 
-    $query = "SELECT idAluno, NomeAluno FROM aluno WHERE Turma_idTurma = :turmaId ORDER BY TRIM(NomeAluno) ASC";
+    $query = "SELECT idAluno, NomeAluno FROM aluno WHERE Turma_idTurma = :turmaId AND ativo = 1 ORDER BY TRIM(NomeAluno) ASC";
     $stmt = $conn->prepare($query);
     $stmt->bindParam(':turmaId', $turmaId, PDO::PARAM_INT);
     $stmt->execute();

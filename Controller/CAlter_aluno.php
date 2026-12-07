@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['Editar'])) {
 
     class CAlter_aluno
     {
-        public function atualizarAluno($idAluno, $NomeAluno, $EmailAluno, $Turma_idTurma)
+        public function atualizarAluno($idAluno, $NomeAluno, $ContatoAluno, $Turma_idTurma, $EmailAluno = null)
         {
             try {
                 // Crie uma instância da classe de conexão
@@ -22,14 +22,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['Editar'])) {
 
                 // Construa a consulta SQL para atualizar o aluno
                 $sql = $turmaMudou
-                    ? "UPDATE aluno SET NomeAluno = :NomeAluno, EmailAluno = :EmailAluno, Turma_idTurma = :Turma_idTurma, alert = 0 WHERE idAluno = :idAluno"
-                    : "UPDATE aluno SET NomeAluno = :NomeAluno, EmailAluno = :EmailAluno, Turma_idTurma = :Turma_idTurma WHERE idAluno = :idAluno";
+                    ? "UPDATE aluno SET NomeAluno = :NomeAluno, ContatoAluno = :ContatoAluno, EmailAluno = :EmailAluno, Turma_idTurma = :Turma_idTurma, alert = 0 WHERE idAluno = :idAluno"
+                    : "UPDATE aluno SET NomeAluno = :NomeAluno, ContatoAluno = :ContatoAluno, EmailAluno = :EmailAluno, Turma_idTurma = :Turma_idTurma WHERE idAluno = :idAluno";
 
                 // Prepare a consulta
                 $stmt = $conn->prepare($sql);
 
                 // Associe os valores aos parâmetros da consulta
                 $stmt->bindParam(':NomeAluno', $NomeAluno);
+                $stmt->bindParam(':ContatoAluno', $ContatoAluno);
                 $stmt->bindParam(':EmailAluno', $EmailAluno);
                 $stmt->bindParam(':Turma_idTurma', $Turma_idTurma);
                 $stmt->bindParam(':idAluno', $idAluno);

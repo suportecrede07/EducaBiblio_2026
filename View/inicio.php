@@ -693,6 +693,12 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 					border: 1px solid #a7f3d0;
 				}
 
+				#content main .box-info.box-info-inicio li .status-pill.pill-extraviados {
+					background: #fef3c7;
+					color: #b45309;
+					border: 1px solid #fde68a;
+				}
+
 				body.dark #content main .box-info.box-info-inicio li {
 					background: #1e293b;
 					border-color: #334155;
@@ -741,6 +747,12 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 					color: #6ee7b7;
 					border-color: rgba(16, 185, 129, 0.35);
 				}
+
+				body.dark #content main .box-info.box-info-inicio li .status-pill.pill-extraviados {
+					background: rgba(245, 158, 11, 0.16);
+					color: #fcd34d;
+					border-color: rgba(245, 158, 11, 0.35);
+				}
 			</style>
 			<ul class="box-info box-info-inicio">
 				<li class="card-acervo" onclick="window.location.href='livros.php'">
@@ -782,6 +794,10 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 						<span class="status-pill pill-devolvidos">
 							<span class="pill-count" id="cardDisponiveis"><?php echo $totalDevolvidos; ?></span>
 							<span>devolvidos</span>
+						</span>
+						<span class="status-pill pill-extraviados">
+							<span class="pill-count" id="cardExtraviados"><?php echo $totalExtraviados; ?></span>
+							<span>extraviados</span>
 						</span>
 					</div>
 				</li>
@@ -1178,6 +1194,7 @@ if (!empty($_SESSION['mostrar_alerta_janeiro'])) {
 				$('#cardPendentes').text(json.cards.totalPendentes);
 				$('#cardAtivos').text(json.cards.totalAtivos);
 				$('#cardDisponiveis').text(json.cards.totalDisponiveis);
+				$('#cardExtraviados').text(json.cards.totalExtraviados ?? 0);
 				$('#cardPodeSerEmprestado').text(json.cards.totalPodeSerEmprestado);
 				$('#cardTotalExemplaresRodape').text(json.cards.totalExemplares);
 			}

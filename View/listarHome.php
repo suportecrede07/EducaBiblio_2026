@@ -100,7 +100,7 @@ try {
                 COALESCE(SUM(CASE WHEN e.StatusEmprestimo IN (0, 1, 3) THEN e.Quantidade_emp ELSE 0 END), 0) AS qtd_Emprestados,
                 GREATEST(
                     0,
-                    COUNT(DISTINCT l.idLivro) - COALESCE(SUM(CASE WHEN e.StatusEmprestimo IN (0, 1, 3) THEN e.Quantidade_emp ELSE 0 END), 0)
+                    COUNT(DISTINCT l.idLivro) - COALESCE(SUM(CASE WHEN e.StatusEmprestimo IN (0, 1, 3, 4) THEN e.Quantidade_emp ELSE 0 END), 0)
                 ) AS qtd_disponivel
             FROM livro l
             LEFT JOIN emprestimo e ON $joinCondicao
@@ -162,7 +162,8 @@ try {
                         COALESCE(SUM(CASE WHEN StatusEmprestimo = 3 THEN 1 ELSE 0 END), 0) AS totalPendentes,
                         COALESCE(SUM(CASE WHEN StatusEmprestimo IN (0, 1) THEN 1 ELSE 0 END), 0) AS totalAtivos,
                         COALESCE(SUM(CASE WHEN StatusEmprestimo = 2 THEN 1 ELSE 0 END), 0) AS totalDisponiveis,
-                        COALESCE(SUM(CASE WHEN StatusEmprestimo IN (0, 1, 3) THEN Quantidade_emp ELSE 0 END), 0) AS qtdEmprestadaAberta
+                        COALESCE(SUM(CASE WHEN StatusEmprestimo = 4 THEN 1 ELSE 0 END), 0) AS totalExtraviados,
+                        COALESCE(SUM(CASE WHEN StatusEmprestimo IN (0, 1, 3, 4) THEN Quantidade_emp ELSE 0 END), 0) AS qtdEmprestadaAberta
                    FROM emprestimo" . $whereCardEmp;
     $stmtCardEmp = $conn->prepare($sqlCardEmp);
     if ($usarPeriodo) {
@@ -186,6 +187,7 @@ try {
             "totalPendentes" => intval($cardEmpRow['totalPendentes'] ?? 0),
             "totalAtivos" => intval($cardEmpRow['totalAtivos'] ?? 0),
             "totalDisponiveis" => intval($cardEmpRow['totalDisponiveis'] ?? 0),
+            "totalExtraviados" => intval($cardEmpRow['totalExtraviados'] ?? 0),
             "totalExemplares" => $totalFixoCard1,
             "totalPodeSerEmprestado" => $totalPodeSerEmprestadoCard3
         ]

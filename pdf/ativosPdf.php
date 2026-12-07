@@ -1,6 +1,6 @@
-﻿<?php
-
+<?php
 include 'config.php';
+require_once 'fpdf_relatorio.php';
 date_default_timezone_set('America/Fortaleza');
 
 $sqlAlunos = "SELECT emprestimo.idEmprestimo, aluno.NomeAluno AS Leitor, turma.NomeTurma AS Turma, turma.AnoTurma, livro.NomeLivro AS Livro, emprestimo.StatusEmprestimo AS Estado, IFNULL(DATE_FORMAT(devolucao.DataDevolucao, '%d/%m/%Y'), '-') AS DataDevolucaoFmt
@@ -19,84 +19,29 @@ LEFT JOIN devolucao ON emprestimo.idEmprestimo = devolucao.emprestimo_idEmpresti
 $sql = "($sqlAlunos) UNION ($sqlProfessores)";
 $res = $conn->query($sql);
 
+$pdf = new EducaBiblioPDF('P', 'mm', 'A4');
+$pdf->tituloRelatorio = 'Empréstimos Ativos (A Prazo)';
+$pdf->subtituloRodape = 'Relatório Institucional de Empréstimos Ativos';
+$pdf->AddPage();
+
 if ($res && $res->num_rows > 0) {
-    $dataHora = date('d/m/Y H:i');
-    $css = file_get_contents('../CSS/relatorios.css');
+    $pdf->desenharIntro('Abaixo estão listados todos os empréstimos ativos dentro do prazo regular de devolução.');
+    $pdf->configurarTabela(
+        ['Título do Livro', 'Leitor (Aluno / Professor)', 'Turma / Vínculo', 'Prazo para Devolução'],
+        [63, 50, 31, 36],
+        ['L', 'L', 'L', 'C']
+    );
 
-    $html = "<html>
-    <head>
-        <meta charset='UTF-8'>
-        <title>EducaBiblio - Empréstimos Ativos</title>
-        <style>
-            $css
-        </style>
-    </head>
-    <body>
-        <div class='header-wrapper'>
-            <table class='header-table'>
-                <tr>
-                    <td class='header-title-box'>
-                        <div class='header-system-name'>EducaBiblio</div>
-                        <div class='header-subtitle'>Sistema de Gestão Bibliotecária e Leitura</div>
-                    </td>
-                    <td class='header-report-badge'>
-                        <div class='report-badge-title'>Empréstimos Ativos (A Prazo)</div>
-                        <div class='report-date'>Emitido em: {$dataHora}</div>
-                    </td>
-                </tr>
-            </table>
-        </div>
-
-        <div class='report-intro'>
-            Abaixo estão listados todos os <strong>empréstimos ativos dentro do prazo regular</strong> de devolução.
-        </div>
-
-        <table class='data-table'>
-            <thead>
-                <tr>
-                    <th style='width: 35%;'>Título do Livro</th>
-                    <th style='width: 28%;'>Leitor (Aluno / Professor)</th>
-                    <th style='width: 17%;'>Turma / Vínculo</th>
-                    <th class='center' style='width: 20%;'>Prazo para Devolução</th>
-                </tr>
-            </thead>
-            <tbody>";
-
+    $zebra = false;
     while ($row = $res->fetch_object()) {
         $turma = !empty($row->AnoTurma) ? $row->AnoTurma . ' ' . $row->Turma : $row->Turma;
-
-        $html .= "<tr>";
-        $html .= "<td><strong>" . htmlspecialchars($row->Livro) . "</strong></td>";
-        $html .= "<td>" . htmlspecialchars($row->Leitor) . "</td>";
-        $html .= "<td>" . htmlspecialchars($turma) . "</td>";
-        $html .= "<td class='center'><span class='badge-status badge-prazo'>" . htmlspecialchars($row->DataDevolucaoFmt) . "</span></td>";
-        $html .= "</tr>";
+        $pdf->adicionarLinha([$row->Livro, $row->Leitor, $turma, $row->DataDevolucaoFmt], $zebra);
+        $zebra = !$zebra;
     }
-
-    $html .= "</tbody>
-        </table>
-
-        <div class='footer-wrapper'>
-            <table class='footer-table'>
-                <tr>
-                    <td>Governo do Estado do Ceará &bull; Secretaria da Educação &bull; EducaBiblio</td>
-                    <td class='footer-right'>Relatório de Empréstimos Ativos</td>
-                </tr>
-            </table>
-        </div>
-    </body>
-    </html>";
 } else {
-    $html = "<div style='font-family: Arial; padding: 20px; text-align: center; color: #666;'><h3>Não há empréstimos ativos no momento.</h3></div>";
+    $pdf->SetFont('Helvetica', 'B', 11);
+    $pdf->SetTextColor(102, 102, 102);
+    $pdf->Cell(0, 15, $pdf->txt('Não há empréstimos ativos no momento.'), 0, 1, 'C');
 }
 
-use Dompdf\Dompdf;
-
-require_once 'dompdf/autoload.inc.php';
-
-$dompdf = new Dompdf();
-$dompdf->loadHtml($html);
-$dompdf->set_option('defaultFont', 'Helvetica');
-$dompdf->setPaper('A4', 'portrait');
-$dompdf->render();
-$dompdf->stream("Relatorio_Ativos.pdf", array("Attachment" => false));
+$pdf->Output('I', 'Relatorio_Emprestimos_Ativos.pdf');

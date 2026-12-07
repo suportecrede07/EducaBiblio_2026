@@ -1,6 +1,6 @@
-﻿<?php
-
+<?php
 include 'config.php';
+require_once 'fpdf_relatorio.php';
 date_default_timezone_set('America/Fortaleza');
 
 $sqlAlunos = "
@@ -48,89 +48,37 @@ $sqlProfessores = "
 $sql = "($sqlAlunos) UNION ($sqlProfessores) ORDER BY DataEmprestimoFmt DESC";
 $res = $conn->query($sql);
 
+$pdf = new EducaBiblioPDF('L', 'mm', 'A4');
+$pdf->tituloRelatorio = 'Registro Geral de Empréstimos';
+$pdf->subtituloRodape = 'Relatório Institucional de Empréstimos';
+$pdf->AddPage();
+
 if ($res && $res->num_rows > 0) {
-    $dataHora = date('d/m/Y H:i');
-    $css = file_get_contents('../CSS/relatorios.css');
+    $pdf->desenharIntro('Abaixo estão apresentados todos os empréstimos realizados para alunos e professores registrados no sistema.');
+    $pdf->configurarTabela(
+        ['Título do Livro', 'Tombo', 'Leitor (Aluno / Professor)', 'Turma / Vínculo', 'Data Empréstimo', 'Atendente'],
+        [67, 27, 59, 40, 37, 37],
+        ['L', 'C', 'L', 'L', 'C', 'C']
+    );
 
-    $html = "<html>
-    <head>
-        <meta charset='UTF-8'>
-        <title>EducaBiblio - Relatório de Empréstimos</title>
-        <style>
-            $css
-        </style>
-    </head>
-    <body>
-        <div class='header-wrapper'>
-            <table class='header-table'>
-                <tr>
-                    <td class='header-title-box'>
-                        <div class='header-system-name'>EducaBiblio</div>
-                        <div class='header-subtitle'>Sistema de Gestão Bibliotecária e Leitura</div>
-                    </td>
-                    <td class='header-report-badge'>
-                        <div class='report-badge-title'>Registro Geral de Empréstimos</div>
-                        <div class='report-date'>Emitido em: {$dataHora}</div>
-                    </td>
-                </tr>
-            </table>
-        </div>
-
-        <div class='report-intro'>
-            Abaixo estão apresentados todos os <strong>empréstimos realizados</strong> para alunos e professores registrados no sistema.
-        </div>
-
-        <table class='data-table'>
-            <thead>
-                <tr>
-                    <th style='width: 25%;'>Título do Livro</th>
-                    <th class='center' style='width: 10%;'>Tombo</th>
-                    <th style='width: 22%;'>Leitor (Aluno / Professor)</th>
-                    <th style='width: 15%;'>Turma / Vínculo</th>
-                    <th class='center' style='width: 14%;'>Data Empréstimo</th>
-                    <th class='center' style='width: 14%;'>Atendente</th>
-                </tr>
-            </thead>
-            <tbody>";
-
+    $zebra = false;
     while ($row = $res->fetch_object()) {
         $turma = !empty($row->AnoTurma) ? $row->AnoTurma . ' ' . $row->NomeTurma : $row->NomeTurma;
         $tombo = !empty($row->Tombo) ? $row->Tombo : '-';
-
-        $html .= "<tr>";
-        $html .= "<td><strong>" . htmlspecialchars($row->TituloLivro) . "</strong></td>";
-        $html .= "<td class='center'>" . htmlspecialchars($tombo) . "</td>";
-        $html .= "<td>" . htmlspecialchars($row->NomeAluno) . "</td>";
-        $html .= "<td>" . htmlspecialchars($turma) . "</td>";
-        $html .= "<td class='center'>" . htmlspecialchars($row->DataEmprestimoFmt) . "</td>";
-        $html .= "<td class='center'>" . htmlspecialchars($row->UserUsuario) . "</td>";
-        $html .= "</tr>";
+        $pdf->adicionarLinha([
+            $row->TituloLivro,
+            $tombo,
+            $row->NomeAluno,
+            $turma,
+            $row->DataEmprestimoFmt,
+            $row->UserUsuario
+        ], $zebra);
+        $zebra = !$zebra;
     }
-
-    $html .= "</tbody>
-        </table>
-
-        <div class='footer-wrapper'>
-            <table class='footer-table'>
-                <tr>
-                    <td>Governo do Estado do Ceará &bull; Secretaria da Educação &bull; EducaBiblio</td>
-                    <td class='footer-right'>Relatório Institucional de Circulação</td>
-                </tr>
-            </table>
-        </div>
-    </body>
-    </html>";
 } else {
-    $html = "<div style='font-family: Arial; padding: 20px; text-align: center; color: #666;'><h3>Não há registros de empréstimos a serem exibidos.</h3></div>";
+    $pdf->SetFont('Helvetica', 'B', 11);
+    $pdf->SetTextColor(102, 102, 102);
+    $pdf->Cell(0, 15, $pdf->txt('Não há empréstimos registrados a serem exibidos.'), 0, 1, 'C');
 }
 
-use Dompdf\Dompdf;
-
-require_once 'dompdf/autoload.inc.php';
-
-$dompdf = new Dompdf();
-$dompdf->loadHtml($html);
-$dompdf->set_option('defaultFont', 'Helvetica');
-$dompdf->setPaper('A4', 'landscape');
-$dompdf->render();
-$dompdf->stream("Relatorio_Emprestimos.pdf", array("Attachment" => false));
+$pdf->Output('I', 'Relatorio_Emprestimos.pdf');

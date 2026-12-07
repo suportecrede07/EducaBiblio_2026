@@ -1,6 +1,6 @@
-﻿<?php
-
+<?php
 include 'config.php';
+require_once 'fpdf_relatorio.php';
 date_default_timezone_set('America/Fortaleza');
 
 $idAluno = isset($_GET['idAluno']) ? intval($_GET['idAluno']) : 0;
@@ -16,6 +16,7 @@ $sql = "SELECT
         WHEN emprestimo.StatusEmprestimo = 1 THEN 'A prazo'
         WHEN emprestimo.StatusEmprestimo = 2 THEN 'Devolvido'
         WHEN emprestimo.StatusEmprestimo = 3 THEN 'Pendente'
+        WHEN emprestimo.StatusEmprestimo = 4 THEN 'Extraviado'
         ELSE 'Não definido'
     END AS Estado,
     livro.NomeLivro,
@@ -29,97 +30,42 @@ ORDER BY emprestimo.DataEmprestimo DESC";
 
 $res = $conn->query($sql);
 
-if ($res && $res->num_rows > 0) {
-    $dataHora = date('d/m/Y H:i');
-    $css = file_get_contents('../CSS/relatorios.css');
+$pdf = new EducaBiblioPDF('P', 'mm', 'A4');
+$pdf->tituloRelatorio = 'Histórico de Leitura';
+$pdf->subtituloRodape = 'Relatório Institucional de Histórico do Aluno';
+$pdf->AddPage();
 
-    // Identificar nome do aluno
+if ($res && $res->num_rows > 0) {
     $firstRow = $res->fetch_object();
     $nomeAluno = !empty($firstRow->Estudante) ? $firstRow->Estudante : 'Todos os Alunos';
     $res->data_seek(0);
 
-    $html = "<html>
-    <head>
-        <meta charset='UTF-8'>
-        <title>EducaBiblio - Histórico do Aluno</title>
-        <style>
-            $css
-        </style>
-    </head>
-    <body>
-        <div class='header-wrapper'>
-            <table class='header-table'>
-                <tr>
-                    <td class='header-title-box'>
-                        <div class='header-system-name'>EducaBiblio</div>
-                        <div class='header-subtitle'>Sistema de Gestão Bibliotecária e Leitura</div>
-                    </td>
-                    <td class='header-report-badge'>
-                        <div class='report-badge-title'>Histórico de Leitura</div>
-                        <div class='report-date'>Emitido em: {$dataHora}</div>
-                    </td>
-                </tr>
-            </table>
-        </div>";
-
     if ($idAluno > 0) {
-        $html .= "<div class='user-card'>
-            Aluno: <span>" . htmlspecialchars($nomeAluno) . "</span>
-        </div>";
+        $pdf->desenharIntro('Aluno: ' . $nomeAluno);
     }
 
-    $html .= "
-        <table class='data-table'>
-            <thead>
-                <tr>
-                    <th style='width: 32%;'>Título da Obra</th>
-                    <th class='center' style='width: 12%;'>Tombo</th>
-                    <th class='center' style='width: 18%;'>Data Empréstimo</th>
-                    <th class='center' style='width: 18%;'>Data Devolução</th>
-                    <th class='center' style='width: 20%;'>Situação</th>
-                </tr>
-            </thead>
-            <tbody>";
+    $pdf->configurarTabela(
+        ['Título da Obra', 'Tombo', 'Data Empréstimo', 'Data Devolução', 'Situação'],
+        [58, 22, 32, 32, 36],
+        ['L', 'C', 'C', 'C', 'C']
+    );
 
+    $zebra = false;
     while ($row = $res->fetch_object()) {
         $tombo = !empty($row->Tombo) ? $row->Tombo : '-';
-        $badgeClass = 'badge-prazo';
-        if ($row->Estado === 'Devolvido') $badgeClass = 'badge-devolvido';
-        if ($row->Estado === 'Pendente') $badgeClass = 'badge-pendente';
-
-        $html .= "<tr>";
-        $html .= "<td><strong>" . htmlspecialchars($row->NomeLivro) . "</strong></td>";
-        $html .= "<td class='center'>" . htmlspecialchars($tombo) . "</td>";
-        $html .= "<td class='center'>" . htmlspecialchars($row->DataEmprestimoFormatada) . "</td>";
-        $html .= "<td class='center'>" . htmlspecialchars($row->DataDevolvidaFormatada) . "</td>";
-        $html .= "<td class='center'><span class='badge-status {$badgeClass}'>" . htmlspecialchars($row->Estado) . "</span></td>";
-        $html .= "</tr>";
+        $pdf->adicionarLinha([
+            $row->NomeLivro,
+            $tombo,
+            $row->DataEmprestimoFormatada,
+            $row->DataDevolvidaFormatada,
+            $row->Estado
+        ], $zebra);
+        $zebra = !$zebra;
     }
-
-    $html .= "</tbody>
-        </table>
-
-        <div class='footer-wrapper'>
-            <table class='footer-table'>
-                <tr>
-                    <td>Governo do Estado do Ceará &bull; Secretaria da Educação &bull; EducaBiblio</td>
-                    <td class='footer-right'>Ficha Individual de Empréstimos</td>
-                </tr>
-            </table>
-        </div>
-    </body>
-    </html>";
 } else {
-    $html = "<div style='font-family: Arial; padding: 20px; text-align: center; color: #666;'><h3>Não há registros de empréstimos para este leitor.</h3></div>";
+    $pdf->SetFont('Helvetica', 'B', 11);
+    $pdf->SetTextColor(102, 102, 102);
+    $pdf->Cell(0, 15, $pdf->txt('Não há registros de leitura para exibir.'), 0, 1, 'C');
 }
 
-use Dompdf\Dompdf;
-
-require_once 'dompdf/autoload.inc.php';
-
-$dompdf = new Dompdf();
-$dompdf->loadHtml($html);
-$dompdf->set_option('defaultFont', 'Helvetica');
-$dompdf->setPaper('A4', 'portrait');
-$dompdf->render();
-$dompdf->stream("Historico_Aluno.pdf", array("Attachment" => false));
+$pdf->Output('I', 'Relatorio_Registros_Aluno.pdf');

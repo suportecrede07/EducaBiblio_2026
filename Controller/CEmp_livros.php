@@ -33,12 +33,12 @@ class CEmprestimoController
                     exit;
                 }
 
-                // 📌 Verificar se aluno já tem empréstimo ativo
+                // 📌 Verificar se aluno já tem empréstimo ativo ou pendente
                 $sqlVerificaAtivo = "
                 SELECT COUNT(*) as ativos 
                 FROM emprestimo 
                 WHERE aluno_idAluno = :alunoId 
-                AND (StatusEmprestimo = 0 OR StatusEmprestimo = 1)";
+                AND StatusEmprestimo IN (0, 1, 3)";
                 $stmtVerifica = $conn->prepare($sqlVerificaAtivo);
                 $stmtVerifica->bindParam(':alunoId', $alunoId, PDO::PARAM_INT);
                 $stmtVerifica->execute();

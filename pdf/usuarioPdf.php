@@ -1,6 +1,6 @@
-﻿<?php
-
+<?php
 include 'config.php';
+require_once 'fpdf_relatorio.php';
 date_default_timezone_set('America/Fortaleza');
 
 $sql = "SELECT
@@ -9,86 +9,35 @@ usuario.idUsuario,
 usuario.UserUsuario,
 usuario.EmailUsuario,
 usuario.camfoto
-FROM usuario";
+FROM usuario
+ORDER BY TRIM(usuario.NomeUsuario) ASC";
 
 $res = $conn->query($sql);
 
-if ($res->num_rows > 0) {
-    $dataHora = date('d/m/Y H:i');
-    $css = file_get_contents('../CSS/relatorios.css');
+$pdf = new EducaBiblioPDF('P', 'mm', 'A4');
+$pdf->tituloRelatorio = 'Relatório de Usuários';
+$pdf->subtituloRodape = 'Relatório Institucional de Usuários';
+$pdf->AddPage();
 
-    $html = "<html>
-    <head>
-        <meta charset='UTF-8'>
-        <title>EducaBiblio - Relatório de Usuários</title>
-        <style>
-            $css
-        </style>
-    </head>
-    <body>
-        <div class='header-wrapper'>
-            <table class='header-table'>
-                <tr>
-                    <td class='header-title-box'>
-                        <div class='header-system-name'>EducaBiblio</div>
-                        <div class='header-subtitle'>Sistema de Gestão Bibliotecária e Leitura</div>
-                    </td>
-                    <td class='header-report-badge'>
-                        <div class='report-badge-title'>Relatório de Usuários</div>
-                        <div class='report-date'>Emitido em: {$dataHora}</div>
-                    </td>
-                </tr>
-            </table>
-        </div>
+if ($res && $res->num_rows > 0) {
+    $pdf->desenharIntro('Abaixo estão listados todos os operadores e bibliotecários cadastrados com acesso ao sistema.');
+    $pdf->configurarTabela(
+        ['Nome Completo', 'Login / Usuário', 'E-mail de Contato'],
+        [72, 45, 63],
+        ['L', 'L', 'L']
+    );
 
-        <div class='report-intro'>
-            Abaixo estão listados todos os <strong>operadores e bibliotecários cadastrados</strong> com acesso ao sistema.
-        </div>
-
-        <table class='data-table'>
-            <thead>
-                <tr>
-                    <th>Nome Completo</th>
-                    <th style='width: 25%;'>Login / Usuário</th>
-                    <th style='width: 35%;'>E-mail de Contato</th>
-                </tr>
-            </thead>
-            <tbody>";
-
+    $zebra = false;
     while ($row = $res->fetch_object()) {
         $email = !empty($row->EmailUsuario) ? $row->EmailUsuario : '-';
 
-        $html .= "<tr>";
-        $html .= "<td><strong>" . htmlspecialchars($row->NomeUsuario) . "</strong></td>";
-        $html .= "<td>" . htmlspecialchars($row->UserUsuario) . "</td>";
-        $html .= "<td>" . htmlspecialchars($email) . "</td>";
-        $html .= "</tr>";
+        $pdf->adicionarLinha([$row->NomeUsuario, $row->UserUsuario, $email], $zebra);
+        $zebra = !$zebra;
     }
-
-    $html .= "</tbody>
-        </table>
-
-        <div class='footer-wrapper'>
-            <table class='footer-table'>
-                <tr>
-                    <td>Governo do Estado do Ceará &bull; Secretaria da Educação &bull; EducaBiblio</td>
-                    <td class='footer-right'>Relatório Institucional de Usuários</td>
-                </tr>
-            </table>
-        </div>
-    </body>
-    </html>";
 } else {
-    $html = "<div style='font-family: Arial; padding: 20px; text-align: center; color: #666;'><h3>Não há usuários cadastrados a serem exibidos.</h3></div>";
+    $pdf->SetFont('Helvetica', 'B', 11);
+    $pdf->SetTextColor(102, 102, 102);
+    $pdf->Cell(0, 15, $pdf->txt('Não há usuários cadastrados a serem exibidos.'), 0, 1, 'C');
 }
 
-use Dompdf\Dompdf;
-
-require_once 'dompdf/autoload.inc.php';
-
-$dompdf = new Dompdf();
-$dompdf->loadHtml($html);
-$dompdf->set_option('defaultFont', 'Helvetica');
-$dompdf->setPaper('A4', 'portrait');
-$dompdf->render();
-$dompdf->stream("Relatorio_Usuarios.pdf", array("Attachment" => false));
+$pdf->Output('I', 'Relatorio_Usuarios.pdf');

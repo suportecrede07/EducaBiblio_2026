@@ -199,7 +199,8 @@ $conn = $conexao->getConnection();
 										<th>ID</th>
                                         <th>Tombo</th>
 										<th>Leitor</th>
-										<th>Contato</th>
+										<th>Número</th>
+										<th>E-mail</th>
                                         <th>Ano</th>
 										<th>Turma</th>
 										<th>Livro</th>
@@ -272,6 +273,25 @@ $conn = $conexao->getConnection();
         });
     });
 </script>
+<style>
+	.btn-extraviar {
+		color: #7c3aed;
+		border: 1px solid #8b5cf6;
+		background: transparent;
+	}
+	.btn-extraviar:hover {
+		background: #7c3aed;
+		color: #ffffff;
+	}
+	body.dark .btn-extraviar {
+		color: #a78bfa;
+		border-color: #8b5cf6;
+	}
+	body.dark .btn-extraviar:hover {
+		background: #7c3aed;
+		color: #ffffff;
+	}
+</style>
 <script>
 	async function devolver(ID) {
 	const confirmar = confirm("O livro foi realmente devolvido?");
@@ -290,6 +310,21 @@ $conn = $conexao->getConnection();
 			<div class='alert alert-danger' role='alert'>
 				Erro: O livro não foi devolvido!
 			</div>`;
+	}
+}
+
+	async function extraviar(ID) {
+	const confirmar = confirm("Marcar este livro como extraviado (perdido)?");
+	if (confirmar) {
+		await fetch("../Controller/CExtraviar_livro.php?id=" + ID);
+
+		document.getElementById("msgAlerta").innerHTML = `
+			<div class='alert alert-warning' role='alert'>
+				O livro foi marcado como extraviado!
+			</div>`;
+
+		const tabela = $('#TableDev').DataTable();
+		tabela.ajax.reload(null, false);
 	}
 }
 

@@ -1,8 +1,9 @@
-﻿<?php
+<?php
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 include 'config.php';
+require_once 'fpdf_relatorio.php';
 date_default_timezone_set('America/Fortaleza');
 
 $aluno_id = isset($_GET['aluno']) ? intval($_GET['aluno']) : 0;
@@ -22,6 +23,7 @@ SELECT
         WHEN e.StatusEmprestimo = 1 THEN 'A prazo'
         WHEN e.StatusEmprestimo = 2 THEN 'Devolvido'
         WHEN e.StatusEmprestimo = 3 THEN 'Pendente'
+        WHEN e.StatusEmprestimo = 4 THEN 'Extraviado'
         ELSE 'Não definido'
     END AS Estado
 FROM emprestimo e
@@ -37,96 +39,41 @@ ORDER BY e.DataEmprestimo DESC
 
 $res = $conn->query($sql);
 
+$pdf = new EducaBiblioPDF('P', 'mm', 'A4');
+$pdf->tituloRelatorio = 'Histórico Individual';
+$pdf->subtituloRodape = 'Relatório Institucional de Leitura';
+$pdf->AddPage();
+
 if ($res && $res->num_rows > 0) {
     $dadosAluno = $res->fetch_object();
     $nomeAluno = $dadosAluno->Estudante;
     $res->data_seek(0);
 
-    $dataHora = date('d/m/Y H:i');
-    $css = file_get_contents('../CSS/relatorios.css');
+    $pdf->desenharIntro('Aluno(a): ' . $nomeAluno);
+    $pdf->configurarTabela(
+        ['Livro', 'Autor', 'Gênero', 'Empréstimo', 'Devolvido', 'Status'],
+        [54, 36, 27, 22, 22, 19],
+        ['L', 'L', 'L', 'C', 'C', 'C']
+    );
 
-    $html = "<html>
-    <head>
-        <meta charset='UTF-8'>
-        <title>EducaBiblio - Histórico de Leitura</title>
-        <style>
-            $css
-        </style>
-    </head>
-    <body>
-        <div class='header-wrapper'>
-            <table class='header-table'>
-                <tr>
-                    <td class='header-title-box'>
-                        <div class='header-system-name'>EducaBiblio</div>
-                        <div class='header-subtitle'>Sistema de Gestão Bibliotecária e Leitura</div>
-                    </td>
-                    <td class='header-report-badge'>
-                        <div class='report-badge-title'>Histórico Individual</div>
-                        <div class='report-date'>Emitido em: {$dataHora}</div>
-                    </td>
-                </tr>
-            </table>
-        </div>
-
-        <div class='user-card'>
-            Aluno(a): <span>" . htmlspecialchars($nomeAluno) . "</span>
-        </div>
-
-        <table class='data-table'>
-            <thead>
-                <tr>
-                    <th style='width: 30%;'>Livro</th>
-                    <th style='width: 20%;'>Autor</th>
-                    <th style='width: 15%;'>Gênero</th>
-                    <th class='center' style='width: 12%;'>Empréstimo</th>
-                    <th class='center' style='width: 12%;'>Devolvido</th>
-                    <th class='center' style='width: 11%;'>Status</th>
-                </tr>
-            </thead>
-            <tbody>";
-
+    $zebra = false;
     while ($row = $res->fetch_object()) {
         $autor = !empty($row->NomeAutor) ? $row->NomeAutor : '-';
         $genero = !empty($row->GeneroLivro) ? $row->GeneroLivro : '-';
-        $badgeClass = 'badge-prazo';
-        if ($row->Estado === 'Devolvido') $badgeClass = 'badge-devolvido';
-        if ($row->Estado === 'Pendente') $badgeClass = 'badge-pendente';
-
-        $html .= "<tr>";
-        $html .= "<td><strong>" . htmlspecialchars($row->NomeLivro) . "</strong></td>";
-        $html .= "<td>" . htmlspecialchars($autor) . "</td>";
-        $html .= "<td>" . htmlspecialchars($genero) . "</td>";
-        $html .= "<td class='center'>" . htmlspecialchars($row->DataEmprestimoFormatada) . "</td>";
-        $html .= "<td class='center'>" . htmlspecialchars($row->DataDevolvidaFormatada) . "</td>";
-        $html .= "<td class='center'><span class='badge-status {$badgeClass}'>" . htmlspecialchars($row->Estado) . "</span></td>";
-        $html .= "</tr>";
+        $pdf->adicionarLinha([
+            $row->NomeLivro,
+            $autor,
+            $genero,
+            $row->DataEmprestimoFormatada,
+            $row->DataDevolvidaFormatada,
+            $row->Estado
+        ], $zebra);
+        $zebra = !$zebra;
     }
-
-    $html .= "</tbody>
-        </table>
-
-        <div class='footer-wrapper'>
-            <table class='footer-table'>
-                <tr>
-                    <td>Governo do Estado do Ceará &bull; Secretaria da Educação &bull; EducaBiblio</td>
-                    <td class='footer-right'>Ficha Individual de Leitura</td>
-                </tr>
-            </table>
-        </div>
-    </body>
-    </html>";
 } else {
-    $html = "<div style='font-family: Arial; padding: 20px; text-align: center; color: #666;'><h3>Não há histórico de leitura registrado para este aluno.</h3></div>";
+    $pdf->SetFont('Helvetica', 'B', 11);
+    $pdf->SetTextColor(102, 102, 102);
+    $pdf->Cell(0, 15, $pdf->txt('Não há histórico de leitura para este aluno.'), 0, 1, 'C');
 }
 
-use Dompdf\Dompdf;
-
-require_once 'dompdf/autoload.inc.php';
-
-$dompdf = new Dompdf();
-$dompdf->loadHtml($html);
-$dompdf->set_option('defaultFont', 'Helvetica');
-$dompdf->setPaper('A4', 'portrait');
-$dompdf->render();
-$dompdf->stream("Historico_Leitura.pdf", array("Attachment" => false));
+$pdf->Output('I', 'Historico_Leitura.pdf');

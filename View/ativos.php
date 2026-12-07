@@ -189,7 +189,8 @@ $conn = $conexao->getConnection();
 										<th>ID</th>
                                         <th>Tombo</th>
 										<th>Leitor</th>
-										<th>Contato</th>
+										<th>Número</th>
+										<th>E-mail</th>
                                         <th>Ano</th>
 										<th>Turma</th>
 										<th>Livro</th>

@@ -48,7 +48,8 @@ if (empty($dados['idAluno'])) {
     if ($novoIdTurma !== null) {
         $query_Alunos = "UPDATE aluno
                          SET NomeAluno = :NomeAluno,
-                             EmailAluno = :contatoTurma,
+                             ContatoAluno = :contatoTurma,
+                             EmailAluno = :emailContato,
                              Turma_idTurma = :novoIdTurma,
                              alert = 0
                          WHERE idAluno = :idAluno";
@@ -56,6 +57,8 @@ if (empty($dados['idAluno'])) {
         $edit_Alunos->bindParam(':idAluno', $dados['idAluno'], PDO::PARAM_INT);
         $edit_Alunos->bindParam(':NomeAluno', $dados['NomeAluno']);
         $edit_Alunos->bindParam(':contatoTurma', $dados['contatoTurma']);
+        $emailContato = $dados['emailContato'] ?? null;
+        $edit_Alunos->bindParam(':emailContato', $emailContato);
         $edit_Alunos->bindParam(':novoIdTurma', $novoIdTurma, PDO::PARAM_INT);
     } else {
         $setAlert = $turmaMudou ? ", aluno.alert = 0" : "";
@@ -64,7 +67,8 @@ if (empty($dados['idAluno'])) {
                          SET aluno.NomeAluno = :NomeAluno,
                              turma.AnoTurma = :AnoTurma,
                              turma.NomeTurma = :nomeTurma,
-                             aluno.EmailAluno = :contatoTurma
+                             aluno.ContatoAluno = :contatoTurma,
+                             aluno.EmailAluno = :emailContato
                              $setAlert
                          WHERE aluno.idAluno = :idAluno";
         $edit_Alunos = $conn->prepare($query_Alunos);
@@ -73,6 +77,8 @@ if (empty($dados['idAluno'])) {
         $edit_Alunos->bindParam(':AnoTurma', $novoAno);
         $edit_Alunos->bindParam(':nomeTurma', $novaTurma);
         $edit_Alunos->bindParam(':contatoTurma', $dados['contatoTurma']);
+        $emailContato = $dados['emailContato'] ?? null;
+        $edit_Alunos->bindParam(':emailContato', $emailContato);
     }
 
     if ($edit_Alunos->execute()) {
