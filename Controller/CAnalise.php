@@ -105,16 +105,24 @@ $stmtLivros->execute();
 $livros = $stmtLivros->fetchAll(PDO::FETCH_ASSOC);
 
 // 3. Tipo de gênero mais requisitado (Radar)
+$joinEmpGeneros = "e.livro_idLivro = l.idLivro";
+if ($anoLivros > 0) {
+    $joinEmpGeneros .= " AND YEAR(e.DataEmprestimo) = :anoGeneros";
+}
 $sqlGeneros = "
     SELECT g.NomeGenero, COUNT(e.idEmprestimo) AS total
     FROM genero g
     LEFT JOIN livro l ON l.Genero_idGenero = g.idGenero
-    LEFT JOIN emprestimo e ON e.livro_idLivro = l.idLivro
+    LEFT JOIN emprestimo e ON $joinEmpGeneros
     GROUP BY g.idGenero, g.NomeGenero
     ORDER BY total DESC, g.NomeGenero ASC
 ";
-$stmtGeneros = $conn->query($sqlGeneros);
-$generosRadar = $stmtGeneros ? $stmtGeneros->fetchAll(PDO::FETCH_ASSOC) : [];
+$stmtGeneros = $conn->prepare($sqlGeneros);
+if ($anoLivros > 0) {
+    $stmtGeneros->bindValue(':anoGeneros', $anoLivros, PDO::PARAM_INT);
+}
+$stmtGeneros->execute();
+$generosRadar = $stmtGeneros->fetchAll(PDO::FETCH_ASSOC);
 
 // 4. Ranking de turmas que mais leem
 $serieTurmas = isset($_GET['serie_turmas']) ? trim($_GET['serie_turmas']) : '';

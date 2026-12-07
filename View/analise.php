@@ -51,6 +51,10 @@ include('../Controller/CAnaliseFiltros.php');
 			background: rgba(22, 163, 74, 0.12);
 			transform: scale(1.05);
 		}
+		body.dark .btn-expand-card {
+			color: #e2e8f0;
+			border-color: rgba(148, 163, 184, 0.45);
+		}
 		.analise-card.card-fullscreen {
 			position: fixed !important;
 			inset: 0 !important;
@@ -483,7 +487,15 @@ include('../Controller/CAnaliseFiltros.php');
 					animation: livros.length > 50 ? false : undefined,
 					devicePixelRatio: isManyBooks ? 1 : (window.devicePixelRatio || 1),
 					plugins: {
-						legend: { display: false }
+						legend: { display: false },
+						tooltip: {
+							padding: 14,
+							titleFont: { size: 15, weight: '700' },
+							bodyFont: { size: 14 },
+							boxWidth: 14,
+							boxHeight: 14,
+							boxPadding: 6
+						}
 					},
 					scales: {
 						x: {
@@ -543,7 +555,15 @@ include('../Controller/CAnaliseFiltros.php');
 					responsive: true,
 					maintainAspectRatio: false,
 					plugins: {
-						legend: { display: false }
+						legend: { display: false },
+						tooltip: {
+							padding: 14,
+							titleFont: { size: 15, weight: '700' },
+							bodyFont: { size: 14 },
+							boxWidth: 14,
+							boxHeight: 14,
+							boxPadding: 6
+						}
 					},
 					scales: {
 						x: {
