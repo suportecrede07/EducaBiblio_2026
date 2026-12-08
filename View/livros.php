@@ -190,6 +190,34 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 				background-color: #2e8b34;
 				color: #fff;
 			}
+			.btn-configurar-genero {
+				background-color: #ecfdf5;
+				color: #15803d;
+				border: 1.5px solid #a7f3d0;
+				padding: 8.5px 18px;
+				border-radius: 8px;
+				font-weight: 600;
+				font-size: 15px;
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				transition: all 0.2s;
+				cursor: pointer;
+			}
+			.btn-configurar-genero:hover {
+				background-color: #d1fae5;
+				color: #166534;
+				border-color: #6ee7b7;
+			}
+			body.dark .btn-configurar-genero {
+				background-color: rgba(34, 197, 94, 0.14);
+				color: #4ade80;
+				border-color: rgba(74, 222, 128, 0.35);
+			}
+			body.dark .btn-configurar-genero:hover {
+				background-color: rgba(34, 197, 94, 0.24);
+				color: #86efac;
+			}
 		</style>
 		
 		<main>
@@ -200,6 +228,9 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 						<div style="display: flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap;">
 							<button type="button" class="btn-cadastrar-livro" data-bs-toggle="modal" data-bs-target="#cadLivrosModal">
 								<i class="fas fa-plus"></i> Cadastrar Livro
+							</button>
+							<button type="button" class="btn-configurar-genero" data-bs-toggle="modal" data-bs-target="#cadgeneroModal">
+								<i class="fas fa-cog"></i> Configurar Gênero
 							</button>
 							<button type="button" class="pdf-button" onclick="abrirAluno()">
 								<i class="fas fa-file-pdf"></i> Exportar Relatório PDF
@@ -242,6 +273,59 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 				</div>
 			</div>
 
+			<!-- Modal Configurar Gêneros -->
+			<div class="modal fade" id="cadgeneroModal" tabindex="-1" aria-labelledby="cadgeneroModalLabel" aria-hidden="true">
+				<div class="modal-dialog modal-lg">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5 class="modal-title genero-modal-title" id="cadgeneroModalLabel">
+								<i class="fas fa-tags genero-modal-icon"></i>
+								<span>Configurar Gêneros</span>
+							</h5>
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="font-size: 1.2rem; cursor: pointer;">&times;</button>
+						</div>
+						<div class="modal-body">
+							<div id="msgAlertaGenero"></div>
+
+							<form id="form-cad-genero" class="mb-3">
+								<label for="cadNomeGenero" class="form-label fw-semibold">Novo Gênero</label>
+								<div class="genero-add-row">
+									<input type="text" placeholder="Digite o nome do gênero..." name="NomeGenero" id="cadNomeGenero" required maxlength="50" class="form-control" autocomplete="off">
+									<button type="submit" class="btn-cadastrar-livro genero-btn-add" id="btnAdicionarGenero">
+										<i class="fas fa-plus"></i> Adicionar
+									</button>
+								</div>
+							</form>
+
+							<div class="genero-search-wrapper mb-3">
+								<i class="fas fa-search genero-search-icon"></i>
+								<input type="text" id="filtroGeneroModal" class="form-control form-control-sm genero-search-input" placeholder="Buscar gênero cadastrado..." autocomplete="off">
+							</div>
+
+							<div class="genero-table-wrapper">
+								<table class="table align-middle mb-0" id="tabelaGenerosModal">
+									<thead>
+										<tr>
+											<th class="col-genero">Gênero</th>
+											<th class="col-livros">Livros</th>
+											<th class="col-acoes">Ações</th>
+										</tr>
+									</thead>
+									<tbody id="listaGenerosBody">
+										<tr>
+											<td colspan="3" class="text-center py-3">Carregando gêneros...</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
 			<!-- Criando Modal Cadastrar Livro -->
 			<div class="modal fade" id="cadLivrosModal" tabindex="-1" aria-labelledby="cadLivrosModalLabel" aria-hidden="true">
 				<div class="modal-dialog">
@@ -281,20 +365,14 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 									<label class="form-label">Selecione um Gênero:</label>
 									<select name="Genero_idGenero" id="cadGenero_idGenero" class="form-control" required>
 										<option value="">Selecione um Gênero</option>
-										<option value="1">Autoajuda</option>
-										<option value="2">Biografia</option>
-										<option value="3">Clássico</option>
-										<option value="4">Conto</option>
-										<option value="5">Fantasia</option>
-										<option value="6">Ficção</option>
-										<option value="7">Poesia</option>
-										<option value="8">Romance</option>
-										<option value="9">Outro</option>
-										<option value="10">Crônica</option>
-										<option value="11">Quadrinhos</option>
-										<option value="12">Didático</option>
-										<option value="13">Mitologia</option>
-										<option value="14">Teatro</option>
+										<?php
+										$stmtGenCad = $conn->query("SELECT idGenero, NomeGenero FROM genero ORDER BY NomeGenero ASC");
+										if ($stmtGenCad) {
+											while ($genRow = $stmtGenCad->fetch(PDO::FETCH_ASSOC)) {
+												echo '<option value="' . (int)$genRow['idGenero'] . '">' . htmlspecialchars($genRow['NomeGenero'], ENT_QUOTES, 'UTF-8') . '</option>';
+											}
+										}
+										?>
 									</select>
 								</div>
 
@@ -392,20 +470,14 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 									<label for="form-control">Selecione um Gênero:</label>
 									<select name="generoLivro" id="editGenero" class="form-control" required>
 										<option value="">Selecione um Gênero</option>
-										<option value="1">Autoajuda</option>
-										<option value="2">Biografia</option>
-										<option value="3">Clássico</option>
-										<option value="4">Conto</option>
-										<option value="5">Fantasia</option>
-										<option value="6">Ficção</option>
-										<option value="7">Poesia</option>
-										<option value="8">Romance</option>
-										<option value="9">Outro</option>
-										<option value="10">Crônica</option>
-										<option value="11">Quadrinhos</option>
-										<option value="12">Didático</option>
-										<option value="13">Mitologia</option>
-										<option value="14">Teatro</option>
+										<?php
+										$stmtGenEdit = $conn->query("SELECT idGenero, NomeGenero FROM genero ORDER BY NomeGenero ASC");
+										if ($stmtGenEdit) {
+											while ($genRow = $stmtGenEdit->fetch(PDO::FETCH_ASSOC)) {
+												echo '<option value="' . (int)$genRow['idGenero'] . '">' . htmlspecialchars($genRow['NomeGenero'], ENT_QUOTES, 'UTF-8') . '</option>';
+											}
+										}
+										?>
 									</select>
 								</div>
 								<div class="mb-3">
@@ -512,6 +584,229 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 		body.dark .filtro-campo-grupo label { color: #f1f5f9; }
 		body.dark .filtro-campo-grupo input[type="date"] { background: #0f172a; border-color: #475569; color: #f8fafc; color-scheme: dark; }
 		body.dark .btn-filtro-limpar { border-color: #475569; color: #e2e8f0; }
+
+		/* Modal Configurar Gêneros */
+		.genero-modal-title {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+		}
+		.genero-modal-icon {
+			color: #000000;
+		}
+		body.dark .genero-modal-icon {
+			color: #f8fafc;
+		}
+		.genero-add-row {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+		.genero-add-row .form-control {
+			height: 42px;
+			border-radius: 8px;
+			border-color: #cbd5e1;
+		}
+		.genero-add-row .form-control:focus {
+			border-color: #3BB143;
+			box-shadow: 0 0 0 3px rgba(59, 177, 67, 0.15);
+		}
+		.genero-btn-add {
+			height: 42px;
+			padding: 0 18px;
+			white-space: nowrap;
+			flex-shrink: 0;
+		}
+		.genero-search-wrapper {
+			position: relative;
+		}
+		.genero-search-icon {
+			position: absolute;
+			left: 12px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: #94a3b8;
+			font-size: 0.85rem;
+			pointer-events: none;
+		}
+		.genero-search-input {
+			padding-left: 34px !important;
+			height: 38px;
+			border-radius: 8px !important;
+			border-color: #e2e8f0;
+		}
+		.genero-search-input:focus {
+			border-color: #3BB143;
+			box-shadow: 0 0 0 3px rgba(59, 177, 67, 0.12);
+		}
+		.genero-table-wrapper {
+			max-height: 340px;
+			overflow-y: auto;
+			border: 1px solid #e2e8f0;
+			border-radius: 12px;
+		}
+		#tabelaGenerosModal thead th {
+			position: sticky;
+			top: 0;
+			background: #f8fafc;
+			z-index: 1;
+			font-size: 0.82rem;
+			text-transform: uppercase;
+			letter-spacing: 0.03em;
+			color: #475569;
+			font-weight: 700;
+			padding: 11px 14px;
+			border-bottom: 1px solid #e2e8f0;
+		}
+		#tabelaGenerosModal th.col-genero,
+		#tabelaGenerosModal td.col-genero {
+			text-align: left !important;
+		}
+		#tabelaGenerosModal th.col-livros,
+		#tabelaGenerosModal td.col-livros {
+			width: 110px;
+			text-align: center !important;
+		}
+		#tabelaGenerosModal th.col-acoes,
+		#tabelaGenerosModal td.col-acoes {
+			width: 130px;
+			text-align: right !important;
+		}
+		#tabelaGenerosModal td {
+			vertical-align: middle;
+			padding: 10px 14px;
+			border-color: #f1f5f9;
+			color: #1e293b;
+			font-weight: 500;
+		}
+		#tabelaGenerosModal tbody tr:hover td {
+			background-color: #f0fdf4;
+		}
+		.badge-genero-livros {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 42px;
+			padding: 4px 11px;
+			border-radius: 999px;
+			font-size: 0.8rem;
+			font-weight: 700;
+			background: #ecfdf5;
+			color: #15803d;
+			border: 1px solid #a7f3d0;
+		}
+		.badge-genero-livros.vazio {
+			background: #f1f5f9;
+			color: #64748b;
+			border-color: #e2e8f0;
+		}
+		.genero-acoes-wrap {
+			display: inline-flex;
+			align-items: center;
+			justify-content: flex-end;
+			gap: 6px;
+		}
+		.genero-btn-acao {
+			width: 32px;
+			height: 32px;
+			padding: 0;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 0.85rem;
+			border-radius: 8px;
+			border: 1px solid transparent;
+			cursor: pointer;
+			transition: all 0.18s ease;
+		}
+		.btn-editar-genero {
+			background: #fef3c7;
+			color: #b45309;
+			border-color: #fde68a;
+		}
+		.btn-editar-genero:hover {
+			background: #fde68a;
+			color: #92400e;
+		}
+		.btn-excluir-genero {
+			background: #fee2e2;
+			color: #b91c1c;
+			border-color: #fecaca;
+		}
+		.btn-excluir-genero:hover {
+			background: #fecaca;
+			color: #991b1b;
+		}
+		.btn-salvar-genero {
+			background: #3BB143;
+			color: #ffffff;
+			border-color: #3BB143;
+		}
+		.btn-salvar-genero:hover {
+			background: #2e8b34;
+			color: #ffffff;
+		}
+		.btn-cancelar-genero {
+			background: #f1f5f9;
+			color: #475569;
+			border-color: #cbd5e1;
+		}
+		.btn-cancelar-genero:hover {
+			background: #e2e8f0;
+			color: #1e293b;
+		}
+
+		/* Modo Escuro - Modal Configurar Gêneros */
+		body.dark .genero-table-wrapper {
+			border-color: #1e293b;
+		}
+		body.dark #tabelaGenerosModal {
+			color: #f8fafc;
+		}
+		body.dark #tabelaGenerosModal thead th {
+			background: #131a2c;
+			color: #94a3b8;
+			border-bottom-color: #1e293b;
+		}
+		body.dark #tabelaGenerosModal td {
+			border-color: #1e293b;
+			color: #f8fafc;
+			background-color: transparent;
+		}
+		body.dark #tabelaGenerosModal tbody tr:hover td {
+			background-color: rgba(59, 177, 67, 0.08);
+		}
+		body.dark .badge-genero-livros {
+			background: rgba(34, 197, 94, 0.16);
+			color: #4ade80;
+			border-color: rgba(74, 222, 128, 0.35);
+		}
+		body.dark .badge-genero-livros.vazio {
+			background: rgba(148, 163, 184, 0.12);
+			color: #94a3b8;
+			border-color: rgba(148, 163, 184, 0.25);
+		}
+		body.dark .btn-editar-genero {
+			background: rgba(245, 158, 11, 0.18);
+			color: #fbbf24;
+			border-color: rgba(251, 191, 36, 0.35);
+		}
+		body.dark .btn-editar-genero:hover {
+			background: rgba(245, 158, 11, 0.3);
+		}
+		body.dark .btn-excluir-genero {
+			background: rgba(239, 68, 68, 0.18);
+			color: #f87171;
+			border-color: rgba(248, 113, 113, 0.35);
+		}
+		body.dark .btn-excluir-genero:hover {
+			background: rgba(239, 68, 68, 0.3);
+		}
+		body.dark .btn-cancelar-genero {
+			background: #1e293b;
+			color: #cbd5e1;
+			border-color: #334155;
+		}
 	</style>
 
 	<script src="../JS/script.js"></script>
@@ -732,6 +1027,269 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 			fecharModalFiltroData();
 			listarDataTables.ajax.reload();
 		});
+	</script>
+
+	<!-- Lógica do Modal Configurar Gêneros -->
+	<script>
+		(function () {
+			const modalGeneroEl = document.getElementById('cadgeneroModal');
+			const formCadGenero = document.getElementById('form-cad-genero');
+			const inputNovoGenero = document.getElementById('cadNomeGenero');
+			const filtroGeneroInput = document.getElementById('filtroGeneroModal');
+			const listaGenerosBody = document.getElementById('listaGenerosBody');
+			const msgAlertaGenero = document.getElementById('msgAlertaGenero');
+
+			let generosCache = [];
+			let editandoId = null;
+
+			function escaparHtml(texto) {
+				const div = document.createElement('div');
+				div.textContent = texto ?? '';
+				return div.innerHTML;
+			}
+
+			function mostrarAlertaGenero(sucesso, mensagem) {
+				const tipo = sucesso ? 'alert-success' : 'alert-danger';
+				msgAlertaGenero.innerHTML = `
+					<div class="alert ${tipo} fade show py-2 px-3 d-flex align-items-center justify-content-between gap-2" role="alert">
+						<span>${escaparHtml(mensagem)}</span>
+						<button type="button" data-bs-dismiss="alert" aria-label="Fechar" style="background: none; border: none; color: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; padding: 0 4px;">&times;</button>
+					</div>`;
+			}
+
+			function atualizarSelectsGenero(generos) {
+				const idsSelects = ['cadGenero_idGenero', 'editGenero'];
+				idsSelects.forEach(selectId => {
+					const selectEl = document.getElementById(selectId);
+					if (!selectEl) return;
+					const valorAtual = selectEl.value;
+					selectEl.innerHTML = '<option value="">Selecione um Gênero</option>';
+					generos.forEach(g => {
+						const opt = document.createElement('option');
+						opt.value = g.idGenero;
+						opt.textContent = g.NomeGenero;
+						selectEl.appendChild(opt);
+					});
+					if (valorAtual && Array.from(selectEl.options).some(o => o.value === valorAtual)) {
+						selectEl.value = valorAtual;
+					}
+				});
+			}
+
+			function renderizarTabelaGeneros() {
+				const termo = (filtroGeneroInput.value || '').trim().toLowerCase();
+				const filtrados = generosCache.filter(g => g.NomeGenero.toLowerCase().includes(termo));
+
+				if (filtrados.length === 0) {
+					listaGenerosBody.innerHTML = '<tr><td colspan="3" class="text-center py-3 text-muted">Nenhum gênero encontrado.</td></tr>';
+					return;
+				}
+
+				listaGenerosBody.innerHTML = filtrados.map(g => {
+					const id = Number(g.idGenero);
+					const total = Number(g.totalLivros || 0);
+
+					if (editandoId === id) {
+						return `
+							<tr data-id="${id}">
+								<td class="col-genero">
+									<input type="text" class="form-control form-control-sm input-edit-genero" value="${escaparHtml(g.NomeGenero)}" maxlength="50" autocomplete="off">
+								</td>
+								<td class="col-livros">
+									<span class="badge-genero-livros ${total === 0 ? 'vazio' : ''}">${total}</span>
+								</td>
+								<td class="col-acoes">
+									<div class="genero-acoes-wrap">
+										<button type="button" class="genero-btn-acao btn-salvar-genero" title="Salvar">
+											<i class="fas fa-check"></i>
+										</button>
+										<button type="button" class="genero-btn-acao btn-cancelar-genero" title="Cancelar">
+											<i class="fas fa-times"></i>
+										</button>
+									</div>
+								</td>
+							</tr>
+						`;
+					}
+
+					return `
+						<tr data-id="${id}">
+							<td class="col-genero">${escaparHtml(g.NomeGenero)}</td>
+							<td class="col-livros">
+								<span class="badge-genero-livros ${total === 0 ? 'vazio' : ''}">${total}</span>
+							</td>
+							<td class="col-acoes">
+								<div class="genero-acoes-wrap">
+									<button type="button" class="genero-btn-acao btn-editar-genero" title="Editar gênero">
+										<i class="fas fa-edit"></i>
+									</button>
+									<button type="button" class="genero-btn-acao btn-excluir-genero" title="Excluir gênero">
+										<i class="fas fa-trash"></i>
+									</button>
+								</div>
+							</td>
+						</tr>
+					`;
+				}).join('');
+
+				if (editandoId !== null) {
+					const inputEdit = listaGenerosBody.querySelector('.input-edit-genero');
+					if (inputEdit) {
+						inputEdit.focus();
+						inputEdit.select();
+					}
+				}
+			}
+
+			async function carregarGeneros(atualizarTabelaLivros = false) {
+				try {
+					const resp = await fetch('../Controller/CGenero.php?action=listar');
+					const json = await resp.json();
+					if (json.status) {
+						generosCache = json.dados || [];
+						renderizarTabelaGeneros();
+						atualizarSelectsGenero(generosCache);
+						if (atualizarTabelaLivros && typeof listarDataTables !== 'undefined') {
+							listarDataTables.ajax.reload(null, false);
+						}
+					} else {
+						mostrarAlertaGenero(false, json.msg || 'Não foi possível carregar os gêneros.');
+					}
+				} catch (err) {
+					mostrarAlertaGenero(false, 'Erro de comunicação ao carregar os gêneros.');
+				}
+			}
+
+			if (modalGeneroEl) {
+				modalGeneroEl.addEventListener('show.bs.modal', function () {
+					msgAlertaGenero.innerHTML = '';
+					filtroGeneroInput.value = '';
+					editandoId = null;
+					carregarGeneros();
+				});
+			}
+
+			if (filtroGeneroInput) {
+				filtroGeneroInput.addEventListener('input', renderizarTabelaGeneros);
+			}
+
+			if (formCadGenero) {
+				formCadGenero.addEventListener('submit', async function (e) {
+					e.preventDefault();
+					const nome = inputNovoGenero.value.trim();
+					if (!nome) {
+						mostrarAlertaGenero(false, 'Informe o nome do gênero.');
+						return;
+					}
+
+					const formData = new FormData();
+					formData.append('action', 'cadastrar');
+					formData.append('NomeGenero', nome);
+
+					try {
+						const resp = await fetch('../Controller/CGenero.php', { method: 'POST', body: formData });
+						const json = await resp.json();
+						mostrarAlertaGenero(json.status, json.msg);
+						if (json.status) {
+							inputNovoGenero.value = '';
+							await carregarGeneros();
+						}
+					} catch (err) {
+						mostrarAlertaGenero(false, 'Erro de comunicação ao cadastrar o gênero.');
+					}
+				});
+			}
+
+			if (listaGenerosBody) {
+				listaGenerosBody.addEventListener('click', async function (e) {
+					const btnEditar = e.target.closest('.btn-editar-genero');
+					const btnCancelar = e.target.closest('.btn-cancelar-genero');
+					const btnSalvar = e.target.closest('.btn-salvar-genero');
+					const btnExcluir = e.target.closest('.btn-excluir-genero');
+					const row = e.target.closest('tr[data-id]');
+					if (!row) return;
+
+					const id = Number(row.dataset.id);
+
+					if (btnEditar) {
+						editandoId = id;
+						renderizarTabelaGeneros();
+						return;
+					}
+
+					if (btnCancelar) {
+						editandoId = null;
+						renderizarTabelaGeneros();
+						return;
+					}
+
+					if (btnSalvar) {
+						const input = row.querySelector('.input-edit-genero');
+						const novoNome = input ? input.value.trim() : '';
+						if (!novoNome) {
+							mostrarAlertaGenero(false, 'Informe o nome do gênero.');
+							return;
+						}
+
+						const formData = new FormData();
+						formData.append('action', 'editar');
+						formData.append('idGenero', id);
+						formData.append('NomeGenero', novoNome);
+
+						try {
+							const resp = await fetch('../Controller/CGenero.php', { method: 'POST', body: formData });
+							const json = await resp.json();
+							mostrarAlertaGenero(json.status, json.msg);
+							if (json.status) {
+								editandoId = null;
+								await carregarGeneros(true);
+							}
+						} catch (err) {
+							mostrarAlertaGenero(false, 'Erro de comunicação ao atualizar o gênero.');
+						}
+						return;
+					}
+
+					if (btnExcluir) {
+						const genero = generosCache.find(g => Number(g.idGenero) === id);
+						const nomeGenero = genero ? genero.NomeGenero : 'selecionado';
+						if (!confirm(`Deseja realmente excluir o gênero "${nomeGenero}"?`)) {
+							return;
+						}
+
+						const formData = new FormData();
+						formData.append('action', 'excluir');
+						formData.append('idGenero', id);
+
+						try {
+							const resp = await fetch('../Controller/CGenero.php', { method: 'POST', body: formData });
+							const json = await resp.json();
+							mostrarAlertaGenero(json.status, json.msg);
+							if (json.status) {
+								if (editandoId === id) editandoId = null;
+								await carregarGeneros(true);
+							}
+						} catch (err) {
+							mostrarAlertaGenero(false, 'Erro de comunicação ao excluir o gênero.');
+						}
+					}
+				});
+
+				listaGenerosBody.addEventListener('keydown', function (e) {
+					if (e.target.classList.contains('input-edit-genero')) {
+						if (e.key === 'Enter') {
+							e.preventDefault();
+							const btnSalvar = e.target.closest('tr')?.querySelector('.btn-salvar-genero');
+							if (btnSalvar) btnSalvar.click();
+						} else if (e.key === 'Escape') {
+							e.preventDefault();
+							editandoId = null;
+							renderizarTabelaGeneros();
+						}
+					}
+				});
+			}
+		})();
 	</script>
 </body>
 </html>
