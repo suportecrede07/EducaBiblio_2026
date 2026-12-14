@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     //Incluindo conexao com banco de dados
     include_once '../Controller/CConexao.php';
     $conexao = new CConexao();
@@ -15,6 +15,33 @@
     //var_dump($row_Quantidade_Emp); 
     
     
+    $fromJoins = "
+FROM emprestimo
+LEFT JOIN aluno ON emprestimo.aluno_idAluno = aluno.idAluno
+INNER JOIN turma ON aluno.Turma_idTurma = turma.IdTurma
+LEFT JOIN devolucao ON emprestimo.idEmprestimo = devolucao.emprestimo_idEmprestimo
+INNER JOIN livro ON emprestimo.livro_idLivro = livro.idLivro
+INNER JOIN genero ON livro.Genero_idGenero = genero.idGenero
+";
+
+    $whereSql = "";
+    if(!empty($dados_requisicao['search']['value'])) {
+        $whereSql = " WHERE livro.NomeLivro LIKE :nomeLivro
+                      OR aluno.NomeAluno LIKE :nomeAluno
+                      OR emprestimo.idEmprestimo LIKE :idEmprestimo ";
+    }
+
+    $sqlCountFiltered = "SELECT COUNT(*) AS total" . $fromJoins . $whereSql;
+    $stmtCountFiltered = $conn->prepare($sqlCountFiltered);
+    if(!empty($dados_requisicao['search']['value'])) {
+        $valor_pesq = "%" . $dados_requisicao['search']['value'] . "%";
+        $stmtCountFiltered->bindValue(':nomeLivro', $valor_pesq, PDO::PARAM_STR);
+        $stmtCountFiltered->bindValue(':nomeAluno', $valor_pesq, PDO::PARAM_STR);
+        $stmtCountFiltered->bindValue(':idEmprestimo', $valor_pesq, PDO::PARAM_STR);
+    }
+    $stmtCountFiltered->execute();
+    $recordsFiltered = intval($stmtCountFiltered->fetchColumn());
+
     $sqlAlunos = "
 SELECT
     livro.NomeLivro AS TituloLivro,
@@ -24,21 +51,7 @@ SELECT
     turma.NomeTurma AS NomeTurma,
     aluno.NomeAluno AS NomeAluno,
     emprestimo.DataEmprestimo AS DataEmprestimo,
-    devolucao.DataDevolucao AS DataDevolucao
-FROM emprestimo
-LEFT JOIN aluno ON emprestimo.aluno_idAluno = aluno.idAluno
-INNER JOIN turma ON aluno.Turma_idTurma = turma.IdTurma
-LEFT JOIN devolucao ON emprestimo.idEmprestimo = devolucao.emprestimo_idEmprestimo
-INNER JOIN livro ON emprestimo.livro_idLivro = livro.idLivro
-INNER JOIN genero ON livro.Genero_idGenero = genero.idGenero
-";
-    
-    //Acessa o if quando ha parametros de pesquisa
-    if(!empty($dados_requisicao['search']['value'])) {
-        $sqlAlunos .= " WHERE livro.NomeLivro LIKE :nomeLivro ";
-        $sqlAlunos .= " OR aluno.NomeAluno LIKE :nomeAluno ";
-        $sqlAlunos .= " OR emprestimo.idEmprestimo LIKE :idEmprestimo ";
-    }
+    devolucao.DataDevolucao AS DataDevolucao" . $fromJoins . $whereSql;
     $sqlAlunos .= " ORDER BY emprestimo.DataEmprestimo DESC";
     $sqlAlunos .= " LIMIT :inicio , :quantidade";
 
@@ -58,6 +71,7 @@ INNER JOIN genero ON livro.Genero_idGenero = genero.idGenero
 
     //Executar a QUERY
     $result_Emprestimos->execute();
+    $dados = [];
 
     while($row_Emp = $result_Emprestimos->fetch(PDO::FETCH_ASSOC)) {
         extract($row_Emp);
@@ -83,9 +97,9 @@ INNER JOIN genero ON livro.Genero_idGenero = genero.idGenero
 
     //Criando array de informações a serem retornadas para o JavaScript
     $resultado =[
-        "draw" => intval($dados_requisicao['draw']),
+        "draw" => intval($dados_requisicao['draw'] ?? 1),
         "recordsTotal" => intval($row_Quantidade_Emp['Quantidade_emp']), //Quantidade de registros
-        "recordsFiltered" => intval($row_Quantidade_Emp['Quantidade_emp']), //Total de registros quando tiver pesquisa
+        "recordsFiltered" => $recordsFiltered, //Total de registros filtrados
         "data" => $dados //Array de dados com o registro
     ];
 

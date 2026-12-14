@@ -91,7 +91,95 @@ function extrairIdPastaDrive(string $entrada): string
     if (preg_match('~/folders/([a-zA-Z0-9_-]+)~', $entrada, $m)) {
         return $m[1];
     }
+    if (preg_match('~[?&]id=([a-zA-Z0-9_-]+)~', $entrada, $m)) {
+        return $m[1];
+    }
     return $entrada;
+}
+
+/**
+ * Valida os campos de configuração do Google Drive e retorna mensagem de erro ou null.
+ */
+function validarConfigDrive(string $webhookUrl, string $pastaId): ?string
+{
+    $webhookUrl = trim($webhookUrl);
+    $pastaId = trim($pastaId);
+
+    if ($pastaId !== '' && stripos($pastaId, 'AKfycb') === 0) {
+        return 'O campo da pasta contém um ID do Apps Script (AKfycb...). Cole o link da pasta do Google Drive (drive.google.com/drive/folders/...) ou deixe em branco.';
+    }
+
+    if ($webhookUrl !== '') {
+        if (!filter_var($webhookUrl, FILTER_VALIDATE_URL)) {
+            return 'A URL do Web App do Google Drive informada é inválida.';
+        }
+        if (strpos($webhookUrl, 'script.google.com/macros/s/') === false) {
+            return 'A URL do Web App deve começar com https://script.google.com/macros/s/...';
+        }
+    }
+
+    return null;
+}
+
+/**
+ * Testa a conexão com o Web App do Google Apps Script sem gerar arquivo no Drive.
+ */
+function testarConexaoDrive(string $webhookUrl, string $pastaId = ''): array
+{
+    $erro = validarConfigDrive($webhookUrl, $pastaId);
+    if ($erro !== null) {
+        return ['sucesso' => false, 'msg' => $erro];
+    }
+
+    $webhookUrl = trim($webhookUrl);
+    if ($webhookUrl === '') {
+        return ['sucesso' => false, 'msg' => 'Cole a URL do Web App do Google Apps Script para testar.'];
+    }
+    if (!function_exists('curl_init')) {
+        return ['sucesso' => false, 'msg' => 'Extensão cURL do PHP não habilitada.'];
+    }
+
+    $payload = json_encode([
+        'test'     => true,
+        'folderId' => extrairIdPastaDrive($pastaId),
+    ]);
+
+    $ch = curl_init($webhookUrl);
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => $payload,
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_TIMEOUT        => 20,
+        CURLOPT_SSL_VERIFYPEER => false,
+    ]);
+
+    $resposta = curl_exec($ch);
+    $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlErro = curl_error($ch);
+    curl_close($ch);
+
+    if ($curlErro !== '') {
+        return ['sucesso' => false, 'msg' => 'Erro de conexão com o Drive: ' . $curlErro];
+    }
+
+    $json = json_decode((string) $resposta, true);
+    if ($httpCode >= 200 && $httpCode < 300 && is_array($json) && !empty($json['status'])) {
+        return ['sucesso' => true, 'msg' => 'Conexão com o Google Drive funcionando!'];
+    }
+
+    if (is_array($json) && !empty($json['msg'])) {
+        return ['sucesso' => false, 'msg' => 'Falha no teste: ' . $json['msg']];
+    }
+
+    $textoLimpo = trim(preg_replace('/\s+/', ' ', strip_tags((string) $resposta)));
+    if (stripos($resposta, 'accounts.google.com') !== false || stripos($textoLimpo, 'Fazer login') !== false || stripos($textoLimpo, 'Sign in') !== false) {
+        return ['sucesso' => false, 'msg' => 'O Google pediu login: na implantação do Apps Script, altere "Quem pode acessar" para "Qualquer pessoa" e faça uma Nova implantação.'];
+    }
+
+    $detalhe = $textoLimpo !== '' ? mb_substr($textoLimpo, 0, 160, 'UTF-8') : ('HTTP ' . $httpCode);
+    return ['sucesso' => false, 'msg' => 'Falha no teste (' . $detalhe . ')'];
 }
 
 /**
@@ -451,8 +539,9 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'CBackup.php') {
             exit();
         }
 
-        if ($driveWebhookUrl !== '' && !filter_var($driveWebhookUrl, FILTER_VALIDATE_URL)) {
-            echo json_encode(['status' => false, 'msg' => 'A URL do Web App do Google Drive informada é inválida.']);
+        $erroDrive = validarConfigDrive($driveWebhookUrl, $drivePastaId);
+        if ($erroDrive !== null) {
+            echo json_encode(['status' => false, 'msg' => $erroDrive]);
             exit();
         }
 
@@ -495,6 +584,17 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'CBackup.php') {
             'status' => true,
             'msg' => $msg,
             'dados' => obterConfiguracaoBackup($conn),
+        ]);
+        exit();
+    }
+
+    if ($acao === 'testar_drive') {
+        $drivePastaId = trim((string) ($_POST['drive_pasta_id'] ?? ''));
+        $driveWebhookUrl = trim((string) ($_POST['drive_webhook_url'] ?? ''));
+        $res = testarConexaoDrive($driveWebhookUrl, $drivePastaId);
+        echo json_encode([
+            'status' => $res['sucesso'],
+            'msg' => $res['msg'],
         ]);
         exit();
     }

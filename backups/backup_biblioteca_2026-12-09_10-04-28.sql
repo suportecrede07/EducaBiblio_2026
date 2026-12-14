@@ -1,0 +1,7685 @@
+-- Backup automÃ¡tico EducaBiblio
+-- Gerado em: 2026-12-09 10:04:28
+
+SET FOREIGN_KEY_CHECKS=0;
+SET SQL_MODE = 'NO_AUTO_VALUE_ON_ZERO';
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `alerta_anual`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `alerta_anual`;
+CREATE TABLE `alerta_anual` (
+  `ano` int(11) NOT NULL,
+  `exibido_login` tinyint(1) NOT NULL DEFAULT 0,
+  `ativado_alunos` tinyint(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`ano`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `aluno`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `aluno`;
+CREATE TABLE `aluno` (
+  `idAluno` int(11) NOT NULL AUTO_INCREMENT,
+  `NomeAluno` varchar(100) NOT NULL,
+  `ContatoAluno` varchar(100) DEFAULT NULL,
+  `EmailAluno` varchar(100) DEFAULT NULL,
+  `ObsAluno` varchar(250) DEFAULT NULL,
+  `Turma_idTurma` int(11) NOT NULL,
+  `alert` tinyint(1) DEFAULT NULL,
+  `ativo` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`idAluno`),
+  KEY `fk_Aluno_Turma1_idx` (`Turma_idTurma`),
+  CONSTRAINT `fk_Aluno_Turma1` FOREIGN KEY (`Turma_idTurma`) REFERENCES `turma` (`IdTurma`)
+) ENGINE=InnoDB AUTO_INCREMENT=1851 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `aluno` (`idAluno`, `NomeAluno`, `ContatoAluno`, `EmailAluno`, `ObsAluno`, `Turma_idTurma`, `alert`, `ativo`) VALUES
+('1546', ' PAULO HENZZO MESQUITA SANTOS', '85 99420 4886', NULL, NULL, '86', '0', '1'),
+('1547', ' ANNA RAQUEL SOUSA PEREIRA SILVA', '85 99200 7408', NULL, NULL, '64', '0', '1'),
+('1548', 'IASMIN CUNHA CORREIA', '85 986106402', NULL, NULL, '64', '0', '1'),
+('1549', 'FRANCISCO REYNALTE SILVA SOUSA', '85 99451 2399', NULL, NULL, '66', '0', '1'),
+('1550', 'ANA ISABELA VIANA BARROS CORDEIRO', '85 98998 3383', NULL, NULL, '98', '0', '1'),
+('1551', 'DIRÃ“GERES ANASTÃCIO SOARES', '85 99175 9917', NULL, NULL, '98', '0', '1'),
+('1552', 'MYRELLA SOUSA ALMEIDA', '85 9 9918 6289', NULL, NULL, '99', '0', '1'),
+('1553', 'RYAN EMANUEL BARROS DE SOUSA', '85 9 2146 7417', NULL, NULL, '86', '0', '1'),
+('1554', ' FRANCISCO ELVIS MARTINS GADELHA', '85 9 9609 0378', NULL, NULL, '85', '0', '1'),
+('1555', 'PEDRO RYAN OURIVES SILVA', '85 9 9438 4946', NULL, NULL, '85', '0', '1'),
+('1556', 'FRANCISCO ANTONIO FERREIRA CARNEIRO', '85 9 8536 0044', NULL, NULL, '99', '0', '1'),
+('1557', 'MARIA SILVANA XAVIER MATEUS', '', NULL, NULL, '90', '0', '1'),
+('1558', 'MARIANY ALMEIDA LEITAO', '85 9 98115860', NULL, NULL, '88', '0', '1'),
+('1559', 'FRANCISCA LETICIA DE SOUSA ALVES	', '85  9 8917 4584', NULL, NULL, '88', '0', '1'),
+('1560', 'SAMUEL BARROS CASTELO BRANCO', '85 9 8547 4643', NULL, NULL, '88', '0', '1'),
+('1561', 'VITORIA EMANUELY NUNES VICTOR', '85 98560 6563', NULL, NULL, '88', '0', '1'),
+('1562', ' LUAN SOUSA PEREIRA', '85 9 8834 9075', NULL, NULL, '88', '0', '1'),
+('1563', 'ADILSON GEORGE SILVA LIMA', '', NULL, NULL, '95', '0', '1'),
+('1564', 'PRISCILA SILVA MACIEL', '85 9 9149 9333', NULL, NULL, '89', '0', '1'),
+('1565', ' FRANCISCA TAINARA LIMA BRAGA', '', NULL, NULL, '89', '0', '1'),
+('1566', 'VIVIANE APARECIDA SILVA LIMA', '85 9 8190 5495', NULL, NULL, '64', '0', '1'),
+('1567', 'ISABELLY MORAIS FREIRE', '85 9 9436 8674', NULL, NULL, '88', '0', '1'),
+('1568', ' LUIZ EDUARDO SOUZA  ARAÃšJO', '85 9 8870 5290', NULL, NULL, '89', '0', '1'),
+('1569', 'JONH ADYSON FERREIRA DA CRUZ', '85 9 8766 1390', NULL, NULL, '89', '0', '1'),
+('1570', 'ESTEFANE SILVA BARBOSA', '', NULL, NULL, '89', '0', '1'),
+('1571', 'NATALICE JUSTINO DO NASCIMENTO', '85 9 8178 8706', NULL, NULL, '89', '0', '1'),
+('1572', 'ANA CARLA PEREIRA SILVA', '85 9 9704 2926', NULL, NULL, '96', '0', '1'),
+('1573', 'ANA GÃ‰SSICA SILVA SOARES', '85 9 9197  8136', NULL, NULL, '96', '0', '1'),
+('1574', 'SARAH CRISTINA SARAIVA DA SILVA	', '85 9 9179 3905', NULL, NULL, '66', '0', '1'),
+('1575', 'KAUÃƒ SOARES SANTOS', '11 9 93354 1074', NULL, NULL, '99', '0', '1'),
+('1576', ' ANA NARA CORDEIRO DA SILVA', '85 9 98872 1569', NULL, NULL, '64', '0', '1'),
+('1577', 'MARIA EDWIGES SOUSA ARAUJO', '', NULL, NULL, '89', '0', '1'),
+('1578', ' EMILLY RIBEIRO MARIANO', '85 9 9133 9208', NULL, NULL, '99', '0', '1'),
+('1579', 'ANA BEATRIZ MENDES RODRIGUES', '', NULL, NULL, '99', '0', '1'),
+('1580', ' FRANCISCA YVILEN BRANDAO SOUZA	', '', NULL, NULL, '98', '0', '1'),
+('1581', 'KAUÃƒ CRUZ SILVA', '', NULL, NULL, '92', '0', '1'),
+('1582', 'MARIO MESSIAS MACIEL DA SILVA', '85 9 9944 6038', NULL, NULL, '86', '0', '1'),
+('1583', 'IARA KARISE FREIRE FERREIRA', '85 9 9271 6427', NULL, NULL, '86', '0', '1'),
+('1584', 'MARIA NAYARA SOUSA LEITAO', '85 9950 5160', NULL, NULL, '86', '0', '1'),
+('1585', 'FRANCISCA JHENYFFER ARAUJO SOUSA', '85 9953 5453', NULL, NULL, '93', '0', '1'),
+('1586', 'MARIA WILLYANE SAMPAIO ABREU', '85 9 8804 3094', NULL, NULL, '93', '0', '1'),
+('1587', 'MARIA LETICIA DA SILVA ALMEIDA XAVIER', '', NULL, NULL, '92', '0', '1'),
+('1588', 'FRANCISCO FRANK TAVARES MESQUITA', '85 9 9271 8072', NULL, NULL, '94', '0', '1'),
+('1589', 'ANTONIA GABRIELE SOUSA MARTINS', '85 9 9710 1835', NULL, NULL, '99', '0', '1'),
+('1590', 'JÃšLIO CEZAR ALVES PEREIRA', '85 9 9406 9388', NULL, NULL, '99', '0', '1'),
+('1591', 'FRANCISCO GABRIEL FERREIRA ALMEIDA', '', NULL, NULL, '85', '0', '1'),
+('1592', 'FRANCISCO DE ASSIS DA CRUZ SILVA *', '', NULL, NULL, '88', '0', '1'),
+('1593', 'ANTHONY JERDERSOM PAULO LIMA *', '', NULL, NULL, '88', '0', '1'),
+('1594', 'YASMIN MAGALHÃƒES FERREIRA *', '', NULL, NULL, '66', '0', '1'),
+('1595', 'EMYLHIANA VITORIA ALMEIDA MARREIRO', '', NULL, NULL, '88', '0', '1'),
+('1596', 'CARLOS VINICIUS QUEIROZ FREITAS', '', NULL, NULL, '95', '0', '1'),
+('1597', 'RUTE BARBOSA OLIVEIRA', '', NULL, NULL, '95', '0', '1'),
+('1598', 'LARA MARIA ARAUJO DA SILVA', '', NULL, NULL, '96', '0', '1'),
+('1599', 'MARIANY ALMEIDA LEITAO', '85 9 8115860', NULL, NULL, '88', '0', '1'),
+('1600', 'ANA MAYSA SOUSA CRUZ', '85 9 99199765', NULL, NULL, '89', '0', '1'),
+('1601', ' MARIA FLÃVIA SANTOS LIMA', '85 998770 0407', NULL, NULL, '89', '0', '1'),
+('1603', 'CAIO VINICIUS BRASIL BARBOSA *', '', NULL, NULL, '86', '0', '1'),
+('1605', 'MATHEUS SOUSA DO NASCIMENTO', '85 9 92370219', NULL, NULL, '99', '0', '1'),
+('1606', 'ELIAB SILVA FRANÃ‡A', '', NULL, NULL, '100', '0', '1'),
+('1607', 'REYLA GERMANA UCHOA MOREIRA', '', NULL, NULL, '93', '0', '1'),
+('1608', 'DANIELLY SILVA ALVES', '85 9 9601 3229', NULL, NULL, '99', '0', '1'),
+('1609', 'JAMILLY LIMA SIMÃƒO', '85 97401 1720', NULL, NULL, '99', '0', '1'),
+('1610', 'GUILHERME WILLIAM ANDRADE SILVA', '', NULL, NULL, '98', '0', '1'),
+('1612', 'MARIA VITÃ“RIA BARBOSA ALMEIDA', '85 9 9447 2275', NULL, NULL, '88', '0', '1'),
+('1613', 'MARIO TASSO LAMEU DA SILVA *', '', NULL, NULL, '66', '0', '1'),
+('1614', 'LETICIA EMANOELLY SOUSA ALENCAR	', '85 99600 85 93', NULL, NULL, '89', '0', '1'),
+('1615', 'KAREN ALMEIDA VIEIRA', '85 9 9151 6223', NULL, NULL, '90', '0', '1'),
+('1616', ' DOMINIKY ALMEIDA CAVALCANTE', '85 9 8120 9371', NULL, NULL, '95', '0', '1'),
+('1617', ' MARIA CLARA DA SILVA SANTOS', '85 8942 8737', NULL, NULL, '96', '0', '1'),
+('1618', 'OTNIEL NATANAEL SOUSA DAMIAO', '85 9 9194 9843', NULL, NULL, '88', '0', '1'),
+('1619', 'Ã‚NGELO NONATO DA SILVA CUNHA', '85 9 9710 1913', NULL, NULL, '92', '0', '1'),
+('1620', ' LUAN PABLO ROCHA DA SILVA', '85 9 85869521', NULL, NULL, '85', '0', '1'),
+('1621', 'FRANCISCO VITOR ANDRADE DE SOUSA', '85 998663 4449', NULL, NULL, '86', '0', '1'),
+('1622', ' KAILLANY SILVA GOMES', '', NULL, NULL, '95', '0', '1'),
+('1623', ' SARA AUGUSTA PEREIRA SILVA', '85 99685 7476', NULL, NULL, '65', '0', '1'),
+('1624', 'JOÃƒO EMANUEL SOUZA SILVA*', '', NULL, NULL, '66', '0', '1'),
+('1625', ' PEDRO GABRIELL ABREU ALVES*', '', NULL, NULL, '64', '0', '1'),
+('1626', 'FRANCISCA LUCIVANIA LIMA COELHO', '85 98889 8864', NULL, NULL, '88', '0', '1'),
+('1627', 'MARIA NIVIA LIMA SEBASTIAO', '85 8866 0074', NULL, NULL, '65', '0', '1'),
+('1628', 'MARIA INÃŠS ÃGAPE', '85 99136 0905', NULL, NULL, '65', '0', '1'),
+('1629', 'ROZENILDA DOS SANTOS FERREIRA ', '', NULL, NULL, '90', '0', '1'),
+('1630', 'LARA FÃBIA CORDEIRO LUCIO', '85 9410 4443', NULL, NULL, '88', '0', '1'),
+('1631', 'MARIA LUZIA DOS SANTOS MARTINS	', '85 8566 4786', NULL, NULL, '90', '0', '1'),
+('1632', 'EMILLY NICOLE ALVES BARBOSA', '', NULL, NULL, '86', '0', '1'),
+('1633', 'FRANCISCA MILENA DUARTE MARQUES *', '', NULL, NULL, '88', '0', '1'),
+('1634', 'FRANCISCO ELIZEU SILVA SOUSA', '', NULL, NULL, '87', '0', '1'),
+('1636', ' CLARA ANNE SANTOS', '85 9447 1498', NULL, NULL, '87', '0', '1'),
+('1637', 'MARLYSON ALVES DA SILVA*', '', NULL, NULL, '87', '0', '1'),
+('1638', 'MARIA CECÃ­LIA NASCIMENTO SILVA', '85 98217 5704', NULL, NULL, '85', '0', '1'),
+('1639', 'MARIA BRUNA SOARES DELFINO', '', NULL, NULL, '65', '0', '1'),
+('1640', ' ANA REBECA BELÃ‰M BEZERRA', '', NULL, NULL, '66', '0', '1'),
+('1641', 'ANTONIO ALLAN SILVA ROCHA', '85 9 9284 8678', NULL, NULL, '86', '0', '1'),
+('1642', 'MARIA LETÃCIA SILVA DO NASCIMENTO', '85 98731 8867', NULL, NULL, '87', '0', '1'),
+('1643', 'FRANCISCO BENÃCIO SOUSA ABREU', '85 9 9208 6828', NULL, NULL, '85', '0', '1'),
+('1644', 'MARIA NATALICE  FERREIRA LEITE', '85 9128 7775', NULL, NULL, '97', '0', '1'),
+('1645', 'FRANCISCA IARA SILVA BEZERRA', '', NULL, NULL, '97', '0', '1'),
+('1646', 'LARISSA CAPISTRANO COSTA', '', NULL, NULL, '95', '0', '1'),
+('1647', 'JOANA DARC ARRUDA FREIRE', '85 9 9185 7051', NULL, NULL, '95', '0', '1'),
+('1648', 'MARINA GERMANO ALVES', '85 98113 5997', NULL, NULL, '90', '0', '1'),
+('1649', 'FRANCISCA ISADORA LIMA FREITAS', '85 99712 6158', NULL, NULL, '65', '0', '1');
+INSERT INTO `aluno` (`idAluno`, `NomeAluno`, `ContatoAluno`, `EmailAluno`, `ObsAluno`, `Turma_idTurma`, `alert`, `ativo`) VALUES
+('1650', 'SARA OLIVEIRA ALVES', '', NULL, NULL, '89', '0', '1'),
+('1652', 'ANA KETHELY NASCIMENTO SILVA', '', NULL, NULL, '97', '0', '1'),
+('1653', 'REBECA VITÃ“RIA SANTOS DIAS', '', NULL, NULL, '97', '0', '1'),
+('1655', 'FLÃVIA  ALESSANDRA ROCHA ALMEIDA', '85 98104 2087', NULL, NULL, '65', '0', '1'),
+('1656', 'MARIA YANA FREITAS LIMA', '85 98552 6994', NULL, NULL, '88', '0', '1'),
+('1657', 'THANMILLY VICTÃ“RIA FREITAS DOS  SANTOS', '85 9 8676 9022', NULL, NULL, '92', '0', '1'),
+('1658', 'ISAAC MARQUES GONCALVES *', '', NULL, NULL, '98', '0', '1'),
+('1660', ' ANA LETICIA PEREIRA CRUZ', '85 9 8626 0408', NULL, NULL, '88', '0', '1'),
+('1661', 'FRANCISCO NILTON DA SILVA CASTRO', '', NULL, NULL, '64', '0', '1'),
+('1662', 'LAVINYA SILVA SOUSA', '', NULL, NULL, '93', '0', '1'),
+('1663', 'JURACIR DOS SANTOS FORTE', '', NULL, NULL, '92', '0', '1'),
+('1664', 'MARIA ELIZIARA DE SOUSA SILVA', '85 98642 5954', NULL, NULL, '88', '0', '1'),
+('1665', 'ANA KELLY LIMA SOUSA *', '', NULL, NULL, '88', '0', '1'),
+('1666', 'DANIEL SOUSA ROCHA', '85 9 9618 7970', NULL, NULL, '90', '0', '1'),
+('1667', 'ANNA LIVIA FREITAS SANTOS', '85 99446 2156', NULL, NULL, '86', '0', '1'),
+('1668', 'PEDRO HENRIQUE DA SILVA MARINHO', '', NULL, NULL, '85', '0', '1'),
+('1669', 'BRYAN NOMURA FREIRE', '', NULL, NULL, '93', '0', '1'),
+('1671', ' JÃšLIA FÃTIMA CASTRO TEIXEIRA', '', NULL, NULL, '92', '0', '1'),
+('1672', 'ANA CECÃLIA FELIPE ALVES', '', NULL, NULL, '85', '0', '1'),
+('1673', 'PABLO JUANN CAVALCANTE ARRUDA	', '85 98666 5420', NULL, NULL, '100', '0', '1'),
+('1674', 'ANTONIA ISABELE PEREIRA DA SILVA', '', NULL, NULL, '95', '0', '1'),
+('1676', ' FRANCISCA LANA KÃ‰ZIA SOUSA LOPES SILVA', '', NULL, NULL, '94', '0', '1'),
+('1677', 'YASMIN SILVA MELO', '9 92014934', NULL, NULL, '88', '0', '1'),
+('1678', 'FRANCISCA MARIA SILVA CASTRO', '', NULL, NULL, '100', '0', '1'),
+('1679', 'MARIA CLARA VERAS MARREIRO', '', NULL, NULL, '85', '0', '1'),
+('1680', 'IARA SANTOS VARELA SILVA', '', NULL, NULL, '98', '0', '1'),
+('1681', 'FAUSTA MABELLE ALMEIDA PEREIRA', '', NULL, NULL, '98', '0', '1'),
+('1682', 'LAYSA NICOLE MENDONCA MEDEIROS', '', NULL, NULL, '98', '0', '1'),
+('1683', ' SAMUEL ABREU DE PAIVA', '', NULL, NULL, '100', '0', '1'),
+('1684', 'JOÃƒO VÃCTOR GOMES MAIA', '85 9 8125 9169', NULL, NULL, '66', '0', '1'),
+('1685', 'ANTONIO VÃTOR SILVA CRUZ', '85 9 87661390', NULL, NULL, '89', '0', '1'),
+('1686', 'KENA FARIAS DE OLIVEIRA SALES', '', NULL, NULL, '89', '0', '1'),
+('1687', 'MARIA LETÃ­CIA ANDRADE RODRIGUES', '', NULL, NULL, '90', '0', '1'),
+('1688', 'JAMILY NASCIMENTO DA SILVA', '', NULL, NULL, '100', '0', '1'),
+('1689', 'MARIA AMANDA ÃGAPE ANCELMO', '', NULL, NULL, '93', '0', '1'),
+('1690', ' ANA KELLY FERNANDES GOMES', '', NULL, NULL, '90', '0', '1'),
+('1691', 'BRENA KELLY DO NASCIMENTO SILVA SOUSA', '', NULL, NULL, '64', '0', '1'),
+('1692', ' ANNE KAROLYNE LUCIANO LIMA*', '', NULL, NULL, '64', '0', '1'),
+('1695', ' EMILY VITORIA RIBEIRO COELHO', '85 9 9889 6040', NULL, NULL, '96', '0', '1'),
+('1697', 'KAYLANE HEVELLY LOPES TEIXEIRA', '', NULL, NULL, '92', '0', '1'),
+('1698', 'JOÃƒO PEDRO PINTO SOUSA', '85 9 8592 3314', NULL, NULL, '93', '0', '1'),
+('1699', 'MARIA JAIRA DOS SANTOS FERREIR', '', NULL, NULL, '94', '0', '1'),
+('1700', 'FRANCISCO HUMBERTO LIMA DE ARAÃšJO', '85 99120 5017', NULL, NULL, '65', '0', '1'),
+('1701', 'PEDRO CARLOS DE AMORIM', '85 9 8828b5801', NULL, NULL, '64', '0', '1'),
+('1702', 'MHARYA EDUARDA SOUSA DO NASCIMENTO BEZERRA', '85 92163 3630', NULL, NULL, '92', '0', '1'),
+('1703', 'FRANCISCA LOHANE SOUSA CRUZ', '85 9 8727 9735', NULL, NULL, '64', '0', '1'),
+('1704', 'MARIA YASMIM FERNANDES HOLANDA', '85 9 8505 4885', NULL, NULL, '93', '0', '1'),
+('1705', 'MARIA NADIR ALVES LIMA', '', NULL, NULL, '93', '0', '1'),
+('1707', 'MESSIAS LIMA MARTINS', '', NULL, NULL, '98', '0', '1'),
+('1708', 'ISABELLY SOARES BRAGA DE SOUSA', '85 9 9480 0017', NULL, NULL, '92', '0', '1'),
+('1709', 'SARAH PAIVA VIEIRA', '', NULL, NULL, '65', '0', '1'),
+('1710', 'VITORIA RACHEL SERAFIM SILVA', '', NULL, NULL, '94', '0', '1'),
+('1711', 'MIQUELINE ALVES DE OLIVEIRA', '', NULL, NULL, '86', '0', '1'),
+('1712', 'MARIA VITORIA GOMES SARAIVA', '', NULL, NULL, '86', '0', '1'),
+('1713', 'NICOLLI DA SILVA RIBEIRO', '85 9431 9460', NULL, NULL, '85', '0', '1'),
+('1714', ' MATHEUS DOUGLAS MESQUITA ALMEIDA', '85 98716 4683', NULL, NULL, '95', '0', '1'),
+('1715', ' FRANCISCA CLEICE NARA RIBEIRO SOUSA', '85 99267 3651', NULL, NULL, '90', '0', '1'),
+('1716', 'ANA CLÃUDIA OLIVEIRA ALMEIDA', '85 9 8730 6374', NULL, NULL, '90', '0', '1'),
+('1717', 'VICTÃ“RIA DAFHINNE SILVA SOUSA', '85 9 9202 2462', NULL, NULL, '92', '0', '1'),
+('1718', 'MARIA GABRIELA CUNHA OLIVEIR', '85 9 9134 4007', NULL, NULL, '85', '0', '1'),
+('1719', 'CAYLANNE AGOSTINHO GOMES', '85 99137 1962', NULL, NULL, '85', '0', '1'),
+('1720', 'FRANCISCO WESLLEY GOMES ALMEIDA', '85 9 7401 1556', NULL, NULL, '92', '0', '1'),
+('1721', 'TAINARA CABRAL FERREIRA', '85 9 9241 2844', NULL, NULL, '92', '0', '1'),
+('1722', ' ANDRESSA VITORIA FREITAS SILVA', '85 99667 1126', NULL, NULL, '96', '0', '1'),
+('1723', ' PEDRO JORGE SILVA RICARDO', '85 9 9295 4347', NULL, NULL, '66', '0', '1'),
+('1724', 'JOSE WESLEY SANTOS PEREIRA', '85 9 9721 2324', NULL, NULL, '98', '0', '1'),
+('1725', 'MARIA CLARA SILVA SOUSA', '', NULL, NULL, '87', '0', '1'),
+('1726', ' FRANCISCO WANDERSON CASTRO MARREIRO', '85 9 8790 5489', NULL, NULL, '64', '0', '1'),
+('1727', 'FRANCISCA SERENA NASCIMENTO DA SILVA', '85 8966 3580 ', NULL, NULL, '96', '0', '1'),
+('1728', 'MARIA EDUARDA DE FREITAS', '', NULL, NULL, '100', '0', '1'),
+('1729', 'MICHELE DA SILVA DE ABREU', '85 9 9773 4455', NULL, NULL, '96', '0', '1'),
+('1730', 'LUCIMARA DE PAULA NASCIMENTO', '85 9 9405 1734', NULL, NULL, '85', '0', '1'),
+('1731', 'JANESSA MARQUES DA SILVA', '', NULL, NULL, '86', '0', '1'),
+('1732', 'RAYSSA DO NASCIMENTO SILVA', '85 9 9256  8296', NULL, NULL, '95', '0', '1'),
+('1733', 'MANUELLY GOMES DE FREITAS', '85 9 9102 4482', NULL, NULL, '88', '0', '1'),
+('1734', ' IVANILDO SILVA CUNHA', '85 98452 1157', NULL, NULL, '86', '0', '1'),
+('1735', 'MARIA CLARA ALMEIDA DE SOUZA', '85 99224 9453', NULL, NULL, '100', '0', '1'),
+('1736', 'LARISSE EMILY BARROS NASCIMENTO', '', NULL, NULL, '88', '0', '1'),
+('1737', 'ANA VITÃ“RIA CABRAL SOUSA', '', NULL, NULL, '88', '0', '1'),
+('1738', 'LARISSA DE SOUSA MARTINS', '85 981766015', NULL, NULL, '99', '0', '1'),
+('1741', 'ANA LARA COELHO PEREIRA', '', NULL, NULL, '86', '0', '1'),
+('1742', 'MARIA CLARA OLIVEIRA VASCONCELOS', '', NULL, NULL, '86', '0', '1'),
+('1743', 'MARIA KAYLANNE HONORATO AMORIM', '', NULL, NULL, '98', '0', '1'),
+('1744', 'TAÃS CRUZ FERNANDES', '85 99204 7921', NULL, NULL, '96', '0', '1'),
+('1745', 'CECÃLIA AZEVEDO SOARES', '', NULL, NULL, '65', '0', '1'),
+('1746', 'MARIA YASMIM ALVES SILVA', '85 982072147', NULL, NULL, '95', '0', '1'),
+('1747', 'Shamya Kalyny Sousa Maciel', '', NULL, NULL, '66', '0', '1'),
+('1748', 'FELIPE ALVES DE SOUSA', '', NULL, NULL, '98', '0', '1'),
+('1751', 'DÃVILLA FERREIRA OLIVEIRA', '11 96478 4955 ', NULL, NULL, '87', '0', '1'),
+('1752', 'MARIA EDUARDA SOUSA ALVES', '85 84630473', NULL, NULL, '95', '0', '1'),
+('1753', 'GABRIELA FERNANDES PIRES', '', NULL, NULL, '95', '0', '1'),
+('1755', 'MARIA PAULA MARQUES DE ALMEIDA', '', NULL, NULL, '93', '0', '1'),
+('1756', 'KAUAN BASTOS DO NASCIMENTO', '', NULL, NULL, '93', '0', '1'),
+('1757', 'VITÃ“RIA ESTHER FERREIRA DA SILVA', '85988653743', NULL, NULL, '85', '0', '1'),
+('1758', 'PEDRO RYAN OURIVES ', '', NULL, NULL, '85', '0', '1'),
+('1759', 'LAYLA DOS SANTOS CASTELO', '', NULL, NULL, '64', '0', '1'),
+('1760', 'FRANCISCO LUAN ALMEIDA BARROSO', '85988514067', NULL, NULL, '96', '0', '1'),
+('1761', 'FRANCISCO ROGER PEREIRA DA SILVA', '85 99616 31 55', NULL, NULL, '87', '0', '1'),
+('1762', 'FRANCISCA VITÃ“RIA PAIVA', '', NULL, NULL, '98', '0', '1'),
+('1763', ' KAIANY DE SOUSA GUERRA', '', NULL, NULL, '91', '0', '1');
+INSERT INTO `aluno` (`idAluno`, `NomeAluno`, `ContatoAluno`, `EmailAluno`, `ObsAluno`, `Turma_idTurma`, `alert`, `ativo`) VALUES
+('1764', 'FRANCISCA EDUARDA COELHO SILVA', '', NULL, NULL, '98', '0', '1'),
+('1765', 'PAULINA DA SILVA DO NASCIMENTO', '', NULL, NULL, '85', '0', '1'),
+('1766', 'ANTONIA LUCIELY GOMES DA SILVA', '', NULL, NULL, '100', '0', '1'),
+('1767', 'ANTONIA CLARISSE SILVA FREITAS', '859 8219 8252', NULL, NULL, '97', '0', '1'),
+('1768', 'MARIA RITA GOMES DO NASCIMENTO', '', NULL, NULL, '88', '0', '1'),
+('1769', 'ESTER SOUSA RODRIGUES', '', NULL, NULL, '100', '0', '1'),
+('1770', 'MARIA THAMIRES FERREIRA CABRAL', '', NULL, NULL, '93', '0', '1'),
+('1771', 'ELANE SANTOS LAURINO', '', NULL, NULL, '91', '0', '1'),
+('1772', 'MARIA CECÃLIA PEREIRA SILVA', '85 9 92562056', NULL, NULL, '66', '0', '1'),
+('1773', 'ANA SOFIA FERREIRA DE SOUSA', '85 9 81514352', NULL, NULL, '66', '0', '1'),
+('1774', 'MARIA NATHIELLE SANTOS SOUSA', '85 9', NULL, NULL, '90', '0', '1'),
+('1775', 'MARIA MARIANE GOMES SILVA', '', NULL, NULL, '86', '0', '1'),
+('1776', 'MATHEUS SILVA DOS SANTOS', '85 94181372', NULL, NULL, '98', '0', '1'),
+('1777', 'KAIO NASCIMENTO DA SILVA', '', NULL, NULL, '87', '0', '1'),
+('1778', 'MARIA FERNANDA DA SILVA ', '', NULL, NULL, '86', '0', '1'),
+('1779', 'EVENILSON SANTOS SOUSA', '859 92185093', NULL, NULL, '86', '0', '1'),
+('1780', 'FRANCISCO VINNICIUS GARCIA SANTOS', '85 82063434', NULL, NULL, '65', '0', '1'),
+('1781', 'MARIA CLARA PINTO VASCONCELOS', '', NULL, NULL, '66', '0', '1'),
+('1782', 'SILMARA LIMA GOMES', '', NULL, NULL, '86', '0', '1'),
+('1783', 'MARIA WILLIANA SILVA SOUSA', '85 9 98119542', NULL, NULL, '86', '0', '1'),
+('1784', 'KETTHYLLEY ISADORA COELHO SANTOS', '85 994216530', NULL, NULL, '93', '0', '1'),
+('1785', 'EMANUEL SILVA MACIEL', '85 9 92074321', NULL, NULL, '94', '0', '1'),
+('1786', 'GISELY CRUZ BARBOSA', '859 91582347', NULL, NULL, '93', '0', '1'),
+('1787', 'YASMIM JOTA SILVA', '88 98827 2529', NULL, NULL, '65', '0', '1'),
+('1788', 'INGRID ARAÃšJO DA SILVA', '', NULL, NULL, '92', '0', '1'),
+('1789', 'JOSÃ‰ OTÃVIO MORAES SILVA', '', NULL, NULL, '98', '0', '1'),
+('1790', 'MARIA GABRIELA SOUSA FERREIRA', '', NULL, NULL, '94', '0', '1'),
+('1791', 'ANA JÃšLIA SOUSA MENDONÃ‡A ALVES', '', NULL, NULL, '94', '0', '1'),
+('1792', 'NAIARA SANTOS DA SILVA', '85 92296517', NULL, NULL, '92', '0', '1'),
+('1793', 'ANNA KAROLYNE DOS SANTOS', '85 994456371', NULL, NULL, '91', '0', '1'),
+('1794', 'MARIA HELYVANE MOURA MARTINS', '', NULL, NULL, '95', '0', '1'),
+('1795', 'MARIA VITÃ“RIA TEIXEIRA ', '85 991929806', NULL, NULL, '96', '0', '1'),
+('1796', 'MARIA MILENA FERREIRA DA SILVA', '', NULL, NULL, '91', '0', '1'),
+('1797', 'FRANCISCA ELAINE SOUSA SANTOS', '', NULL, NULL, '96', '0', '1'),
+('1798', 'THAYNÃ ELLEN  ALVES DIAS', '', NULL, NULL, '90', '0', '1'),
+('1799', 'JOÃƒO PEDRO GOMES SOARES', '', NULL, NULL, '90', '0', '1'),
+('1800', 'FRANCISCA LAYANNE RODRIGUES SOUSA', '', NULL, NULL, '91', '0', '1'),
+('1801', 'RAQUEL LOPES DE SOUSA', '85 991109564', NULL, NULL, '90', '0', '1'),
+('1802', 'ANA LARISSA PEREIRA CAVALCANTE CORDEIRO', '', NULL, NULL, '90', '0', '1'),
+('1803', 'MARLYSON ALVES DA SILVA', '85 94337509', NULL, NULL, '87', '0', '1'),
+('1804', 'LEILIANE RODRIGUES DE FREITAS', '85 88310446', NULL, NULL, '87', '0', '1'),
+('1805', 'AMANDA SILVA DO NASCIMENTO', '85 97674733', NULL, NULL, '85', '0', '1'),
+('1807', 'ROSELINA SILVA CÃ‰SAR', '*', NULL, NULL, '100', '0', '1'),
+('1808', 'FRANCISCA MARINA ARAÃšJO TAVARES', '85 9 88446591', NULL, NULL, '90', '0', '1'),
+('1809', 'ARIELLY DA SILVA ARRUDA', '85 9 89203447', NULL, NULL, '90', '0', '1'),
+('1810', 'CARLOS EDUARDO OLIVEIRA DA SILVA', '', NULL, NULL, '89', '0', '1'),
+('1811', 'YUANA RODRIGUES LESSA', '85 9 97576356', NULL, NULL, '88', '0', '1'),
+('1812', 'GIOVANA FERREIRA MARINHO', '85 9 999983296', NULL, NULL, '87', '0', '1'),
+('1813', 'GUILHERME FREITAS GOMES', '85 9 85979138', NULL, NULL, '66', '0', '1'),
+('1814', 'FRANCISCO RUAN BARBOSA SILVA ', '859 84041340', NULL, NULL, '97', '0', '1'),
+('1815', 'JÃšLIO HENRIQUE ANASTÃCIO ALVES', '*', NULL, NULL, '94', '0', '1'),
+('1816', 'MARIA EDUARDA SILVA SOUSA', '', NULL, NULL, '96', '0', '1'),
+('1817', 'LAÃS YNGRID VIANA ARAÃšJO', '88 9 99343712', NULL, NULL, '86', '0', '1'),
+('1818', 'PIETRA ABREU SILVA', '', NULL, NULL, '100', '0', '1'),
+('1819', 'MARIA GEANE BARROS DE SOUSA', '', NULL, NULL, '92', '0', '1'),
+('1820', 'MARIA ISABELLY RODRIGUES JOCA', '', NULL, NULL, '64', '0', '1'),
+('1821', 'LORRANNY BRITO CASTELO', '85989272178', NULL, NULL, '92', '0', '1'),
+('1822', 'WILLIANE CAVALCANTE MAGALHÃƒES', '85 9 91620003', NULL, NULL, '96', '0', '1'),
+('1823', 'ANA MIRELA ABREU NASCIMENTO', '85 9 88996332', NULL, NULL, '94', '0', '1'),
+('1824', 'ANA BEATRIZ DOS SANTOS SILVA', '85 9 96454082', NULL, NULL, '100', '0', '1'),
+('1825', 'CLARA LAYANE DA SILVA VASCONCELOS', '85 9 985465706', NULL, NULL, '97', '0', '1'),
+('1826', 'WLADYANE MELO DE SOUSA', '*', NULL, NULL, '92', '0', '1'),
+('1827', 'PAULO HENRIQUE FREIRE VIANA', '85 985379547', NULL, NULL, '94', '0', '1'),
+('1828', 'EMILLY VITÃ“RIA FERNANDES COSTA', '85 9 *', NULL, NULL, '93', '0', '1'),
+('1829', 'FRANCISCO LUANN  BATISTA DA SILVA', '85 9 84802520', NULL, NULL, '65', '0', '1'),
+('1830', 'JONAS PEREIRA SANTANA', '', NULL, NULL, '97', '0', '1'),
+('1831', 'LEANDRA BARROS FABRÃCIO', '85 9 *', NULL, NULL, '90', '0', '1'),
+('1832', 'DAVI NASCIMENTO SILVA', '', NULL, NULL, '86', '0', '1'),
+('1833', 'MARIA EDUARDA SANTOS PASSOS', '85 9 92699428', NULL, NULL, '92', '0', '1'),
+('1834', 'PEDRO ÃTALO LAURINO', '', NULL, NULL, '66', '0', '1'),
+('1835', 'FRANCISCA ANGELINA SILVA ANDRADE', '', NULL, NULL, '97', '0', '1'),
+('1836', 'FRANCISCA ISABELLY SILVA BARROSO', '85 9 92753473', NULL, NULL, '92', '0', '1'),
+('1837', 'IANNA MARA ALVES OLIVEIRA', '859 92695891', NULL, NULL, '93', '0', '1'),
+('1838', 'ALANA EMANUELE FERREIRA VAZ', '85 9 92118737', NULL, NULL, '91', '0', '1'),
+('1839', 'PEDRO THAYLAN SANTOS ALVES', '', NULL, NULL, '88', '0', '1'),
+('1840', 'BRENO GOMES SILVA', '', NULL, NULL, '89', '0', '1'),
+('1841', 'MARIA GEOVANA  CRUZ SILVA', '', NULL, NULL, '89', '0', '1'),
+('1842', 'CARLA VITÃ“RIA SOUSA PAIVA', '', NULL, NULL, '96', '0', '1'),
+('1843', 'ANTONIA SAMARA CUNHA MARIANO', '', NULL, NULL, '99', '0', '1'),
+('1844', 'FRANCISCO DE ASSIS DA CRUZ SILVA', '', NULL, NULL, '87', '0', '1'),
+('1845', 'RAYNARA ARRUDA BARROS', '*', NULL, NULL, '65', '0', '1'),
+('1846', 'FRANCISCA KAUANY SANTOS SILVA', '*', NULL, NULL, '94', '0', '1'),
+('1847', 'JOÃƒO PEDRO CRUZ BIANOR', '85 9 85793229', NULL, NULL, '91', '0', '1'),
+('1848', 'ARTHUR BRUNO SOUSA GUIMARÃƒES', '', NULL, NULL, '97', '0', '1'),
+('1849', 'DAVI LUCAS NASCIMENTO CAPISTRANO', '', NULL, NULL, '93', '0', '1'),
+('1850', 'ANDRÃ‰ LUIZ SOARES SAMPAIO', '*', NULL, NULL, '87', '0', '1');
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `autor`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `autor`;
+CREATE TABLE `autor` (
+  `idAutor` int(11) NOT NULL AUTO_INCREMENT,
+  `NomeAutor` varchar(100) NOT NULL,
+  PRIMARY KEY (`idAutor`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `backup_config`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `backup_config`;
+CREATE TABLE `backup_config` (
+  `id` int(11) NOT NULL,
+  `caminho_destino` varchar(500) NOT NULL,
+  `periodo` varchar(30) NOT NULL DEFAULT 'diario',
+  `ativo` tinyint(1) NOT NULL DEFAULT 1,
+  `drive_pasta_id` varchar(255) DEFAULT NULL,
+  `drive_webhook_url` varchar(500) DEFAULT NULL,
+  `ultimo_backup` datetime DEFAULT NULL,
+  `ultimo_arquivo` varchar(500) DEFAULT NULL,
+  `ultimo_status` varchar(255) DEFAULT NULL,
+  `ultimo_drive_status` varchar(255) DEFAULT NULL,
+  `atualizado_em` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `backup_config` (`id`, `caminho_destino`, `periodo`, `ativo`, `drive_pasta_id`, `drive_webhook_url`, `ultimo_backup`, `ultimo_arquivo`, `ultimo_status`, `ultimo_drive_status`, `atualizado_em`) VALUES
+('1', 'C:\\xampp\\htdocs\\EducaBiblio\\backups', 'diario', '1', 'AKfycbz_Gx6dCEKu8K3qmlVRj5Md3yF96shdgFEsSdvbgc0VA43BE-6karWVcpqjKStqN4ynBw', NULL, '2026-12-09 10:00:11', 'C:\\xampp\\htdocs\\EducaBiblio\\backups\\backup_biblioteca_2026-12-09_10-00-11.sql', 'Sucesso', 'Falha no envio ao Drive: HTTP 401', '2026-12-09 10:04:28');
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `devolucao`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `devolucao`;
+CREATE TABLE `devolucao` (
+  `idDevolucao` int(11) NOT NULL AUTO_INCREMENT,
+  `DataDevolucao` date NOT NULL,
+  `DataDevolvida` date DEFAULT NULL,
+  `StatusDevolucao` int(11) NOT NULL,
+  `emprestimo_idEmprestimo` int(11) NOT NULL,
+  PRIMARY KEY (`idDevolucao`),
+  KEY `fk_devolucao_empestimo1_idx` (`emprestimo_idEmprestimo`)
+) ENGINE=InnoDB AUTO_INCREMENT=4877 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('14', '1111-11-18', NULL, '0', '16'),
+('15', '1111-11-18', NULL, '0', '17'),
+('28', '2024-01-04', NULL, '0', '30'),
+('29', '1111-11-18', '2023-12-29', '0', '31'),
+('30', '2024-01-05', NULL, '0', '32'),
+('195', '2024-03-08', '2024-04-29', '0', '197'),
+('200', '2024-03-08', '2024-04-12', '0', '202'),
+('323', '2024-03-22', '2024-04-02', '0', '325'),
+('480', '2024-04-22', '2024-05-07', '0', '482'),
+('481', '2024-04-22', '2024-04-22', '0', '483'),
+('582', '2024-05-07', '2024-05-21', '0', '584'),
+('631', '2024-05-15', '2024-05-15', '0', '633'),
+('884', '2024-08-09', '2024-08-08', '0', '886'),
+('899', '2024-08-12', NULL, '0', '901'),
+('944', '2024-08-15', '2024-09-24', '0', '946'),
+('949', '2024-08-15', NULL, '0', '951'),
+('982', '2024-09-08', NULL, '0', '984'),
+('1065', '2024-10-04', NULL, '0', '1067'),
+('1218', '0000-00-00', NULL, '0', '1220'),
+('1328', '2024-11-20', '2024-11-20', '0', '1330'),
+('1570', '2024-03-02', '2025-02-26', '0', '1572'),
+('2466', '2025-08-15', '2026-02-06', '0', '2468'),
+('2656', '0225-09-08', '2025-09-01', '0', '2658'),
+('2739', '0225-09-16', '2025-09-12', '0', '2741'),
+('2759', '2005-09-19', '2025-11-13', '0', '2761'),
+('2762', '2025-09-22', '2025-09-16', '0', '2764'),
+('2813', '2025-09-26', '2025-10-08', '0', '2815'),
+('2990', '2025-11-05', NULL, '0', '2992'),
+('3026', '2025-11-13', '2025-11-06', '0', '3028'),
+('3071', '2025-11-19', '2026-02-06', '0', '3073'),
+('3124', '2026-02-13', '2026-03-23', '0', '3126'),
+('3125', '2026-02-16', '2026-03-10', '0', '3127'),
+('3126', '2026-02-16', '2026-02-23', '0', '3128'),
+('3127', '2026-02-16', '2026-02-20', '0', '3129'),
+('3128', '2026-02-16', '2026-02-23', '0', '3130'),
+('3129', '2026-02-16', '2026-04-23', '0', '3131'),
+('3130', '2026-02-16', '2026-02-20', '0', '3132'),
+('3131', '2026-02-16', '2026-02-10', '0', '3133'),
+('3132', '2026-02-16', '2026-02-10', '0', '3134'),
+('3133', '2026-08-16', '2026-02-20', '0', '3135'),
+('3134', '2026-02-16', '2026-02-25', '0', '3136'),
+('3135', '2026-02-16', '2026-02-20', '0', '3137'),
+('3136', '2026-02-16', '2026-02-20', '0', '3138'),
+('3137', '2026-02-16', '2026-02-20', '0', '3139'),
+('3138', '2026-02-16', '2026-02-10', '0', '3140'),
+('3139', '2026-02-16', '2026-03-02', '0', '3141'),
+('3140', '2026-02-16', '2026-02-11', '0', '3142'),
+('3141', '2026-02-16', NULL, '0', '3143'),
+('3142', '2026-02-16', '2026-02-20', '0', '3144'),
+('3143', '2026-02-16', '2026-02-20', '0', '3145'),
+('3144', '2026-02-16', '2026-02-11', '0', '3146'),
+('3145', '2026-02-16', '2026-03-10', '0', '3147'),
+('3146', '2026-02-16', '2026-02-25', '0', '3148'),
+('3147', '2026-03-13', '2026-02-23', '0', '3149'),
+('3148', '2026-02-16', '2026-02-12', '0', '3150'),
+('3149', '2026-02-17', '2026-02-11', '0', '3151'),
+('3150', '2026-02-17', '2026-02-20', '0', '3152'),
+('3151', '2026-02-17', '2026-02-25', '0', '3153'),
+('3152', '2026-02-17', '2026-02-20', '0', '3154'),
+('3153', '2026-02-17', '2026-02-20', '0', '3155'),
+('3154', '2026-02-17', '2026-02-23', '0', '3156'),
+('3155', '2026-02-17', '2026-04-23', '0', '3157'),
+('3156', '2026-02-17', '2026-02-20', '0', '3158'),
+('3157', '2026-02-17', '2026-02-20', '0', '3159'),
+('3158', '2026-02-17', '2026-02-23', '0', '3160'),
+('3159', '2026-02-17', '2026-02-20', '0', '3161'),
+('3160', '2026-02-17', '2026-02-23', '0', '3162'),
+('3161', '2026-02-17', '2026-02-23', '0', '3163'),
+('3162', '2026-02-17', '2026-02-20', '0', '3164'),
+('3164', '2026-02-17', '2026-02-20', '0', '3166'),
+('3165', '2026-02-17', '2026-02-26', '0', '3167'),
+('3166', '2026-02-17', '2026-04-07', '0', '3168'),
+('3167', '2026-03-13', '2026-03-13', '0', '3169'),
+('3168', '2026-02-18', '2026-03-13', '0', '3170'),
+('3169', '2026-02-18', '2026-02-25', '0', '3171'),
+('3170', '2026-02-18', '2026-06-17', '0', '3172'),
+('3171', '2026-02-18', '2026-02-20', '0', '3173'),
+('3172', '2026-02-18', '2026-02-23', '0', '3174'),
+('3173', '2026-02-18', '2026-04-23', '0', '3175'),
+('3174', '2026-02-18', '2026-02-23', '0', '3176'),
+('3175', '2026-02-18', '2026-02-23', '0', '3177'),
+('3176', '2026-02-18', '2026-02-25', '0', '3178'),
+('3177', '2026-02-18', '2026-02-11', '0', '3179'),
+('3178', '2026-02-18', '2026-02-20', '0', '3180'),
+('3179', '2026-02-18', '2026-02-23', '0', '3181'),
+('3180', '2026-02-18', '2026-02-20', '0', '3182'),
+('3181', '2026-02-18', '2026-02-26', '0', '3183'),
+('3182', '2026-02-18', '2026-02-20', '0', '3184'),
+('3183', '2026-02-18', '2026-02-20', '0', '3185'),
+('3184', '2026-03-18', '2026-03-10', '0', '3186'),
+('3186', '2026-02-18', '2026-02-24', '0', '3188'),
+('3187', '2026-02-18', NULL, '0', '3189'),
+('3188', '2026-02-18', '2026-04-24', '0', '3190'),
+('3189', '2026-02-19', '2026-02-20', '0', '3191'),
+('3190', '2026-02-19', '2026-02-20', '0', '3192'),
+('3191', '2026-02-19', '2026-03-11', '0', '3193'),
+('3192', '2026-02-19', '2026-02-20', '0', '3194'),
+('3193', '2026-02-19', '2026-05-18', '0', '3195'),
+('3194', '2026-02-19', '2026-02-24', '0', '3196'),
+('3195', '2026-02-19', '2026-02-23', '0', '3197');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('3196', '2026-02-27', '2026-03-02', '0', '3198'),
+('3197', '2026-02-27', '2026-02-24', '0', '3199'),
+('3198', '2026-02-27', '2026-03-09', '0', '3200'),
+('3199', '2026-02-27', '2026-02-23', '0', '3201'),
+('3200', '2026-02-27', '2026-02-23', '0', '3202'),
+('3201', '2026-02-27', '2026-02-25', '0', '3203'),
+('3202', '2026-02-27', '2026-02-25', '0', '3204'),
+('3203', '2026-02-27', '2026-03-02', '0', '3205'),
+('3204', '2026-02-27', '2026-02-25', '0', '3206'),
+('3205', '2026-02-27', '2026-02-24', '0', '3207'),
+('3206', '2026-02-27', '2026-02-27', '0', '3208'),
+('3207', '2026-02-27', '2026-03-12', '0', '3209'),
+('3208', '2026-02-27', '2026-03-06', '0', '3210'),
+('3209', '2026-03-06', '2026-03-02', '0', '3211'),
+('3210', '2026-02-27', '2026-04-24', '0', '3212'),
+('3211', '2026-02-27', '2026-03-31', '0', '3213'),
+('3212', '2026-02-27', '2026-02-25', '0', '3214'),
+('3213', '2026-02-27', '2026-02-25', '0', '3215'),
+('3214', '2026-02-27', '2026-02-23', '0', '3216'),
+('3215', '2026-02-27', '2026-03-04', '0', '3217'),
+('3216', '2026-02-27', '2026-02-25', '0', '3218'),
+('3217', '2026-02-27', '2026-03-03', '0', '3219'),
+('3218', '2026-02-27', '2026-02-27', '0', '3220'),
+('3219', '2026-02-27', '2026-02-23', '0', '3221'),
+('3220', '2026-02-27', '2026-02-23', '0', '3222'),
+('3222', '2026-02-27', '2026-02-23', '0', '3224'),
+('3223', '2026-02-27', '2026-03-13', '0', '3225'),
+('3224', '2026-02-27', '2026-02-23', '0', '3226'),
+('3225', '2026-02-27', '2026-03-02', '0', '3227'),
+('3226', '2026-02-27', '2026-02-26', '0', '3228'),
+('3227', '2026-02-27', '2026-03-16', '0', '3229'),
+('3228', '2026-03-02', '2026-03-03', '0', '3230'),
+('3229', '2026-03-02', '2026-02-26', '0', '3231'),
+('3230', '2026-03-02', '2026-02-26', '0', '3232'),
+('3231', '2026-03-02', '2026-02-27', '0', '3233'),
+('3232', '2026-03-02', '2026-03-09', '0', '3234'),
+('3233', '2026-03-02', '2026-03-02', '0', '3235'),
+('3234', '2026-03-02', '2026-03-10', '0', '3236'),
+('3236', '2026-03-02', '2026-02-26', '0', '3238'),
+('3237', '2026-03-02', '2026-02-27', '0', '3239'),
+('3239', '2026-03-02', '2026-02-23', '0', '3241'),
+('3240', '2026-03-02', '2026-02-25', '0', '3242'),
+('3242', '2026-03-03', '2026-03-05', '0', '3244'),
+('3243', '2026-03-03', '2026-03-03', '0', '3245'),
+('3244', '2026-03-26', '2026-03-23', '0', '3246'),
+('3245', '2026-03-03', '2026-03-02', '0', '3247'),
+('3246', '2026-04-16', '2026-03-24', '0', '3248'),
+('3247', '2026-03-03', '2026-02-25', '0', '3249'),
+('3248', '2026-03-03', '2026-03-03', '0', '3250'),
+('3249', '2026-03-13', '2026-03-05', '0', '3251'),
+('3250', '2026-03-03', '2026-02-25', '0', '3252'),
+('3251', '2026-03-03', '2026-02-25', '0', '3253'),
+('3252', '2026-03-03', '2026-02-27', '0', '3254'),
+('3253', '2026-03-03', '2026-03-03', '0', '3255'),
+('3254', '2026-03-03', '2026-02-25', '0', '3256'),
+('3255', '2026-03-03', '2026-02-27', '0', '3257'),
+('3256', '2026-03-03', '2026-02-25', '0', '3258'),
+('3257', '2026-03-04', '2026-02-26', '0', '3259'),
+('3259', '2026-03-04', '2026-03-12', '0', '3261'),
+('3260', '2026-03-04', '2026-03-09', '0', '3262'),
+('3261', '2026-03-04', '2026-03-04', '0', '3263'),
+('3262', '2026-03-04', '2026-02-26', '0', '3264'),
+('3263', '2026-03-04', '2026-03-04', '0', '3265'),
+('3264', '2026-03-04', '2026-03-04', '0', '3266'),
+('3265', '2025-03-04', NULL, '0', '3267'),
+('3267', '2026-03-04', '2026-04-23', '0', '3269'),
+('3268', '2026-03-04', '2026-02-26', '0', '3270'),
+('3269', '2026-03-04', '2026-03-02', '0', '3271'),
+('3270', '2026-03-04', '2026-03-03', '0', '3272'),
+('3271', '2025-03-04', NULL, '0', '3273'),
+('3273', '2026-03-04', '2026-03-02', '0', '3275'),
+('3275', '2026-03-04', '2026-02-27', '0', '3277'),
+('3276', '2026-03-04', '2026-03-10', '0', '3278'),
+('3277', '2026-04-23', '2026-03-04', '0', '3279'),
+('3278', '2026-03-05', '2026-02-27', '0', '3280'),
+('3279', '2026-03-05', NULL, '0', '3281'),
+('3280', '2026-03-05', '2026-03-02', '0', '3282'),
+('3281', '2026-03-05', '2026-02-27', '0', '3283'),
+('3282', '2026-03-05', '2026-03-06', '0', '3284'),
+('3283', '2026-03-12', '2026-03-09', '0', '3285'),
+('3284', '2026-03-05', '2026-02-27', '0', '3286'),
+('3285', '2026-03-05', '2026-03-03', '0', '3287'),
+('3286', '2026-03-05', '2026-03-02', '0', '3288'),
+('3287', '2026-03-05', '2026-03-02', '0', '3289'),
+('3288', '2026-03-05', '2026-03-02', '0', '3290'),
+('3289', '2026-03-05', '2026-03-05', '0', '3291'),
+('3290', '2025-03-05', '2026-03-23', '0', '3292'),
+('3291', '2026-03-06', '2026-03-02', '0', '3293'),
+('3292', '2026-03-06', '2026-03-02', '0', '3294'),
+('3293', '2026-03-06', NULL, '0', '3295'),
+('3294', '2026-03-06', '2026-03-27', '0', '3296'),
+('3295', '2026-03-06', '2026-03-06', '0', '3297'),
+('3296', '2026-03-06', '2026-03-03', '0', '3298'),
+('3297', '2026-03-06', '2026-03-05', '0', '3299'),
+('3298', '2026-03-06', '2026-03-03', '0', '3300'),
+('3299', '2026-03-06', '2026-03-06', '0', '3301'),
+('3300', '2026-03-06', '2026-03-02', '0', '3302'),
+('3301', '2026-03-06', '2026-03-04', '0', '3303'),
+('3302', '2026-03-06', '2026-03-02', '0', '3304'),
+('3303', '2026-03-06', '2026-03-03', '0', '3305');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('3304', '2026-03-06', '2026-04-23', '0', '3306'),
+('3305', '2026-03-06', '2026-03-06', '0', '3307'),
+('3306', '2026-03-09', '2026-03-09', '0', '3308'),
+('3307', '2026-03-09', '2026-03-03', '0', '3309'),
+('3308', '2026-03-09', '2026-03-06', '0', '3310'),
+('3309', '2026-03-09', '2026-03-03', '0', '3311'),
+('3310', '2025-03-09', NULL, '0', '3312'),
+('3311', '2026-03-09', '2026-03-04', '0', '3313'),
+('3312', '2026-03-09', '2026-03-10', '0', '3314'),
+('3313', '2026-03-09', '2026-03-06', '0', '3315'),
+('3314', '2026-03-09', '2026-03-06', '0', '3316'),
+('3315', '2026-03-09', '2026-03-05', '0', '3317'),
+('3316', '2026-03-09', '2026-03-04', '0', '3318'),
+('3317', '2026-03-09', '2026-03-06', '0', '3319'),
+('3318', '2026-03-09', '2026-03-03', '0', '3320'),
+('3319', '2026-03-09', '2026-03-03', '0', '3321'),
+('3320', '2026-03-09', '2026-03-03', '0', '3322'),
+('3322', '2026-03-09', '2026-03-13', '0', '3324'),
+('3323', '2026-03-09', '2026-03-09', '0', '3325'),
+('3324', '2026-03-09', '2026-03-04', '0', '3326'),
+('3325', '2026-03-10', '2026-04-01', '0', '3327'),
+('3326', '2026-03-10', '2026-03-05', '0', '3328'),
+('3327', '2026-03-10', '2026-03-04', '0', '3329'),
+('3328', '2026-03-10', '2026-03-09', '0', '3330'),
+('3329', '2026-03-10', '2026-03-06', '0', '3331'),
+('3330', '2026-03-10', '2026-03-16', '0', '3332'),
+('3331', '2026-03-10', '2026-03-04', '0', '3333'),
+('3332', '2026-03-10', '2026-03-09', '0', '3334'),
+('3333', '2026-03-10', '2026-03-12', '0', '3335'),
+('3334', '2026-03-10', '2026-03-09', '0', '3336'),
+('3336', '2026-03-10', '2026-03-04', '0', '3338'),
+('3337', '2026-03-10', '2026-03-05', '0', '3339'),
+('3338', '2026-03-10', '2026-03-04', '0', '3340'),
+('3339', '2026-03-11', '2026-03-06', '0', '3341'),
+('3340', '2026-03-11', '2026-03-09', '0', '3342'),
+('3341', '2026-03-11', '2026-03-10', '0', '3343'),
+('3342', '2026-03-11', '2026-03-09', '0', '3344'),
+('3343', '2026-03-11', '2026-03-10', '0', '3345'),
+('3344', '2026-03-11', '2026-03-10', '0', '3346'),
+('3345', '2026-03-11', '2026-04-06', '0', '3347'),
+('3346', '2026-03-11', '2026-03-05', '0', '3348'),
+('3347', '2026-03-20', '2026-03-23', '0', '3349'),
+('3348', '2026-03-11', '2026-03-23', '0', '3350'),
+('3349', '2026-03-11', '2026-03-12', '0', '3351'),
+('3350', '2026-03-11', '2026-03-05', '0', '3352'),
+('3352', '2026-03-11', '2026-03-06', '0', '3354'),
+('3353', '2026-03-11', '2026-03-06', '0', '3355'),
+('3354', '2026-03-11', '2026-03-11', '0', '3356'),
+('3355', '2026-03-11', '2026-03-11', '0', '3357'),
+('3356', '2026-03-11', '2026-03-09', '0', '3358'),
+('3357', '2026-03-12', '2026-03-13', '0', '3359'),
+('3358', '2026-05-12', '2026-03-10', '0', '3360'),
+('3359', '2026-03-12', '2026-03-06', '0', '3361'),
+('3360', '2026-03-12', '2026-03-09', '0', '3362'),
+('3361', '2026-03-12', '2026-03-24', '0', '3363'),
+('3362', '2026-03-12', '2026-04-23', '0', '3364'),
+('3363', '2026-03-12', '2026-03-06', '0', '3365'),
+('3364', '2026-03-12', '2026-03-10', '0', '3366'),
+('3365', '2026-03-12', '2026-03-06', '0', '3367'),
+('3366', '2026-03-12', '2026-03-06', '0', '3368'),
+('3367', '2026-03-12', '2026-03-09', '0', '3369'),
+('3368', '2026-03-12', '2026-03-24', '0', '3370'),
+('3369', '2026-03-12', '2026-03-11', '0', '3371'),
+('3370', '2026-03-12', '2026-03-09', '0', '3372'),
+('3371', '2026-03-13', '2026-04-23', '0', '3373'),
+('3372', '2026-03-13', '2026-03-12', '0', '3374'),
+('3373', '2026-03-13', '2026-03-09', '0', '3375'),
+('3374', '2026-03-13', '2026-03-09', '0', '3376'),
+('3376', '2026-03-13', '2026-03-12', '0', '3378'),
+('3377', '2026-03-13', '2026-04-23', '0', '3379'),
+('3378', '2026-03-13', '2026-04-23', '0', '3380'),
+('3379', '2026-03-13', '2026-03-10', '0', '3381'),
+('3380', '2026-03-13', '2026-03-23', '0', '3382'),
+('3381', '2026-03-13', '2026-03-09', '0', '3383'),
+('3382', '2026-03-13', '2026-03-09', '0', '3384'),
+('3383', '2026-03-13', '2026-03-09', '0', '3385'),
+('3384', '2026-03-13', '2026-03-09', '0', '3386'),
+('3385', '2026-03-13', '2026-03-10', '0', '3387'),
+('3386', '2026-03-26', '2026-03-30', '0', '3388'),
+('3387', '2026-03-13', '2026-04-23', '0', '3389'),
+('3388', '2026-03-13', '2026-03-09', '0', '3390'),
+('3389', '2026-03-13', '2026-03-13', '0', '3391'),
+('3390', '2026-04-24', '2026-05-07', '0', '3392'),
+('3391', '2026-03-16', '2026-04-09', '0', '3393'),
+('3392', '2026-03-16', '2026-03-13', '0', '3394'),
+('3393', '2026-03-16', '2026-03-10', '0', '3395'),
+('3394', '2026-03-16', '2026-04-06', '0', '3396'),
+('3395', '2026-03-16', '2026-03-26', '0', '3397'),
+('3396', '2026-03-16', '2026-03-11', '0', '3398'),
+('3397', '2026-03-16', '2026-03-11', '0', '3399'),
+('3398', '2026-03-16', '2026-03-10', '0', '3400'),
+('3399', '2026-03-16', '2026-03-11', '0', '3401'),
+('3400', '2026-03-16', '2026-03-23', '0', '3402'),
+('3401', '2026-03-17', '2026-03-31', '0', '3403'),
+('3402', '2026-03-17', '2026-03-11', '0', '3404'),
+('3403', '2026-03-17', '2026-03-16', '0', '3405'),
+('3404', '2026-03-17', '2026-03-11', '0', '3406'),
+('3405', '2026-03-17', '2026-03-24', '0', '3407'),
+('3406', '2026-03-17', '2026-03-11', '0', '3408'),
+('3407', '2026-03-17', '2026-03-16', '0', '3409');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('3408', '2026-03-17', '2026-03-13', '0', '3410'),
+('3409', '2026-03-17', '2026-03-16', '0', '3411'),
+('3410', '2026-03-17', '2026-03-12', '0', '3412'),
+('3411', '2026-03-17', '2026-03-11', '0', '3413'),
+('3412', '2026-03-17', '2026-06-19', '0', '3414'),
+('3413', '2026-03-17', '2026-04-23', '0', '3415'),
+('3414', '2026-03-17', '2026-03-11', '0', '3416'),
+('3415', '2026-03-17', '2026-03-11', '0', '3417'),
+('3416', '2026-03-17', '2026-03-26', '0', '3418'),
+('3417', '2026-03-17', '2026-03-11', '0', '3419'),
+('3418', '2026-03-17', '2026-03-13', '0', '3420'),
+('3419', '2026-03-17', '2026-03-11', '0', '3421'),
+('3420', '2026-03-17', '2026-03-11', '0', '3422'),
+('3421', '2026-03-18', '2026-03-12', '0', '3423'),
+('3422', '2026-03-18', '2026-03-12', '0', '3424'),
+('3423', '2026-03-18', '2026-03-16', '0', '3425'),
+('3424', '2026-03-18', '2026-03-12', '0', '3426'),
+('3425', '2026-03-18', '2026-03-16', '0', '3427'),
+('3426', '2026-03-18', '2026-03-13', '0', '3428'),
+('3427', '2026-03-18', '2026-03-12', '0', '3429'),
+('3428', '2026-03-18', '2026-03-13', '0', '3430'),
+('3429', '2026-03-18', '2026-03-24', '0', '3431'),
+('3430', '2026-03-18', '2026-03-11', '0', '3432'),
+('3431', '2026-03-18', '2026-03-23', '0', '3433'),
+('3432', '2026-03-18', '2026-03-23', '0', '3434'),
+('3433', '2026-03-18', '2026-03-24', '0', '3435'),
+('3434', '2026-03-18', '2026-03-30', '0', '3436'),
+('3435', '2026-03-18', '2026-03-13', '0', '3437'),
+('3436', '2026-03-18', '2026-03-23', '0', '3438'),
+('3437', '2026-03-18', '2026-03-13', '0', '3439'),
+('3438', '2026-03-19', '2026-03-16', '0', '3440'),
+('3439', '2026-03-19', '2026-03-24', '0', '3441'),
+('3440', '2026-03-19', '2026-03-23', '0', '3442'),
+('3441', '2026-03-19', '2026-03-27', '0', '3443'),
+('3442', '2026-03-19', '2026-03-24', '0', '3444'),
+('3443', '2026-03-19', '2026-03-13', '0', '3445'),
+('3444', '2026-03-20', '2026-03-24', '0', '3446'),
+('3445', '2026-03-20', '2026-03-23', '0', '3447'),
+('3446', '2026-03-20', '2026-03-23', '0', '3448'),
+('3447', '2026-03-20', '2026-04-23', '0', '3449'),
+('3448', '2026-03-20', '2026-04-06', '0', '3450'),
+('3449', '2026-03-20', '2026-03-16', '0', '3451'),
+('3450', '2026-03-20', '2026-03-27', '0', '3452'),
+('3451', '2026-03-20', '2026-03-23', '0', '3453'),
+('3452', '2026-03-20', '2026-04-07', '0', '3454'),
+('3453', '2026-03-20', '2026-03-23', '0', '3455'),
+('3454', '2026-03-20', '2026-03-24', '0', '3456'),
+('3456', '2026-03-20', '2026-03-26', '0', '3458'),
+('3457', '2026-03-20', '2026-03-23', '0', '3459'),
+('3458', '2026-03-20', '2026-04-06', '0', '3460'),
+('3459', '2026-03-20', '2026-03-23', '0', '3461'),
+('3460', '2026-03-20', '2026-03-23', '0', '3462'),
+('3461', '2026-03-20', '2026-03-24', '0', '3463'),
+('3462', '2026-03-20', '2026-03-24', '0', '3464'),
+('3463', '2026-03-20', '2026-03-31', '0', '3465'),
+('3464', '2026-03-20', '2026-03-23', '0', '3466'),
+('3465', '2026-03-23', '2026-03-23', '0', '3467'),
+('3466', '2026-03-23', '2026-03-16', '0', '3468'),
+('3467', '2026-03-23', '2026-03-27', '0', '3469'),
+('3468', '2026-03-23', '2026-03-27', '0', '3470'),
+('3469', '2026-04-17', '2026-06-17', '0', '3471'),
+('3470', '2026-04-10', '2026-03-30', '0', '3472'),
+('3471', '2026-03-23', '2026-03-23', '0', '3473'),
+('3472', '2026-03-23', '2026-03-24', '0', '3474'),
+('3473', '2026-03-23', '2026-03-24', '0', '3475'),
+('3474', '2026-03-30', '2026-03-30', '0', '3476'),
+('3475', '2026-03-30', '2026-03-31', '0', '3477'),
+('3476', '2026-03-30', '2026-03-26', '0', '3478'),
+('3477', '2026-03-30', '2026-03-30', '0', '3479'),
+('3478', '2026-03-30', '2026-03-26', '0', '3480'),
+('3479', '2026-03-30', '2026-03-26', '0', '3481'),
+('3480', '2026-03-30', '2026-03-31', '0', '3482'),
+('3481', '2026-03-30', '2026-04-07', '0', '3483'),
+('3482', '2026-03-30', '2026-04-23', '0', '3484'),
+('3483', '2026-09-11', '2026-06-18', '0', '3485'),
+('3484', '2026-03-30', NULL, '0', '3486'),
+('3485', '2026-03-30', '2026-03-27', '0', '3487'),
+('3486', '2026-03-30', '2026-03-26', '0', '3488'),
+('3487', '2026-03-30', '2026-03-26', '0', '3489'),
+('3488', '2026-03-30', '2026-03-26', '0', '3490'),
+('3489', '2026-03-30', '2026-03-24', '0', '3491'),
+('3490', '2026-03-30', '2026-04-06', '0', '3492'),
+('3491', '2026-03-30', '2026-04-06', '0', '3493'),
+('3492', '2026-03-30', '2026-03-26', '0', '3494'),
+('3493', '2026-03-30', '2026-04-10', '0', '3495'),
+('3494', '2026-03-30', '2026-04-01', '0', '3496'),
+('3495', '2026-04-06', '2026-04-06', '0', '3497'),
+('3496', '2026-03-30', '2026-03-23', '0', '3498'),
+('3498', '2026-03-30', '2026-03-27', '0', '3500'),
+('3499', '2026-03-30', '2026-04-06', '0', '3501'),
+('3500', '2026-03-30', '2026-03-26', '0', '3502'),
+('3501', '2026-03-30', '2026-09-15', '0', '3503'),
+('3502', '2026-04-06', '2026-04-06', '0', '3504'),
+('3503', '2026-03-30', '2026-03-27', '0', '3505'),
+('3504', '2026-03-31', '2026-03-27', '0', '3506'),
+('3505', '2026-03-31', '2026-04-24', '0', '3507'),
+('3506', '2026-03-31', '2026-04-09', '0', '3508'),
+('3507', '2026-03-31', '2026-05-05', '0', '3509'),
+('3508', '2026-03-31', '2026-04-23', '0', '3510'),
+('3509', '2026-03-31', '2026-03-31', '0', '3511');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('3510', '2026-03-31', '2026-04-01', '0', '3512'),
+('3511', '2026-03-31', '2026-04-06', '0', '3513'),
+('3512', '2026-03-31', '2026-03-27', '0', '3514'),
+('3513', '2026-03-31', '2026-03-31', '0', '3515'),
+('3514', '2026-03-31', '2026-04-01', '0', '3516'),
+('3515', '2027-03-31', NULL, '0', '3517'),
+('3516', '2026-03-31', '2026-03-26', '0', '3518'),
+('3517', '2026-03-31', '2026-03-27', '0', '3519'),
+('3518', '2026-03-31', '2026-03-26', '0', '3520'),
+('3519', '2026-03-31', '2026-03-30', '0', '3521'),
+('3520', '2026-03-31', NULL, '0', '3522'),
+('3521', '2026-03-31', '2026-03-27', '0', '3523'),
+('3522', '2026-03-31', '2026-04-06', '0', '3524'),
+('3523', '2026-03-31', '2026-04-06', '0', '3525'),
+('3524', '2026-03-31', '2026-03-26', '0', '3526'),
+('3525', '2026-04-02', '2026-04-06', '0', '3527'),
+('3527', '2026-04-02', '2026-03-27', '0', '3529'),
+('3528', '2026-04-02', '2026-04-01', '0', '3530'),
+('3529', '2026-04-02', '2026-03-30', '0', '3531'),
+('3530', '2026-04-02', '2026-03-31', '0', '3532'),
+('3531', '2026-04-02', '2026-03-30', '0', '3533'),
+('3532', '2026-04-02', '2026-03-27', '0', '3534'),
+('3533', '2026-04-02', '2026-03-30', '0', '3535'),
+('3534', '2026-04-02', '2026-04-08', '0', '3536'),
+('3536', '2026-04-02', '2026-03-30', '0', '3538'),
+('3537', '2026-04-02', '2026-04-08', '0', '3539'),
+('3538', '2026-04-02', '2026-03-27', '0', '3540'),
+('3540', '2026-04-03', '2026-03-30', '0', '3542'),
+('3541', '2026-04-03', '2026-03-30', '0', '3543'),
+('3542', '2026-04-03', '2026-04-23', '0', '3544'),
+('3543', '2026-04-03', '2026-03-30', '0', '3545'),
+('3544', '2026-04-03', '2026-04-23', '0', '3546'),
+('3545', '2026-04-03', '2026-04-08', '0', '3547'),
+('3546', '2026-04-03', '2026-04-07', '0', '3548'),
+('3547', '2026-04-03', NULL, '0', '3549'),
+('3548', '2026-04-03', '2026-03-30', '0', '3550'),
+('3549', '2026-04-06', '2026-04-06', '0', '3551'),
+('3550', '2026-04-06', '2026-04-08', '0', '3552'),
+('3551', '2026-04-06', '2026-04-06', '0', '3553'),
+('3552', '2026-04-06', '2026-04-01', '0', '3554'),
+('3553', '2026-04-06', '2026-04-01', '0', '3555'),
+('3554', '2026-04-06', '2026-04-06', '0', '3556'),
+('3555', '2026-04-06', '2026-04-01', '0', '3557'),
+('3556', '2026-04-06', '2026-04-06', '0', '3558'),
+('3557', '2026-04-06', '2026-04-08', '0', '3559'),
+('3558', '2026-04-07', '2026-04-23', '0', '3560'),
+('3559', '2026-04-07', '2026-04-01', '0', '3561'),
+('3560', '2026-04-07', '2026-04-08', '0', '3562'),
+('3561', '2026-04-07', '2026-04-08', '0', '3563'),
+('3562', '2026-04-07', '2026-04-01', '0', '3564'),
+('3563', '2026-04-08', '2026-04-06', '0', '3565'),
+('3564', '2026-04-08', '2026-04-07', '0', '3566'),
+('3565', '2026-04-08', '2026-04-10', '0', '3567'),
+('3566', '2026-04-08', '2026-04-06', '0', '3568'),
+('3567', '2026-04-08', '2026-04-08', '0', '3569'),
+('3568', '2026-04-08', '2026-04-01', '0', '3570'),
+('3569', '2026-04-08', '2026-04-23', '0', '3571'),
+('3570', '2026-04-17', '2026-04-23', '0', '3572'),
+('3571', '2026-04-08', '2026-04-06', '0', '3573'),
+('3572', '2026-04-08', '2026-04-06', '0', '3574'),
+('3573', '2026-04-08', '2026-04-08', '0', '3575'),
+('3574', '2026-04-08', '2026-04-09', '0', '3576'),
+('3575', '2026-04-08', '2026-04-10', '0', '3577'),
+('3576', '2026-04-08', '2026-05-14', '0', '3578'),
+('3577', '2026-04-08', '2026-04-23', '0', '3579'),
+('3578', '2026-04-08', '2026-06-17', '0', '3580'),
+('3579', '2024-04-08', NULL, '0', '3581'),
+('3580', '2026-04-08', '2026-04-29', '0', '3582'),
+('3581', '2026-04-17', '2026-04-29', '0', '3583'),
+('3582', '2026-04-08', '2026-06-17', '0', '3584'),
+('3583', '2026-04-08', '2026-04-07', '0', '3585'),
+('3584', '2026-04-08', '2026-08-19', '0', '3586'),
+('3585', '2026-04-08', '2026-04-06', '0', '3587'),
+('3586', '2026-04-08', '2026-06-17', '0', '3588'),
+('3587', '2026-04-08', '2026-04-08', '0', '3589'),
+('3588', '2026-04-08', '2026-04-06', '0', '3590'),
+('3589', '2026-04-08', '2026-04-07', '0', '3591'),
+('3590', '2026-04-08', '2026-06-18', '0', '3592'),
+('3591', '2026-04-08', NULL, '0', '3593'),
+('3592', '2026-04-13', '2026-04-23', '0', '3594'),
+('3593', '2026-04-13', '2026-04-08', '0', '3595'),
+('3594', '2026-04-13', '2026-04-07', '0', '3596'),
+('3595', '2026-04-13', '2026-04-07', '0', '3597'),
+('3596', '2026-04-13', '2026-04-08', '0', '3598'),
+('3597', '2026-04-13', '2026-04-23', '0', '3599'),
+('3598', '2026-04-13', '2026-04-28', '0', '3600'),
+('3599', '2026-04-13', '2026-05-06', '0', '3601'),
+('3600', '2026-04-13', '2026-04-08', '0', '3602'),
+('3601', '2026-04-13', '2026-04-10', '0', '3603'),
+('3602', '2026-04-13', '2026-04-09', '0', '3604'),
+('3603', '2026-05-04', '2026-05-04', '0', '3605'),
+('3604', '2026-04-13', '2026-04-23', '0', '3606'),
+('3605', '2026-04-13', '2026-04-23', '0', '3607'),
+('3606', '2026-04-13', '2026-04-08', '0', '3608'),
+('3607', '2026-04-13', '2026-04-10', '0', '3609'),
+('3608', '2026-04-13', '2026-04-08', '0', '3610'),
+('3609', '2026-04-13', NULL, '0', '3611'),
+('3610', '2026-04-13', '2026-04-23', '0', '3612'),
+('3611', '2026-04-13', '2026-04-24', '0', '3613'),
+('3612', '2026-04-14', '2026-04-08', '0', '3614');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('3613', '2026-04-14', '2026-04-10', '0', '3615'),
+('3614', '2026-04-14', '2026-04-29', '0', '3616'),
+('3615', '2026-04-14', '2026-04-23', '0', '3617'),
+('3616', '2026-04-14', '2026-04-08', '0', '3618'),
+('3617', '2026-04-14', '2026-04-09', '0', '3619'),
+('3618', '2026-04-14', '2026-04-23', '0', '3620'),
+('3619', '2026-04-14', '2026-04-10', '0', '3621'),
+('3620', '2026-04-14', '2026-05-18', '0', '3622'),
+('3621', '2026-04-14', NULL, '0', '3623'),
+('3622', '2026-04-15', '2026-04-10', '0', '3624'),
+('3623', '2026-04-15', '2026-04-09', '0', '3625'),
+('3624', '2026-04-15', '2026-04-10', '0', '3626'),
+('3625', '2026-04-15', '2026-04-23', '0', '3627'),
+('3626', '2026-04-15', '2026-05-05', '0', '3628'),
+('3627', '2026-04-15', '2026-04-23', '0', '3629'),
+('3628', '2026-04-15', '2026-04-23', '0', '3630'),
+('3629', '2026-04-15', '2026-04-09', '0', '3631'),
+('3630', '2026-04-15', '2026-04-23', '0', '3632'),
+('3631', '2026-04-15', '2026-04-23', '0', '3633'),
+('3632', '2026-04-15', '2026-04-29', '0', '3634'),
+('3633', '2026-04-15', '2026-06-17', '0', '3635'),
+('3634', '2026-04-15', '2026-04-10', '0', '3636'),
+('3635', '2026-04-15', '2026-04-23', '0', '3637'),
+('3636', '2026-04-15', '2026-05-11', '0', '3638'),
+('3637', '2026-04-15', '2026-04-09', '0', '3639'),
+('3638', '2026-04-15', '2026-04-23', '0', '3640'),
+('3639', '2026-04-15', '2026-04-29', '0', '3641'),
+('3640', '2026-04-15', '2026-04-10', '0', '3642'),
+('3641', '2026-04-15', '2026-04-28', '0', '3643'),
+('3642', '2026-04-15', '2026-04-28', '0', '3644'),
+('3643', '2026-04-15', '2026-04-24', '0', '3645'),
+('3644', '2026-04-16', '2026-04-10', '0', '3646'),
+('3645', '2026-04-16', '2026-04-23', '0', '3647'),
+('3646', '2026-04-16', '2026-04-23', '0', '3648'),
+('3647', '2026-04-16', '2026-04-23', '0', '3649'),
+('3648', '2026-04-16', '2026-04-23', '0', '3650'),
+('3649', '2026-04-16', '2026-04-24', '0', '3651'),
+('3650', '2026-04-16', '2026-04-10', '0', '3652'),
+('3651', '2026-04-16', '2026-06-01', '0', '3653'),
+('3652', '2026-04-16', '2026-04-10', '0', '3654'),
+('3653', '2026-04-16', '2026-04-23', '0', '3655'),
+('3656', '2026-04-16', '2026-04-10', '0', '3658'),
+('3657', '2026-04-17', '2026-04-23', '0', '3659'),
+('3658', '2026-04-17', '2026-04-23', '0', '3660'),
+('3660', '2026-04-17', '2026-05-12', '0', '3662'),
+('3662', '2026-04-17', '2026-04-23', '0', '3664'),
+('3663', '2026-04-17', '2026-04-23', '0', '3665'),
+('3664', '2026-04-17', '2026-04-23', '0', '3666'),
+('3665', '2026-04-17', '2026-04-23', '0', '3667'),
+('3666', '2026-04-17', '2026-04-23', '0', '3668'),
+('3667', '2026-04-17', '2026-04-23', '0', '3669'),
+('3668', '2026-04-17', '2026-04-23', '0', '3670'),
+('3669', '2026-05-08', '2026-05-04', '0', '3671'),
+('3670', '2026-04-17', '2026-04-23', '0', '3672'),
+('3671', '2026-04-17', '2026-04-23', '0', '3673'),
+('3672', '2026-04-17', '2026-04-23', '0', '3674'),
+('3673', '2026-04-30', '2026-04-27', '0', '3675'),
+('3674', '2026-04-30', '2026-04-28', '0', '3676'),
+('3675', '2026-04-30', '2026-05-08', '0', '3677'),
+('3676', '2026-04-30', '2026-04-30', '0', '3678'),
+('3677', '2026-04-30', '2026-04-24', '0', '3679'),
+('3678', '2026-04-30', '2026-04-27', '0', '3680'),
+('3679', '2026-04-30', '2026-04-24', '0', '3681'),
+('3680', '2026-05-29', '2026-05-20', '0', '3682'),
+('3681', '2026-04-30', '2026-04-27', '0', '3683'),
+('3682', '2026-05-01', '2026-04-28', '0', '3684'),
+('3683', '2026-05-01', '2026-04-27', '0', '3685'),
+('3684', '2026-05-01', '2026-04-30', '0', '3686'),
+('3685', '2026-05-01', '2026-04-29', '0', '3687'),
+('3686', '2026-05-01', '2026-05-04', '0', '3688'),
+('3687', '2026-05-01', '2026-05-04', '0', '3689'),
+('3688', '2026-05-01', '2026-04-29', '0', '3690'),
+('3689', '2026-05-22', '2026-05-07', '0', '3691'),
+('3690', '2026-05-22', '2026-05-14', '0', '3692'),
+('3691', '2026-05-01', '2026-05-07', '0', '3693'),
+('3692', '2026-05-01', '2026-05-05', '0', '3694'),
+('3693', '2026-05-01', '2026-04-27', '0', '3695'),
+('3694', '2026-05-01', '2026-05-08', '0', '3696'),
+('3695', '2026-05-01', '2026-04-27', '0', '3697'),
+('3696', '2026-05-15', '2026-05-05', '0', '3698'),
+('3698', '2026-05-01', '2026-04-29', '0', '3700'),
+('3699', '2026-05-01', '2026-05-04', '0', '3701'),
+('3700', '2026-05-04', '2026-05-04', '0', '3702'),
+('3701', '2026-05-04', '2026-04-28', '0', '3703'),
+('3702', '2026-05-04', '2026-05-05', '0', '3704'),
+('3703', '2026-05-04', '2026-05-04', '0', '3705'),
+('3704', '2026-05-04', '2026-04-29', '0', '3706'),
+('3705', '2026-05-04', '2026-06-17', '0', '3707'),
+('3706', '2026-05-04', '2026-04-30', '0', '3708'),
+('3707', '2026-05-19', '2026-06-16', '0', '3709'),
+('3708', '2026-05-04', '2026-05-04', '0', '3710'),
+('3709', '2026-05-25', '2026-05-29', '0', '3711'),
+('3710', '2026-05-29', '2026-06-11', '0', '3712'),
+('3711', '2026-05-04', '2026-04-29', '0', '3713'),
+('3712', '2026-05-04', '2026-04-28', '0', '3714'),
+('3713', '2026-05-04', '2026-04-27', '0', '3715'),
+('3714', '2026-05-04', '2026-05-05', '0', '3716'),
+('3715', '2026-05-04', '2026-05-04', '0', '3717'),
+('3716', '2026-05-04', '2026-05-04', '0', '3718'),
+('3717', '2026-05-04', '2026-05-25', '0', '3719');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('3718', '2026-05-04', '2026-05-11', '0', '3720'),
+('3719', '2026-05-04', '2026-04-28', '0', '3721'),
+('3720', '2026-05-04', '2026-05-08', '0', '3722'),
+('3721', '2026-05-04', '2026-05-07', '0', '3723'),
+('3722', '2026-05-04', '2026-05-05', '0', '3724'),
+('3723', '2026-05-04', '2026-05-19', '0', '3725'),
+('3724', '2026-05-04', '2026-04-29', '0', '3726'),
+('3725', '2026-05-04', '2026-04-28', '0', '3727'),
+('3726', '2026-05-04', '2026-06-18', '0', '3728'),
+('3728', '2026-05-05', '2026-04-29', '0', '3730'),
+('3729', '2026-05-05', '2026-05-04', '0', '3731'),
+('3730', '2026-05-05', '2026-05-05', '0', '3732'),
+('3731', '2026-05-05', '2026-05-07', '0', '3733'),
+('3732', '2026-05-05', '2026-05-14', '0', '3734'),
+('3733', '2026-05-05', '2026-04-29', '0', '3735'),
+('3734', '2026-05-05', '2026-04-30', '0', '3736'),
+('3735', '2026-05-05', '2026-04-29', '0', '3737'),
+('3736', '2026-05-05', '2026-06-17', '0', '3738'),
+('3737', '2026-05-05', '2026-06-17', '0', '3739'),
+('3738', '2026-05-05', '2026-04-29', '0', '3740'),
+('3739', '2026-05-05', '2026-04-30', '0', '3741'),
+('3740', '2026-05-05', '2026-05-11', '0', '3742'),
+('3741', '2026-05-05', '2026-05-07', '0', '3743'),
+('3742', '2026-05-05', '2026-05-04', '0', '3744'),
+('3743', '2026-05-05', NULL, '0', '3745'),
+('3744', '2026-05-05', '2026-05-04', '0', '3746'),
+('3745', '2026-05-06', '2026-05-22', '0', '3747'),
+('3746', '2026-05-06', '2026-04-30', '0', '3748'),
+('3747', '2026-05-06', '2026-05-11', '0', '3749'),
+('3748', '2026-05-06', '2026-05-05', '0', '3750'),
+('3749', '2026-04-27', '2026-05-04', '0', '3751'),
+('3750', '2026-05-06', '2026-04-30', '0', '3752'),
+('3752', '2026-05-06', '2026-05-04', '0', '3754'),
+('3753', '2026-05-06', '2026-05-05', '0', '3755'),
+('3754', '2026-05-29', '2026-05-28', '0', '3756'),
+('3755', '2026-05-29', '2026-05-20', '0', '3757'),
+('3757', '2026-05-07', '2026-05-07', '0', '3759'),
+('3758', '2026-05-07', '2026-05-14', '0', '3760'),
+('3759', '2026-05-11', '2026-05-11', '0', '3761'),
+('3760', '2026-05-11', '2026-05-05', '0', '3762'),
+('3761', '2026-05-11', '2026-05-08', '0', '3763'),
+('3762', '2026-05-11', '2026-05-11', '0', '3764'),
+('3763', '2026-05-11', '2026-05-06', '0', '3765'),
+('3764', '2026-05-11', '2026-06-12', '0', '3766'),
+('3765', '2026-05-11', '2026-05-14', '0', '3767'),
+('3766', '2026-05-11', '2026-05-11', '0', '3768'),
+('3767', '2026-05-11', '2026-05-12', '0', '3769'),
+('3768', '2026-05-11', '2026-06-02', '0', '3770'),
+('3770', '2026-05-11', NULL, '0', '3772'),
+('3771', '2026-05-11', '2026-05-07', '0', '3773'),
+('3772', '2026-05-11', NULL, '0', '3774'),
+('3773', '2026-05-11', '2026-05-06', '0', '3775'),
+('3774', '2026-05-11', '2026-05-05', '0', '3776'),
+('3775', '2026-05-12', '2026-05-08', '0', '3777'),
+('3776', '2026-05-12', '2026-05-18', '0', '3778'),
+('3777', '2026-05-29', '2026-05-25', '0', '3779'),
+('3778', '2026-05-12', '2026-08-12', '0', '3780'),
+('3779', '2026-05-12', '2026-05-06', '0', '3781'),
+('3780', '2026-05-12', '2026-05-29', '0', '3782'),
+('3781', '2026-05-12', '2026-05-07', '0', '3783'),
+('3782', '2026-05-12', '2026-05-07', '0', '3784'),
+('3783', '2026-05-12', '2026-05-07', '0', '3785'),
+('3784', '2026-05-12', '2026-05-19', '0', '3786'),
+('3785', '2026-05-12', '2026-05-07', '0', '3787'),
+('3786', '2026-05-12', '2026-05-12', '0', '3788'),
+('3787', '2026-05-12', '2026-05-07', '0', '3789'),
+('3788', '2026-05-12', '2026-05-06', '0', '3790'),
+('3789', '2026-05-12', '2026-05-08', '0', '3791'),
+('3790', '2026-05-13', '2026-05-11', '0', '3792'),
+('3791', '2026-05-13', '2026-05-13', '0', '3793'),
+('3792', '2026-05-13', NULL, '0', '3794'),
+('3793', '2026-05-13', '2026-05-11', '0', '3795'),
+('3794', '2026-05-13', '2026-05-11', '0', '3796'),
+('3795', '2026-05-13', '2026-05-08', '0', '3797'),
+('3796', '2026-05-13', '2026-05-11', '0', '3798'),
+('3797', '2026-05-13', '2026-05-12', '0', '3799'),
+('3798', '2026-05-13', '2026-05-08', '0', '3800'),
+('3799', '2026-05-14', '2026-05-19', '0', '3801'),
+('3800', '2026-05-14', '2026-05-12', '0', '3802'),
+('3801', '0026-02-14', '2026-05-11', '0', '3803'),
+('3802', '2026-05-29', '2026-05-19', '0', '3804'),
+('3803', '2026-05-14', '2026-05-08', '0', '3805'),
+('3804', '2026-05-14', '2026-05-14', '0', '3806'),
+('3805', '2026-05-14', '2026-05-18', '0', '3807'),
+('3806', '2026-05-14', '2026-05-12', '0', '3808'),
+('3807', '2026-05-14', '2026-08-10', '0', '3809'),
+('3808', '2026-05-14', '2026-05-11', '0', '3810'),
+('3809', '2026-05-14', '2026-05-11', '0', '3811'),
+('3811', '2026-05-14', '2026-05-11', '0', '3813'),
+('3812', '2026-05-14', '2026-06-09', '0', '3814'),
+('3813', '2026-05-14', '2026-05-19', '0', '3815'),
+('3814', '2026-05-29', '2026-06-09', '0', '3816'),
+('3815', '2026-05-15', '2026-05-25', '0', '3817'),
+('3816', '2026-05-15', '2026-05-22', '0', '3818'),
+('3817', '2026-05-15', '2026-05-11', '0', '3819'),
+('3818', '2026-05-15', '2026-05-18', '0', '3820'),
+('3819', '2026-05-15', '2026-05-19', '0', '3821'),
+('3820', '2026-05-15', '2026-05-11', '0', '3822'),
+('3821', '2026-05-15', '2026-05-13', '0', '3823'),
+('3822', '2026-05-15', '2026-05-18', '0', '3824');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('3823', '2026-05-15', '2026-05-13', '0', '3825'),
+('3824', '2026-05-15', '2026-05-18', '0', '3826'),
+('3825', '2026-05-15', '2026-05-13', '0', '3827'),
+('3826', '2026-05-15', '2026-05-11', '0', '3828'),
+('3827', '2026-05-15', '2026-05-11', '0', '3829'),
+('3829', '2026-05-15', '2026-05-20', '0', '3831'),
+('3830', '2026-05-15', '2026-05-11', '0', '3832'),
+('3831', '2026-05-15', '2026-05-14', '0', '3833'),
+('3832', '2026-05-15', '2026-06-11', '0', '3834'),
+('3833', '2026-05-18', '2026-05-18', '0', '3835'),
+('3834', '2026-08-18', '2026-05-11', '0', '3836'),
+('3835', '2026-05-22', '2026-05-20', '0', '3837'),
+('3836', '2026-05-18', '2026-05-18', '0', '3838'),
+('3837', '2026-05-18', '2026-05-14', '0', '3839'),
+('3838', '2026-05-18', '2026-05-14', '0', '3840'),
+('3839', '2026-05-18', '2026-05-13', '0', '3841'),
+('3840', '2026-05-18', '2026-05-18', '0', '3842'),
+('3841', '2026-05-18', '2026-05-21', '0', '3843'),
+('3842', '2026-05-18', '2026-06-09', '0', '3844'),
+('3843', '2026-05-18', '2026-05-28', '0', '3845'),
+('3844', '2026-05-18', '2026-05-14', '0', '3846'),
+('3845', '2026-05-18', '2026-05-19', '0', '3847'),
+('3846', '2026-05-18', '2026-05-14', '0', '3848'),
+('3847', '2026-05-18', '2026-05-14', '0', '3849'),
+('3848', '2026-05-18', '2026-05-14', '0', '3850'),
+('3849', '2026-05-29', '2026-06-15', '0', '3851'),
+('3850', '2026-05-18', '2026-05-20', '0', '3852'),
+('3851', '2026-05-18', '2026-05-18', '0', '3853'),
+('3852', '2026-05-18', '2026-05-20', '0', '3854'),
+('3853', '2026-05-18', '2026-05-20', '0', '3855'),
+('3854', '2026-05-18', '2026-06-17', '0', '3856'),
+('3855', '2026-05-19', '2026-05-14', '0', '3857'),
+('3856', '2026-05-19', '2026-05-14', '0', '3858'),
+('3857', '2026-05-19', '2026-08-15', '0', '3859'),
+('3858', '2026-05-19', '2026-05-26', '0', '3860'),
+('3860', '2026-05-19', '2026-05-18', '0', '3862'),
+('3861', '2026-05-19', '2026-05-21', '0', '3863'),
+('3862', '2026-05-20', '2026-05-14', '0', '3864'),
+('3863', '2026-05-20', '2026-05-18', '0', '3865'),
+('3864', '2026-05-29', '2026-05-26', '0', '3866'),
+('3865', '2026-05-20', '2026-05-21', '0', '3867'),
+('3866', '2026-05-20', '2026-05-20', '0', '3868'),
+('3867', '2026-05-20', '2026-05-26', '0', '3869'),
+('3868', '2026-05-20', '2026-05-14', '0', '3870'),
+('3869', '2026-05-20', '2026-05-18', '0', '3871'),
+('3870', '2026-05-20', '2026-05-18', '0', '3872'),
+('3871', '2026-05-20', '2026-05-25', '0', '3873'),
+('3872', '2026-05-21', '2026-05-25', '0', '3874'),
+('3873', '2026-05-21', '2026-05-18', '0', '3875'),
+('3874', '2026-05-21', '2026-05-19', '0', '3876'),
+('3875', '2026-05-21', '2026-05-18', '0', '3877'),
+('3876', '2026-05-21', '2026-05-21', '0', '3878'),
+('3877', '2026-05-21', '2026-05-18', '0', '3879'),
+('3878', '2026-05-21', '2026-05-18', '0', '3880'),
+('3879', '2026-05-21', '2026-05-22', '0', '3881'),
+('3880', '2026-05-21', '2026-05-19', '0', '3882'),
+('3881', '2026-05-21', '2026-05-19', '0', '3883'),
+('3882', '2026-05-21', '2026-05-18', '0', '3884'),
+('3883', '2026-05-29', '2026-05-20', '0', '3885'),
+('3884', '2026-05-21', '2026-05-21', '0', '3886'),
+('3885', '2026-05-21', '2026-05-18', '0', '3887'),
+('3886', '2026-05-21', '2026-05-18', '0', '3888'),
+('3887', '2026-05-21', '2026-05-25', '0', '3889'),
+('3888', '2026-06-08', '2026-05-25', '0', '3890'),
+('3889', '2026-05-25', '2026-05-29', '0', '3891'),
+('3890', '2026-05-08', '2026-06-01', '0', '3892'),
+('3891', '2026-05-25', '2026-05-26', '0', '3893'),
+('3892', '2026-05-25', '2026-05-25', '0', '3894'),
+('3893', '2026-05-25', '2026-06-09', '0', '3895'),
+('3894', '2026-05-25', '2026-05-25', '0', '3896'),
+('3895', '2026-05-25', '2026-05-20', '0', '3897'),
+('3896', '2026-05-25', '2026-05-28', '0', '3898'),
+('3897', '2026-05-25', '2026-05-28', '0', '3899'),
+('3898', '2026-05-25', '2026-05-20', '0', '3900'),
+('3899', '2026-05-25', '2026-05-27', '0', '3901'),
+('3900', '2026-05-25', '2026-05-20', '0', '3902'),
+('3901', '2026-05-25', '2026-06-19', '0', '3903'),
+('3902', '2026-05-25', '2026-06-09', '0', '3904'),
+('3903', '2026-05-25', '2026-05-25', '0', '3905'),
+('3904', '2026-05-25', '2026-06-11', '0', '3906'),
+('3905', '2026-05-25', '2026-05-20', '0', '3907'),
+('3906', '2026-05-25', '2026-05-25', '0', '3908'),
+('3907', '2026-05-25', '2026-05-25', '0', '3909'),
+('3908', '2026-05-25', '2026-05-25', '0', '3910'),
+('3909', '2026-05-25', '2026-05-27', '0', '3911'),
+('3910', '2026-05-25', '2026-06-16', '0', '3912'),
+('3911', '2026-05-25', '2026-08-06', '0', '3913'),
+('3912', '2026-05-25', '2026-05-20', '0', '3914'),
+('3913', '2026-05-25', '2026-05-29', '0', '3915'),
+('3914', '2026-06-12', '2026-06-11', '0', '3916'),
+('3915', '2026-05-25', '2026-05-25', '0', '3917'),
+('3916', '2026-05-25', '2026-05-25', '0', '3918'),
+('3917', '2026-05-26', '2026-06-01', '0', '3919'),
+('3918', '2026-05-26', '2026-06-18', '0', '3920'),
+('3919', '2026-05-26', '2026-05-25', '0', '3921'),
+('3920', '2026-05-26', '2026-05-20', '0', '3922'),
+('3921', '2026-05-26', '2026-05-21', '0', '3923'),
+('3922', '2026-05-26', '2026-05-20', '0', '3924'),
+('3923', '2026-05-26', '2026-05-25', '0', '3925'),
+('3924', '2026-05-26', '2026-06-15', '0', '3926');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('3925', '2026-05-26', '2026-05-28', '0', '3927'),
+('3926', '2026-05-26', '2026-05-20', '0', '3928'),
+('3927', '2026-05-26', '2026-05-27', '0', '3929'),
+('3929', '2026-05-27', '2026-06-17', '0', '3931'),
+('3930', '2026-05-27', '2026-05-25', '0', '3932'),
+('3931', '2026-05-27', '2026-05-21', '0', '3933'),
+('3932', '2026-05-27', '2026-05-21', '0', '3934'),
+('3933', '2026-05-27', '2026-05-26', '0', '3935'),
+('3934', '2026-05-27', '2026-09-03', '0', '3936'),
+('3935', '2026-05-27', '2026-05-22', '0', '3937'),
+('3936', '2026-05-08', '2026-06-09', '0', '3938'),
+('3937', '2026-05-27', '2026-05-22', '0', '3939'),
+('3938', '2026-05-27', '2026-06-01', '0', '3940'),
+('3939', '2026-05-27', NULL, '0', '3941'),
+('3940', '2026-05-27', '2026-06-18', '0', '3942'),
+('3941', '2026-05-27', '2026-06-09', '0', '3943'),
+('3942', '2026-05-27', '2026-05-28', '0', '3944'),
+('3943', '2026-06-08', '2026-06-09', '0', '3945'),
+('3944', '2026-05-27', '2026-05-28', '0', '3946'),
+('3945', '2026-06-12', '2026-06-11', '0', '3947'),
+('3946', '2026-05-27', '2026-05-28', '0', '3948'),
+('3947', '2026-05-27', '2026-05-28', '0', '3949'),
+('3948', '2026-05-27', '2026-06-11', '0', '3950'),
+('3949', '2026-06-08', '2026-06-09', '0', '3951'),
+('3950', '2026-05-27', '2026-06-11', '0', '3952'),
+('3951', '2026-05-28', '2026-05-26', '0', '3953'),
+('3952', '2026-05-28', '2026-06-09', '0', '3954'),
+('3953', '2026-05-28', '2026-05-25', '0', '3955'),
+('3954', '2026-05-28', '2026-06-18', '0', '3956'),
+('3955', '2026-05-28', '2026-05-25', '0', '3957'),
+('3956', '2026-05-28', '2026-05-25', '0', '3958'),
+('3957', '2026-05-28', '2026-05-21', '0', '3959'),
+('3958', '2026-05-28', '2026-05-25', '0', '3960'),
+('3960', '2026-05-28', '2026-05-25', '0', '3962'),
+('3961', '2026-05-28', '2026-06-17', '0', '3963'),
+('3962', '2026-05-28', '2026-06-01', '0', '3964'),
+('3963', '2026-06-08', '2026-06-09', '0', '3965'),
+('3964', '2026-05-29', '2026-05-25', '0', '3966'),
+('3965', '2026-05-29', '2026-05-27', '0', '3967'),
+('3966', '2026-05-29', '2026-05-27', '0', '3968'),
+('3967', '2026-06-19', '2026-06-22', '0', '3969'),
+('3968', '2026-06-01', '2026-06-01', '0', '3970'),
+('3969', '2026-06-01', '2026-06-09', '0', '3971'),
+('3970', '2026-06-01', '2026-05-27', '0', '3972'),
+('3971', '2026-06-01', '2026-05-29', '0', '3973'),
+('3972', '2026-06-01', '2026-06-09', '0', '3974'),
+('3973', '2026-06-01', '2026-05-29', '0', '3975'),
+('3974', '2026-06-01', '2026-05-27', '0', '3976'),
+('3975', '2026-06-19', '2026-06-09', '0', '3977'),
+('3976', '2026-06-01', '2026-06-09', '0', '3978'),
+('3977', '2026-06-01', '2026-05-26', '0', '3979'),
+('3978', '2026-06-01', '2026-06-19', '0', '3980'),
+('3979', '2026-06-01', '2026-05-26', '0', '3981'),
+('3980', '2026-06-01', '2026-05-28', '0', '3982'),
+('3981', '2026-06-01', '2026-06-18', '0', '3983'),
+('3982', '2026-06-01', '2026-06-15', '0', '3984'),
+('3983', '2026-06-01', '2026-05-27', '0', '3985'),
+('3984', '2026-06-01', '2026-06-19', '0', '3986'),
+('3985', '2026-06-01', '2026-06-09', '0', '3987'),
+('3986', '2026-06-01', '2026-05-29', '0', '3988'),
+('3987', '2026-06-01', '2026-06-09', '0', '3989'),
+('3988', '2026-06-02', '2026-05-29', '0', '3990'),
+('3989', '2026-06-02', '2026-05-26', '0', '3991'),
+('3990', '2026-06-02', '2026-05-26', '0', '3992'),
+('3991', '2026-06-02', '2026-06-09', '0', '3993'),
+('3992', '2026-06-02', '2026-06-11', '0', '3994'),
+('3993', '2026-06-02', '2026-05-28', '0', '3995'),
+('3994', '2026-06-02', '2026-06-01', '0', '3996'),
+('3995', '2026-06-02', '2026-05-27', '0', '3997'),
+('3996', '2026-06-02', '2026-06-12', '0', '3998'),
+('3997', '2026-06-02', '2026-06-09', '0', '3999'),
+('3998', '2026-06-03', '2026-05-29', '0', '4000'),
+('3999', '2026-06-03', '2026-06-01', '0', '4001'),
+('4000', '2026-06-03', '2026-06-16', '0', '4002'),
+('4001', '2026-06-03', '2026-06-01', '0', '4003'),
+('4002', '2026-06-03', '2026-06-09', '0', '4004'),
+('4003', '2026-06-03', '2026-06-17', '0', '4005'),
+('4004', '2026-06-03', '2026-06-01', '0', '4006'),
+('4005', '2026-06-03', '2026-06-09', '0', '4007'),
+('4006', '2026-06-03', '2026-06-17', '0', '4008'),
+('4007', '2026-06-03', '2026-06-02', '0', '4009'),
+('4008', '2026-06-03', '2026-06-02', '0', '4010'),
+('4009', '2026-06-03', '2026-06-02', '0', '4011'),
+('4010', '2026-06-03', '2026-06-11', '0', '4012'),
+('4011', '2026-06-03', '2026-06-16', '0', '4013'),
+('4012', '2026-06-03', '2026-06-09', '0', '4014'),
+('4013', '2026-06-03', '2026-05-28', '0', '4015'),
+('4014', '2026-06-04', '2026-05-28', '0', '4016'),
+('4015', '2026-06-04', '2026-06-09', '0', '4017'),
+('4016', '2026-06-04', '2026-06-09', '0', '4018'),
+('4017', '2026-06-04', '2026-06-01', '0', '4019'),
+('4018', '2026-06-04', '2026-06-09', '0', '4020'),
+('4019', '2026-06-04', '2026-06-10', '0', '4021'),
+('4020', '2026-06-04', '2026-06-09', '0', '4022'),
+('4021', '2026-06-04', '2026-06-17', '0', '4023'),
+('4022', '2026-06-04', '2026-06-09', '0', '4024'),
+('4023', '2026-06-04', '2026-06-09', '0', '4025'),
+('4024', '2026-06-04', '2026-06-09', '0', '4026'),
+('4025', '2026-06-04', '2026-06-09', '0', '4027'),
+('4026', '2026-06-04', '2026-06-11', '0', '4028');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('4027', '2026-06-05', '2026-06-09', '0', '4029'),
+('4028', '2026-06-05', '2026-06-02', '0', '4030'),
+('4029', '2026-06-05', '2026-06-01', '0', '4031'),
+('4030', '2026-06-05', '2026-06-02', '0', '4032'),
+('4031', '2026-06-05', '2026-05-29', '0', '4033'),
+('4032', '2026-06-05', '2026-06-24', '0', '4034'),
+('4033', '2026-06-05', '2026-08-10', '0', '4035'),
+('4034', '2026-06-05', '2026-06-09', '0', '4036'),
+('4035', '2026-06-05', '2026-06-01', '0', '4037'),
+('4036', '2026-06-05', '2026-06-09', '0', '4038'),
+('4037', '2026-06-05', '2026-06-09', '0', '4039'),
+('4038', '2026-06-05', '2026-06-09', '0', '4040'),
+('4039', '2026-06-05', '2026-06-09', '0', '4041'),
+('4040', '2026-06-05', '2026-06-09', '0', '4042'),
+('4041', '2026-06-05', '2026-06-17', '0', '4043'),
+('4042', '2026-06-05', '2026-06-11', '0', '4044'),
+('4043', '2026-06-05', '2026-06-02', '0', '4045'),
+('4044', '2026-06-08', '2026-06-09', '0', '4046'),
+('4045', '2026-06-08', '2026-06-02', '0', '4047'),
+('4046', '2026-06-08', '2026-06-18', '0', '4048'),
+('4047', '2026-06-08', '2026-06-09', '0', '4049'),
+('4048', '2026-06-08', '2026-06-02', '0', '4050'),
+('4049', '2026-06-08', '2026-06-19', '0', '4051'),
+('4050', '2026-06-08', '2026-06-17', '0', '4052'),
+('4051', '2026-06-08', '2026-06-11', '0', '4053'),
+('4052', '2026-06-08', '2026-06-10', '0', '4054'),
+('4053', '2026-06-08', '2026-06-02', '0', '4055'),
+('4054', '2026-06-08', '2026-06-15', '0', '4056'),
+('4055', '2026-06-08', '2026-06-15', '0', '4057'),
+('4056', '2026-06-09', '2026-06-09', '0', '4058'),
+('4057', '2026-06-09', '2026-06-11', '0', '4059'),
+('4058', '2026-06-09', '2026-06-10', '0', '4060'),
+('4059', '2026-06-09', '2026-06-09', '0', '4061'),
+('4060', '2026-06-09', '2026-06-09', '0', '4062'),
+('4061', '2026-06-09', '2026-06-02', '0', '4063'),
+('4062', '2026-06-09', '2026-06-09', '0', '4064'),
+('4063', '2026-06-09', '2026-06-18', '0', '4065'),
+('4064', '2026-06-09', '2026-06-09', '0', '4066'),
+('4065', '2026-06-16', '2026-06-12', '0', '4067'),
+('4066', '2026-06-16', '2026-08-10', '0', '4068'),
+('4067', '2026-06-16', '2026-06-10', '0', '4069'),
+('4068', '2026-06-16', '2026-06-11', '0', '4070'),
+('4069', '2026-06-16', '2026-06-11', '0', '4071'),
+('4070', '2026-06-16', '2026-06-11', '0', '4072'),
+('4071', '2026-06-16', '2026-08-10', '0', '4073'),
+('4072', '2026-06-16', '2026-06-17', '0', '4074'),
+('4073', '2026-06-16', '2026-06-15', '0', '4075'),
+('4074', '2026-06-16', '2026-06-11', '0', '4076'),
+('4075', '2026-06-16', '2026-06-18', '0', '4077'),
+('4076', '2026-06-16', '2026-06-15', '0', '4078'),
+('4077', '2026-06-16', '2026-06-18', '0', '4079'),
+('4078', '2026-06-16', '2026-06-11', '0', '4080'),
+('4079', '2026-06-16', '2026-06-11', '0', '4081'),
+('4080', '2026-06-16', '2026-06-11', '0', '4082'),
+('4081', '2026-06-16', '2026-06-18', '0', '4083'),
+('4082', '2026-06-16', '2026-06-17', '0', '4084'),
+('4083', '2026-06-16', '2026-06-10', '0', '4085'),
+('4084', '2026-06-16', '2026-06-11', '0', '4086'),
+('4085', '2026-06-16', '2026-06-11', '0', '4087'),
+('4086', '2026-06-16', '2026-06-16', '0', '4088'),
+('4087', '2026-06-16', '2026-06-19', '0', '4089'),
+('4088', '2026-06-17', '2026-06-16', '0', '4090'),
+('4089', '2026-06-17', '2026-06-11', '0', '4091'),
+('4090', '2026-06-17', '2026-06-12', '0', '4092'),
+('4091', '2026-06-17', '2026-06-16', '0', '4093'),
+('4092', '2026-06-17', '2026-06-22', '0', '4094'),
+('4093', '2026-06-17', '2026-06-12', '0', '4095'),
+('4094', '2026-06-17', '2026-06-18', '0', '4096'),
+('4095', '2026-06-17', '2026-06-15', '0', '4097'),
+('4096', '2026-06-17', '2026-06-16', '0', '4098'),
+('4097', '2026-06-18', '2026-06-15', '0', '4099'),
+('4098', '2026-06-18', '2026-06-16', '0', '4100'),
+('4099', '2026-06-18', '2026-06-15', '0', '4101'),
+('4100', '2026-06-18', NULL, '0', '4102'),
+('4101', '2026-06-18', '2026-06-19', '0', '4103'),
+('4102', '2026-06-18', '2026-06-15', '0', '4104'),
+('4103', '2026-06-18', '2026-06-18', '0', '4105'),
+('4104', '2026-06-18', '2026-06-12', '0', '4106'),
+('4105', '2026-06-18', '2026-06-15', '0', '4107'),
+('4106', '2026-06-18', '2026-06-15', '0', '4108'),
+('4107', '2026-06-18', '2026-06-18', '0', '4109'),
+('4108', '2026-06-18', '2026-06-18', '0', '4110'),
+('4109', '2026-06-18', '2026-06-17', '0', '4111'),
+('4110', '2026-06-18', '2026-06-12', '0', '4112'),
+('4111', '2026-06-18', '2026-06-15', '0', '4113'),
+('4112', '2026-06-18', '2026-06-22', '0', '4114'),
+('4113', '2026-06-18', '2026-06-17', '0', '4115'),
+('4114', '2026-06-18', '2026-06-18', '0', '4116'),
+('4115', '2026-06-18', '2026-06-15', '0', '4117'),
+('4116', '2026-06-18', '2026-06-18', '0', '4118'),
+('4117', '2026-06-18', '2026-08-10', '0', '4119'),
+('4118', '2026-06-18', '2026-06-15', '0', '4120'),
+('4119', '2026-06-18', '2026-06-15', '0', '4121'),
+('4120', '2026-06-19', '2026-06-12', '0', '4122'),
+('4121', '2026-06-19', '2026-06-16', '0', '4123'),
+('4122', '2026-06-19', '2026-06-16', '0', '4124'),
+('4123', '2026-06-19', '2026-06-18', '0', '4125'),
+('4124', '2026-06-19', '2026-06-18', '0', '4126'),
+('4125', '2026-06-19', '2026-06-15', '0', '4127'),
+('4126', '2026-06-19', '2026-06-16', '0', '4128');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('4127', '2026-06-19', '2026-06-18', '0', '4129'),
+('4128', '2026-06-19', '2026-06-18', '0', '4130'),
+('4129', '2026-06-19', '2026-06-17', '0', '4131'),
+('4130', '2026-06-19', '2026-06-15', '0', '4132'),
+('4131', '2026-06-19', '2026-06-17', '0', '4133'),
+('4132', '2026-06-19', '2026-06-18', '0', '4134'),
+('4133', '2026-06-19', '2026-08-11', '0', '4135'),
+('4134', '2026-06-19', '2026-06-17', '0', '4136'),
+('4135', '2026-06-22', '2026-06-16', '0', '4137'),
+('4136', '2026-06-22', '2026-06-16', '0', '4138'),
+('4137', '2026-06-22', '2026-06-17', '0', '4139'),
+('4138', '2026-06-23', '2026-06-24', '0', '4140'),
+('4139', '2026-06-24', '2026-08-12', '0', '4141'),
+('4140', '2026-08-17', '2026-10-23', '0', '4142'),
+('4141', '2026-08-17', '2026-08-13', '0', '4143'),
+('4142', '2026-08-17', '2026-08-17', '0', '4144'),
+('4143', '2026-08-17', '2026-08-17', '0', '4145'),
+('4144', '2026-08-17', '2026-08-31', '0', '4146'),
+('4145', '2026-08-17', '2026-08-17', '0', '4147'),
+('4146', '2026-08-17', '2026-08-11', '0', '4148'),
+('4147', '2026-08-17', '2026-08-17', '0', '4149'),
+('4148', '2026-08-17', '2026-08-17', '0', '4150'),
+('4149', '2026-08-17', '2026-08-28', '0', '4151'),
+('4150', '2026-08-17', '2026-08-14', '0', '4152'),
+('4151', '2026-08-17', '2026-08-21', '0', '4153'),
+('4152', '2026-08-17', '2026-08-14', '0', '4154'),
+('4153', '2026-08-17', '2026-08-11', '0', '4155'),
+('4154', '2026-08-17', '2026-08-14', '0', '4156'),
+('4155', '2026-08-17', '2026-08-12', '0', '4157'),
+('4156', '2026-08-17', '2026-08-19', '0', '4158'),
+('4157', '2026-08-17', '2026-08-24', '0', '4159'),
+('4158', '2026-08-17', '2026-08-28', '0', '4160'),
+('4159', '2026-08-17', '2026-08-12', '0', '4161'),
+('4160', '2026-08-17', '2026-08-14', '0', '4162'),
+('4161', '2026-08-17', '2026-08-13', '0', '4163'),
+('4162', '2026-08-17', '2026-08-13', '0', '4164'),
+('4163', '2026-08-18', '2026-08-12', '0', '4165'),
+('4164', '2026-08-18', '2026-08-17', '0', '4166'),
+('4165', '2026-08-18', '2026-08-17', '0', '4167'),
+('4166', '2026-08-18', '2026-08-12', '0', '4168'),
+('4167', '2026-08-18', '2026-08-12', '0', '4169'),
+('4168', '2026-08-18', '2026-08-24', '0', '4170'),
+('4169', '2026-08-18', '2026-08-19', '0', '4171'),
+('4170', '2026-08-18', '2026-08-21', '0', '4172'),
+('4172', '2026-08-18', '2026-08-12', '0', '4174'),
+('4173', '2026-08-18', '2026-08-17', '0', '4175'),
+('4174', '2026-08-18', '2026-12-04', '0', '4176'),
+('4175', '2026-09-11', '2026-09-08', '0', '4177'),
+('4176', '2026-08-18', '2026-08-24', '0', '4178'),
+('4177', '2025-08-18', '2026-08-11', '0', '4179'),
+('4178', '2026-08-18', '2026-08-17', '0', '4180'),
+('4179', '2026-08-18', '2026-08-31', '0', '4181'),
+('4181', '2026-08-18', '2026-08-21', '0', '4183'),
+('4182', '2026-08-18', '2026-08-20', '0', '4184'),
+('4183', '2026-08-18', '2026-08-12', '0', '4185'),
+('4184', '2026-08-17', '2026-09-11', '0', '4186'),
+('4185', '2026-08-18', '2026-08-17', '0', '4187'),
+('4186', '2026-08-17', '2026-08-26', '0', '4188'),
+('4187', '2026-08-17', '2026-08-20', '0', '4189'),
+('4188', '2026-08-17', '2026-08-13', '0', '4190'),
+('4189', '2026-08-18', '2026-08-19', '0', '4191'),
+('4190', '2026-08-18', '2026-08-12', '0', '4192'),
+('4191', '2026-08-19', '2026-08-12', '0', '4193'),
+('4192', '2026-08-19', '2026-08-13', '0', '4194'),
+('4194', '2026-09-02', '2026-08-21', '0', '4196'),
+('4195', '2026-09-23', '2026-10-05', '0', '4197'),
+('4196', '2026-09-03', '2026-08-28', '0', '4198'),
+('4197', '2026-08-19', '2026-08-25', '0', '4199'),
+('4198', '2026-08-19', '2026-08-27', '0', '4200'),
+('4199', '2026-08-19', '2026-08-17', '0', '4201'),
+('4200', '2026-08-19', '2026-08-14', '0', '4202'),
+('4201', '2026-08-19', '2026-08-15', '0', '4203'),
+('4202', '2026-08-19', '2026-08-17', '0', '4204'),
+('4203', '2026-08-19', '2026-08-14', '0', '4205'),
+('4204', '2026-08-19', '2026-08-17', '0', '4206'),
+('4205', '2026-08-19', '2026-08-19', '0', '4207'),
+('4206', '2026-08-19', '2026-08-26', '0', '4208'),
+('4207', '2026-08-19', '2026-08-21', '0', '4209'),
+('4208', '2026-08-19', '2026-08-19', '0', '4210'),
+('4209', '2026-08-20', '2026-08-14', '0', '4211'),
+('4210', '2026-08-20', '2026-08-17', '0', '4212'),
+('4211', '2026-08-20', '2026-08-17', '0', '4213'),
+('4212', '2026-08-20', '2026-08-19', '0', '4214'),
+('4213', '2026-09-03', '2026-08-27', '0', '4215'),
+('4214', '2026-09-03', '2026-08-27', '0', '4216'),
+('4215', '2026-08-20', '2026-08-17', '0', '4217'),
+('4216', '2026-08-20', '2026-08-26', '0', '4218'),
+('4217', '2026-09-09', '2026-09-09', '0', '4219'),
+('4218', '2026-08-20', '2026-08-21', '0', '4220'),
+('4219', '2026-08-20', '2026-08-31', '0', '4221'),
+('4220', '2026-08-20', '2026-09-15', '0', '4222'),
+('4221', '2026-08-21', '2026-08-17', '0', '4223'),
+('4222', '2026-08-21', '2026-08-19', '0', '4224'),
+('4223', '2026-08-19', '2026-08-17', '0', '4225'),
+('4224', '2026-08-21', '2026-08-26', '0', '4226'),
+('4225', '2026-08-21', '2026-08-24', '0', '4227'),
+('4226', '2026-08-21', '2026-09-14', '0', '4228'),
+('4227', '2026-08-21', '2026-09-14', '0', '4229'),
+('4228', '2026-08-21', '2026-08-27', '0', '4230'),
+('4229', '2026-08-21', NULL, '0', '4231');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('4230', '2026-08-21', '2026-09-11', '0', '4232'),
+('4231', '2026-09-03', '2026-08-26', '0', '4233'),
+('4232', '2026-08-21', '2026-08-31', '0', '4234'),
+('4233', '2026-08-24', '2026-08-17', '0', '4235'),
+('4234', '2026-08-24', '2026-08-24', '0', '4236'),
+('4235', '2026-08-24', '2026-08-19', '0', '4237'),
+('4236', '2026-08-24', '2026-08-19', '0', '4238'),
+('4237', '2026-08-25', '2026-08-17', '0', '4239'),
+('4238', '2026-08-24', '2026-08-20', '0', '4240'),
+('4239', '2026-08-24', '2026-08-24', '0', '4241'),
+('4240', '2026-05-25', '2026-08-28', '0', '4242'),
+('4241', '2026-09-09', '2026-09-02', '0', '4243'),
+('4242', '2026-08-24', '2026-08-20', '0', '4244'),
+('4243', '2026-08-24', '2026-08-20', '0', '4245'),
+('4244', '2026-08-24', '2026-08-21', '0', '4246'),
+('4245', '2026-08-24', '2026-08-20', '0', '4247'),
+('4246', '2026-08-24', '2026-08-19', '0', '4248'),
+('4247', '2026-08-24', '2026-09-11', '0', '4249'),
+('4248', '2026-08-24', NULL, '0', '4250'),
+('4249', '2026-08-24', '2026-08-21', '0', '4251'),
+('4250', '2026-09-09', '2026-09-01', '0', '4252'),
+('4251', '2026-08-24', '2026-08-26', '0', '4253'),
+('4252', '2026-08-24', '2026-08-19', '0', '4254'),
+('4253', '2026-09-18', '2026-09-15', '0', '4255'),
+('4254', '2026-08-24', '2026-08-19', '0', '4256'),
+('4255', '2026-08-24', '2026-08-19', '0', '4257'),
+('4256', '2026-08-26', '2026-08-31', '0', '4258'),
+('4257', '2026-08-26', '2026-08-20', '0', '4259'),
+('4258', '2026-08-26', '2026-08-27', '0', '4260'),
+('4259', '2026-08-26', '2026-08-25', '0', '4261'),
+('4260', '2026-08-26', '2026-08-21', '0', '4262'),
+('4261', '2026-08-26', '2026-08-20', '0', '4263'),
+('4262', '2026-08-26', '2026-08-26', '0', '4264'),
+('4263', '2026-08-26', '2026-09-16', '0', '4265'),
+('4264', '2026-08-26', '2026-12-03', '0', '4266'),
+('4265', '2026-09-09', '2026-08-31', '0', '4267'),
+('4266', '2026-08-26', '2026-08-28', '0', '4268'),
+('4267', '2026-08-27', '2026-08-21', '0', '4269'),
+('4268', '2026-08-27', '2026-08-20', '0', '4270'),
+('4269', '2026-08-27', '2026-10-23', '0', '4271'),
+('4270', '2026-08-27', '2026-08-25', '0', '4272'),
+('4271', '2026-08-27', '2026-08-31', '0', '4273'),
+('4272', '2026-08-27', '2026-08-25', '0', '4274'),
+('4273', '2026-08-27', '2026-08-24', '0', '4275'),
+('4274', '2026-08-27', '2026-09-03', '0', '4276'),
+('4275', '2026-08-27', '2026-08-24', '0', '4277'),
+('4276', '2026-08-27', '2026-08-31', '0', '4278'),
+('4277', '2026-08-27', '2026-09-02', '0', '4279'),
+('4278', '2026-08-27', '2026-08-24', '0', '4280'),
+('4279', '2026-08-27', '2026-08-25', '0', '4281'),
+('4280', '2026-08-27', '2026-08-26', '0', '4282'),
+('4281', '2026-08-27', '2026-09-02', '0', '4283'),
+('4282', '2026-08-27', '2026-10-19', '0', '4284'),
+('4283', '2026-08-27', '2026-08-24', '0', '4285'),
+('4284', '2026-08-27', '2026-08-21', '0', '4286'),
+('4285', '2026-08-27', '2026-08-28', '0', '4287'),
+('4286', '2026-08-28', '2026-08-24', '0', '4288'),
+('4287', '2026-08-28', '2026-08-24', '0', '4289'),
+('4288', '2026-08-28', '2026-08-31', '0', '4290'),
+('4289', '2026-08-28', '2026-09-11', '0', '4291'),
+('4290', '2026-08-28', '2026-08-24', '0', '4292'),
+('4291', '2026-08-28', '2026-08-24', '0', '4293'),
+('4292', '2026-08-28', '2026-09-17', '0', '4294'),
+('4293', '2026-08-28', '2026-09-02', '0', '4295'),
+('4294', '2026-06-28', '2026-08-31', '0', '4296'),
+('4295', '2026-08-28', '2026-08-24', '0', '4297'),
+('4296', '2026-08-28', '2026-08-31', '0', '4298'),
+('4297', '2026-08-28', '2026-08-26', '0', '4299'),
+('4298', '2026-08-27', '2026-08-26', '0', '4300'),
+('4299', '2026-08-28', '2026-08-24', '0', '4301'),
+('4300', '2026-08-31', '2026-09-01', '0', '4302'),
+('4301', '2026-08-31', '2026-08-25', '0', '4303'),
+('4302', '2026-09-15', '2026-09-14', '0', '4304'),
+('4303', '2026-08-31', '2026-08-28', '0', '4305'),
+('4304', '2026-08-31', '2026-09-14', '0', '4306'),
+('4305', '2026-08-31', '2026-08-25', '0', '4307'),
+('4306', '2026-08-31', '2026-08-31', '0', '4308'),
+('4307', '2026-08-31', '2026-08-25', '0', '4309'),
+('4308', '2026-08-31', '2026-08-26', '0', '4310'),
+('4309', '2026-09-01', '2026-09-16', '0', '4311'),
+('4310', '2026-09-01', '2026-08-27', '0', '4312'),
+('4311', '2026-07-02', '2026-08-27', '0', '4313'),
+('4312', '2026-09-01', '2026-08-31', '0', '4314'),
+('4313', '2026-09-01', '2026-08-28', '0', '4315'),
+('4314', '2026-09-01', '2026-09-03', '0', '4316'),
+('4315', '2026-09-01', '2026-09-02', '0', '4317'),
+('4316', '2026-09-01', '2026-08-31', '0', '4318'),
+('4317', '2026-09-01', NULL, '0', '4319'),
+('4318', '2026-09-01', '2026-09-01', '0', '4320'),
+('4319', '2026-09-01', '2026-08-28', '0', '4321'),
+('4320', '2026-09-01', '2026-09-02', '0', '4322'),
+('4321', '2026-08-31', '2026-08-31', '0', '4323'),
+('4322', '2026-09-01', '2026-09-10', '0', '4324'),
+('4323', '2026-09-01', '2026-09-08', '0', '4325'),
+('4324', '2026-08-31', '2026-08-28', '0', '4326'),
+('4325', '2026-09-01', '2026-09-02', '0', '4327'),
+('4326', '2026-09-01', '2026-08-28', '0', '4328'),
+('4327', '2026-09-01', '2026-08-31', '0', '4329'),
+('4328', '2026-09-01', '2026-09-04', '0', '4330'),
+('4329', '2026-09-01', '2026-08-28', '0', '4331');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('4330', '2026-09-01', '2026-08-31', '0', '4332'),
+('4331', '2026-09-01', '2026-09-01', '0', '4333'),
+('4332', '2026-09-02', '2026-09-04', '0', '4334'),
+('4333', '2026-09-02', '2026-08-26', '0', '4335'),
+('4334', '2026-09-02', '2026-08-26', '0', '4336'),
+('4335', '2026-09-02', '2026-09-14', '0', '4337'),
+('4336', '2026-09-02', '2026-08-27', '0', '4338'),
+('4337', '2026-09-02', '2026-08-28', '0', '4339'),
+('4338', '2026-09-02', '2026-08-28', '0', '4340'),
+('4339', '2026-09-02', NULL, '0', '4341'),
+('4340', '2026-09-02', '2026-08-31', '0', '4342'),
+('4341', '2026-09-02', '2026-09-04', '0', '4343'),
+('4342', '2026-09-03', '2026-08-28', '0', '4344'),
+('4343', '2026-09-03', '2026-09-03', '0', '4345'),
+('4344', '2026-09-03', '2026-09-22', '0', '4346'),
+('4345', '2026-09-16', '2026-09-10', '0', '4347'),
+('4346', '2026-09-03', '2026-09-02', '0', '4348'),
+('4347', '2026-09-03', '2026-09-01', '0', '4349'),
+('4348', '2026-09-03', '2026-08-28', '0', '4350'),
+('4349', '2026-09-04', '2026-11-23', '0', '4351'),
+('4350', '2026-09-04', '2026-08-31', '0', '4352'),
+('4351', '2026-09-04', '2026-09-04', '0', '4353'),
+('4352', '2026-09-04', '2026-08-31', '0', '4354'),
+('4353', '2026-09-04', '2026-09-02', '0', '4355'),
+('4354', '2026-09-04', '2026-09-01', '0', '4356'),
+('4355', '2026-09-04', '2026-09-16', '0', '4357'),
+('4356', '2026-09-25', '2026-09-04', '0', '4358'),
+('4357', '2026-09-04', '2026-09-10', '0', '4359'),
+('4358', '2026-09-04', '2026-09-11', '0', '4360'),
+('4359', '2026-09-04', '2026-09-03', '0', '4361'),
+('4360', '2026-09-04', '2026-08-31', '0', '4362'),
+('4361', '2026-09-04', '2026-09-04', '0', '4363'),
+('4362', '2026-09-15', '2026-09-16', '0', '4364'),
+('4363', '2026-09-04', '2026-09-09', '0', '4365'),
+('4364', '2026-09-04', '2026-09-04', '0', '4366'),
+('4365', '2026-09-04', '2026-11-18', '0', '4367'),
+('4366', '2026-09-07', '2026-09-10', '0', '4368'),
+('4367', '2026-09-07', '2026-09-01', '0', '4369'),
+('4368', '2026-09-07', '2026-09-02', '0', '4370'),
+('4369', '2026-09-07', '2026-09-09', '0', '4371'),
+('4370', '2026-09-30', '2026-09-11', '0', '4372'),
+('4371', '2026-09-07', '2026-09-09', '0', '4373'),
+('4372', '2026-09-23', '2026-09-16', '0', '4374'),
+('4373', '2026-09-07', '2026-09-02', '0', '4375'),
+('4374', '2026-09-07', '2026-09-02', '0', '4376'),
+('4375', '2026-09-07', '2026-09-01', '0', '4377'),
+('4377', '2026-09-07', '2026-09-11', '0', '4379'),
+('4378', '2026-09-07', '2026-09-02', '0', '4380'),
+('4379', '2026-09-07', '2026-09-01', '0', '4381'),
+('4380', '2026-09-07', '2026-09-10', '0', '4382'),
+('4381', '2026-09-07', '2026-09-01', '0', '4383'),
+('4382', '2026-09-08', '2026-09-02', '0', '4384'),
+('4383', '2026-09-08', '2026-09-08', '0', '4385'),
+('4384', '2026-09-08', '2026-09-02', '0', '4386'),
+('4385', '2026-09-08', '2026-09-04', '0', '4387'),
+('4386', '2026-09-08', '2026-09-02', '0', '4388'),
+('4387', '2026-09-08', '2026-09-02', '0', '4389'),
+('4388', '2026-09-08', '2026-09-11', '0', '4390'),
+('4389', '2026-09-08', '2026-09-02', '0', '4391'),
+('4390', '2026-09-08', '2026-09-08', '0', '4392'),
+('4391', '2026-09-08', '2026-09-09', '0', '4393'),
+('4392', '2026-09-09', '2026-09-02', '0', '4394'),
+('4393', '2026-09-09', '2026-09-16', '0', '4395'),
+('4394', '2026-09-09', '2026-09-03', '0', '4396'),
+('4395', '2026-09-24', '2026-10-05', '0', '4397'),
+('4396', '2026-09-09', '2026-09-09', '0', '4398'),
+('4397', '2026-09-09', '2026-09-03', '0', '4399'),
+('4398', '2026-09-09', '2026-09-03', '0', '4400'),
+('4399', '2026-09-09', '2026-09-02', '0', '4401'),
+('4400', '2026-09-09', '2026-09-11', '0', '4402'),
+('4401', '2026-09-09', '2026-09-03', '0', '4403'),
+('4402', '2026-09-22', '2026-09-11', '0', '4404'),
+('4403', '2026-09-09', '2026-09-04', '0', '4405'),
+('4404', '2026-09-09', '2026-09-04', '0', '4406'),
+('4405', '2026-09-09', '2026-09-09', '0', '4407'),
+('4406', '2026-09-09', '2026-09-04', '0', '4408'),
+('4407', '2026-09-23', '2026-09-22', '0', '4409'),
+('4408', '2026-09-09', '2026-09-08', '0', '4410'),
+('4409', '2026-09-10', '2026-09-10', '0', '4411'),
+('4410', '2026-09-10', '2026-09-11', '0', '4412'),
+('4411', '2026-09-10', '2026-09-10', '0', '4413'),
+('4412', '2026-09-15', '2026-09-10', '0', '4414'),
+('4413', '2026-09-24', '2026-09-22', '0', '4415'),
+('4414', '2026-09-15', '2026-09-09', '0', '4416'),
+('4415', '2026-09-10', '2026-09-11', '0', '4417'),
+('4416', '2026-09-10', '2026-09-15', '0', '4418'),
+('4417', '2026-09-25', '2026-10-20', '0', '4419'),
+('4418', '2026-09-25', '2026-10-09', '0', '4420'),
+('4419', '2026-09-10', '2026-09-09', '0', '4421'),
+('4420', '2026-09-10', '2026-09-09', '0', '4422'),
+('4421', '2026-09-10', '2026-09-11', '0', '4423'),
+('4422', '2026-09-10', '2026-09-09', '0', '4424'),
+('4423', '2026-09-10', '2026-09-09', '0', '4425'),
+('4424', '2026-09-10', '2026-09-04', '0', '4426'),
+('4425', '2026-09-11', '2026-09-16', '0', '4427'),
+('4426', '2026-09-11', '2026-09-09', '0', '4428'),
+('4427', '2026-09-11', '2026-10-08', '0', '4429'),
+('4428', '2026-09-11', '2026-09-14', '0', '4430'),
+('4429', '2026-09-24', '2026-09-11', '0', '4431'),
+('4430', '2026-09-11', '2026-09-09', '0', '4432');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('4431', '2026-09-11', '2026-09-09', '0', '4433'),
+('4432', '2026-09-11', '2026-10-06', '0', '4434'),
+('4433', '2026-09-11', '2026-09-08', '0', '4435'),
+('4434', '2026-09-11', '2026-11-04', '0', '4436'),
+('4435', '2026-09-11', '2026-12-03', '0', '4437'),
+('4436', '2026-09-11', '2026-09-16', '0', '4438'),
+('4437', '2026-09-11', '2026-09-04', '0', '4439'),
+('4438', '2026-09-11', '2026-09-09', '0', '4440'),
+('4439', '2026-09-11', '2026-09-14', '0', '4441'),
+('4440', '2026-09-11', '2026-09-08', '0', '4442'),
+('4441', '2026-09-11', '2026-09-08', '0', '4443'),
+('4442', '2026-09-11', '2026-09-08', '0', '4444'),
+('4443', '2026-09-15', '2026-09-14', '0', '4445'),
+('4444', '2026-09-29', NULL, '0', '4446'),
+('4445', '2026-09-15', '2026-09-09', '0', '4447'),
+('4446', '2026-09-15', '2026-11-18', '0', '4448'),
+('4447', '2026-09-15', '2026-09-11', '0', '4449'),
+('4448', '2026-09-15', '2026-09-10', '0', '4450'),
+('4449', '2026-09-16', '2026-09-14', '0', '4451'),
+('4450', '2026-09-16', '2026-09-11', '0', '4452'),
+('4451', '2026-09-16', '2026-09-22', '0', '4453'),
+('4452', '2026-09-16', '2026-09-10', '0', '4454'),
+('4453', '2026-09-16', '2026-09-22', '0', '4455'),
+('4454', '2026-09-16', '2026-09-15', '0', '4456'),
+('4455', '2026-09-16', '2026-09-15', '0', '4457'),
+('4456', '2026-09-16', '2026-09-16', '0', '4458'),
+('4457', '2026-09-16', '2026-10-07', '0', '4459'),
+('4458', '2026-09-16', '2026-11-18', '0', '4460'),
+('4459', '2026-09-16', '2026-09-14', '0', '4461'),
+('4460', '2026-09-16', '2026-09-14', '0', '4462'),
+('4461', '2026-09-16', '2026-09-11', '0', '4463'),
+('4462', '2026-09-16', '2026-09-15', '0', '4464'),
+('4463', '2026-09-16', '2026-09-15', '0', '4465'),
+('4464', '2026-09-16', '2026-09-10', '0', '4466'),
+('4465', '2026-09-16', '2026-09-14', '0', '4467'),
+('4466', '2026-09-16', '2026-09-22', '0', '4468'),
+('4467', '2026-09-16', '2026-10-05', '0', '4469'),
+('4468', '2026-09-16', '2026-09-11', '0', '4470'),
+('4469', '2026-09-16', '2026-09-22', '0', '4471'),
+('4470', '2026-09-16', '2026-09-22', '0', '4472'),
+('4471', '2026-09-16', '2026-11-24', '0', '4473'),
+('4472', '2026-09-17', '2026-09-14', '0', '4474'),
+('4473', '2026-09-17', '2026-09-11', '0', '4475'),
+('4474', '2026-09-17', '2026-09-14', '0', '4476'),
+('4475', '2026-09-17', '2026-09-18', '0', '4477'),
+('4476', '2026-09-17', '2026-09-16', '0', '4478'),
+('4477', '2026-09-17', '2026-09-15', '0', '4479'),
+('4478', '2026-09-17', '2026-10-08', '0', '4480'),
+('4479', '2026-09-17', '2026-09-14', '0', '4481'),
+('4480', '2026-09-17', '2026-09-10', '0', '4482'),
+('4481', '2026-09-17', '2026-12-04', '0', '4483'),
+('4482', '2026-10-06', '2026-10-19', '0', '4484'),
+('4483', '2026-09-17', '2026-09-17', '0', '4485'),
+('4484', '2026-09-18', '2026-09-15', '0', '4486'),
+('4485', '2026-09-18', '2026-10-05', '0', '4487'),
+('4486', '2026-09-18', '2026-09-22', '0', '4488'),
+('4487', '2026-09-18', '2026-09-17', '0', '4489'),
+('4488', '2026-09-18', '2026-09-22', '0', '4490'),
+('4489', '2026-09-18', '2026-11-18', '0', '4491'),
+('4490', '2026-09-18', '2026-09-15', '0', '4492'),
+('4491', '2026-09-18', '2026-09-18', '0', '4493'),
+('4492', '2026-09-18', '2026-09-14', '0', '4494'),
+('4493', '2026-09-18', '2026-10-05', '0', '4495'),
+('4494', '2026-09-18', '2026-09-15', '0', '4496'),
+('4495', '2026-09-18', '2026-09-18', '0', '4497'),
+('4496', '2026-09-18', '2026-11-18', '0', '4498'),
+('4497', '2026-09-18', '2026-10-05', '0', '4499'),
+('4498', '2026-09-18', '2026-09-18', '0', '4500'),
+('4499', '2026-09-18', '2026-09-14', '0', '4501'),
+('4500', '2026-09-21', '2026-09-16', '0', '4502'),
+('4501', '2026-09-21', '2026-09-22', '0', '4503'),
+('4502', '2026-09-21', '2026-09-15', '0', '4504'),
+('4503', '2026-09-21', '2026-09-17', '0', '4505'),
+('4504', '2026-09-21', '2026-09-15', '0', '4506'),
+('4505', '2026-09-21', '2026-09-17', '0', '4507'),
+('4506', '2026-09-21', '2026-09-14', '0', '4508'),
+('4507', '2026-09-21', '2026-09-18', '0', '4509'),
+('4508', '2026-09-21', '2026-09-23', '0', '4510'),
+('4509', '2026-09-21', '2026-10-05', '0', '4511'),
+('4510', '2026-09-21', '2026-09-22', '0', '4512'),
+('4511', '2026-09-21', '2026-09-15', '0', '4513'),
+('4512', '2026-09-21', '2026-09-14', '0', '4514'),
+('4513', '2026-09-21', '2026-09-15', '0', '4515'),
+('4514', '2026-09-22', '2026-09-17', '0', '4516'),
+('4515', '2026-09-22', '2026-10-05', '0', '4517'),
+('4516', '2026-09-22', '2026-10-06', '0', '4518'),
+('4517', '2026-09-22', '2026-10-22', '0', '4519'),
+('4518', '2026-10-06', '2026-10-06', '0', '4520'),
+('4519', '2026-09-22', '2026-09-18', '0', '4521'),
+('4520', '2026-09-22', '2026-09-16', '0', '4522'),
+('4521', '2026-09-22', '2026-12-04', '0', '4523'),
+('4522', '2026-09-22', '2026-09-17', '0', '4524'),
+('4523', '2026-09-22', '2026-09-17', '0', '4525'),
+('4524', '2026-09-22', '2026-11-18', '0', '4526'),
+('4525', '2026-09-22', '2026-11-23', '0', '4527'),
+('4526', '2026-09-22', NULL, '0', '4528'),
+('4527', '2026-09-22', '2026-10-21', '0', '4529'),
+('4528', '2026-09-23', '2026-09-23', '0', '4530'),
+('4529', '2026-09-23', '2026-09-18', '0', '4531'),
+('4530', '2026-10-07', '2026-10-05', '0', '4532');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('4531', '2026-09-23', '2026-09-17', '0', '4533'),
+('4532', '2026-09-23', '2026-09-23', '0', '4534'),
+('4533', '2026-09-23', '2026-09-17', '0', '4535'),
+('4534', '2026-09-23', '2026-09-22', '0', '4536'),
+('4535', '2026-09-23', '2026-09-18', '0', '4537'),
+('4536', '2026-09-23', '2026-10-20', '0', '4538'),
+('4537', '2026-09-23', '2026-11-18', '0', '4539'),
+('4538', '2026-09-23', '2026-09-23', '0', '4540'),
+('4539', '2026-09-23', '2026-09-16', '0', '4541'),
+('4540', '2026-09-23', '2026-12-04', '0', '4542'),
+('4541', '2026-09-23', '2026-10-07', '0', '4543'),
+('4542', '2026-09-23', '2026-09-24', '0', '4544'),
+('4543', '2026-09-23', '2026-09-22', '0', '4545'),
+('4544', '2026-09-23', '2026-10-23', '0', '4546'),
+('4545', '2026-09-24', '2026-09-18', '0', '4547'),
+('4546', '2026-09-24', '2026-09-24', '0', '4548'),
+('4547', '2026-09-24', '2026-09-22', '0', '4549'),
+('4548', '2026-09-24', '2026-12-03', '0', '4550'),
+('4549', '2026-09-24', '2026-09-23', '0', '4551'),
+('4550', '2026-09-24', '2026-09-18', '0', '4552'),
+('4551', '2026-09-24', '2026-09-22', '0', '4553'),
+('4552', '2026-09-24', '2026-09-23', '0', '4554'),
+('4553', '2026-09-24', '2026-09-23', '0', '4555'),
+('4554', '2026-09-24', '2026-09-18', '0', '4556'),
+('4555', '2026-09-25', '2026-09-22', '0', '4557'),
+('4556', '2026-09-25', '2026-09-22', '0', '4558'),
+('4557', '2026-09-25', '2026-09-22', '0', '4559'),
+('4558', '2026-09-25', '2026-09-22', '0', '4560'),
+('4559', '2026-09-25', '2026-09-18', '0', '4561'),
+('4560', '2026-09-25', '2026-09-24', '0', '4562'),
+('4561', '2026-09-25', '2026-09-22', '0', '4563'),
+('4562', '2026-09-25', '2026-10-06', '0', '4564'),
+('4563', '2026-09-25', '2026-09-22', '0', '4565'),
+('4564', '2026-09-25', '2026-09-24', '0', '4566'),
+('4565', '2026-09-29', '2026-09-24', '0', '4567'),
+('4566', '2026-09-29', '2026-10-07', '0', '4568'),
+('4567', '2026-09-29', '2026-10-06', '0', '4569'),
+('4568', '2026-09-29', '2026-09-23', '0', '4570'),
+('4569', '2026-09-29', '2026-10-05', '0', '4571'),
+('4570', '2026-09-29', '2026-09-23', '0', '4572'),
+('4571', '2026-09-29', '2026-10-05', '0', '4573'),
+('4572', '2026-09-29', '2026-10-05', '0', '4574'),
+('4573', '2026-09-29', '2026-10-20', '0', '4575'),
+('4574', '2026-09-29', '2026-10-05', '0', '4576'),
+('4575', '2026-09-29', '2026-09-23', '0', '4577'),
+('4576', '2026-09-29', '2026-09-23', '0', '4578'),
+('4577', '2026-09-29', '2026-10-05', '0', '4579'),
+('4578', '2026-09-29', '2026-09-22', '0', '4580'),
+('4579', '2026-09-29', '2026-09-22', '0', '4581'),
+('4580', '2026-09-29', '2026-09-24', '0', '4582'),
+('4581', '2026-09-29', '2026-10-27', '0', '4583'),
+('4582', '2026-09-29', '2026-10-07', '0', '4584'),
+('4583', '2026-09-29', '2026-10-05', '0', '4585'),
+('4584', '2026-09-29', '2026-09-23', '0', '4586'),
+('4585', '2026-09-29', '2026-10-05', '0', '4587'),
+('4586', '2026-09-29', '2026-09-24', '0', '4588'),
+('4587', '2026-09-29', '2026-09-24', '0', '4589'),
+('4588', '2026-09-29', '2026-10-05', '0', '4590'),
+('4589', '2026-09-29', '2026-10-07', '0', '4591'),
+('4590', '2026-09-29', '2026-10-23', '0', '4592'),
+('4591', '2026-09-29', '2026-10-05', '0', '4593'),
+('4592', '2026-09-30', '2026-10-05', '0', '4594'),
+('4593', '2026-09-30', '2026-10-05', '0', '4595'),
+('4594', '2026-09-30', '2026-10-05', '0', '4596'),
+('4595', '2026-09-30', '2026-09-24', '0', '4597'),
+('4596', '2026-09-30', '2026-09-24', '0', '4598'),
+('4597', '2026-09-30', '2026-10-19', '0', '4599'),
+('4598', '2026-09-30', '2026-09-24', '0', '4600'),
+('4599', '2026-09-30', '2026-10-05', '0', '4601'),
+('4600', '2026-09-30', '2026-10-05', '0', '4602'),
+('4601', '2026-09-30', '2026-10-05', '0', '4603'),
+('4602', '2026-09-30', '2026-10-06', '0', '4604'),
+('4603', '2026-09-30', '2026-09-24', '0', '4605'),
+('4604', '2026-09-30', '2026-10-06', '0', '4606'),
+('4605', '2026-09-30', '2026-10-06', '0', '4607'),
+('4606', '2026-10-01', '2026-10-05', '0', '4608'),
+('4607', '2026-10-01', '2026-10-05', '0', '4609'),
+('4608', '2026-10-01', '2026-10-21', '0', '4610'),
+('4609', '2026-10-01', '2026-10-05', '0', '4611'),
+('4610', '2026-10-01', '2026-10-05', '0', '4612'),
+('4611', '2026-11-04', '2026-12-02', '0', '4613'),
+('4612', '2026-10-01', '2026-10-05', '0', '4614'),
+('4613', '2026-10-01', '2026-10-19', '0', '4615'),
+('4614', '2026-10-01', '2026-10-19', '0', '4616'),
+('4615', '2026-10-01', '2026-10-05', '0', '4617'),
+('4616', '2026-10-01', '2026-10-06', '0', '4618'),
+('4617', '2026-10-01', '2026-10-05', '0', '4619'),
+('4618', '2026-10-01', '2026-10-19', '0', '4620'),
+('4619', '2026-10-01', '2026-10-05', '0', '4621'),
+('4620', '2026-10-12', '2026-10-19', '0', '4622'),
+('4621', '2026-10-12', '2026-10-21', '0', '4623'),
+('4622', '2026-10-12', '2026-10-09', '0', '4624'),
+('4623', '2026-10-12', '2026-10-08', '0', '4625'),
+('4624', '2026-10-12', '2026-10-08', '0', '4626'),
+('4625', '2026-10-12', '2026-10-09', '0', '4627'),
+('4626', '2026-10-12', '2026-10-08', '0', '4628'),
+('4627', '2026-10-12', '2026-10-19', '0', '4629'),
+('4628', '2026-10-12', '2026-10-20', '0', '4630'),
+('4629', '2026-10-12', '2026-10-21', '0', '4631'),
+('4630', '2026-10-12', '2026-11-18', '0', '4632');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('4631', '2026-11-03', '2026-10-27', '0', '4633'),
+('4632', '2026-10-12', '2026-10-07', '0', '4634'),
+('4633', '2026-10-12', '2026-10-19', '0', '4635'),
+('4634', '2026-10-12', '2026-11-18', '0', '4636'),
+('4635', '2026-10-12', '2026-10-06', '0', '4637'),
+('4636', '2026-10-12', '2026-10-19', '0', '4638'),
+('4637', '2026-10-12', '2026-10-19', '0', '4639'),
+('4639', '2026-10-12', '2026-10-22', '0', '4641'),
+('4640', '2026-10-12', '2026-11-06', '0', '4642'),
+('4641', '2026-10-12', '2026-10-21', '0', '4643'),
+('4642', '2026-10-12', '2026-12-03', '0', '4644'),
+('4643', '2026-10-12', '2026-11-05', '0', '4645'),
+('4644', '2026-10-13', '2026-10-09', '0', '4646'),
+('4645', '2026-10-13', '2026-11-06', '0', '4647'),
+('4646', '2026-10-13', '2026-10-19', '0', '4648'),
+('4647', '2026-10-13', '2026-10-23', '0', '4649'),
+('4648', '2026-10-13', '2026-10-26', '0', '4650'),
+('4649', '2026-10-13', NULL, '0', '4651'),
+('4650', '2026-10-13', '2026-10-19', '0', '4652'),
+('4651', '2026-10-13', '2026-10-07', '0', '4653'),
+('4652', '2026-10-13', '2026-10-19', '0', '4654'),
+('4653', '2026-10-13', '2026-11-18', '0', '4655'),
+('4654', '2026-10-13', '2026-10-19', '0', '4656'),
+('4655', '2026-10-13', '2026-10-21', '0', '4657'),
+('4656', '2026-10-13', '2026-10-19', '0', '4658'),
+('4657', '2026-10-13', '2026-10-20', '0', '4659'),
+('4658', '2026-10-14', '2026-10-20', '0', '4660'),
+('4659', '2026-10-14', '2026-10-20', '0', '4661'),
+('4660', '2026-10-14', '2026-10-19', '0', '4662'),
+('4661', '2026-10-14', '2026-10-19', '0', '4663'),
+('4662', '2026-10-14', '2026-11-25', '0', '4664'),
+('4663', '2026-10-14', NULL, '0', '4665'),
+('4664', '2026-10-14', '2026-10-09', '0', '4666'),
+('4666', '2026-10-14', '2026-11-12', '0', '4668'),
+('4667', '2026-10-14', '2026-10-19', '0', '4669'),
+('4668', '2026-10-14', '2026-10-23', '0', '4670'),
+('4669', '2026-10-15', '2026-11-11', '0', '4671'),
+('4670', '2026-10-15', '2026-11-06', '0', '4672'),
+('4671', '2026-10-15', '2026-10-19', '0', '4673'),
+('4672', '2026-10-15', '2026-10-08', '0', '4674'),
+('4673', '2026-10-15', '2026-12-04', '0', '4675'),
+('4674', '2026-10-15', '2026-10-19', '0', '4676'),
+('4675', '2026-11-11', '2026-11-23', '0', '4677'),
+('4676', '2026-10-16', '2026-10-19', '0', '4678'),
+('4677', '2026-10-16', '2026-10-19', '0', '4679'),
+('4678', '2026-10-16', '2026-10-27', '0', '4680'),
+('4679', '2026-10-16', '2026-11-06', '0', '4681'),
+('4680', '2026-10-16', '2026-10-26', '0', '4682'),
+('4681', '2026-10-26', '2026-10-22', '0', '4683'),
+('4682', '2026-10-26', '2026-10-20', '0', '4684'),
+('4683', '2026-10-26', '2026-11-13', '0', '4685'),
+('4684', '2026-10-26', '2026-10-23', '0', '4686'),
+('4685', '2026-10-26', '2026-10-21', '0', '4687'),
+('4686', '2026-10-26', '2026-10-20', '0', '4688'),
+('4687', '2026-10-26', '2026-10-26', '0', '4689'),
+('4688', '2026-10-26', '2026-10-20', '0', '4690'),
+('4689', '2026-10-26', '2026-10-22', '0', '4691'),
+('4690', '2026-10-26', '2026-11-03', '0', '4692'),
+('4691', '2026-10-26', '2026-10-20', '0', '4693'),
+('4692', '2026-10-26', '2026-10-21', '0', '4694'),
+('4693', '2026-10-26', '2026-11-06', '0', '4695'),
+('4694', '2026-10-26', '2026-11-03', '0', '4696'),
+('4695', '2026-10-26', '2026-11-18', '0', '4697'),
+('4696', '2026-10-26', '2026-11-03', '0', '4698'),
+('4697', '2026-10-26', '2026-10-24', '0', '4699'),
+('4698', '2026-10-26', '2026-10-27', '0', '4700'),
+('4699', '2026-10-26', '2026-10-26', '0', '4701'),
+('4700', '2026-10-27', '2026-10-26', '0', '4702'),
+('4701', '2026-10-27', '2026-11-13', '0', '4703'),
+('4702', '2026-10-27', '2026-11-18', '0', '4704'),
+('4703', '2026-10-27', '2026-10-22', '0', '4705'),
+('4704', '2026-10-27', '2026-11-04', '0', '4706'),
+('4705', '2026-10-27', '2026-11-05', '0', '4707'),
+('4706', '2026-10-27', '2026-11-03', '0', '4708'),
+('4707', '2026-10-27', '2026-10-21', '0', '4709'),
+('4708', '2026-10-27', '2026-11-18', '0', '4710'),
+('4709', '2026-10-27', '2026-10-26', '0', '4711'),
+('4710', '2026-10-27', NULL, '0', '4712'),
+('4711', '2026-10-27', '2026-10-29', '0', '4713'),
+('4712', '2026-10-28', '2026-11-03', '0', '4714'),
+('4713', '2026-10-28', '2026-11-23', '0', '4715'),
+('4714', '2026-10-28', '2026-11-03', '0', '4716'),
+('4715', '2026-10-28', '2026-11-05', '0', '4717'),
+('4716', '2026-10-28', '2026-11-09', '0', '4718'),
+('4717', '2026-10-28', '2026-11-11', '0', '4719'),
+('4718', '2026-10-28', '2026-10-23', '0', '4720'),
+('4719', '2026-10-28', '2026-10-26', '0', '4721'),
+('4720', '2026-11-20', '2026-11-10', '0', '4722'),
+('4721', '2026-10-28', '2026-11-18', '0', '4723'),
+('4722', '2026-10-28', '2026-10-26', '0', '4724'),
+('4723', '2026-10-28', '2026-11-03', '0', '4725'),
+('4724', '2026-10-28', '2026-11-04', '0', '4726'),
+('4725', '2026-10-28', '2026-11-04', '0', '4727'),
+('4726', '2026-10-28', '2026-11-23', '0', '4728'),
+('4727', '2026-10-28', '2026-11-03', '0', '4729'),
+('4728', '2026-10-28', '2026-11-18', '0', '4730'),
+('4729', '2026-10-28', '2026-11-04', '0', '4731'),
+('4730', '2026-10-29', '2026-10-27', '0', '4732'),
+('4731', '2026-10-29', '2026-11-03', '0', '4733'),
+('4732', '2026-10-29', '2026-11-03', '0', '4734');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('4733', '2026-10-29', '2026-10-26', '0', '4735'),
+('4734', '2026-10-29', '2026-10-27', '0', '4736'),
+('4735', '2026-10-29', '2026-11-03', '0', '4737'),
+('4736', '2026-10-29', '2026-10-27', '0', '4738'),
+('4737', '2026-10-29', '2026-11-06', '0', '4739'),
+('4738', '2026-10-30', '2026-11-06', '0', '4740'),
+('4739', '2026-10-30', '2026-11-13', '0', '4741'),
+('4740', '2026-10-30', '2026-11-09', '0', '4742'),
+('4741', '2026-10-30', '2026-11-18', '0', '4743'),
+('4742', '2026-10-30', '2026-11-03', '0', '4744'),
+('4743', '2026-10-30', '2026-10-26', '0', '4745'),
+('4744', '2026-10-30', '2026-11-06', '0', '4746'),
+('4745', '2026-10-30', '2026-10-26', '0', '4747'),
+('4746', '2026-10-30', '2026-11-09', '0', '4748'),
+('4747', '2026-10-30', '2026-11-10', '0', '4749'),
+('4748', '2026-11-02', '2026-11-11', '0', '4750'),
+('4749', '2026-11-02', '2026-11-05', '0', '4751'),
+('4750', '2026-11-02', '2026-11-13', '0', '4752'),
+('4751', '2026-11-02', '2026-11-09', '0', '4753'),
+('4752', '2026-11-02', '2026-11-06', '0', '4754'),
+('4753', '2026-11-02', '2026-11-12', '0', '4755'),
+('4754', '2026-11-02', '2026-10-29', '0', '4756'),
+('4755', '2026-11-02', '2026-10-27', '0', '4757'),
+('4756', '2026-11-02', '2026-11-03', '0', '4758'),
+('4757', '2026-11-02', '2026-11-04', '0', '4759'),
+('4758', '2026-11-02', '2026-11-04', '0', '4760'),
+('4759', '2026-11-03', '2026-11-06', '0', '4761'),
+('4760', '2026-11-03', '2026-11-18', '0', '4762'),
+('4761', '2026-11-03', '2026-11-10', '0', '4763'),
+('4762', '2026-11-03', '2026-11-06', '0', '4764'),
+('4763', '2026-11-05', '2026-11-05', '0', '4765'),
+('4764', '2026-11-10', '2026-11-06', '0', '4766'),
+('4765', '2026-11-10', '2026-11-12', '0', '4767'),
+('4766', '2026-11-10', '2026-11-17', '0', '4768'),
+('4767', '2026-11-10', '2026-11-18', '0', '4769'),
+('4768', '2026-11-11', '2026-11-06', '0', '4770'),
+('4769', '2026-11-11', '2026-11-06', '0', '4771'),
+('4770', '2026-11-26', '2026-11-23', '0', '4772'),
+('4771', '2026-11-11', '2026-11-06', '0', '4773'),
+('4772', '2026-11-11', '2026-11-09', '0', '4774'),
+('4773', '2026-11-12', '2026-11-12', '0', '4775'),
+('4774', '2026-11-12', '2026-11-10', '0', '4776'),
+('4775', '2026-11-12', '2026-11-10', '0', '4777'),
+('4776', '2026-11-12', '2026-11-12', '0', '4778'),
+('4777', '2026-11-12', '2026-11-09', '0', '4779'),
+('4778', '2026-11-12', '2026-11-13', '0', '4780'),
+('4779', '2026-11-12', '2026-12-03', '0', '4781'),
+('4780', '2026-11-16', '2026-11-26', '0', '4782'),
+('4781', '2026-11-12', '2026-11-11', '0', '4783'),
+('4782', '2026-11-13', '2026-11-09', '0', '4784'),
+('4783', '2026-11-13', '2026-11-18', '0', '4785'),
+('4784', '2026-11-13', '2026-11-13', '0', '4786'),
+('4785', '2026-11-27', '2026-11-25', '0', '4787'),
+('4786', '2026-11-13', '2026-11-12', '0', '4788'),
+('4787', '2026-11-13', '2026-11-23', '0', '4789'),
+('4788', '2026-11-13', '2026-11-23', '0', '4790'),
+('4789', '2026-11-13', '2026-11-23', '0', '4791'),
+('4790', '2026-11-13', '2026-11-10', '0', '4792'),
+('4791', '2026-11-13', '2026-11-18', '0', '4793'),
+('4792', '2026-11-13', '2026-11-10', '0', '4794'),
+('4793', '2026-11-13', '2026-12-03', '0', '4795'),
+('4794', '2026-11-26', '2026-11-23', '0', '4796'),
+('4795', '2026-11-16', '2026-11-18', '0', '4797'),
+('4796', '2026-11-16', '2026-11-23', '0', '4798'),
+('4797', '2026-11-16', '2026-11-09', '0', '4799'),
+('4798', '2026-11-16', '2026-11-13', '0', '4800'),
+('4799', '2026-11-16', '2026-11-30', '0', '4801'),
+('4800', '2026-11-16', NULL, '0', '4802'),
+('4801', '2026-11-16', '2026-11-11', '0', '4803'),
+('4802', '2026-11-16', '2026-11-18', '0', '4804'),
+('4803', '2026-02-21', '2026-11-26', '0', '4805'),
+('4804', '2026-11-16', '2026-11-17', '0', '4806'),
+('4805', '2026-11-16', '2026-11-23', '0', '4807'),
+('4806', '2026-11-16', '2026-11-18', '0', '4808'),
+('4807', '2026-11-17', '2026-11-26', '0', '4809'),
+('4808', '2026-11-17', '2026-11-12', '0', '4810'),
+('4809', '2026-11-17', '2026-11-18', '0', '4811'),
+('4810', '2026-11-17', '2026-11-23', '0', '4812'),
+('4811', '2026-11-17', '2026-11-11', '0', '4813'),
+('4812', '2026-11-17', '2026-11-12', '0', '4814'),
+('4813', '2026-11-18', '2026-11-13', '0', '4815'),
+('4814', '2026-11-18', '2026-11-26', '0', '4816'),
+('4815', '2026-11-18', '2026-11-18', '0', '4817'),
+('4816', '2026-11-18', '2026-11-24', '0', '4818'),
+('4817', '2026-11-18', '2026-11-30', '0', '4819'),
+('4818', '2026-11-18', '2026-11-18', '0', '4820'),
+('4819', '2026-11-18', '2026-11-12', '0', '4821'),
+('4820', '2026-11-18', '2026-11-12', '0', '4822'),
+('4821', '2026-11-19', '2026-11-18', '0', '4823'),
+('4822', '2026-11-19', '2026-11-19', '0', '4824'),
+('4823', '2026-11-19', '2026-11-13', '0', '4825'),
+('4824', '2026-11-19', '2026-11-30', '0', '4826'),
+('4825', '2026-11-19', '2026-11-23', '0', '4827'),
+('4826', '2026-11-19', '2026-11-18', '0', '4828'),
+('4827', '2026-11-19', '2026-11-13', '0', '4829'),
+('4828', '2026-11-19', '2026-11-23', '0', '4830'),
+('4829', '2026-11-19', '2026-11-26', '0', '4831'),
+('4830', '2026-11-19', '2026-11-26', '0', '4832'),
+('4831', '2026-11-19', '2026-11-23', '0', '4833'),
+('4832', '2026-11-19', '2026-11-13', '0', '4834');
+INSERT INTO `devolucao` (`idDevolucao`, `DataDevolucao`, `DataDevolvida`, `StatusDevolucao`, `emprestimo_idEmprestimo`) VALUES
+('4833', '2026-11-19', '2026-11-17', '0', '4835'),
+('4834', '2026-11-20', '2026-11-18', '0', '4836'),
+('4835', '2026-11-20', '2026-11-30', '0', '4837'),
+('4836', '2026-11-20', '2026-11-24', '0', '4838'),
+('4837', '2026-11-20', '2026-11-23', '0', '4839'),
+('4838', '2026-11-20', '2026-11-26', '0', '4840'),
+('4839', '2026-11-20', '2026-12-03', '0', '4841'),
+('4840', '2026-11-20', '2026-11-30', '0', '4842'),
+('4841', '2026-11-20', '2026-11-17', '0', '4843'),
+('4842', '2026-11-20', NULL, '0', '4844'),
+('4843', '2026-11-20', NULL, '0', '4845'),
+('4844', '2026-11-20', '2026-11-17', '0', '4846'),
+('4845', '2026-11-20', '2026-11-18', '0', '4847'),
+('4846', '2026-11-23', '2026-11-26', '0', '4848'),
+('4847', '2026-11-23', '2026-11-26', '0', '4849'),
+('4848', '2026-11-24', '2026-11-30', '0', '4850'),
+('4849', '2026-11-24', '2026-11-18', '0', '4851'),
+('4850', '2026-11-24', '2026-11-26', '0', '4852'),
+('4851', '2025-11-24', '2026-11-18', '0', '4853'),
+('4852', '2026-11-24', '2026-11-18', '0', '4854'),
+('4853', '2026-11-24', '2026-12-02', '0', '4855'),
+('4854', '2026-11-24', '2026-11-24', '0', '4856'),
+('4855', '2026-11-24', '2026-12-02', '0', '4857'),
+('4856', '2026-11-24', '2026-11-18', '0', '4858'),
+('4857', '2026-11-25', '2026-12-02', '0', '4859'),
+('4858', '2026-11-25', '2026-11-26', '0', '4860'),
+('4859', '2026-11-25', '2026-11-24', '0', '4861'),
+('4860', '2026-11-25', '2026-11-25', '0', '4862'),
+('4861', '2026-11-25', '2026-11-23', '0', '4863'),
+('4862', '2026-11-25', '2026-12-02', '0', '4864'),
+('4863', '2026-11-25', '2026-11-23', '0', '4865'),
+('4864', '2026-11-25', '2026-11-23', '0', '4866'),
+('4865', '2026-11-25', '2026-11-24', '0', '4867'),
+('4866', '2026-11-25', '2026-11-23', '0', '4868'),
+('4867', '2026-11-25', '2026-12-03', '0', '4869'),
+('4868', '2026-11-26', '2026-11-23', '0', '4870'),
+('4869', '2026-11-26', '2026-11-24', '0', '4871'),
+('4870', '2026-11-26', '2026-11-23', '0', '4872'),
+('4871', '2026-11-26', '2026-11-23', '0', '4873'),
+('4872', '2026-11-30', '2026-11-26', '0', '4874'),
+('4873', '2026-11-30', '2026-11-26', '0', '4875'),
+('4874', '2026-12-01', '2026-12-04', '0', '4876'),
+('4875', '2026-12-04', '2026-12-03', '0', '4877'),
+('4876', '2026-12-14', NULL, '0', '4878');
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `email_pendencia_notificacoes`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `email_pendencia_notificacoes`;
+CREATE TABLE `email_pendencia_notificacoes` (
+  `emprestimo_id` int(11) NOT NULL,
+  `enviado_em` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`emprestimo_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `emprestimo`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `emprestimo`;
+CREATE TABLE `emprestimo` (
+  `idEmprestimo` int(11) NOT NULL AUTO_INCREMENT,
+  `DataEmprestimo` date NOT NULL,
+  `StatusEmprestimo` int(11) NOT NULL,
+  `livro_idLivro` int(11) NOT NULL,
+  `usuario_idUsuario` int(11) NOT NULL,
+  `prof_idProf` int(11) DEFAULT NULL,
+  `aluno_idAluno` int(11) DEFAULT NULL,
+  `Quantidade_emp` int(11) NOT NULL,
+  `DataCobranca` date DEFAULT NULL,
+  PRIMARY KEY (`idEmprestimo`),
+  KEY `fk_empestimo_livro1_idx` (`livro_idLivro`),
+  KEY `fk_empestimo_usuario1_idx` (`usuario_idUsuario`),
+  KEY `fk_empestimo_prof1_idx` (`prof_idProf`),
+  KEY `fk_empestimo_aluno1_idx` (`aluno_idAluno`)
+) ENGINE=InnoDB AUTO_INCREMENT=4879 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('482', '2024-04-15', '2', '1520', '9', '12', NULL, '1', NULL),
+('483', '2024-04-15', '2', '1497', '9', '12', NULL, '1', NULL),
+('886', '2024-08-02', '2', '1895', '9', NULL, '0', '1', NULL),
+('946', '2024-08-08', '2', '914', '9', NULL, '0', '1', NULL),
+('1220', '2024-10-25', '3', '1978', '9', '17', NULL, '1', NULL),
+('1330', '2024-11-13', '2', '1598', '9', NULL, '0', '1', NULL),
+('2468', '2025-08-08', '2', '2094', '9', '21', NULL, '1', NULL),
+('2815', '2025-09-19', '2', '153', '9', '18', NULL, '1', NULL),
+('3028', '2025-11-06', '2', '1592', '9', NULL, '0', '1', NULL),
+('3073', '2025-11-12', '2', '3193', '9', '16', NULL, '1', NULL),
+('3126', '2026-02-06', '2', '1517', '9', NULL, '1575', '1', NULL),
+('3127', '2026-02-09', '2', '1348', '9', NULL, '1560', '1', NULL),
+('3128', '2026-02-09', '2', '3163', '9', NULL, '1559', '1', NULL),
+('3129', '2026-02-09', '2', '1292', '9', NULL, '1557', '1', NULL),
+('3130', '2026-02-09', '2', '2462', '9', NULL, '1568', '1', NULL),
+('3131', '2026-02-09', '2', '1376', '9', NULL, '1563', '1', NULL),
+('3132', '2026-02-09', '2', '3188', '9', NULL, '1562', '1', NULL),
+('3133', '2026-02-09', '2', '1327', '9', NULL, '1561', '1', NULL),
+('3134', '2026-02-09', '2', '2751', '9', NULL, '1567', '1', NULL),
+('3136', '2026-02-09', '2', '3195', '9', NULL, '1569', '1', NULL),
+('3137', '2026-02-09', '2', '860', '9', NULL, '1571', '1', NULL),
+('3138', '2026-02-09', '2', '3181', '9', NULL, '1598', '1', NULL),
+('3139', '2026-02-09', '2', '444', '9', NULL, '1556', '1', NULL),
+('3140', '2026-02-09', '2', '1802', '9', NULL, '1546', '1', NULL),
+('3141', '2026-02-09', '2', '2749', '9', NULL, '1580', '1', NULL),
+('3142', '2026-02-09', '2', '1294', '9', NULL, '1582', '1', NULL),
+('3143', '2026-02-09', '3', '1594', '9', NULL, '1603', '1', NULL),
+('3144', '2026-02-09', '2', '3149', '9', NULL, '1583', '1', NULL),
+('3145', '2026-02-09', '2', '2507', '9', NULL, '1581', '1', NULL),
+('3146', '2026-02-09', '2', '1592', '9', NULL, '1591', '1', NULL),
+('3147', '2026-02-09', '2', '3282', '9', NULL, '1609', '1', NULL),
+('3148', '2026-02-09', '2', '3283', '9', NULL, '1608', '1', NULL),
+('3149', '2026-02-09', '2', '2385', '9', NULL, '1607', '1', NULL),
+('3150', '2026-02-09', '2', '3286', '9', NULL, '1595', '1', NULL),
+('3151', '2026-02-10', '2', '1358', '9', NULL, '1558', '1', NULL),
+('3152', '2026-02-10', '2', '1639', '9', NULL, '1565', '1', NULL),
+('3153', '2026-02-10', '2', '1638', '9', NULL, '1600', '1', NULL),
+('3154', '2026-02-10', '2', '1053', '9', NULL, '1597', '1', NULL),
+('3155', '2026-02-10', '2', '1903', '9', NULL, '1574', '1', NULL),
+('3156', '2026-02-10', '2', '1952', '9', NULL, '1547', '1', NULL),
+('3157', '2026-02-10', '2', '3230', '9', NULL, '1601', '1', NULL),
+('3158', '2026-02-10', '2', '1128', '9', NULL, '1566', '1', NULL),
+('3159', '2026-02-10', '2', '3213', '9', NULL, '1548', '1', NULL),
+('3160', '2026-02-10', '2', '3247', '9', NULL, '1594', '1', NULL),
+('3161', '2026-02-10', '2', '2239', '9', NULL, '1615', '1', NULL),
+('3162', '2026-02-10', '2', '1722', '9', NULL, '1606', '1', NULL),
+('3163', '2026-02-10', '2', '1507', '9', NULL, '1605', '1', NULL),
+('3164', '2026-02-10', '2', '2248', '9', NULL, '1610', '1', NULL),
+('3166', '2026-02-10', '2', '1545', '9', NULL, '1619', '1', NULL),
+('3167', '2026-02-10', '2', '1634', '9', NULL, '1584', '1', NULL),
+('3168', '2026-02-10', '2', '2272', '9', NULL, '1620', '1', NULL),
+('3169', '2026-02-11', '2', '1289', '9', NULL, '1614', '1', NULL),
+('3170', '2026-02-11', '2', '3284', '9', NULL, '1573', '1', NULL),
+('3171', '2026-02-11', '2', '1290', '9', NULL, '1577', '1', NULL),
+('3172', '2026-02-11', '2', '1814', '9', NULL, '1572', '1', NULL),
+('3173', '2026-02-11', '2', '1314', '9', NULL, '1564', '1', NULL),
+('3174', '2026-02-11', '2', '2484', '9', NULL, '1616', '1', NULL),
+('3175', '2026-02-11', '2', '2748', '9', NULL, '1622', '1', NULL),
+('3176', '2026-02-11', '2', '1284', '9', NULL, '1623', '1', NULL),
+('3177', '2026-02-11', '2', '739', '9', NULL, '1627', '1', NULL),
+('3178', '2026-02-11', '2', '1896', '9', NULL, '1628', '1', NULL),
+('3179', '2026-02-11', '2', '2988', '9', NULL, '1629', '1', NULL),
+('3180', '2026-02-11', '2', '3287', '9', NULL, '1588', '1', NULL),
+('3181', '2026-02-11', '2', '3275', '9', NULL, '1629', '1', NULL),
+('3182', '2026-02-11', '2', '1804', '9', NULL, '1546', '1', NULL),
+('3183', '2026-02-11', '2', '855', '9', NULL, '1585', '1', NULL),
+('3184', '2026-02-11', '2', '2243', '9', NULL, '1582', '1', NULL),
+('3185', '2026-02-11', '2', '1364', '9', NULL, '1554', '1', NULL),
+('3186', '2026-02-11', '2', '284', '9', NULL, '1638', '1', NULL),
+('3188', '2026-02-11', '2', '2820', '9', NULL, '1641', '1', NULL),
+('3189', '2026-02-11', '3', '3114', '9', NULL, '1642', '1', NULL),
+('3190', '2026-02-11', '2', '2751', '9', NULL, '1643', '1', NULL),
+('3191', '2026-02-12', '2', '3291', '9', NULL, '1631', '1', NULL),
+('3192', '2026-02-12', '2', '2004', '9', NULL, '1596', '1', NULL),
+('3193', '2026-02-12', '2', '1663', '9', NULL, '1576', '1', NULL),
+('3194', '2026-02-12', '2', '1595', '9', NULL, '1625', '1', NULL),
+('3195', '2026-02-12', '2', '1523', '9', NULL, '1549', '1', NULL),
+('3196', '2026-02-12', '2', '2480', '9', NULL, '1648', '1', NULL),
+('3197', '2026-02-12', '2', '183', '9', NULL, '1630', '1', NULL),
+('3198', '2026-02-20', '2', '2239', '9', NULL, '1631', '1', NULL),
+('3199', '2026-02-20', '2', '3210', '9', NULL, '1598', '1', NULL),
+('3200', '2026-02-20', '2', '1294', '9', NULL, '1565', '1', NULL),
+('3201', '2026-02-20', '2', '331', '9', NULL, '1617', '1', NULL),
+('3202', '2026-02-20', '2', '2650', '9', NULL, '1615', '1', NULL),
+('3203', '2026-02-20', '2', '1466', '9', NULL, '1639', '1', NULL),
+('3204', '2026-02-20', '2', '1472', '9', NULL, '1566', '1', NULL),
+('3205', '2026-02-20', '2', '1975', '9', NULL, '1548', '1', NULL),
+('3206', '2026-02-20', '2', '2005', '9', NULL, '1596', '1', NULL),
+('3207', '2026-02-20', '2', '2471', '9', NULL, '1558', '1', NULL),
+('3208', '2026-02-20', '2', '1702', '9', NULL, '1612', '1', NULL),
+('3209', '2026-02-20', '2', '1827', '9', NULL, '1630', '1', NULL),
+('3210', '2026-02-20', '2', '3169', '9', NULL, '1562', '1', NULL),
+('3211', '2026-02-20', '2', '1453', '9', NULL, '1571', '1', NULL),
+('3212', '2026-02-20', '2', '1809', '9', NULL, '1626', '1', NULL),
+('3213', '2026-02-20', '2', '544', '9', NULL, '1652', '1', NULL),
+('3214', '2026-02-20', '2', '3195', '9', NULL, '1569', '1', NULL),
+('3215', '2026-02-20', '2', '2715', '9', NULL, '1610', '1', NULL),
+('3216', '2026-02-20', '2', '1805', '9', NULL, '1546', '1', NULL),
+('3217', '2026-02-20', '2', '1547', '9', NULL, '1619', '1', NULL),
+('3218', '2026-02-20', '2', '2511', '9', NULL, '1581', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('3219', '2026-02-20', '2', '2277', '9', NULL, '1556', '1', NULL),
+('3220', '2026-02-20', '2', '2260', '9', NULL, '1657', '1', NULL),
+('3221', '2026-02-20', '2', '2745', '9', NULL, '1582', '1', NULL),
+('3222', '2026-02-20', '2', '1639', '9', NULL, '1583', '1', NULL),
+('3224', '2026-02-20', '2', '1916', '9', NULL, '1554', '1', NULL),
+('3225', '2026-02-20', '2', '1702', '9', NULL, '1551', '1', NULL),
+('3226', '2026-02-20', '2', '1374', '9', NULL, '1591', '1', NULL),
+('3227', '2026-02-20', '2', '1912', '9', NULL, '1550', '1', NULL),
+('3228', '2026-02-20', '2', '3295', '9', NULL, '1588', '1', NULL),
+('3229', '2026-02-20', '2', '3224', '9', NULL, '1658', '1', NULL),
+('3230', '2026-02-23', '2', '3149', '9', NULL, '1616', '1', NULL),
+('3231', '2026-02-23', '2', '2243', '9', NULL, '1559', '1', NULL),
+('3232', '2026-02-23', '2', '2741', '9', NULL, '1640', '1', NULL),
+('3233', '2026-02-23', '2', '2729', '9', NULL, '1567', '1', NULL),
+('3234', '2026-02-23', '2', '734', '9', NULL, '1650', '1', NULL),
+('3235', '2026-02-23', '2', '1298', '9', NULL, '1564', '1', NULL),
+('3236', '2026-02-23', '2', '1952', '9', NULL, '1660', '1', NULL),
+('3238', '2026-02-23', '2', '2744', '9', NULL, '1606', '1', NULL),
+('3239', '2026-02-23', '2', '1640', '9', NULL, '1586', '1', NULL),
+('3241', '2026-02-23', '2', '1772', '9', NULL, '1663', '1', NULL),
+('3242', '2026-02-23', '2', '1772', '9', NULL, '1662', '1', NULL),
+('3244', '2026-02-24', '2', '1328', '9', NULL, '1561', '1', NULL),
+('3245', '2026-02-24', '2', '3160', '9', NULL, '1665', '1', NULL),
+('3246', '2026-02-24', '2', '3171', '9', NULL, '1666', '1', NULL),
+('3247', '2026-02-24', '2', '1292', '9', NULL, '1664', '1', NULL),
+('3248', '2026-02-24', '2', '788', '9', NULL, '1656', '1', NULL),
+('3249', '2026-02-24', '2', '1323', '9', NULL, '1632', '1', NULL),
+('3250', '2026-02-24', '2', '2820', '9', NULL, '1641', '1', NULL),
+('3251', '2026-02-24', '2', '449', '9', NULL, '1546', '1', NULL),
+('3252', '2026-02-24', '2', '3163', '9', NULL, '1583', '1', NULL),
+('3253', '2026-02-24', '2', '1895', '9', NULL, '1582', '1', NULL),
+('3254', '2026-02-24', '2', '1492', '9', NULL, '1591', '1', NULL),
+('3255', '2026-02-24', '2', '2481', '9', NULL, '1605', '1', NULL),
+('3256', '2026-02-24', '2', '3286', '9', NULL, '1585', '1', NULL),
+('3257', '2026-02-24', '2', '1375', '9', NULL, '1668', '1', NULL),
+('3258', '2026-02-24', '2', '1327', '9', NULL, '1667', '1', NULL),
+('3259', '2026-02-25', '2', '1362', '9', NULL, '1558', '1', NULL),
+('3261', '2026-02-25', '2', '1639', '9', NULL, '1639', '1', NULL),
+('3262', '2026-02-25', '2', '1290', '9', NULL, '1566', '1', NULL),
+('3263', '2026-02-25', '2', '1638', '9', NULL, '1628', '1', NULL),
+('3264', '2026-02-25', '2', '306', '9', NULL, '1583', '1', NULL),
+('3265', '2026-02-25', '2', '3163', '9', NULL, '1663', '1', NULL),
+('3266', '2026-02-25', '2', '1489', '9', NULL, '1581', '1', NULL),
+('3269', '2026-02-25', '2', '1808', '9', NULL, '1632', '1', NULL),
+('3270', '2026-02-25', '2', '3188', '9', NULL, '1582', '1', NULL),
+('3271', '2026-02-25', '2', '1175', '9', NULL, '1671', '1', NULL),
+('3272', '2026-02-25', '2', '2296', '9', NULL, '1672', '1', NULL),
+('3275', '2026-02-25', '2', '2740', '9', NULL, '1674', '1', NULL),
+('3277', '2026-02-25', '2', '1987', '9', NULL, '1669', '1', NULL),
+('3278', '2026-02-25', '2', '3286', '9', NULL, '1676', '1', NULL),
+('3279', '2026-02-26', '2', '1295', '9', NULL, '1640', '1', NULL),
+('3280', '2026-02-26', '2', '1872', '9', NULL, '1558', '1', NULL),
+('3282', '2026-02-26', '2', '2386', '9', NULL, '1559', '1', NULL),
+('3283', '2026-02-26', '2', '2029', '9', NULL, '1547', '1', NULL),
+('3284', '2026-02-26', '2', '1546', '9', NULL, '1677', '1', NULL),
+('3285', '2026-02-26', '2', '1868', '9', NULL, '1592', '1', NULL),
+('3286', '2026-02-26', '2', '1928', '9', NULL, '1667', '1', NULL),
+('3287', '2026-02-26', '2', '1506', '9', NULL, '1584', '1', NULL),
+('3288', '2026-02-26', '2', '1802', '9', NULL, '1583', '1', NULL),
+('3289', '2026-02-26', '2', '1918', '9', NULL, '1554', '1', NULL),
+('3290', '2026-02-26', '2', '2264', '9', NULL, '1582', '1', NULL),
+('3291', '2026-02-26', '2', '869', '9', NULL, '1588', '1', NULL),
+('3292', '2025-02-26', '2', '1570', '9', NULL, '1608', '1', NULL),
+('3293', '2026-02-27', '2', '1284', '9', NULL, '1557', '1', NULL),
+('3294', '2026-02-27', '2', '3283', '9', NULL, '1558', '1', NULL),
+('3295', '2026-02-27', '3', '1512', '9', NULL, '1627', '1', NULL),
+('3296', '2026-02-27', '2', '85', '9', NULL, '1649', '1', NULL),
+('3297', '2026-02-27', '2', '118', '9', NULL, '1662', '1', NULL),
+('3298', '2026-02-27', '2', '2476', '9', NULL, '1585', '1', NULL),
+('3299', '2026-02-27', '2', '764', '9', NULL, '1586', '1', NULL),
+('3300', '2026-02-27', '2', '2509', '9', NULL, '1606', '1', NULL),
+('3301', '2026-02-27', '2', '2392', '9', NULL, '1679', '1', NULL),
+('3302', '2026-02-27', '2', '1787', '9', NULL, '1668', '1', NULL),
+('3303', '2026-02-27', '2', '1149', '9', NULL, '1680', '1', NULL),
+('3304', '2026-02-27', '2', '2268', '9', NULL, '1667', '1', NULL),
+('3305', '2026-02-27', '2', '2985', '9', NULL, '1683', '1', NULL),
+('3306', '2026-02-27', '2', '1851', '9', NULL, '1644', '1', NULL),
+('3307', '2026-02-27', '2', '1576', '9', NULL, '1678', '1', NULL),
+('3308', '2026-03-02', '2', '2385', '9', NULL, '1631', '1', NULL),
+('3309', '2026-03-02', '2', '1535', '9', NULL, '1599', '1', NULL),
+('3310', '2026-03-02', '2', '1896', '9', NULL, '1548', '1', NULL),
+('3311', '2026-03-02', '2', '2012', '9', NULL, '1684', '1', NULL),
+('3313', '2026-03-02', '2', '1550', '9', NULL, '1559', '1', NULL),
+('3314', '2026-03-02', '2', '1286', '9', NULL, '1615', '1', NULL),
+('3315', '2026-03-02', '2', '1901', '9', NULL, '1685', '1', NULL),
+('3316', '2026-03-02', '2', '1662', '9', NULL, '1686', '1', NULL),
+('3317', '2026-03-02', '2', '2492', '9', NULL, '1664', '1', NULL),
+('3318', '2026-03-02', '2', '1336', '9', NULL, '1610', '1', NULL),
+('3319', '2026-03-02', '2', '2650', '9', NULL, '1667', '1', NULL),
+('3320', '2026-03-02', '2', '1292', '9', NULL, '1582', '1', NULL),
+('3321', '2026-03-02', '2', '3283', '9', NULL, '1580', '1', NULL),
+('3322', '2026-03-02', '2', '1327', '9', NULL, '1591', '1', NULL),
+('3324', '2026-03-02', '2', '1416', '9', NULL, '1550', '1', NULL),
+('3325', '2026-03-02', '2', '2471', '9', NULL, '1583', '1', NULL),
+('3326', '2026-03-02', '2', '1928', '9', NULL, '1668', '1', NULL),
+('3327', '2026-03-03', '2', '1620', '9', NULL, '1665', '1', NULL),
+('3328', '2026-03-03', '2', '2007', '9', NULL, '1596', '1', NULL),
+('3329', '2026-03-03', '2', '1892', '9', NULL, '1558', '1', NULL),
+('3330', '2026-03-03', '2', '2484', '9', NULL, '1617', '1', NULL),
+('3331', '2026-03-03', '2', '2759', '9', NULL, '1569', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('3332', '2026-03-03', '2', '2749', '9', NULL, '1616', '1', NULL),
+('3333', '2026-03-03', '2', '1987', '9', NULL, '1684', '1', NULL),
+('3334', '2026-03-03', '2', '3181', '9', NULL, '1597', '1', NULL),
+('3335', '2026-03-03', '2', '3210', '9', NULL, '1622', '1', NULL),
+('3336', '2026-03-03', '2', '736', '9', NULL, '1584', '1', NULL),
+('3338', '2026-03-03', '2', '2758', '9', NULL, '1669', '1', NULL),
+('3339', '2026-03-03', '2', '1545', '9', NULL, '1582', '1', NULL),
+('3340', '2026-03-03', '2', '1985', '9', NULL, '1621', '1', NULL),
+('3341', '2026-03-04', '2', '3289', '9', NULL, '1687', '1', NULL),
+('3342', '2026-03-04', '2', '3211', '9', NULL, '1646', '1', NULL),
+('3343', '2026-03-04', '2', '2387', '9', NULL, '1684', '1', NULL),
+('3344', '2026-03-04', '2', '1364', '9', NULL, '1558', '1', NULL),
+('3345', '2026-03-04', '2', '1292', '9', NULL, '1559', '1', NULL),
+('3346', '2026-03-04', '2', '362', '9', NULL, '1690', '1', NULL),
+('3347', '2026-03-04', '2', '2743', '9', NULL, '1600', '1', NULL),
+('3348', '2026-03-04', '2', '1634', '9', NULL, '1640', '1', NULL),
+('3349', '2026-03-04', '2', '2740', '9', NULL, '1688', '1', NULL),
+('3350', '2026-03-04', '2', '2386', '9', NULL, '1689', '1', NULL),
+('3351', '2026-03-04', '2', '2745', '9', NULL, '1628', '1', NULL),
+('3352', '2026-03-04', '2', '1823', '9', NULL, '1610', '1', NULL),
+('3354', '2026-03-04', '2', '1377', '9', NULL, '1621', '1', NULL),
+('3355', '2026-03-04', '2', '1892', '9', NULL, '1669', '1', NULL),
+('3356', '2026-03-04', '2', '1925', '9', NULL, '1619', '1', NULL),
+('3357', '2026-03-04', '2', '2758', '9', NULL, '1581', '1', NULL),
+('3358', '2026-03-04', '2', '297', '9', NULL, '1641', '1', NULL),
+('3359', '2026-03-05', '2', '1653', '9', NULL, '1598', '1', NULL),
+('3360', '2026-05-05', '2', '805', '9', NULL, '1640', '1', NULL),
+('3361', '2026-03-05', '2', '2008', '9', NULL, '1596', '1', NULL),
+('3362', '2026-03-05', '2', '2242', '9', NULL, '1691', '1', NULL),
+('3363', '2026-03-05', '2', '3149', '9', NULL, '1692', '1', NULL),
+('3364', '2026-03-05', '2', '1595', '9', NULL, '1661', '1', NULL),
+('3365', '2026-03-05', '2', '3188', '9', NULL, '1606', '1', NULL),
+('3366', '2026-03-05', '2', '1638', '9', NULL, '1546', '1', NULL),
+('3367', '2026-03-05', '2', '1547', '9', NULL, '1591', '1', NULL),
+('3368', '2026-03-05', '2', '1592', '9', NULL, '1668', '1', NULL),
+('3369', '2026-03-05', '2', '2239', '9', NULL, '1582', '1', NULL),
+('3370', '2026-03-05', '2', '1406', '9', NULL, '1672', '1', NULL),
+('3371', '2026-03-05', '2', '1054', '9', NULL, '1588', '1', NULL),
+('3372', '2026-03-05', '2', '2012', '9', NULL, '1610', '1', NULL),
+('3373', '2026-03-06', '2', '1323', '9', NULL, '1677', '1', NULL),
+('3374', '2026-03-06', '2', '2723', '9', NULL, '1561', '1', NULL),
+('3375', '2026-03-06', '2', '1580', '9', NULL, '1548', '1', NULL),
+('3376', '2026-03-06', '2', '2009', '9', NULL, '1596', '1', NULL),
+('3378', '2026-03-06', '2', '2744', '9', NULL, '1567', '1', NULL),
+('3379', '2026-03-06', '2', '1283', '9', NULL, '1564', '1', NULL),
+('3380', '2026-03-06', '2', '3197', '9', NULL, '1562', '1', NULL),
+('3381', '2026-03-06', '2', '3169', '9', NULL, '1606', '1', NULL),
+('3382', '2026-03-06', '2', '1574', '9', NULL, '1678', '1', NULL),
+('3383', '2026-03-06', '2', '1328', '9', NULL, '1667', '1', NULL),
+('3384', '2026-03-06', '2', '3148', '9', NULL, '1668', '1', NULL),
+('3385', '2026-03-06', '2', '2246', '9', NULL, '1591', '1', NULL),
+('3386', '2026-03-06', '2', '1290', '9', NULL, '1679', '1', NULL),
+('3387', '2026-03-06', '2', '3306', '9', NULL, '1662', '1', NULL),
+('3388', '2026-03-06', '2', '3163', '9', NULL, '1702', '1', NULL),
+('3389', '2026-03-06', '2', '1665', '9', NULL, '1695', '1', NULL),
+('3390', '2026-03-06', '2', '1307', '9', NULL, '1698', '1', NULL),
+('3391', '2026-03-06', '2', '1890', '9', NULL, '1699', '1', NULL),
+('3392', '2026-03-09', '2', '3230', '9', NULL, '1704', '1', NULL),
+('3393', '2026-03-09', '2', '1630', '9', NULL, '1705', '1', NULL),
+('3394', '2026-03-09', '2', '2244', '9', NULL, '1610', '1', NULL),
+('3395', '2026-03-09', '2', '2268', '9', NULL, '1667', '1', NULL),
+('3396', '2026-03-09', '2', '1294', '9', NULL, '1584', '1', NULL),
+('3397', '2026-03-09', '2', '637', '9', NULL, '1556', '1', NULL),
+('3398', '2026-03-09', '2', '932', '9', NULL, '1669', '1', NULL),
+('3399', '2026-03-09', '2', '1546', '9', NULL, '1582', '1', NULL),
+('3400', '2026-03-09', '2', '1356', '9', NULL, '1668', '1', NULL),
+('3401', '2026-03-09', '2', '1545', '9', NULL, '1583', '1', NULL),
+('3402', '2026-03-09', '2', '1307', '9', NULL, '1698', '1', NULL),
+('3403', '2026-03-10', '2', '306', '9', NULL, '1565', '1', NULL),
+('3404', '2026-03-10', '2', '2010', '9', NULL, '1596', '1', NULL),
+('3405', '2026-03-10', '2', '3415', '9', NULL, '1547', '1', NULL),
+('3406', '2026-03-10', '2', '1928', '9', NULL, '1558', '1', NULL),
+('3407', '2026-03-10', '2', '1894', '9', NULL, '1647', '1', NULL),
+('3408', '2026-03-10', '2', '1362', '9', NULL, '1700', '1', NULL),
+('3409', '2026-03-10', '2', '1827', '9', NULL, '1664', '1', NULL),
+('3410', '2026-03-10', '2', '3284', '9', NULL, '1640', '1', NULL),
+('3411', '2026-03-10', '2', '1576', '9', NULL, '1615', '1', NULL),
+('3412', '2026-03-10', '2', '2015', '9', NULL, '1592', '1', NULL),
+('3413', '2026-03-10', '2', '2260', '9', NULL, '1559', '1', NULL),
+('3414', '2026-03-10', '2', '756', '9', NULL, '1560', '1', NULL),
+('3415', '2026-03-10', '2', '398', '9', NULL, '1707', '1', NULL),
+('3416', '2026-03-10', '2', '1807', '9', NULL, '1641', '1', NULL),
+('3417', '2026-03-10', '2', '3208', '9', NULL, '1606', '1', NULL),
+('3418', '2026-03-10', '2', '1518', '9', NULL, '1679', '1', NULL),
+('3419', '2026-03-10', '2', '2487', '9', NULL, '1554', '1', NULL),
+('3420', '2026-03-10', '2', '1454', '9', NULL, '1546', '1', NULL),
+('3421', '2026-03-10', '2', '1354', '9', NULL, '1668', '1', NULL),
+('3422', '2026-03-10', '2', '3304', '9', NULL, '1662', '1', NULL),
+('3423', '2026-03-11', '2', '1328', '9', NULL, '1558', '1', NULL),
+('3424', '2026-03-11', '2', '2011', '9', NULL, '1596', '1', NULL),
+('3425', '2026-03-11', '2', '2748', '9', NULL, '1559', '1', NULL),
+('3426', '2026-03-11', '2', '3148', '9', NULL, '1684', '1', NULL),
+('3427', '2026-03-11', '2', '1921', '9', NULL, '1687', '1', NULL),
+('3428', '2026-03-11', '2', '1686', '9', NULL, '1557', '1', NULL),
+('3429', '2026-03-11', '2', '1872', '9', NULL, '1700', '1', NULL),
+('3430', '2026-03-11', '2', '3276', '9', NULL, '1606', '1', NULL),
+('3431', '2026-03-11', '2', '2484', '9', NULL, '1667', '1', NULL),
+('3432', '2026-03-11', '2', '1807', '9', NULL, '1668', '1', NULL),
+('3433', '2026-03-11', '2', '1327', '9', NULL, '1582', '1', NULL),
+('3434', '2026-03-11', '2', '1663', '9', NULL, '1583', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('3435', '2026-03-11', '2', '1286', '9', NULL, '1578', '1', NULL),
+('3436', '2026-03-11', '2', '2026', '9', NULL, '1662', '1', NULL),
+('3437', '2026-03-11', '2', '1807', '9', NULL, '1591', '1', NULL),
+('3438', '2026-03-11', '2', '1371', '9', NULL, '1668', '1', NULL),
+('3439', '2026-03-11', '2', '2486', '9', NULL, '1554', '1', NULL),
+('3440', '2026-03-12', '2', '1934', '9', NULL, '1568', '1', NULL),
+('3441', '2026-03-12', '2', '1353', '9', NULL, '1592', '1', NULL),
+('3442', '2026-03-12', '2', '1892', '9', NULL, '1596', '1', NULL),
+('3443', '2026-03-12', '2', '901', '9', NULL, '1629', '1', NULL),
+('3444', '2026-03-12', '2', '2385', '9', NULL, '1628', '1', NULL),
+('3445', '2026-03-12', '2', '1535', '9', NULL, '1700', '1', NULL),
+('3446', '2026-03-13', '2', '1364', '9', NULL, '1700', '1', NULL),
+('3447', '2026-03-13', '2', '1983', '9', NULL, '1650', '1', NULL),
+('3448', '2026-03-13', '2', '2391', '9', NULL, '1639', '1', NULL),
+('3449', '2026-03-13', '2', '1289', '9', NULL, '1566', '1', NULL),
+('3450', '2026-03-13', '2', '3282', '9', NULL, '1574', '1', NULL),
+('3451', '2026-03-13', '2', '2268', '9', NULL, '1558', '1', NULL),
+('3452', '2026-03-13', '2', '1763', '9', NULL, '1594', '1', NULL),
+('3453', '2026-03-13', '2', '1328', '9', NULL, '1640', '1', NULL),
+('3454', '2026-03-13', '2', '1292', '9', NULL, '1601', '1', NULL),
+('3455', '2026-03-13', '2', '3281', '9', NULL, '1606', '1', NULL),
+('3456', '2026-03-13', '2', '3226', '9', NULL, '1607', '1', NULL),
+('3458', '2026-03-13', '2', '3161', '9', NULL, '1682', '1', NULL),
+('3459', '2026-03-13', '2', '3225', '9', NULL, '1554', '1', NULL),
+('3460', '2026-03-13', '2', '804', '9', NULL, '1588', '1', NULL),
+('3461', '2026-03-13', '2', '1325', '9', NULL, '1591', '1', NULL),
+('3462', '2026-03-13', '2', '1659', '9', NULL, '1710', '1', NULL),
+('3463', '2026-03-13', '2', '2117', '9', NULL, '1711', '1', NULL),
+('3464', '2026-03-13', '2', '1952', '9', NULL, '1712', '1', NULL),
+('3465', '2026-03-13', '2', '1925', '9', NULL, '1610', '1', NULL),
+('3466', '2026-03-13', '2', '185', '9', NULL, '1713', '1', NULL),
+('3467', '2026-03-16', '2', '1807', '9', NULL, '1558', '1', NULL),
+('3468', '2026-03-16', '2', '1827', '9', NULL, '1568', '1', NULL),
+('3469', '2026-03-16', '2', '2650', '9', NULL, '1616', '1', NULL),
+('3470', '2026-03-16', '2', '3182', '9', NULL, '1577', '1', NULL),
+('3471', '2026-03-16', '2', '1895', '9', NULL, '1614', '1', NULL),
+('3472', '2026-03-16', '2', '217', '9', NULL, '1703', '1', NULL),
+('3473', '2026-03-16', '2', '1573', '9', NULL, '1615', '1', NULL),
+('3474', '2026-03-16', '2', '3506', '9', NULL, '1595', '1', NULL),
+('3475', '2026-03-16', '2', '1638', '9', NULL, '1559', '1', NULL),
+('3476', '2026-03-23', '2', '2749', '9', NULL, '1631', '1', NULL),
+('3477', '2026-03-23', '2', '723', '9', NULL, '1640', '1', NULL),
+('3478', '2026-03-23', '2', '1885', '9', NULL, '1569', '1', NULL),
+('3479', '2026-03-23', '2', '2012', '9', NULL, '1687', '1', NULL),
+('3480', '2026-03-23', '2', '2499', '9', NULL, '1684', '1', NULL),
+('3481', '2026-03-23', '2', '1327', '9', NULL, '1596', '1', NULL),
+('3482', '2026-03-23', '2', '1634', '9', NULL, '1650', '1', NULL),
+('3483', '2026-03-23', '2', '302', '9', NULL, '1639', '1', NULL),
+('3484', '2026-03-23', '2', '2745', '9', NULL, '1557', '1', NULL),
+('3485', '2026-03-23', '2', '2425', '9', NULL, '1570', '1', NULL),
+('3487', '2026-03-23', '2', '3525', '9', NULL, '1615', '1', NULL),
+('3488', '2026-03-23', '2', '1505', '9', NULL, '1546', '1', NULL),
+('3489', '2026-03-23', '2', '3292', '9', NULL, '1606', '1', NULL),
+('3490', '2026-03-23', '2', '1294', '9', NULL, '1582', '1', NULL),
+('3491', '2026-03-23', '2', '2249', '9', NULL, '1591', '1', NULL),
+('3492', '2026-03-23', '2', '3153', '9', NULL, '1634', '1', NULL),
+('3493', '2026-03-23', '2', '1237', '9', NULL, '1581', '1', NULL),
+('3494', '2026-03-23', '2', '3286', '9', NULL, '1583', '1', NULL),
+('3495', '2026-03-23', '2', '1274', '9', NULL, '1580', '1', NULL),
+('3496', '2026-03-23', '2', '2471', '9', NULL, '1584', '1', NULL),
+('3497', '2026-03-23', '2', '1545', '9', NULL, '1713', '1', NULL),
+('3498', '2026-03-23', '2', '1639', '9', NULL, '1689', '1', NULL),
+('3500', '2026-03-23', '2', '1395', '9', NULL, '1714', '1', NULL),
+('3501', '2026-03-23', '2', '362', '9', NULL, '1715', '1', NULL),
+('3502', '2026-03-23', '2', '1290', '9', NULL, '1716', '1', NULL),
+('3503', '2026-03-23', '2', '2472', '9', NULL, '1717', '1', NULL),
+('3504', '2026-03-23', '2', '1772', '9', NULL, '1718', '1', NULL),
+('3505', '2026-03-23', '2', '1639', '9', NULL, '1719', '1', NULL),
+('3506', '2026-03-24', '2', '1892', '9', NULL, '1700', '1', NULL),
+('3507', '2026-03-24', '2', '2386', '9', NULL, '1656', '1', NULL),
+('3508', '2026-03-24', '2', '1671', '9', NULL, '1576', '1', NULL),
+('3509', '2026-03-24', '2', '3149', '9', NULL, '1691', '1', NULL),
+('3510', '2026-03-24', '2', '2391', '9', NULL, '1622', '1', NULL),
+('3511', '2026-03-24', '2', '2392', '9', NULL, '1628', '1', NULL),
+('3512', '2026-03-24', '2', '1814', '9', NULL, '1561', '1', NULL),
+('3513', '2026-03-24', '2', '2241', '9', NULL, '1645', '1', NULL),
+('3514', '2026-03-24', '2', '1353', '9', NULL, '1592', '1', NULL),
+('3515', '2026-03-24', '2', '2243', '9', NULL, '1653', '1', NULL),
+('3516', '2026-03-24', '2', '2260', '9', NULL, '1595', '1', NULL),
+('3518', '2026-03-24', '2', '3415', '9', NULL, '1559', '1', NULL),
+('3519', '2026-03-24', '2', '1663', '9', NULL, '1667', '1', NULL),
+('3520', '2026-03-24', '2', '1876', '9', NULL, '1632', '1', NULL),
+('3521', '2026-03-24', '2', '1903', '9', NULL, '1550', '1', NULL),
+('3523', '2026-03-24', '2', '2740', '9', NULL, '1711', '1', NULL),
+('3524', '2026-03-24', '2', '3181', '9', NULL, '1712', '1', NULL),
+('3525', '2026-03-24', '2', '2296', '9', NULL, '1668', '1', NULL),
+('3526', '2026-03-24', '2', '1886', '9', NULL, '1591', '1', NULL),
+('3527', '2026-03-26', '2', '1952', '9', NULL, '1559', '1', NULL),
+('3529', '2026-03-26', '2', '1333', '9', NULL, '1558', '1', NULL),
+('3530', '2026-03-26', '2', '3291', '9', NULL, '1716', '1', NULL),
+('3531', '2026-03-26', '2', '1290', '9', NULL, '1684', '1', NULL),
+('3532', '2026-03-26', '2', '1928', '9', NULL, '1596', '1', NULL),
+('3533', '2026-03-26', '2', '577', '9', NULL, '1546', '1', NULL),
+('3534', '2026-03-26', '2', '3293', '9', NULL, '1606', '1', NULL),
+('3535', '2026-03-26', '2', '266', '9', NULL, '1582', '1', NULL),
+('3536', '2026-03-26', '2', '3286', '9', NULL, '1578', '1', NULL),
+('3538', '2026-03-26', '2', '1886', '9', NULL, '1583', '1', NULL),
+('3539', '2026-03-26', '2', '3274', '9', NULL, '1682', '1', NULL),
+('3540', '2026-03-26', '2', '3504', '9', NULL, '1591', '1', NULL),
+('3542', '2026-03-27', '2', '1549', '9', NULL, '1547', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('3543', '2026-03-27', '2', '3417', '9', NULL, '1700', '1', NULL),
+('3544', '2026-03-27', '2', '2508', '9', NULL, '1701', '1', NULL),
+('3545', '2026-03-27', '2', '1355', '9', NULL, '1592', '1', NULL),
+('3546', '2026-03-27', '2', '2280', '9', NULL, '1556', '1', NULL),
+('3547', '2026-03-27', '2', '1333', '9', NULL, '1667', '1', NULL),
+('3548', '2026-03-27', '2', '1663', '9', NULL, '1719', '1', NULL),
+('3550', '2026-03-27', '2', '1326', '9', NULL, '1591', '1', NULL),
+('3551', '2026-03-30', '2', '1294', '9', NULL, '1631', '1', NULL),
+('3552', '2026-03-30', '2', '2749', '9', NULL, '1692', '1', NULL),
+('3553', '2026-03-30', '2', '3505', '9', NULL, '1548', '1', NULL),
+('3554', '2026-03-30', '2', '1975', '9', NULL, '1684', '1', NULL),
+('3555', '2026-03-30', '2', '1356', '9', NULL, '1592', '1', NULL),
+('3556', '2026-03-30', '2', '3414', '9', NULL, '1547', '1', NULL),
+('3557', '2026-03-30', '2', '3210', '9', NULL, '1546', '1', NULL),
+('3558', '2026-03-30', '2', '2240', '9', NULL, '1583', '1', NULL),
+('3559', '2026-03-30', '2', '1870', '9', NULL, '1708', '1', NULL),
+('3560', '2026-03-31', '2', '788', '9', NULL, '1565', '1', NULL),
+('3561', '2026-03-31', '2', '2647', '9', NULL, '1558', '1', NULL),
+('3562', '2026-03-31', '2', '3163', '9', NULL, '1664', '1', NULL),
+('3563', '2026-03-31', '2', '3415', '9', NULL, '1640', '1', NULL),
+('3564', '2026-03-31', '2', '3417', '9', NULL, '1610', '1', NULL),
+('3565', '2026-04-01', '2', '1357', '9', NULL, '1592', '1', NULL),
+('3566', '2026-04-01', '2', '2387', '9', NULL, '1687', '1', NULL),
+('3567', '2026-04-01', '2', '3356', '9', NULL, '1568', '1', NULL),
+('3568', '2026-04-01', '2', '1808', '9', NULL, '1558', '1', NULL),
+('3569', '2026-04-01', '2', '1662', '9', NULL, '1564', '1', NULL),
+('3570', '2026-04-01', '2', '132', '9', NULL, '1629', '1', NULL),
+('3571', '2026-04-01', '2', '1709', '9', NULL, '1646', '1', NULL),
+('3572', '2026-04-01', '2', '1327', '9', NULL, '1703', '1', NULL),
+('3573', '2026-04-01', '2', '2242', '9', NULL, '1595', '1', NULL),
+('3574', '2026-04-01', '2', '1834', '9', NULL, '1610', '1', NULL),
+('3575', '2026-04-01', '2', '1619', '9', NULL, '1586', '1', NULL),
+('3576', '2026-04-01', '2', '1768', '9', NULL, '1676', '1', NULL),
+('3577', '2026-04-01', '2', '2260', '9', NULL, '1550', '1', NULL),
+('3578', '2026-04-01', '2', '1439', '9', NULL, '1673', '1', NULL),
+('3579', '2026-04-01', '2', '1906', '9', NULL, '1722', '1', NULL),
+('3580', '2026-04-01', '2', '186', '9', NULL, '1723', '1', NULL),
+('3582', '2026-04-01', '2', '1328', '9', NULL, '1725', '1', NULL),
+('3583', '2026-04-01', '2', '1584', '9', NULL, '1726', '1', NULL),
+('3584', '2026-04-01', '2', '1242', '9', NULL, '1728', '1', NULL),
+('3585', '2026-04-01', '2', '1361', '9', NULL, '1727', '1', NULL),
+('3586', '2026-04-01', '2', '2748', '9', NULL, '1721', '1', NULL),
+('3587', '2026-04-01', '2', '2242', '9', NULL, '1729', '1', NULL),
+('3588', '2026-04-01', '2', '1638', '9', NULL, '1730', '1', NULL),
+('3589', '2026-04-01', '2', '2782', '9', NULL, '1731', '1', NULL),
+('3590', '2026-04-01', '2', '3506', '9', NULL, '1732', '1', NULL),
+('3591', '2026-04-01', '2', '1286', '9', NULL, '1733', '1', NULL),
+('3592', '2026-04-01', '2', '0', '9', NULL, '1734', '1', NULL),
+('3594', '2026-04-06', '2', '2610', '9', NULL, '1631', '1', NULL),
+('3595', '2026-04-06', '2', '1374', '9', NULL, '1569', '1', NULL),
+('3596', '2026-04-06', '2', '1486', '9', NULL, '1592', '1', NULL),
+('3597', '2026-04-06', '2', '2715', '9', NULL, '1558', '1', NULL),
+('3598', '2026-04-06', '2', '132', '9', NULL, '1629', '1', NULL),
+('3599', '2026-04-06', '2', '2508', '9', NULL, '1624', '1', NULL),
+('3600', '2026-04-06', '2', '1295', '9', NULL, '1650', '1', NULL),
+('3601', '2026-04-06', '2', '1294', '9', NULL, '1548', '1', NULL),
+('3602', '2026-04-06', '2', '2650', '9', NULL, '1684', '1', NULL),
+('3603', '2026-04-06', '2', '2745', '9', NULL, '1716', '1', NULL),
+('3604', '2026-04-06', '2', '2471', '9', NULL, '1559', '1', NULL),
+('3605', '2026-04-06', '2', '2241', '9', NULL, '1595', '1', NULL),
+('3606', '2026-04-06', '2', '1395', '9', NULL, '1610', '1', NULL),
+('3607', '2026-04-06', '2', '1675', '9', NULL, '1546', '1', NULL),
+('3608', '2026-04-06', '2', '1348', '9', NULL, '1632', '1', NULL),
+('3609', '2026-04-06', '2', '3283', '9', NULL, '1583', '1', NULL),
+('3610', '2026-04-06', '2', '362', '9', NULL, '1711', '1', NULL),
+('3611', '2026-04-06', '3', '1545', '9', NULL, '1712', '1', NULL),
+('3612', '2026-04-06', '2', '1546', '9', NULL, '1713', '1', NULL),
+('3613', '2026-04-06', '2', '1892', '9', NULL, '1735', '1', NULL),
+('3614', '2026-04-07', '2', '2484', '9', NULL, '1687', '1', NULL),
+('3615', '2026-04-07', '2', '1869', '9', NULL, '1592', '1', NULL),
+('3616', '2026-04-07', '2', '3506', '9', NULL, '1616', '1', NULL),
+('3617', '2026-04-07', '2', '1811', '9', NULL, '1639', '1', NULL),
+('3618', '2026-04-07', '2', '1347', '9', NULL, '1558', '1', NULL),
+('3619', '2026-04-07', '2', '1361', '9', NULL, '1727', '1', NULL),
+('3620', '2026-04-07', '2', '1361', '9', NULL, '1596', '1', NULL),
+('3621', '2026-04-07', '2', '3555', '9', NULL, '1615', '1', NULL),
+('3622', '2026-04-07', '2', '3123', '9', NULL, '1736', '1', NULL),
+('3623', '2026-04-07', '3', '3291', '9', NULL, '1719', '1', NULL),
+('3624', '2026-04-08', '2', '711', '9', NULL, '1569', '1', NULL),
+('3625', '2026-04-08', '2', '1336', '9', NULL, '1558', '1', NULL),
+('3626', '2026-04-08', '2', '3556', '9', NULL, '1684', '1', NULL),
+('3627', '2026-04-08', '2', '2391', '9', NULL, '1640', '1', NULL),
+('3628', '2026-04-08', '2', '3208', '9', NULL, '1562', '1', NULL),
+('3629', '2026-04-08', '2', '265', '9', NULL, '1737', '1', NULL),
+('3630', '2026-04-08', '2', '805', '9', NULL, '1666', '1', NULL),
+('3631', '2026-04-08', '2', '2509', '9', NULL, '1733', '1', NULL),
+('3632', '2026-04-08', '2', '2026', '9', NULL, '1547', '1', NULL),
+('3633', '2026-04-08', '2', '3528', '9', NULL, '1664', '1', NULL),
+('3634', '2026-04-08', '2', '1559', '9', NULL, '1561', '1', NULL),
+('3635', '2026-04-08', '2', '1263', '9', NULL, '1567', '1', NULL),
+('3636', '2026-04-08', '2', '1985', '9', NULL, '1632', '1', NULL),
+('3637', '2026-04-08', '2', '3148', '9', NULL, '1606', '1', NULL),
+('3638', '2026-04-08', '2', '1663', '9', NULL, '1738', '1', NULL),
+('3639', '2026-04-08', '2', '1324', '9', NULL, '1554', '1', NULL),
+('3640', '2026-04-08', '2', '3282', '9', NULL, '1681', '1', NULL),
+('3641', '2026-04-08', '2', '2385', '9', NULL, '1679', '1', NULL),
+('3642', '2026-04-08', '2', '1639', '9', NULL, '1582', '1', NULL),
+('3643', '2026-04-08', '2', '1286', '9', NULL, '1731', '1', NULL),
+('3644', '2026-04-08', '2', '3417', '9', NULL, '1668', '1', NULL),
+('3645', '2026-04-08', '2', '1708', '9', NULL, '1578', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('3646', '2026-04-09', '2', '1337', '9', NULL, '1558', '1', NULL),
+('3647', '2026-04-09', '2', '772', '9', NULL, '1557', '1', NULL),
+('3648', '2026-04-09', '2', '362', '9', NULL, '1622', '1', NULL),
+('3649', '2026-04-09', '2', '3286', '9', NULL, '1733', '1', NULL),
+('3650', '2026-04-09', '2', '1966', '9', NULL, '1600', '1', NULL),
+('3651', '2026-04-09', '2', '2749', '9', NULL, '1559', '1', NULL),
+('3652', '2026-04-09', '2', '1364', '9', NULL, '1674', '1', NULL),
+('3653', '2026-04-09', '2', '2266', '9', NULL, '1597', '1', NULL),
+('3654', '2026-04-09', '2', '1535', '9', NULL, '1727', '1', NULL),
+('3655', '2026-04-09', '2', '1290', '9', NULL, '1711', '1', NULL),
+('3658', '2026-04-09', '2', '1546', '9', NULL, '1621', '1', NULL),
+('3659', '2026-04-10', '2', '2758', '9', NULL, '1687', '1', NULL),
+('3660', '2026-04-10', '2', '1871', '9', NULL, '1592', '1', NULL),
+('3662', '2026-04-10', '2', '3415', '9', NULL, '1583', '1', NULL),
+('3664', '2026-04-10', '2', '3527', '9', NULL, '1632', '1', NULL),
+('3665', '2026-04-10', '2', '1983', '9', NULL, '1580', '1', NULL),
+('3666', '2026-04-10', '2', '1593', '9', NULL, '1591', '1', NULL),
+('3667', '2026-04-10', '2', '1323', '9', NULL, '1582', '1', NULL),
+('3668', '2026-04-10', '2', '1149', '9', NULL, '1741', '1', NULL),
+('3669', '2026-04-10', '2', '3555', '9', NULL, '1742', '1', NULL),
+('3670', '2026-04-10', '2', '2243', '9', NULL, '1667', '1', NULL),
+('3671', '2026-04-10', '2', '1284', '9', NULL, '1708', '1', NULL),
+('3672', '2026-04-10', '2', '1653', '9', NULL, '1662', '1', NULL),
+('3673', '2026-04-10', '2', '1961', '9', NULL, '1550', '1', NULL),
+('3674', '2026-04-10', '2', '739', '9', NULL, '1743', '1', NULL),
+('3675', '2026-04-23', '2', '1348', '9', NULL, '1615', '1', NULL),
+('3676', '2026-04-23', '2', '3417', '9', NULL, '1714', '1', NULL),
+('3677', '2026-04-23', '2', '3555', '9', NULL, '1733', '1', NULL),
+('3678', '2026-04-23', '2', '1292', '9', NULL, '1566', '1', NULL),
+('3679', '2026-04-23', '2', '1803', '9', NULL, '1558', '1', NULL),
+('3680', '2026-04-23', '2', '3163', '9', NULL, '1559', '1', NULL),
+('3681', '2026-04-23', '2', '2744', '9', NULL, '1621', '1', NULL),
+('3682', '2026-04-23', '2', '1983', '9', NULL, '1718', '1', NULL),
+('3683', '2026-04-23', '2', '2297', '9', NULL, '1668', '1', NULL),
+('3684', '2026-04-24', '2', '40', '9', NULL, '1628', '1', NULL),
+('3685', '2026-04-24', '2', '3286', '9', NULL, '1558', '1', NULL),
+('3686', '2026-04-24', '2', '1658', '9', NULL, '1557', '1', NULL),
+('3687', '2026-04-24', '2', '1371', '9', NULL, '1564', '1', NULL),
+('3688', '2026-04-24', '2', '1306', '9', NULL, '1616', '1', NULL),
+('3689', '2026-04-24', '2', '1951', '9', NULL, '1744', '1', NULL),
+('3690', '2026-04-24', '2', '1113', '9', NULL, '1703', '1', NULL),
+('3691', '2026-04-24', '2', '2240', '9', NULL, '1633', '1', NULL),
+('3692', '2026-04-24', '2', '1654', '9', NULL, '1626', '1', NULL),
+('3693', '2026-04-24', '2', '908', '9', NULL, '1745', '1', NULL),
+('3694', '2026-04-24', '2', '3263', '9', NULL, '1571', '1', NULL),
+('3695', '2026-04-24', '2', '1327', '9', NULL, '1592', '1', NULL),
+('3696', '2026-04-24', '2', '1457', '9', NULL, '1550', '1', NULL),
+('3697', '2026-04-24', '2', '1630', '9', NULL, '1662', '1', NULL),
+('3698', '2026-04-24', '2', '1289', '9', NULL, '1667', '1', NULL),
+('3700', '2026-04-24', '2', '804', '9', NULL, '1582', '1', NULL),
+('3701', '2026-04-24', '2', '3414', '9', NULL, '1713', '1', NULL),
+('3702', '2026-04-27', '2', '2741', '9', NULL, '1631', '1', NULL),
+('3703', '2026-04-27', '2', '1804', '9', NULL, '1558', '1', NULL),
+('3704', '2026-04-27', '2', '2751', '9', NULL, '1597', '1', NULL),
+('3705', '2026-04-27', '2', '3283', '9', NULL, '1559', '1', NULL),
+('3706', '2026-04-27', '2', '1892', '9', NULL, '1592', '1', NULL),
+('3707', '2026-04-27', '2', '3572', '9', NULL, '1686', '1', NULL),
+('3708', '2026-04-27', '2', '2745', '9', NULL, '1746', '1', NULL),
+('3709', '2026-04-27', '2', '1809', '9', NULL, '1747', '1', NULL),
+('3710', '2026-04-27', '2', '3295', '9', NULL, '1666', '1', NULL),
+('3711', '2026-04-27', '2', '2239', '9', NULL, '1652', '1', NULL),
+('3712', '2026-04-27', '2', '146', '9', NULL, '1695', '1', NULL),
+('3713', '2026-04-27', '2', '2471', '9', NULL, '1615', '1', NULL),
+('3714', '2026-04-27', '2', '1803', '9', NULL, '1748', '1', NULL),
+('3715', '2026-04-27', '2', '1323', '9', NULL, '1591', '1', NULL),
+('3716', '2026-04-27', '2', '1518', '9', NULL, '1606', '1', NULL),
+('3717', '2026-04-27', '2', '1894', '9', NULL, '1583', '1', NULL),
+('3718', '2026-04-27', '2', '3412', '9', NULL, '1546', '1', NULL),
+('3719', '2026-04-27', '2', '1639', '9', NULL, '1587', '1', NULL),
+('3720', '2026-04-27', '2', '1576', '9', NULL, '1663', '1', NULL),
+('3721', '2026-04-27', '2', '1361', '9', NULL, '1580', '1', NULL),
+('3722', '2026-04-27', '2', '3555', '9', NULL, '1581', '1', NULL),
+('3723', '2026-04-27', '2', '1593', '9', NULL, '1668', '1', NULL),
+('3724', '2026-04-27', '2', '1327', '9', NULL, '1641', '1', NULL),
+('3725', '2026-04-27', '2', '1916', '9', NULL, '1619', '1', NULL),
+('3726', '2026-04-27', '2', '2268', '9', NULL, '1669', '1', NULL),
+('3727', '2026-04-27', '2', '1423', '9', NULL, '1554', '1', NULL),
+('3728', '2026-04-27', '2', '3590', '9', NULL, '1591', '1', NULL),
+('3730', '2026-04-28', '2', '1977', '9', NULL, '1558', '1', NULL),
+('3731', '2026-04-28', '2', '3582', '9', NULL, '1714', '1', NULL),
+('3732', '2026-04-28', '2', '1725', '9', NULL, '1596', '1', NULL),
+('3733', '2026-04-28', '2', '3163', '9', NULL, '1692', '1', NULL),
+('3734', '2026-04-28', '2', '1975', '9', NULL, '1622', '1', NULL),
+('3735', '2026-04-28', '2', '1299', '9', NULL, '1640', '1', NULL),
+('3736', '2026-04-28', '2', '3182', '9', NULL, '1737', '1', NULL),
+('3737', '2026-04-28', '2', '1308', '9', NULL, '1650', '1', NULL),
+('3738', '2026-04-28', '2', '764', '9', NULL, '1664', '1', NULL),
+('3739', '2026-04-28', '2', '1888', '9', NULL, '1628', '1', NULL),
+('3740', '2026-04-28', '2', '1808', '9', NULL, '1748', '1', NULL),
+('3741', '2026-04-28', '2', '1298', '9', NULL, '1580', '1', NULL),
+('3742', '2026-04-28', '2', '901', '9', NULL, '1634', '1', NULL),
+('3743', '2026-04-28', '2', '1236', '9', NULL, '1731', '1', NULL),
+('3744', '2026-04-28', '2', '1454', '9', NULL, '1751', '1', NULL),
+('3746', '2026-04-28', '2', '1370', '9', NULL, '1610', '1', NULL),
+('3747', '2026-04-29', '2', '1296', '9', NULL, '1650', '1', NULL),
+('3748', '2026-04-29', '2', '3286', '9', NULL, '1615', '1', NULL),
+('3749', '2026-04-29', '2', '2386', '9', NULL, '1565', '1', NULL),
+('3750', '2026-04-29', '2', '3592', '9', NULL, '1687', '1', NULL),
+('3751', '2026-04-20', '2', '3118', '9', NULL, '1558', '1', NULL),
+('3752', '2026-04-29', '2', '1987', '9', NULL, '1674', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('3754', '2026-04-29', '2', '788', '9', NULL, '1582', '1', NULL),
+('3755', '2026-04-29', '2', '3181', '9', NULL, '1755', '1', NULL),
+('3756', '2026-04-30', '2', '3284', '9', NULL, '1580', '1', NULL),
+('3757', '2026-04-30', '2', '804', '9', NULL, '1609', '1', NULL),
+('3759', '2026-04-30', '2', '3306', '9', NULL, '1756', '1', NULL),
+('3760', '2026-04-30', '2', '3228', '9', NULL, '1735', '1', NULL),
+('3761', '2026-05-04', '2', '2242', '9', NULL, '1631', '1', NULL),
+('3762', '2026-05-04', '2', '1805', '9', NULL, '1558', '1', NULL),
+('3763', '2026-05-04', '2', '1592', '9', NULL, '1714', '1', NULL),
+('3764', '2026-05-04', '2', '3286', '9', NULL, '1616', '1', NULL),
+('3765', '2026-05-04', '2', '1290', '9', NULL, '1674', '1', NULL),
+('3766', '2026-05-04', '2', '2481', '9', NULL, '1665', '1', NULL),
+('3767', '2026-05-04', '2', '1900', '9', NULL, '1559', '1', NULL),
+('3768', '2026-05-04', '2', '2243', '9', NULL, '1595', '1', NULL),
+('3769', '2026-05-04', '2', '1361', '9', NULL, '1748', '1', NULL),
+('3770', '2026-05-04', '2', '798', '9', NULL, '1679', '1', NULL),
+('3773', '2026-05-04', '2', '1591', '9', NULL, '1546', '1', NULL),
+('3774', '2026-05-04', '3', '2686', '9', NULL, '1725', '1', NULL),
+('3775', '2026-05-04', '2', '1894', '9', NULL, '1582', '1', NULL),
+('3776', '2026-05-04', '2', '1326', '9', NULL, '1554', '1', NULL),
+('3777', '2026-05-05', '2', '3160', '9', NULL, '1687', '1', NULL),
+('3778', '2026-05-05', '2', '3276', '9', NULL, '1562', '1', NULL),
+('3779', '2026-05-05', '2', '1292', '9', NULL, '1577', '1', NULL),
+('3780', '2026-05-05', '2', '3283', '9', NULL, '1691', '1', NULL),
+('3781', '2026-05-05', '2', '2031', '9', NULL, '1547', '1', NULL),
+('3782', '2026-05-05', '2', '3593', '9', NULL, '1607', '1', NULL),
+('3783', '2026-05-05', '2', '1633', '9', NULL, '1586', '1', NULL),
+('3784', '2026-05-05', '2', '1768', '9', NULL, '1554', '1', NULL),
+('3785', '2026-05-05', '2', '3385', '9', NULL, '1669', '1', NULL),
+('3786', '2026-05-05', '2', '1149', '9', NULL, '1755', '1', NULL),
+('3787', '2026-05-05', '2', '788', '9', NULL, '1584', '1', NULL),
+('3788', '2026-05-05', '2', '2280', '9', NULL, '1757', '1', NULL),
+('3789', '2026-05-05', '2', '1892', '9', NULL, '1641', '1', NULL),
+('3790', '2026-05-05', '2', '2507', '9', NULL, '1591', '1', NULL),
+('3791', '2026-05-05', '2', '2012', '9', NULL, '1758', '1', NULL),
+('3792', '2026-05-06', '2', '1634', '9', NULL, '1640', '1', NULL),
+('3793', '2026-05-06', '2', '362', '9', NULL, '1558', '1', NULL),
+('3795', '2026-05-06', '2', '3592', '9', NULL, '1733', '1', NULL),
+('3796', '2026-05-06', '2', '2745', '9', NULL, '1737', '1', NULL),
+('3797', '2026-05-06', '2', '914', '9', NULL, '1684', '1', NULL),
+('3798', '2026-05-06', '2', '331', '9', NULL, '1719', '1', NULL),
+('3799', '2026-05-06', '2', '1294', '9', NULL, '1582', '1', NULL),
+('3800', '2026-05-06', '2', '711', '9', NULL, '1591', '1', NULL),
+('3801', '2026-05-07', '2', '3506', '9', NULL, '1692', '1', NULL),
+('3802', '2026-05-07', '2', '3528', '9', NULL, '1569', '1', NULL),
+('3803', '0026-02-07', '2', '1928', '9', NULL, '1592', '1', NULL),
+('3804', '2026-05-07', '2', '3163', '9', NULL, '1557', '1', NULL),
+('3805', '2026-05-07', '2', '2033', '9', NULL, '1547', '1', NULL),
+('3806', '2026-05-07', '2', '1306', '9', NULL, '1566', '1', NULL),
+('3807', '2026-05-07', '2', '1903', '9', NULL, '1639', '1', NULL),
+('3808', '2026-05-07', '2', '1619', '9', NULL, '1615', '1', NULL),
+('3809', '2026-05-07', '2', '2663', '9', '25', NULL, '1', NULL),
+('3810', '2026-05-07', '2', '1372', '9', NULL, '1610', '1', NULL),
+('3811', '2026-05-07', '2', '1370', '9', NULL, '1554', '1', NULL),
+('3813', '2026-05-07', '2', '1782', '9', NULL, '1606', '1', NULL),
+('3814', '2026-05-07', '2', '1524', '9', NULL, '1608', '1', NULL),
+('3815', '2026-05-07', '2', '1772', '9', NULL, '1756', '1', NULL),
+('3816', '2026-05-07', '2', '3230', '9', NULL, '1584', '1', NULL),
+('3817', '2026-05-08', '2', '1620', '9', NULL, '1687', '1', NULL),
+('3818', '2026-05-08', '2', '3414', '9', NULL, '1617', '1', NULL),
+('3819', '2026-05-08', '2', '3118', '9', NULL, '1684', '1', NULL),
+('3820', '2026-05-08', '2', '444', '9', NULL, '1633', '1', NULL),
+('3821', '2026-05-08', '2', '302', '9', NULL, '1597', '1', NULL),
+('3822', '2026-05-08', '2', '1327', '9', NULL, '1759', '1', NULL),
+('3823', '2026-05-08', '2', '2295', '9', NULL, '1714', '1', NULL),
+('3824', '2026-05-08', '2', '1702', '9', NULL, '1548', '1', NULL),
+('3825', '2026-05-08', '2', '1328', '9', NULL, '1596', '1', NULL),
+('3826', '2026-05-08', '2', '1584', '9', NULL, '1760', '1', NULL),
+('3827', '2026-05-08', '2', '2034', '9', NULL, '1547', '1', NULL),
+('3828', '2026-05-08', '2', '1307', '9', NULL, '1546', '1', NULL),
+('3829', '2026-05-08', '2', '3417', '9', NULL, '1761', '1', NULL),
+('3831', '2026-05-08', '2', '1706', '9', NULL, '1762', '1', NULL),
+('3832', '2026-05-08', '2', '3304', '9', NULL, '1668', '1', NULL),
+('3833', '2026-05-08', '2', '1815', '9', NULL, '1708', '1', NULL),
+('3834', '2026-05-08', '2', '217', '9', NULL, '1550', '1', NULL),
+('3835', '2026-05-11', '2', '1290', '9', NULL, '1631', '1', NULL),
+('3836', '2026-08-11', '2', '2386', '9', NULL, '1565', '1', NULL),
+('3837', '2026-05-11', '2', '1889', '9', NULL, '1684', '1', NULL),
+('3838', '2026-05-11', '2', '1506', '9', NULL, '1640', '1', NULL),
+('3839', '2026-05-11', '2', '3555', '9', NULL, '1616', '1', NULL),
+('3840', '2026-05-11', '2', '1892', '9', NULL, '1759', '1', NULL),
+('3841', '2026-05-11', '2', '1289', '9', NULL, '1595', '1', NULL),
+('3842', '2026-05-11', '2', '1683', '9', NULL, '1629', '1', NULL),
+('3843', '2026-05-11', '2', '2241', '9', NULL, '1628', '1', NULL),
+('3844', '2026-05-11', '2', '153', '9', NULL, '1681', '1', NULL),
+('3845', '2026-05-11', '2', '1665', '9', NULL, '1682', '1', NULL),
+('3846', '2026-05-11', '2', '2751', '9', NULL, '1641', '1', NULL),
+('3847', '2026-05-11', '2', '2391', '9', NULL, '1764', '1', NULL),
+('3848', '2026-05-11', '2', '1917', '9', NULL, '1591', '1', NULL),
+('3849', '2026-05-11', '2', '1518', '9', NULL, '1546', '1', NULL),
+('3850', '2026-05-11', '2', '2650', '9', NULL, '1765', '1', NULL),
+('3851', '2026-05-11', '2', '1663', '9', NULL, '1751', '1', NULL),
+('3852', '2026-05-11', '2', '2749', '9', NULL, '1719', '1', NULL),
+('3853', '2026-05-11', '2', '1311', '9', NULL, '1581', '1', NULL),
+('3854', '2026-05-11', '2', '2507', '9', NULL, '1712', '1', NULL),
+('3855', '2026-05-11', '2', '3562', '9', NULL, '1711', '1', NULL),
+('3856', '2026-05-11', '2', '1877', '9', NULL, '1761', '1', NULL),
+('3857', '2026-05-12', '2', '1535', '9', NULL, '1748', '1', NULL),
+('3858', '2026-05-12', '2', '1373', '9', NULL, '1554', '1', NULL),
+('3859', '2026-05-12', '2', '3149', '9', NULL, '1766', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('3860', '2026-05-12', '2', '3592', '9', NULL, '1583', '1', NULL),
+('3862', '2026-05-12', '2', '3282', '9', NULL, '1663', '1', NULL),
+('3863', '2026-05-12', '2', '3613', '9', NULL, '1610', '1', NULL),
+('3864', '2026-05-13', '2', '1806', '9', NULL, '1558', '1', NULL),
+('3865', '2026-05-13', '2', '1952', '9', NULL, '1595', '1', NULL),
+('3866', '2026-05-13', '2', '160', '9', NULL, '1547', '1', NULL),
+('3867', '2026-05-13', '2', '542', '9', NULL, '1630', '1', NULL),
+('3868', '2026-05-13', '2', '1216', '9', NULL, '1703', '1', NULL),
+('3869', '2026-05-13', '2', '2741', '9', NULL, '1767', '1', NULL),
+('3870', '2026-05-13', '2', '3307', '9', NULL, '1714', '1', NULL),
+('3871', '2026-05-13', '2', '1630', '9', NULL, '1565', '1', NULL),
+('3872', '2026-05-13', '2', '3160', '9', NULL, '1596', '1', NULL),
+('3873', '2026-05-13', '2', '449', '9', NULL, '1662', '1', NULL),
+('3874', '2026-05-14', '2', '3415', '9', NULL, '1626', '1', NULL),
+('3875', '2026-05-14', '2', '1977', '9', NULL, '1558', '1', NULL),
+('3876', '2026-05-14', '2', '3555', '9', NULL, '1714', '1', NULL),
+('3877', '2026-05-14', '2', '1328', '9', NULL, '1616', '1', NULL),
+('3878', '2026-05-14', '2', '3286', '9', NULL, '1559', '1', NULL),
+('3879', '2026-05-14', '2', '85', '9', NULL, '1600', '1', NULL),
+('3880', '2026-05-14', '2', '1928', '9', NULL, '1759', '1', NULL),
+('3881', '2026-05-14', '2', '1286', '9', NULL, '1768', '1', NULL),
+('3882', '2026-05-14', '2', '2743', '9', NULL, '1615', '1', NULL),
+('3883', '2026-05-14', '2', '1604', '9', NULL, '1554', '1', NULL),
+('3884', '2026-05-14', '2', '2758', '9', NULL, '1641', '1', NULL),
+('3885', '2026-05-14', '2', '788', '9', NULL, '1688', '1', NULL),
+('3886', '2026-05-14', '2', '1289', '9', NULL, '1769', '1', NULL),
+('3887', '2026-05-14', '2', '1327', '9', NULL, '1748', '1', NULL),
+('3888', '2026-05-14', '2', '1635', '9', NULL, '1770', '1', NULL),
+('3889', '2026-05-14', '2', '501', '9', NULL, '1705', '1', NULL),
+('3890', '2026-05-18', '2', '1654', '9', NULL, '1633', '1', NULL),
+('3891', '2026-05-18', '2', '3593', '9', NULL, '1600', '1', NULL),
+('3892', '2026-05-18', '2', '1509', '9', NULL, '1595', '1', NULL),
+('3893', '2026-05-18', '2', '1620', '9', NULL, '1596', '1', NULL),
+('3894', '2026-05-18', '2', '1952', '9', NULL, '1631', '1', NULL),
+('3895', '2026-05-18', '2', '375', '9', NULL, '1656', '1', NULL),
+('3896', '2026-05-18', '2', '3171', '9', NULL, '1666', '1', NULL),
+('3897', '2026-05-18', '2', '1504', '9', NULL, '1558', '1', NULL),
+('3898', '2026-05-18', '2', '1294', '9', NULL, '1566', '1', NULL),
+('3899', '2026-05-18', '2', '3606', '9', NULL, '1639', '1', NULL),
+('3900', '2026-05-18', '2', '1348', '9', NULL, '1759', '1', NULL),
+('3901', '2026-05-18', '2', '3528', '9', NULL, '1664', '1', NULL),
+('3902', '2026-05-18', '2', '1550', '9', NULL, '1771', '1', NULL),
+('3903', '2026-05-18', '2', '1437', '9', NULL, '1573', '1', NULL),
+('3904', '2026-05-18', '2', '1416', '9', NULL, '1572', '1', NULL),
+('3905', '2026-05-18', '2', '2747', '9', NULL, '1571', '1', NULL),
+('3906', '2026-05-18', '2', '419', '9', NULL, '1772', '1', NULL),
+('3907', '2026-05-18', '2', '2268', '9', NULL, '1616', '1', NULL),
+('3908', '2026-05-18', '2', '2386', '9', NULL, '1774', '1', NULL),
+('3909', '2026-05-18', '2', '3208', '9', NULL, '1581', '1', NULL),
+('3910', '2026-05-18', '2', '3160', '9', NULL, '1663', '1', NULL),
+('3911', '2026-05-18', '2', '2387', '9', NULL, '1632', '1', NULL),
+('3912', '2026-05-18', '2', '2753', '9', NULL, '1775', '1', NULL),
+('3913', '2026-05-18', '2', '1058', '9', NULL, '1551', '1', NULL),
+('3914', '2026-05-18', '2', '1003', '9', NULL, '1770', '1', NULL),
+('3915', '2026-05-18', '2', '2260', '9', NULL, '1757', '1', NULL),
+('3916', '2026-05-18', '2', '1323', '9', NULL, '1713', '1', NULL),
+('3917', '2026-05-18', '2', '3248', '9', NULL, '1634', '1', NULL),
+('3918', '2026-05-18', '2', '2264', '9', NULL, '1777', '1', NULL),
+('3919', '2026-05-19', '2', '3624', '9', NULL, '1597', '1', NULL),
+('3920', '2026-05-19', '2', '2487', '9', NULL, '1549', '1', NULL),
+('3921', '2026-05-19', '2', '2112', '9', NULL, '1615', '1', NULL),
+('3922', '2026-05-19', '2', '1328', '9', NULL, '1592', '1', NULL),
+('3923', '2026-05-19', '2', '1807', '9', NULL, '1606', '1', NULL),
+('3924', '2026-05-19', '2', '1984', '9', NULL, '1554', '1', NULL),
+('3925', '2026-05-19', '2', '1928', '9', NULL, '1748', '1', NULL),
+('3926', '2026-05-19', '2', '1956', '9', NULL, '1778', '1', NULL),
+('3927', '2026-05-19', '2', '1772', '9', NULL, '1779', '1', NULL),
+('3928', '2026-05-19', '2', '2243', '9', NULL, '1546', '1', NULL),
+('3929', '2026-05-19', '2', '2295', '9', NULL, '1668', '1', NULL),
+('3931', '2026-05-20', '2', '1505', '9', NULL, '1616', '1', NULL),
+('3932', '2026-05-20', '2', '1985', '9', NULL, '1759', '1', NULL),
+('3933', '2026-05-20', '2', '2268', '9', NULL, '1592', '1', NULL),
+('3934', '2026-05-20', '2', '1472', '9', NULL, '1558', '1', NULL),
+('3935', '2026-05-20', '2', '2390', '9', NULL, '1780', '1', NULL),
+('3936', '2026-05-20', '2', '770', '9', NULL, '1623', '1', NULL),
+('3937', '2026-05-20', '2', '1507', '9', NULL, '1574', '1', NULL),
+('3938', '2026-05-20', '2', '1179', '9', NULL, '1781', '1', NULL),
+('3939', '2026-05-20', '2', '1328', '9', NULL, '1684', '1', NULL),
+('3940', '2026-05-20', '2', '1379', '9', NULL, '1554', '1', NULL),
+('3941', '2026-05-20', '3', '1850', '9', NULL, '1782', '1', NULL),
+('3942', '2026-05-20', '2', '1370', '9', NULL, '1712', '1', NULL),
+('3943', '2026-05-20', '2', '2762', '9', NULL, '1546', '1', NULL),
+('3944', '2026-05-20', '2', '3506', '9', NULL, '1582', '1', NULL),
+('3945', '2026-05-20', '2', '3163', '9', NULL, '1719', '1', NULL),
+('3946', '2026-05-20', '2', '1290', '9', NULL, '1783', '1', NULL),
+('3947', '2026-05-20', '2', '3555', '9', NULL, '1718', '1', NULL),
+('3948', '2026-05-20', '2', '3625', '9', NULL, '1607', '1', NULL),
+('3949', '2026-05-20', '2', '1425', '9', NULL, '1770', '1', NULL),
+('3950', '2026-05-20', '2', '2751', '9', NULL, '1619', '1', NULL),
+('3951', '2026-05-20', '2', '764', '9', NULL, '1708', '1', NULL),
+('3952', '2026-05-20', '2', '1236', '9', NULL, '1785', '1', NULL),
+('3953', '2026-05-21', '2', '2242', '9', NULL, '1559', '1', NULL),
+('3954', '2026-05-21', '2', '3286', '9', NULL, '1565', '1', NULL),
+('3955', '2026-05-21', '2', '953', '9', NULL, '1629', '1', NULL),
+('3956', '2026-05-21', '2', '3505', '9', NULL, '1665', '1', NULL),
+('3957', '2026-05-21', '2', '2743', '9', NULL, '1609', '1', NULL),
+('3958', '2026-05-21', '2', '1333', '9', NULL, '1606', '1', NULL),
+('3959', '2026-05-21', '2', '1922', '9', NULL, '1591', '1', NULL),
+('3960', '2026-05-21', '2', '449', '9', NULL, '1610', '1', NULL),
+('3962', '2026-05-21', '2', '2482', '9', NULL, '1786', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('3963', '2026-05-21', '2', '3238', '9', NULL, '1756', '1', NULL),
+('3964', '2026-05-21', '2', '1518', '9', NULL, '1662', '1', NULL),
+('3965', '2026-05-22', '2', '362', '9', NULL, '1557', '1', NULL),
+('3966', '2026-05-22', '2', '3414', '9', NULL, '1558', '1', NULL),
+('3967', '2026-05-22', '2', '1983', '9', NULL, '1650', '1', NULL),
+('3968', '2026-05-22', '2', '996', '9', NULL, '1568', '1', NULL),
+('3969', '2026-05-25', '2', '3527', '9', NULL, '1626', '1', NULL),
+('3970', '2026-05-25', '2', '3415', '9', NULL, '1631', '1', NULL),
+('3971', '2026-05-25', '2', '2749', '9', NULL, '1617', '1', NULL),
+('3972', '2026-05-25', '2', '1327', '9', NULL, '1558', '1', NULL),
+('3973', '2026-05-25', '2', '1485', '9', NULL, '1759', '1', NULL),
+('3974', '2026-05-25', '2', '1702', '9', NULL, '1732', '1', NULL),
+('3975', '2026-05-25', '2', '1860', '9', NULL, '1677', '1', NULL),
+('3976', '2026-05-25', '2', '1511', '9', NULL, '1615', '1', NULL),
+('3977', '2026-05-25', '2', '3623', '9', NULL, '1633', '1', NULL),
+('3978', '2026-05-25', '2', '1289', '9', NULL, '1787', '1', NULL),
+('3979', '2026-05-25', '2', '1340', '9', NULL, '1606', '1', NULL),
+('3980', '2026-05-25', '2', '908', '9', NULL, '1755', '1', NULL),
+('3981', '2026-05-25', '2', '1679', '9', NULL, '1591', '1', NULL),
+('3982', '2026-05-25', '2', '1699', '9', NULL, '1669', '1', NULL),
+('3983', '2026-05-25', '2', '1303', '9', NULL, '1587', '1', NULL),
+('3984', '2026-05-25', '2', '2391', '9', NULL, '1680', '1', NULL),
+('3985', '2026-05-25', '2', '1964', '9', NULL, '1788', '1', NULL),
+('3986', '2026-05-25', '2', '2868', '9', NULL, '1777', '1', NULL),
+('3987', '2026-05-25', '2', '2740', '9', NULL, '1769', '1', NULL),
+('3988', '2026-05-25', '2', '2268', '9', NULL, '1748', '1', NULL),
+('3989', '2026-05-25', '2', '1457', '9', NULL, '1634', '1', NULL),
+('3990', '2026-05-26', '2', '2241', '9', NULL, '1559', '1', NULL),
+('3991', '2026-05-26', '2', '1355', '9', NULL, '1591', '1', NULL),
+('3992', '2026-05-26', '2', '1802', '9', NULL, '1776', '1', NULL),
+('3993', '2026-05-26', '2', '2250', '9', NULL, '1596', '1', NULL),
+('3994', '2026-05-26', '2', '2386', '9', NULL, '1688', '1', NULL),
+('3995', '2026-05-26', '2', '1793', '9', NULL, '1606', '1', NULL),
+('3996', '2026-05-26', '2', '2266', '9', NULL, '1583', '1', NULL),
+('3997', '2026-05-26', '2', '1639', '9', NULL, '1667', '1', NULL),
+('3998', '2026-05-26', '2', '1175', '9', NULL, '1609', '1', NULL),
+('3999', '2026-05-26', '2', '1853', '9', NULL, '1581', '1', NULL),
+('4000', '2026-05-27', '2', '1306', '9', NULL, '1687', '1', NULL),
+('4001', '2026-05-27', '2', '3624', '9', NULL, '1615', '1', NULL),
+('4002', '2026-05-27', '2', '1292', '9', NULL, '1692', '1', NULL),
+('4003', '2026-05-27', '2', '3626', '9', NULL, '1558', '1', NULL),
+('4004', '2026-05-27', '2', '3528', '9', NULL, '1568', '1', NULL),
+('4005', '2026-05-27', '2', '3640', '9', NULL, '1640', '1', NULL),
+('4006', '2026-05-27', '2', '3636', '9', NULL, '1650', '1', NULL),
+('4007', '2026-05-27', '2', '3383', '9', NULL, '1630', '1', NULL),
+('4008', '2026-05-27', '2', '1603', '9', NULL, '1788', '1', NULL),
+('4009', '2026-05-27', '2', '1952', '9', NULL, '1667', '1', NULL),
+('4010', '2026-05-27', '2', '860', '9', NULL, '1790', '1', NULL),
+('4011', '2026-05-27', '2', '1170', '9', NULL, '1791', '1', NULL),
+('4012', '2026-05-27', '2', '1541', '9', NULL, '1676', '1', NULL),
+('4013', '2026-05-27', '2', '3554', '9', NULL, '1632', '1', NULL),
+('4014', '2026-05-27', '2', '1445', '9', NULL, '1671', '1', NULL),
+('4015', '2026-05-27', '2', '3282', '9', NULL, '1792', '1', NULL),
+('4016', '2026-05-28', '2', '3282', '9', NULL, '1629', '1', NULL),
+('4017', '2026-05-28', '2', '1983', '9', NULL, '1614', '1', NULL),
+('4018', '2026-05-28', '2', '2749', '9', NULL, '1577', '1', NULL),
+('4019', '2026-05-28', '2', '739', '9', NULL, '1639', '1', NULL),
+('4020', '2026-05-28', '2', '1828', '9', NULL, '1566', '1', NULL),
+('4021', '2026-05-28', '2', '788', '9', NULL, '1716', '1', NULL),
+('4022', '2026-05-28', '2', '3595', '9', NULL, '1668', '1', NULL),
+('4023', '2026-05-28', '2', '0', '9', NULL, '1610', '1', NULL),
+('4024', '2026-05-28', '2', '1325', '9', NULL, '1582', '1', NULL),
+('4025', '2026-05-28', '2', '2744', '9', NULL, '1731', '1', NULL),
+('4026', '2026-05-28', '2', '475', '9', NULL, '1705', '1', NULL),
+('4027', '2026-05-28', '2', '1245', '9', NULL, '1578', '1', NULL),
+('4028', '2026-05-28', '2', '813', '9', NULL, '1770', '1', NULL),
+('4029', '2026-05-29', '2', '1350', '9', NULL, '1759', '1', NULL),
+('4030', '2026-05-29', '2', '1665', '9', NULL, '1684', '1', NULL),
+('4031', '2026-05-29', '2', '1807', '9', NULL, '1616', '1', NULL),
+('4032', '2026-05-29', '2', '1861', '9', NULL, '1677', '1', NULL),
+('4033', '2026-05-29', '2', '763', '9', NULL, '1600', '1', NULL),
+('4034', '2026-05-29', '2', '1639', '9', NULL, '1793', '1', NULL),
+('4035', '2026-05-29', '2', '1290', '9', NULL, '1648', '1', NULL),
+('4036', '2026-05-29', '2', '3506', '9', NULL, '1652', '1', NULL),
+('4037', '2026-05-29', '2', '1697', '9', NULL, '1687', '1', NULL),
+('4038', '2026-05-29', '2', '1634', '9', NULL, '1547', '1', NULL),
+('4039', '2026-05-29', '2', '3284', '9', NULL, '1559', '1', NULL),
+('4040', '2026-05-29', '2', '1815', '9', NULL, '1753', '1', NULL),
+('4041', '2026-05-29', '2', '3606', '9', NULL, '1600', '1', NULL),
+('4042', '2026-05-29', '2', '1802', '9', NULL, '1580', '1', NULL),
+('4043', '2026-05-29', '2', '1772', '9', NULL, '1606', '1', NULL),
+('4044', '2026-05-29', '2', '3324', '9', NULL, '1641', '1', NULL),
+('4045', '2026-05-29', '2', '978', '9', NULL, '1669', '1', NULL),
+('4046', '2026-06-01', '2', '3624', '9', NULL, '1631', '1', NULL),
+('4047', '2026-06-01', '2', '1333', '9', NULL, '1616', '1', NULL),
+('4048', '2026-06-01', '2', '2243', '9', NULL, '1664', '1', NULL),
+('4049', '2026-06-01', '2', '1052', '9', NULL, '1601', '1', NULL),
+('4050', '2026-06-01', '2', '1360', '9', NULL, '1746', '1', NULL),
+('4051', '2026-06-01', '2', '3529', '9', NULL, '1795', '1', NULL),
+('4052', '2026-06-01', '2', '2745', '9', NULL, '1639', '1', NULL),
+('4053', '2026-06-01', '2', '1795', '9', NULL, '1650', '1', NULL),
+('4054', '2026-06-01', '2', '3415', '9', NULL, '1595', '1', NULL),
+('4055', '2026-06-01', '2', '1807', '9', NULL, '1592', '1', NULL),
+('4056', '2026-06-01', '2', '1633', '9', NULL, '1583', '1', NULL),
+('4057', '2026-06-01', '2', '736', '9', NULL, '1554', '1', NULL),
+('4058', '2026-06-02', '2', '1862', '9', NULL, '1677', '1', NULL),
+('4059', '2026-06-02', '2', '2647', '9', NULL, '1616', '1', NULL),
+('4060', '2026-06-02', '2', '1333', '9', NULL, '1592', '1', NULL),
+('4061', '2026-06-02', '2', '2268', '9', NULL, '1684', '1', NULL),
+('4062', '2026-06-02', '2', '1539', '9', NULL, '1687', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('4063', '2026-06-02', '2', '1360', '9', NULL, '1746', '1', NULL),
+('4064', '2026-06-02', '2', '1361', '9', NULL, '1746', '1', NULL),
+('4065', '2026-06-02', '2', '3292', '9', NULL, '1562', '1', NULL),
+('4066', '2026-06-02', '2', '1149', '9', NULL, '1615', '1', NULL),
+('4067', '2026-06-09', '2', '996', '9', NULL, '1568', '1', NULL),
+('4068', '2026-06-09', '2', '3625', '9', NULL, '1796', '1', NULL),
+('4069', '2026-06-09', '2', '3592', '9', NULL, '1617', '1', NULL),
+('4070', '2026-06-09', '2', '2742', '9', NULL, '1631', '1', NULL),
+('4071', '2026-06-09', '2', '130', '9', NULL, '1615', '1', NULL),
+('4072', '2026-06-09', '2', '1872', '9', NULL, '1746', '1', NULL),
+('4073', '2026-06-09', '2', '2241', '9', NULL, '1797', '1', NULL),
+('4074', '2026-06-09', '2', '1638', '9', NULL, '1566', '1', NULL),
+('4075', '2026-06-09', '2', '2758', '9', NULL, '1798', '1', NULL),
+('4076', '2026-06-09', '2', '1863', '9', NULL, '1677', '1', NULL),
+('4077', '2026-06-09', '2', '1605', '9', NULL, '1799', '1', NULL),
+('4078', '2026-06-09', '2', '1983', '9', NULL, '1559', '1', NULL),
+('4079', '2026-06-09', '2', '804', '9', NULL, '1582', '1', NULL),
+('4080', '2026-06-09', '2', '1492', '9', NULL, '1606', '1', NULL),
+('4081', '2026-06-09', '2', '1358', '9', NULL, '1591', '1', NULL),
+('4082', '2026-06-09', '2', '1823', '9', NULL, '1669', '1', NULL),
+('4083', '2026-06-09', '2', '3163', '9', NULL, '1584', '1', NULL),
+('4084', '2026-06-09', '2', '3118', '9', NULL, '1719', '1', NULL),
+('4085', '2026-06-09', '2', '2486', '9', NULL, '1546', '1', NULL),
+('4086', '2026-06-09', '2', '1803', '9', NULL, '1610', '1', NULL),
+('4087', '2026-06-09', '2', '739', '9', NULL, '1708', '1', NULL),
+('4088', '2026-06-09', '2', '1828', '9', NULL, '1578', '1', NULL),
+('4089', '2026-06-09', '2', '1634', '9', NULL, '1608', '1', NULL),
+('4090', '2026-06-10', '2', '3589', '9', NULL, '1569', '1', NULL),
+('4091', '2026-06-10', '2', '2266', '9', NULL, '1617', '1', NULL),
+('4092', '2026-06-10', '2', '556', '9', NULL, '1695', '1', NULL),
+('4093', '2026-06-10', '2', '2268', '9', NULL, '1759', '1', NULL),
+('4094', '2026-06-10', '2', '3611', '9', NULL, '1652', '1', NULL),
+('4095', '2026-06-10', '2', '1299', '9', NULL, '1633', '1', NULL),
+('4096', '2026-06-10', '2', '2264', '9', NULL, '1781', '1', NULL),
+('4097', '2026-06-10', '2', '3527', '9', NULL, '1595', '1', NULL),
+('4098', '2026-06-10', '2', '3173', '9', NULL, '1546', '1', NULL),
+('4099', '2026-06-11', '2', '1633', '9', NULL, '1617', '1', NULL),
+('4100', '2026-06-11', '2', '1654', '9', NULL, '1631', '1', NULL),
+('4101', '2026-06-11', '2', '2385', '9', NULL, '1801', '1', NULL),
+('4102', '2026-06-11', '3', '1003', '9', NULL, '1629', '1', NULL),
+('4103', '2026-06-11', '2', '1289', '9', NULL, '1802', '1', NULL),
+('4104', '2026-06-11', '2', '1952', '9', NULL, '1774', '1', NULL),
+('4105', '2026-06-11', '2', '2242', '9', NULL, '1565', '1', NULL),
+('4106', '2026-06-11', '2', '1808', '9', NULL, '1616', '1', NULL),
+('4107', '2026-06-11', '2', '2647', '9', NULL, '1567', '1', NULL),
+('4108', '2026-06-11', '2', '1348', '9', NULL, '1760', '1', NULL),
+('4109', '2026-06-11', '2', '1152', '9', NULL, '1650', '1', NULL),
+('4110', '2026-06-11', '2', '2283', '9', NULL, '1600', '1', NULL),
+('4111', '2026-06-11', '2', '1864', '9', NULL, '1677', '1', NULL),
+('4112', '2026-06-11', '2', '1483', '9', NULL, '1687', '1', NULL),
+('4113', '2026-06-11', '2', '1423', '9', NULL, '1606', '1', NULL),
+('4114', '2026-06-11', '2', '764', '9', NULL, '1730', '1', NULL),
+('4115', '2026-06-11', '2', '901', '9', NULL, '1705', '1', NULL),
+('4116', '2026-06-11', '2', '2240', '9', NULL, '1804', '1', NULL),
+('4117', '2026-06-11', '2', '2235', '9', NULL, '1668', '1', NULL),
+('4118', '2026-06-11', '2', '1671', '9', NULL, '1805', '1', NULL),
+('4119', '2026-06-11', '2', '2741', '9', NULL, '1682', '1', NULL),
+('4120', '2026-06-11', '2', '1768', '9', NULL, '1708', '1', NULL),
+('4121', '2026-06-11', '2', '1804', '9', NULL, '1610', '1', NULL),
+('4122', '2026-06-12', '2', '3555', '9', NULL, '1684', '1', NULL),
+('4123', '2026-06-12', '2', '2715', '9', NULL, '1616', '1', NULL),
+('4124', '2026-06-12', '2', '1364', '9', NULL, '1746', '1', NULL),
+('4125', '2026-06-12', '2', '2437', '9', NULL, '1568', '1', NULL),
+('4126', '2026-06-12', '2', '3415', '9', NULL, '1633', '1', NULL),
+('4127', '2026-06-12', '2', '2250', '9', NULL, '1563', '1', NULL),
+('4128', '2026-06-12', '2', '2266', '9', NULL, '1548', '1', NULL),
+('4129', '2026-06-12', '2', '2565', '9', NULL, '1726', '1', NULL),
+('4130', '2026-06-12', '2', '2749', '9', NULL, '1628', '1', NULL),
+('4131', '2026-06-12', '2', '1786', '9', NULL, '1687', '1', NULL),
+('4132', '2026-06-12', '2', '1607', '9', NULL, '1684', '1', NULL),
+('4133', '2026-06-12', '2', '1438', '9', NULL, '1762', '1', NULL),
+('4134', '2026-06-12', '2', '733', '9', NULL, '1731', '1', NULL),
+('4135', '2026-06-12', '2', '2239', '9', NULL, '1681', '1', NULL),
+('4136', '2026-06-12', '2', '1402', '9', NULL, '1619', '1', NULL),
+('4137', '2026-06-15', '2', '1894', '9', NULL, '1617', '1', NULL),
+('4138', '2026-06-15', '2', '2751', '9', NULL, '1558', '1', NULL),
+('4139', '2026-06-15', '2', '1808', '9', NULL, '1592', '1', NULL),
+('4140', '2026-06-16', '2', '1347', '9', NULL, '1597', '1', NULL),
+('4141', '2026-06-17', '2', '2715', '9', NULL, '1592', '1', NULL),
+('4142', '2026-08-10', '2', '3155', '9', NULL, '1594', '1', NULL),
+('4143', '2026-08-10', '2', '3506', '9', NULL, '1557', '1', NULL),
+('4144', '2026-08-10', '2', '3285', '9', NULL, '1559', '1', NULL),
+('4145', '2026-08-10', '2', '2038', '9', NULL, '1561', '1', NULL),
+('4146', '2026-08-10', '2', '3505', '9', NULL, '1665', '1', NULL),
+('4147', '2026-08-10', '2', '764', '9', NULL, '1684', '1', NULL),
+('4148', '2026-08-10', '2', '1768', '9', NULL, '1558', '1', NULL),
+('4149', '2026-08-10', '2', '3293', '9', NULL, '1562', '1', NULL),
+('4150', '2026-08-10', '2', '2471', '9', NULL, '1597', '1', NULL),
+('4151', '2026-08-10', '2', '1900', '9', NULL, '1616', '1', NULL),
+('4152', '2026-08-10', '2', '1940', '9', NULL, '1630', '1', NULL),
+('4153', '2026-08-10', '2', '1933', '9', NULL, '1664', '1', NULL),
+('4154', '2026-08-10', '2', '3284', '9', NULL, '1650', '1', NULL),
+('4155', '2026-08-10', '2', '3414', '9', NULL, '1615', '1', NULL),
+('4156', '2026-08-10', '2', '3286', '9', NULL, '1733', '1', NULL),
+('4157', '2026-08-10', '2', '2715', '9', NULL, '1592', '1', NULL),
+('4158', '2026-08-10', '2', '1952', '9', NULL, '1807', '1', NULL),
+('4159', '2026-08-10', '2', '3333', '9', NULL, '1662', '1', NULL),
+('4160', '2026-08-10', '2', '2745', '9', NULL, '1730', '1', NULL),
+('4161', '2026-08-10', '2', '1400', '9', NULL, '1610', '1', NULL),
+('4162', '2026-08-10', '2', '1507', '9', NULL, '1608', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('4163', '2026-08-10', '2', '1364', '9', NULL, '1748', '1', NULL),
+('4164', '2026-08-10', '2', '3228', '9', NULL, '1724', '1', NULL),
+('4165', '2026-08-11', '2', '1370', '9', NULL, '1558', '1', NULL),
+('4166', '2026-08-11', '2', '3862', '9', NULL, '1615', '1', NULL),
+('4167', '2026-08-11', '2', '2650', '9', NULL, '1631', '1', NULL),
+('4168', '2026-08-11', '2', '1302', '9', NULL, '1687', '1', NULL),
+('4169', '2026-08-11', '2', '3412', '9', NULL, '1569', '1', NULL),
+('4170', '2026-08-11', '2', '2741', '9', NULL, '1548', '1', NULL),
+('4171', '2026-08-11', '2', '3414', '9', NULL, '1566', '1', NULL),
+('4172', '2026-08-11', '2', '3593', '9', NULL, '1639', '1', NULL),
+('4174', '2026-08-11', '2', '1323', '9', NULL, '1677', '1', NULL),
+('4175', '2026-08-11', '2', '2391', '9', NULL, '1640', '1', NULL),
+('4176', '2026-08-11', '2', '3864', '9', NULL, '1652', '1', NULL),
+('4177', '2026-08-11', '2', '1702', '9', NULL, '1653', '1', NULL),
+('4178', '2026-08-11', '2', '3865', '9', NULL, '1667', '1', NULL),
+('4179', '2025-08-11', '2', '1595', '9', NULL, '1606', '1', NULL),
+('4180', '2026-08-11', '2', '1290', '9', NULL, '1584', '1', NULL),
+('4181', '2026-08-11', '2', '1505', '9', NULL, '1580', '1', NULL),
+('4183', '2026-08-11', '2', '3281', '9', NULL, '1777', '1', NULL),
+('4184', '2026-08-11', '2', '3623', '9', NULL, '1560', '1', NULL),
+('4185', '2026-08-11', '2', '1595', '9', NULL, '1606', '1', NULL),
+('4186', '2026-08-10', '2', '2749', '9', NULL, '1578', '1', NULL),
+('4187', '2026-08-11', '2', '1663', '9', NULL, '1582', '1', NULL),
+('4188', '2026-08-10', '2', '1638', '9', NULL, '1609', '1', NULL),
+('4189', '2026-08-10', '2', '2985', '9', NULL, '1668', '1', NULL),
+('4190', '2026-08-10', '2', '1537', '9', NULL, '1581', '1', NULL),
+('4191', '2026-08-11', '2', '3859', '9', NULL, '1595', '1', NULL),
+('4192', '2026-08-11', '2', '2444', '9', NULL, '1633', '1', NULL),
+('4193', '2026-08-12', '2', '1336', '9', NULL, '1592', '1', NULL),
+('4194', '2026-08-12', '2', '1371', '9', NULL, '1558', '1', NULL),
+('4196', '2026-08-12', '2', '3867', '9', NULL, '1626', '1', NULL),
+('4197', '2026-08-12', '2', '3868', '9', NULL, '1747', '1', NULL),
+('4198', '2026-08-12', '2', '1294', '9', NULL, '1808', '1', NULL),
+('4199', '2026-08-12', '2', '1289', '9', NULL, '1809', '1', NULL),
+('4200', '2026-08-12', '2', '1053', '9', NULL, '1810', '1', NULL),
+('4201', '2026-08-12', '2', '1337', '9', NULL, '1592', '1', NULL),
+('4202', '2026-08-12', '2', '1809', '9', NULL, '1811', '1', NULL),
+('4203', '2026-08-12', '2', '1465', '9', NULL, '1610', '1', NULL),
+('4204', '2026-08-12', '2', '1545', '9', NULL, '1663', '1', NULL),
+('4205', '2026-08-12', '2', '3504', '9', NULL, '1619', '1', NULL),
+('4206', '2026-08-12', '2', '3582', '9', NULL, '1606', '1', NULL),
+('4207', '2026-08-12', '2', '3282', '9', NULL, '1669', '1', NULL),
+('4208', '2026-08-12', '2', '3159', '9', NULL, '1812', '1', NULL),
+('4209', '2026-08-12', '2', '3595', '9', NULL, '1751', '1', NULL),
+('4210', '2026-08-12', '2', '2494', '9', NULL, '1634', '1', NULL),
+('4211', '2026-08-13', '2', '1372', '9', NULL, '1558', '1', NULL),
+('4212', '2026-08-13', '2', '1807', '9', NULL, '1759', '1', NULL),
+('4213', '2026-08-13', '2', '1886', '9', NULL, '1687', '1', NULL),
+('4214', '2026-08-13', '2', '3611', '9', NULL, '1771', '1', NULL),
+('4215', '2026-08-13', '2', '1689', '9', NULL, '1577', '1', NULL),
+('4216', '2026-08-13', '2', '1509', '9', NULL, '1614', '1', NULL),
+('4217', '2026-08-13', '2', '1808', '9', NULL, '1813', '1', NULL),
+('4218', '2026-08-13', '2', '855', '9', NULL, '1797', '1', NULL),
+('4219', '2026-08-13', '2', '3861', '9', NULL, '1557', '1', NULL),
+('4220', '2026-08-13', '2', '1314', '9', NULL, '1591', '1', NULL),
+('4221', '2026-08-13', '2', '3641', '9', NULL, '1784', '1', NULL),
+('4222', '2026-08-13', '2', '2478', '9', NULL, '1724', '1', NULL),
+('4223', '2026-08-14', '2', '1373', '9', NULL, '1558', '1', NULL),
+('4224', '2026-08-14', '2', '3773', '9', NULL, '1569', '1', NULL),
+('4225', '2026-08-12', '2', '449', '9', NULL, '1650', '1', NULL),
+('4226', '2026-08-14', '2', '181', '9', NULL, '1630', '1', NULL),
+('4227', '2026-08-14', '2', '1588', '9', NULL, '1601', '1', NULL),
+('4228', '2026-08-14', '2', '2753', '9', NULL, '1572', '1', NULL),
+('4229', '2026-08-14', '2', '3626', '9', NULL, '1695', '1', NULL),
+('4230', '2026-08-14', '2', '3228', '9', NULL, '1814', '1', NULL),
+('4231', '2026-08-14', '3', '3879', '9', NULL, '1688', '1', NULL),
+('4232', '2026-08-14', '2', '3149', '9', NULL, '1681', '1', NULL),
+('4233', '2026-08-14', '2', '3415', '9', NULL, '1581', '1', NULL),
+('4234', '2026-08-14', '2', '3555', '9', NULL, '1632', '1', NULL),
+('4235', '2026-08-17', '2', '1338', '9', NULL, '1592', '1', NULL),
+('4236', '2026-08-17', '2', '1306', '9', NULL, '1631', '1', NULL),
+('4237', '2026-08-17', '2', '1374', '9', NULL, '1558', '1', NULL),
+('4238', '2026-08-17', '2', '3883', '9', NULL, '1759', '1', NULL),
+('4239', '2026-08-18', '2', '1236', '9', NULL, '1684', '1', NULL),
+('4240', '2026-08-17', '2', '3506', '9', NULL, '1617', '1', NULL),
+('4241', '2026-08-17', '2', '3624', '9', NULL, '1703', '1', NULL),
+('4242', '2026-05-18', '2', '287', '9', NULL, '1767', '1', NULL),
+('4243', '2026-08-18', '2', '3606', '9', NULL, '1559', '1', NULL),
+('4244', '2026-08-17', '2', '3230', '9', NULL, '1684', '1', NULL),
+('4245', '2026-08-17', '2', '1370', '9', NULL, '1562', '1', NULL),
+('4246', '2026-08-17', '2', '1092', '9', NULL, '1650', '1', NULL),
+('4247', '2026-08-17', '2', '1340', '9', NULL, '1592', '1', NULL),
+('4248', '2026-08-17', '2', '3417', '9', NULL, '1606', '1', NULL),
+('4249', '2026-08-17', '2', '2249', '9', NULL, '1554', '1', NULL),
+('4250', '2026-08-17', '3', '2241', '9', NULL, '1582', '1', NULL),
+('4251', '2026-08-17', '2', '1327', '9', NULL, '1815', '1', NULL),
+('4252', '2026-08-17', '2', '3163', '9', NULL, '1584', '1', NULL),
+('4253', '2026-08-17', '2', '1236', '9', NULL, '1755', '1', NULL),
+('4254', '2026-08-17', '2', '1547', '9', NULL, '1663', '1', NULL),
+('4255', '2026-08-17', '2', '1286', '9', NULL, '1786', '1', NULL),
+('4256', '2026-08-17', '2', '1639', '9', NULL, '1673', '1', NULL),
+('4257', '2026-08-17', '2', '1469', '9', NULL, '1610', '1', NULL),
+('4258', '2026-08-19', '2', '2391', '9', NULL, '1781', '1', NULL),
+('4259', '2026-08-19', '2', '1375', '9', NULL, '1558', '1', NULL),
+('4260', '2026-08-19', '2', '1292', '9', NULL, '1816', '1', NULL),
+('4261', '2026-08-19', '2', '1333', '9', NULL, '1759', '1', NULL),
+('4262', '2026-08-19', '2', '0', '9', NULL, '1640', '1', NULL),
+('4263', '2026-08-19', '2', '1877', '9', NULL, '1606', '1', NULL),
+('4264', '2026-08-19', '2', '3859', '9', NULL, '1705', '1', NULL),
+('4265', '2026-08-19', '2', '1630', '9', NULL, '1817', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('4266', '2026-08-19', '2', '1639', '9', NULL, '1807', '1', NULL),
+('4267', '2026-08-19', '2', '1323', '9', NULL, '1663', '1', NULL),
+('4268', '2026-08-19', '2', '329', '9', NULL, '1608', '1', NULL),
+('4269', '2026-08-20', '2', '1376', '9', NULL, '1558', '1', NULL),
+('4270', '2026-08-20', '2', '1801', '9', NULL, '1592', '1', NULL),
+('4271', '2026-08-20', '2', '1337', '9', NULL, '1813', '1', NULL),
+('4272', '2026-08-20', '2', '1371', '9', NULL, '1562', '1', NULL),
+('4273', '2026-08-20', '2', '1325', '9', NULL, '1677', '1', NULL),
+('4274', '2026-08-20', '2', '3230', '9', NULL, '1622', '1', NULL),
+('4275', '2026-08-20', '2', '3883', '9', NULL, '1595', '1', NULL),
+('4276', '2026-08-20', '2', '970', '9', NULL, '1768', '1', NULL),
+('4277', '2026-08-20', '2', '1518', '9', NULL, '1566', '1', NULL),
+('4278', '2026-08-20', '2', '1051', '9', NULL, '1628', '1', NULL),
+('4279', '2026-08-20', '2', '3862', '9', NULL, '1771', '1', NULL),
+('4280', '2026-08-20', '2', '1802', '9', NULL, '1592', '1', NULL),
+('4281', '2026-08-20', '2', '1373', '9', NULL, '1748', '1', NULL),
+('4282', '2026-08-20', '2', '1892', '9', NULL, '1668', '1', NULL),
+('4283', '2026-08-20', '2', '1663', '9', NULL, '1607', '1', NULL),
+('4284', '2026-08-20', '2', '3863', '9', NULL, '1579', '1', NULL),
+('4285', '2026-08-20', '2', '1242', '9', NULL, '1634', '1', NULL),
+('4286', '2026-08-20', '2', '1772', '9', NULL, '1641', '1', NULL),
+('4287', '2026-08-20', '2', '1955', '9', NULL, '1546', '1', NULL),
+('4288', '2026-08-21', '2', '1377', '9', NULL, '1558', '1', NULL),
+('4289', '2026-08-21', '2', '1336', '9', NULL, '1640', '1', NULL),
+('4290', '2026-08-21', '2', '3160', '9', NULL, '1664', '1', NULL),
+('4291', '2026-08-21', '2', '2473', '9', NULL, '1615', '1', NULL),
+('4292', '2026-08-21', '2', '3884', '9', NULL, '1569', '1', NULL),
+('4293', '2026-08-21', '2', '1454', '9', NULL, '1639', '1', NULL),
+('4294', '2026-08-21', '2', '1212', '9', NULL, '1650', '1', NULL),
+('4295', '2026-08-21', '2', '3623', '9', NULL, '1626', '1', NULL),
+('4296', '2026-06-21', '2', '3867', '9', NULL, '1633', '1', NULL),
+('4297', '2026-08-21', '2', '1354', '9', NULL, '1610', '1', NULL),
+('4298', '2026-08-21', '2', '3885', '9', NULL, '1641', '1', NULL),
+('4299', '2026-08-21', '2', '3169', '9', NULL, '1777', '1', NULL),
+('4300', '2026-08-20', '2', '2015', '9', NULL, '1815', '1', NULL),
+('4301', '2026-08-21', '2', '2751', '9', NULL, '1591', '1', NULL),
+('4302', '2026-08-24', '2', '1503', '9', NULL, '1762', '1', NULL),
+('4303', '2026-08-24', '2', '2758', '9', NULL, '1591', '1', NULL),
+('4304', '2026-08-24', '2', '3629', '9', NULL, '1818', '1', NULL),
+('4305', '2026-08-24', '2', '1370', '9', NULL, '1619', '1', NULL),
+('4306', '2026-08-24', '2', '1607', '9', NULL, '1634', '1', NULL),
+('4307', '2026-08-24', '2', '3160', '9', NULL, '1667', '1', NULL),
+('4308', '2026-08-24', '2', '3389', '9', NULL, '1673', '1', NULL),
+('4309', '2026-08-24', '2', '3884', '9', NULL, '1662', '1', NULL),
+('4310', '2026-08-24', '2', '1793', '9', NULL, '1610', '1', NULL),
+('4311', '2026-08-25', '2', '1804', '9', NULL, '1592', '1', NULL),
+('4312', '2026-08-25', '2', '1378', '9', NULL, '1558', '1', NULL),
+('4313', '2026-06-25', '2', '3899', '9', NULL, '1569', '1', NULL),
+('4314', '2026-08-25', '2', '1372', '9', NULL, '1562', '1', NULL),
+('4315', '2026-08-25', '2', '739', '9', NULL, '1548', '1', NULL),
+('4316', '2026-08-25', '2', '3414', '9', NULL, '1595', '1', NULL),
+('4317', '2026-08-25', '2', '3506', '9', NULL, '1639', '1', NULL),
+('4318', '2026-08-25', '2', '1901', '9', NULL, '1597', '1', NULL),
+('4319', '2026-08-25', '3', '861', '9', NULL, '1549', '1', NULL),
+('4320', '2026-08-25', '2', '3282', '9', NULL, '1622', '1', NULL),
+('4321', '2026-08-25', '2', '3383', '9', NULL, '1687', '1', NULL),
+('4322', '2026-08-25', '2', '2471', '9', NULL, '1631', '1', NULL),
+('4323', '2026-08-24', '2', '3640', '9', NULL, '1640', '1', NULL),
+('4324', '2026-08-25', '2', '2647', '9', NULL, '1759', '1', NULL),
+('4325', '2026-08-25', '2', '810', '9', NULL, '1819', '1', NULL),
+('4326', '2026-08-24', '2', '2687', '9', NULL, '1606', '1', NULL),
+('4327', '2026-08-25', '2', '1620', '9', NULL, '1751', '1', NULL),
+('4328', '2026-08-25', '2', '3230', '9', NULL, '1583', '1', NULL),
+('4329', '2026-08-25', '2', '3624', '9', NULL, '1667', '1', NULL),
+('4330', '2026-08-25', '2', '1952', '9', NULL, '1783', '1', NULL),
+('4331', '2026-08-25', '2', '1497', '9', NULL, '1591', '1', NULL),
+('4332', '2026-08-25', '2', '1772', '9', NULL, '1662', '1', NULL),
+('4333', '2026-08-25', '2', '2390', '9', NULL, '1748', '1', NULL),
+('4334', '2026-08-26', '2', '2386', '9', NULL, '1565', '1', NULL),
+('4337', '2026-08-26', '2', '3865', '9', NULL, '1820', '1', NULL),
+('4338', '2026-08-26', '2', '3332', '9', NULL, '1630', '1', NULL),
+('4339', '2026-08-26', '2', '1340', '9', NULL, '1610', '1', NULL),
+('4340', '2026-08-26', '2', '1877', '9', NULL, '1815', '1', NULL),
+('4341', '2026-08-26', '3', '376', '9', NULL, '1821', '1', NULL),
+('4342', '2026-08-26', '2', '1928', '9', NULL, '1668', '1', NULL),
+('4343', '2026-08-26', '2', '1854', '9', NULL, '1581', '1', NULL),
+('4344', '2026-08-27', '2', '1951', '9', NULL, '1568', '1', NULL),
+('4345', '2026-08-27', '2', '1290', '9', NULL, '1746', '1', NULL),
+('4346', '2026-08-27', '2', '2484', '9', NULL, '1652', '1', NULL),
+('4347', '2026-08-27', '2', '1521', '9', NULL, '1666', '1', NULL),
+('4348', '2026-08-27', '2', '1638', '9', NULL, '1601', '1', NULL),
+('4349', '2026-08-27', '2', '3415', '9', NULL, '1630', '1', NULL),
+('4350', '2026-08-27', '2', '2239', '9', NULL, '1608', '1', NULL),
+('4351', '2026-08-28', '2', '901', '9', NULL, '1646', '1', NULL),
+('4352', '2026-08-28', '2', '1790', '9', NULL, '1569', '1', NULL),
+('4353', '2026-08-28', '2', '3859', '9', NULL, '1548', '1', NULL),
+('4354', '2026-08-28', '2', '1292', '9', NULL, '1816', '1', NULL),
+('4355', '2026-08-28', '2', '217', '9', NULL, '1687', '1', NULL),
+('4356', '2026-08-28', '2', '1883', '9', NULL, '1606', '1', NULL),
+('4357', '2026-08-28', '2', '1289', '9', NULL, '1719', '1', NULL),
+('4358', '2026-08-28', '2', '3611', '9', NULL, '1823', '1', NULL),
+('4359', '2026-08-28', '2', '1975', '9', NULL, '1728', '1', NULL),
+('4360', '2026-08-28', '2', '309', '9', NULL, '1676', '1', NULL),
+('4361', '2026-08-28', '2', '3286', '9', NULL, '1710', '1', NULL),
+('4362', '2026-08-28', '2', '3401', '9', NULL, '1671', '1', NULL),
+('4363', '2026-08-28', '2', '3150', '9', NULL, '1587', '1', NULL),
+('4364', '2026-08-28', '2', '2239', '9', NULL, '1609', '1', NULL),
+('4365', '2026-08-28', '2', '362', '9', NULL, '1608', '1', NULL),
+('4366', '2026-08-28', '2', '3727', '9', NULL, '1546', '1', NULL),
+('4367', '2026-08-28', '2', '1878', '9', NULL, '1791', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('4368', '2026-08-31', '2', '1326', '9', NULL, '1677', '1', NULL),
+('4369', '2026-08-31', '2', '1604', '9', NULL, '1558', '1', NULL),
+('4370', '2026-08-31', '2', '3589', '9', NULL, '1569', '1', NULL),
+('4371', '2026-08-31', '2', '3417', '9', NULL, '1562', '1', NULL),
+('4372', '2026-08-31', '2', '2755', '9', NULL, '1563', '1', NULL),
+('4373', '2026-08-31', '2', '2240', '9', NULL, '1664', '1', NULL),
+('4374', '2026-08-31', '2', '2740', '9', NULL, '1808', '1', NULL),
+('4375', '2026-08-31', '2', '1294', '9', NULL, '1816', '1', NULL),
+('4376', '2026-08-31', '2', '1149', '9', NULL, '1633', '1', NULL),
+('4377', '2026-08-31', '2', '1348', '9', NULL, '1667', '1', NULL),
+('4379', '2026-08-31', '2', '2985', '9', NULL, '1591', '1', NULL),
+('4380', '2026-08-31', '2', '2012', '9', NULL, '1663', '1', NULL),
+('4381', '2026-08-31', '2', '2509', '9', NULL, '1583', '1', NULL),
+('4382', '2026-08-31', '2', '3505', '9', NULL, '1578', '1', NULL),
+('4383', '2026-08-31', '2', '1492', '9', NULL, '1580', '1', NULL),
+('4384', '2026-09-01', '2', '1885', '9', NULL, '1606', '1', NULL),
+('4385', '2026-09-01', '2', '2392', '9', NULL, '1731', '1', NULL),
+('4386', '2026-09-01', '2', '1985', '9', NULL, '1667', '1', NULL),
+('4387', '2026-09-01', '2', '1328', '9', NULL, '1668', '1', NULL),
+('4388', '2026-09-01', '2', '733', '9', NULL, '1762', '1', NULL),
+('4389', '2026-09-01', '2', '1464', '9', NULL, '1580', '1', NULL),
+('4390', '2026-09-01', '2', '1801', '9', NULL, '1610', '1', NULL),
+('4391', '2026-09-01', '2', '1860', '9', NULL, '1583', '1', NULL),
+('4392', '2026-09-01', '2', '3284', '9', NULL, '1584', '1', NULL),
+('4393', '2026-09-01', '2', '3230', '9', NULL, '1679', '1', NULL),
+('4394', '2026-09-02', '2', '2471', '9', NULL, '1631', '1', NULL),
+('4395', '2026-09-02', '2', '1889', '9', NULL, '1600', '1', NULL),
+('4396', '2026-09-02', '2', '3590', '9', NULL, '1569', '1', NULL),
+('4397', '2026-09-02', '2', '3906', '9', NULL, '1626', '1', NULL),
+('4398', '2026-09-02', '2', '3163', '9', NULL, '1622', '1', NULL),
+('4399', '2026-09-02', '2', '3624', '9', NULL, '1615', '1', NULL),
+('4400', '2026-09-02', '2', '2391', '9', NULL, '1559', '1', NULL),
+('4401', '2026-09-02', '2', '2258', '9', NULL, '1667', '1', NULL),
+('4402', '2026-09-02', '2', '3606', '9', NULL, '1607', '1', NULL),
+('4403', '2026-09-02', '2', '1881', '9', NULL, '1815', '1', NULL),
+('4404', '2026-09-02', '2', '1517', '9', NULL, '1762', '1', NULL),
+('4405', '2026-09-02', '2', '1350', '9', NULL, '1667', '1', NULL),
+('4406', '2026-09-02', '2', '1892', '9', NULL, '1777', '1', NULL),
+('4407', '2026-09-02', '2', '2266', '9', NULL, '1636', '1', NULL),
+('4408', '2026-09-02', '2', '1861', '9', NULL, '1583', '1', NULL),
+('4409', '2026-09-02', '2', '3282', '9', NULL, '1751', '1', NULL),
+('4410', '2026-09-02', '2', '384', '9', NULL, '1662', '1', NULL),
+('4411', '2026-09-03', '2', '3591', '9', NULL, '1569', '1', NULL),
+('4412', '2026-09-03', '2', '2745', '9', NULL, '1746', '1', NULL),
+('4413', '2026-09-03', '2', '1894', '9', NULL, '1617', '1', NULL),
+('4414', '2026-09-08', '2', '1457', '9', NULL, '1561', '1', NULL),
+('4415', '2026-09-03', '2', '3867', '9', NULL, '1595', '1', NULL),
+('4416', '2026-09-08', '2', '1327', '9', NULL, '1684', '1', NULL),
+('4417', '2026-09-03', '2', '1294', '9', NULL, '1825', '1', NULL),
+('4418', '2026-09-03', '2', '1660', '9', NULL, '1567', '1', NULL),
+('4419', '2026-09-03', '2', '2650', '9', NULL, '1614', '1', NULL),
+('4420', '2026-09-03', '2', '1663', '9', NULL, '1577', '1', NULL),
+('4421', '2026-09-03', '2', '1550', '9', NULL, '1703', '1', NULL),
+('4422', '2026-09-03', '2', '3181', '9', NULL, '1547', '1', NULL),
+('4423', '2026-09-03', '2', '3641', '9', NULL, '1559', '1', NULL),
+('4424', '2026-09-03', '2', '3506', '9', NULL, '1733', '1', NULL),
+('4425', '2026-09-03', '2', '3593', '9', NULL, '1615', '1', NULL),
+('4426', '2026-09-03', '2', '1882', '9', NULL, '1815', '1', NULL),
+('4427', '2026-09-04', '2', '3834', '9', NULL, '1568', '1', NULL),
+('4428', '2026-09-04', '2', '1638', '9', NULL, '1565', '1', NULL),
+('4429', '2026-09-04', '2', '1712', '9', NULL, '1597', '1', NULL),
+('4430', '2026-09-04', '2', '1091', '9', NULL, '1665', '1', NULL),
+('4431', '2026-09-04', '2', '3528', '9', NULL, '1633', '1', NULL),
+('4432', '2026-09-04', '2', '1868', '9', NULL, '1667', '1', NULL),
+('4433', '2026-09-04', '2', '1883', '9', NULL, '1815', '1', NULL),
+('4434', '2026-09-04', '2', '1053', '9', NULL, '1777', '1', NULL),
+('4435', '2026-09-04', '2', '2268', '9', NULL, '1643', '1', NULL),
+('4436', '2026-09-04', '2', '1896', '9', NULL, '1689', '1', NULL),
+('4437', '2026-09-04', '2', '2012', '9', NULL, '1812', '1', NULL),
+('4438', '2026-09-04', '2', '3118', '9', NULL, '1826', '1', NULL),
+('4439', '2026-09-04', '2', '1855', '9', NULL, '1619', '1', NULL),
+('4440', '2026-09-04', '2', '1855', '9', NULL, '1581', '1', NULL),
+('4441', '2026-09-04', '2', '3504', '9', NULL, '1619', '1', NULL),
+('4442', '2026-09-04', '2', '805', '9', NULL, '1546', '1', NULL),
+('4443', '2026-09-04', '2', '1862', '9', NULL, '1583', '1', NULL),
+('4444', '2026-09-04', '2', '1892', '9', NULL, '1663', '1', NULL),
+('4445', '2026-09-08', '2', '1807', '9', NULL, '1668', '1', NULL),
+('4446', '2026-09-22', '3', '2280', '9', NULL, '1755', '1', NULL),
+('4447', '2026-09-08', '2', '2035', '9', NULL, '1663', '1', NULL),
+('4448', '2026-09-08', '2', '3630', '9', NULL, '1583', '1', NULL),
+('4449', '2026-09-08', '2', '2749', '9', NULL, '1546', '1', NULL),
+('4450', '2026-09-08', '2', '3582', '9', NULL, '1591', '1', NULL),
+('4451', '2026-09-09', '2', '1892', '9', NULL, '1684', '1', NULL),
+('4452', '2026-09-09', '2', '3623', '9', NULL, '1622', '1', NULL),
+('4453', '2026-09-09', '2', '2231', '9', NULL, '1630', '1', NULL),
+('4454', '2026-09-09', '2', '1984', '9', NULL, '1558', '1', NULL),
+('4455', '2026-09-09', '2', '3163', '9', NULL, '1566', '1', NULL),
+('4456', '2026-09-09', '2', '3895', '9', NULL, '1639', '1', NULL),
+('4457', '2026-09-09', '2', '3160', '9', NULL, '1562', '1', NULL),
+('4458', '2026-09-09', '2', '3229', '9', NULL, '0', '1', NULL),
+('4459', '2026-09-09', '2', '764', '9', NULL, '1648', '1', NULL),
+('4460', '2026-09-09', '2', '1773', '9', NULL, '1547', '1', NULL),
+('4461', '2026-09-09', '2', '2745', '9', NULL, '1797', '1', NULL),
+('4462', '2026-09-09', '2', '3862', '9', NULL, '1615', '1', NULL),
+('4463', '2026-09-09', '2', '1982', '9', NULL, '1606', '1', NULL),
+('4464', '2026-09-09', '2', '1545', '9', NULL, '1637', '1', NULL),
+('4465', '2026-09-09', '2', '3506', '9', NULL, '1804', '1', NULL),
+('4466', '2026-09-09', '2', '1884', '9', NULL, '1815', '1', NULL),
+('4467', '2026-09-09', '2', '3894', '9', NULL, '1827', '1', NULL),
+('4468', '2026-09-09', '2', '3230', '9', NULL, '1605', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('4469', '2026-09-09', '2', '1347', '9', NULL, '1748', '1', NULL),
+('4470', '2026-09-09', '2', '2273', '9', NULL, '1663', '1', NULL),
+('4471', '2026-09-09', '2', '1539', '9', NULL, '1785', '1', NULL),
+('4472', '2026-09-09', '2', '3278', '9', NULL, '1581', '1', NULL),
+('4473', '2026-09-09', '2', '1916', '9', NULL, '1554', '1', NULL),
+('4474', '2026-09-10', '2', '1986', '9', NULL, '1558', '1', NULL),
+('4475', '2026-09-10', '2', '3686', '9', NULL, '1569', '1', NULL),
+('4476', '2026-09-10', '2', '1805', '9', NULL, '1592', '1', NULL),
+('4477', '2026-09-10', '2', '1808', '9', NULL, '1759', '1', NULL),
+('4478', '2026-09-10', '2', '1952', '9', NULL, '1565', '1', NULL),
+('4479', '2026-09-10', '2', '3415', '9', NULL, '1601', '1', NULL),
+('4480', '2026-09-10', '2', '1654', '9', NULL, '1649', '1', NULL),
+('4481', '2026-09-10', '2', '1885', '9', NULL, '1815', '1', NULL),
+('4482', '2026-09-10', '2', '3505', '9', NULL, '1578', '1', NULL),
+('4483', '2026-09-10', '2', '1175', '9', NULL, '1728', '1', NULL),
+('4484', '2026-09-10', '2', '3861', '9', NULL, '1584', '1', NULL),
+('4485', '2026-09-10', '2', '1802', '9', NULL, '1610', '1', NULL),
+('4486', '2026-09-11', '2', '3276', '9', NULL, '1569', '1', NULL),
+('4487', '2026-09-11', '2', '2690', '9', NULL, '1664', '1', NULL),
+('4488', '2026-09-11', '2', '302', '9', NULL, '1811', '1', NULL),
+('4489', '2026-09-11', '2', '2411', '9', NULL, '1633', '1', NULL),
+('4490', '2026-09-11', '2', '1635', '9', NULL, '1825', '1', NULL),
+('4491', '2026-09-11', '2', '309', '9', NULL, '1732', '1', NULL),
+('4492', '2026-09-11', '2', '3283', '9', NULL, '1622', '1', NULL),
+('4493', '2026-09-11', '2', '1955', '9', NULL, '1571', '1', NULL),
+('4494', '2026-09-11', '2', '2249', '9', NULL, '1606', '1', NULL),
+('4495', '2026-09-11', '2', '908', '9', NULL, '1762', '1', NULL),
+('4496', '2026-09-11', '2', '1370', '9', NULL, '1663', '1', NULL),
+('4497', '2026-09-11', '2', '1899', '9', NULL, '1607', '1', NULL),
+('4498', '2026-09-11', '2', '1294', '9', NULL, '1805', '1', NULL),
+('4499', '2026-09-11', '2', '3284', '9', NULL, '1718', '1', NULL),
+('4500', '2026-09-11', '2', '2731', '9', NULL, '1757', '1', NULL),
+('4501', '2026-09-11', '2', '1308', '9', NULL, '1591', '1', NULL),
+('4502', '2026-09-14', '2', '1928', '9', NULL, '1684', '1', NULL),
+('4503', '2026-09-14', '2', '2243', '9', NULL, '1746', '1', NULL),
+('4504', '2026-09-14', '2', '1962', '9', NULL, '1558', '1', NULL),
+('4505', '2026-09-14', '2', '1805', '9', NULL, '1592', '1', NULL),
+('4506', '2026-09-14', '2', '1619', '9', NULL, '1665', '1', NULL),
+('4507', '2026-09-14', '2', '3137', '9', NULL, '1615', '1', NULL),
+('4508', '2026-09-14', '2', '1378', '9', NULL, '1606', '1', NULL),
+('4509', '2026-09-14', '2', '999', '9', NULL, '1815', '1', NULL),
+('4510', '2026-09-14', '2', '3883', '9', NULL, '1818', '1', NULL),
+('4511', '2026-09-14', '2', '384', '9', NULL, '1636', '1', NULL),
+('4512', '2026-09-14', '2', '1819', '9', NULL, '1827', '1', NULL),
+('4513', '2026-09-14', '2', '3526', '9', NULL, '1673', '1', NULL),
+('4514', '2026-09-14', '2', '1472', '9', NULL, '1789', '1', NULL),
+('4515', '2026-09-14', '2', '3899', '9', NULL, '1662', '1', NULL),
+('4516', '2026-09-15', '2', '3281', '9', NULL, '1569', '1', NULL),
+('4517', '2026-09-15', '2', '1620', '9', NULL, '1562', '1', NULL),
+('4518', '2026-09-15', '2', '3865', '9', NULL, '1639', '1', NULL),
+('4519', '2026-09-15', '2', '3529', '9', NULL, '1794', '1', NULL),
+('4520', '2026-09-15', '2', '3862', '9', NULL, '1703', '1', NULL),
+('4521', '2026-09-15', '2', '2386', '9', NULL, '1622', '1', NULL),
+('4522', '2026-09-15', '2', '2647', '9', NULL, '1829', '1', NULL),
+('4523', '2026-09-15', '2', '1752', '9', NULL, '1830', '1', NULL),
+('4524', '2026-09-15', '2', '3149', '9', NULL, '1667', '1', NULL),
+('4525', '2026-09-15', '2', '1333', '9', NULL, '1668', '1', NULL),
+('4526', '2026-09-15', '2', '3885', '9', NULL, '1789', '1', NULL),
+('4527', '2026-09-15', '2', '1324', '9', NULL, '1803', '1', NULL),
+('4528', '2026-09-15', '3', '1638', '9', NULL, '1778', '1', NULL),
+('4529', '2026-09-15', '2', '3623', '9', NULL, '1784', '1', NULL),
+('4530', '2026-09-16', '2', '3910', '9', NULL, '1631', '1', NULL),
+('4531', '2026-09-16', '2', '1328', '9', NULL, '1684', '1', NULL),
+('4532', '2026-09-16', '2', '2749', '9', NULL, '1557', '1', NULL),
+('4533', '2026-09-16', '2', '1379', '9', NULL, '1558', '1', NULL),
+('4534', '2026-09-16', '2', '3554', '9', NULL, '1831', '1', NULL),
+('4535', '2026-09-16', '2', '2715', '9', NULL, '1829', '1', NULL),
+('4536', '2026-09-16', '2', '2271', '9', NULL, '1568', '1', NULL),
+('4537', '2026-09-16', '2', '1876', '9', NULL, '1606', '1', NULL),
+('4538', '2026-09-16', '2', '1577', '9', NULL, '1678', '1', NULL),
+('4539', '2026-09-16', '2', '1545', '9', NULL, '1591', '1', NULL),
+('4540', '2026-09-16', '2', '132', '9', NULL, '1669', '1', NULL),
+('4541', '2026-09-16', '2', '1768', '9', NULL, '1662', '1', NULL),
+('4542', '2026-09-16', '2', '3886', '9', NULL, '1641', '1', NULL),
+('4543', '2026-09-16', '2', '3640', '9', NULL, '1826', '1', NULL),
+('4544', '2026-09-16', '2', '3555', '9', NULL, '1662', '1', NULL),
+('4545', '2026-09-16', '2', '1274', '9', NULL, '1663', '1', NULL),
+('4546', '2026-09-16', '2', '2647', '9', NULL, '1832', '1', NULL),
+('4547', '2026-09-17', '2', '3292', '9', NULL, '1569', '1', NULL),
+('4548', '2026-09-17', '2', '1895', '9', NULL, '1797', '1', NULL),
+('4549', '2026-09-17', '2', '1395', '9', NULL, '1829', '1', NULL),
+('4550', '2026-09-17', '2', '3911', '9', NULL, '1559', '1', NULL),
+('4551', '2026-09-17', '2', '2751', '9', NULL, '1592', '1', NULL),
+('4552', '2026-09-17', '2', '1289', '9', NULL, '1667', '1', NULL),
+('4553', '2026-09-17', '2', '1472', '9', NULL, '1643', '1', NULL),
+('4554', '2026-09-17', '2', '3149', '9', NULL, '1731', '1', NULL),
+('4555', '2026-09-17', '2', '3506', '9', NULL, '1833', '1', NULL),
+('4556', '2026-09-17', '2', '1361', '9', NULL, '1610', '1', NULL),
+('4557', '2026-09-18', '2', '3415', '9', NULL, '1622', '1', NULL),
+('4558', '2026-09-18', '2', '2715', '9', NULL, '1726', '1', NULL),
+('4559', '2026-09-18', '2', '3293', '9', NULL, '1569', '1', NULL),
+('4560', '2026-09-18', '2', '2268', '9', NULL, '1684', '1', NULL),
+('4561', '2026-09-18', '2', '1336', '9', NULL, '1748', '1', NULL),
+('4562', '2026-09-18', '2', '2471', '9', NULL, '1815', '1', NULL),
+('4563', '2026-09-18', '2', '1768', '9', NULL, '1606', '1', NULL),
+('4564', '2026-09-18', '2', '2745', '9', NULL, '1704', '1', NULL),
+('4565', '2026-09-18', '2', '3606', '9', NULL, '1578', '1', NULL),
+('4566', '2026-09-18', '2', '1860', '9', NULL, '1748', '1', NULL),
+('4567', '2026-09-22', '2', '1982', '9', NULL, '1558', '1', NULL),
+('4568', '2026-09-22', '2', '2392', '9', NULL, '1691', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('4569', '2026-09-22', '2', '2741', '9', NULL, '1566', '1', NULL),
+('4570', '2026-09-22', '2', '2758', '9', NULL, '1665', '1', NULL),
+('4571', '2026-09-22', '2', '1327', '9', NULL, '1834', '1', NULL),
+('4572', '2026-09-22', '2', '3598', '9', NULL, '1684', '1', NULL),
+('4573', '2026-09-22', '2', '3866', '9', NULL, '1569', '1', NULL),
+('4574', '2026-09-22', '2', '3527', '9', NULL, '1622', '1', NULL),
+('4575', '2026-09-22', '2', '3163', '9', NULL, '1820', '1', NULL),
+('4576', '2026-09-22', '2', '3610', '9', NULL, '1568', '1', NULL),
+('4577', '2026-09-22', '2', '1347', '9', NULL, '1759', '1', NULL),
+('4578', '2026-09-22', '2', '1977', '9', NULL, '1630', '1', NULL),
+('4579', '2026-09-22', '2', '3859', '9', NULL, '1807', '1', NULL),
+('4580', '2026-09-22', '2', '1872', '9', NULL, '1610', '1', NULL),
+('4581', '2026-09-22', '2', '1370', '9', NULL, '1606', '1', NULL),
+('4582', '2026-09-22', '2', '1808', '9', NULL, '1668', '1', NULL),
+('4583', '2026-09-22', '2', '3592', '9', NULL, '1682', '1', NULL),
+('4584', '2026-09-22', '2', '3333', '9', NULL, '1634', '1', NULL),
+('4585', '2026-09-22', '2', '2472', '9', NULL, '1825', '1', NULL),
+('4586', '2026-09-22', '2', '1371', '9', NULL, '1606', '1', NULL),
+('4587', '2026-09-22', '2', '2743', '9', NULL, '1681', '1', NULL),
+('4588', '2026-09-22', '2', '685', '9', NULL, '1583', '1', NULL),
+('4589', '2026-09-22', '2', '1535', '9', NULL, '1610', '1', NULL),
+('4590', '2026-09-22', '2', '1472', '9', NULL, '1621', '1', NULL),
+('4591', '2026-09-22', '2', '1507', '9', NULL, '1605', '1', NULL),
+('4592', '2026-09-22', '2', '2231', '9', NULL, '1608', '1', NULL),
+('4593', '2026-09-22', '2', '2715', '9', NULL, '1776', '1', NULL),
+('4594', '2026-09-23', '2', '3867', '9', NULL, '1631', '1', NULL),
+('4595', '2026-09-23', '2', '1518', '9', NULL, '1733', '1', NULL),
+('4596', '2026-09-23', '2', '3914', '9', NULL, '1759', '1', NULL),
+('4597', '2026-09-23', '2', '1333', '9', NULL, '1684', '1', NULL),
+('4598', '2026-09-23', '2', '3910', '9', NULL, '1633', '1', NULL),
+('4599', '2026-09-23', '2', '1910', '9', NULL, '1630', '1', NULL),
+('4600', '2026-09-23', '2', '3504', '9', NULL, '1665', '1', NULL),
+('4601', '2026-09-23', '2', '1092', '9', NULL, '1650', '11', NULL),
+('4602', '2026-09-23', '2', '3286', '9', NULL, '1547', '1', NULL),
+('4603', '2026-09-23', '2', '3282', '9', NULL, '1615', '1', NULL),
+('4604', '2026-09-23', '2', '1290', '9', NULL, '1628', '1', NULL),
+('4605', '2026-09-23', '2', '1986', '9', NULL, '1606', '1', NULL),
+('4606', '2026-09-23', '2', '2266', '9', NULL, '1731', '1', NULL),
+('4607', '2026-09-23', '2', '2085', '9', NULL, '1578', '1', NULL),
+('4608', '2026-09-24', '2', '3150', '9', NULL, '1665', '1', NULL),
+('4609', '2026-09-24', '2', '3160', '9', NULL, '1684', '1', NULL),
+('4610', '2026-09-24', '2', '3182', '9', NULL, '1822', '1', NULL),
+('4611', '2026-09-24', '2', '3910', '9', NULL, '1595', '1', NULL),
+('4612', '2026-09-24', '2', '3869', '9', NULL, '1797', '1', NULL),
+('4613', '2026-09-24', '2', '1975', '9', NULL, '1808', '1', NULL),
+('4614', '2026-09-24', '2', '1292', '9', NULL, '1565', '1', NULL),
+('4615', '2026-09-24', '2', '3916', '9', NULL, '1835', '1', NULL),
+('4616', '2026-09-24', '2', '1861', '9', NULL, '1748', '1', NULL),
+('4617', '2026-09-24', '2', '1962', '9', NULL, '1606', '1', NULL),
+('4618', '2026-09-24', '2', '3921', '9', NULL, '1791', '1', NULL),
+('4619', '2026-09-24', '2', '1348', '9', NULL, '1668', '1', NULL),
+('4620', '2026-09-24', '2', '3149', '9', NULL, '1662', '1', NULL),
+('4621', '2026-09-24', '2', '1364', '9', NULL, '1610', '1', NULL),
+('4622', '2026-10-05', '2', '3906', '9', NULL, '1631', '1', NULL),
+('4623', '2026-10-05', '2', '1895', '9', NULL, '1565', '1', NULL),
+('4624', '2026-10-05', '2', '3913', '9', NULL, '1569', '1', NULL),
+('4625', '2026-10-05', '2', '3355', '9', NULL, '1568', '1', NULL),
+('4626', '2026-10-05', '2', '1479', '9', NULL, '1562', '1', NULL),
+('4627', '2026-10-05', '2', '788', '9', NULL, '1746', '1', NULL),
+('4628', '2026-10-05', '2', '3868', '9', NULL, '1622', '1', NULL),
+('4629', '2026-10-05', '2', '1337', '9', NULL, '1759', '1', NULL),
+('4630', '2026-10-05', '2', '3177', '9', NULL, '1650', '1', NULL),
+('4631', '2026-10-05', '2', '2242', '9', NULL, '1816', '1', NULL),
+('4632', '2026-10-05', '2', '2610', '9', NULL, '1593', '1', NULL),
+('4633', '2026-10-05', '2', '3910', '9', NULL, '1626', '1', NULL),
+('4634', '2026-10-05', '2', '3626', '9', NULL, '1595', '1', NULL),
+('4635', '2026-10-05', '2', '2750', '9', NULL, '1615', '1', NULL),
+('4636', '2026-10-05', '2', '1466', '9', NULL, '1610', '1', NULL),
+('4637', '2026-10-05', '2', '1356', '9', NULL, '1606', '1', NULL),
+('4638', '2026-10-05', '2', '2508', '9', NULL, '1583', '1', NULL),
+('4639', '2026-10-05', '2', '1336', '9', NULL, '1668', '1', NULL),
+('4641', '2026-10-05', '2', '2484', '9', NULL, '1578', '1', NULL),
+('4642', '2026-10-05', '2', '1851', '9', NULL, '1741', '1', NULL),
+('4643', '2026-10-05', '2', '3287', '9', NULL, '1705', '1', NULL),
+('4644', '2026-10-05', '2', '2391', '9', NULL, '1836', '1', NULL),
+('4645', '2026-10-05', '2', '3909', '9', NULL, '1652', '1', NULL),
+('4646', '2026-10-06', '2', '3506', '9', NULL, '1666', '1', NULL),
+('4647', '2026-10-06', '2', '1128', '9', NULL, '1572', '1', NULL),
+('4648', '2026-10-06', '2', '1296', '9', NULL, '1559', '1', NULL),
+('4649', '2026-10-06', '2', '3118', '9', NULL, '0', '1', NULL),
+('4650', '2026-10-06', '2', '3282', '9', NULL, '1703', '1', NULL),
+('4651', '2026-10-06', '3', '3555', '9', NULL, '1677', '1', NULL),
+('4652', '2026-10-06', '2', '1889', '9', NULL, '1684', '1', NULL),
+('4653', '2026-10-06', '2', '1357', '9', NULL, '1606', '1', NULL),
+('4654', '2026-10-06', '2', '1289', '9', NULL, '1704', '1', NULL),
+('4655', '2026-10-06', '2', '2087', '9', NULL, '1762', '1', NULL),
+('4656', '2026-10-06', '2', '3865', '9', NULL, '1679', '1', NULL),
+('4657', '2026-10-06', '2', '841', '9', NULL, '1815', '1', NULL),
+('4658', '2026-10-06', '2', '2748', '9', NULL, '1837', '1', NULL),
+('4659', '2026-10-06', '2', '2085', '9', NULL, '1608', '1', NULL),
+('4660', '2026-10-07', '2', '1928', '9', NULL, '1813', '1', NULL),
+('4661', '2026-10-07', '2', '3181', '9', NULL, '1595', '1', NULL),
+('4662', '2026-10-07', '2', '2472', '9', NULL, '1661', '1', NULL),
+('4663', '2026-10-07', '2', '1069', '9', NULL, '1665', '1', NULL),
+('4664', '2026-10-07', '2', '1952', '9', NULL, '1763', '1', NULL),
+('4665', '2026-10-07', '3', '2481', '9', NULL, '1838', '1', NULL),
+('4666', '2026-10-07', '2', '1359', '9', NULL, '1606', '1', NULL),
+('4668', '2026-10-07', '2', '2742', '9', NULL, '1681', '1', NULL),
+('4669', '2026-10-07', '2', '3554', '9', NULL, '1607', '1', NULL),
+('4670', '2026-10-07', '2', '1523', '9', NULL, '1634', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('4671', '2026-10-08', '2', '3348', '9', NULL, '1568', '1', NULL),
+('4672', '2026-10-08', '2', '297', '9', NULL, '1597', '1', NULL),
+('4673', '2026-10-08', '2', '3867', '9', NULL, '1622', '1', NULL),
+('4674', '2026-10-08', '2', '3919', '9', NULL, '1811', '1', NULL),
+('4675', '2026-10-08', '2', '3919', '9', NULL, '1839', '1', NULL),
+('4676', '2026-10-08', '2', '1480', '9', NULL, '1562', '1', NULL),
+('4677', '2026-10-09', '2', '375', '9', NULL, '1840', '1', NULL),
+('4678', '2026-10-09', '2', '1198', '9', NULL, '1841', '1', NULL),
+('4679', '2026-10-09', '2', '3188', '9', NULL, '1569', '1', NULL),
+('4680', '2026-10-09', '2', '1292', '9', NULL, '1825', '1', NULL),
+('4681', '2026-10-09', '2', '3284', '9', NULL, '1695', '1', NULL),
+('4682', '2026-10-09', '2', '3415', '9', NULL, '1747', '1', NULL),
+('4683', '2026-10-19', '2', '3506', '9', NULL, '1691', '1', NULL),
+('4684', '2026-10-19', '2', '3921', '9', NULL, '1569', '1', NULL),
+('4685', '2026-10-19', '2', '1338', '9', NULL, '1726', '1', NULL),
+('4686', '2026-10-19', '2', '1481', '9', NULL, '1562', '1', NULL),
+('4687', '2026-10-19', '2', '1708', '9', NULL, '1564', '1', NULL),
+('4688', '2026-10-19', '2', '1521', '9', NULL, '1633', '1', NULL),
+('4689', '2026-10-19', '2', '1520', '9', NULL, '1630', '1', NULL),
+('4690', '2026-10-19', '2', '1984', '9', NULL, '1829', '1', NULL),
+('4691', '2026-10-19', '2', '2745', '9', NULL, '1559', '1', NULL),
+('4692', '2026-10-19', '2', '362', '9', NULL, '1679', '1', NULL),
+('4693', '2026-10-19', '2', '3595', '9', NULL, '1606', '1', NULL),
+('4694', '2026-10-19', '2', '1337', '9', NULL, '1668', '1', NULL),
+('4695', '2026-10-19', '2', '3245', '9', NULL, '1777', '1', NULL),
+('4696', '2026-10-19', '2', '3285', '9', NULL, '1837', '1', NULL),
+('4697', '2026-10-19', '2', '3625', '9', NULL, '1704', '1', NULL),
+('4698', '2026-10-19', '2', '3895', '9', NULL, '1583', '1', NULL),
+('4699', '2026-10-19', '2', '1212', '9', NULL, '1589', '1', NULL),
+('4700', '2026-10-19', '2', '788', '9', NULL, '1751', '1', NULL),
+('4701', '2026-10-19', '2', '1862', '9', NULL, '1748', '1', NULL),
+('4702', '2026-10-20', '2', '1242', '9', NULL, '1834', '1', NULL),
+('4703', '2026-10-20', '2', '3934', '9', NULL, '1595', '1', NULL),
+('4704', '2026-10-20', '2', '306', '9', NULL, '1548', '1', NULL),
+('4705', '2026-10-20', '2', '2508', '9', NULL, '1842', '1', NULL),
+('4706', '2026-10-20', '2', '2749', '9', NULL, '1639', '1', NULL),
+('4707', '2026-10-20', '2', '3861', '9', NULL, '1566', '1', NULL),
+('4708', '2026-10-20', '2', '3867', '9', NULL, '1797', '1', NULL),
+('4709', '2026-10-20', '2', '1645', '9', NULL, '1606', '1', NULL),
+('4710', '2026-10-20', '2', '1573', '9', NULL, '1678', '1', NULL),
+('4711', '2026-10-20', '2', '3270', '9', NULL, '1669', '1', NULL),
+('4712', '2026-10-20', '3', '2426', '9', NULL, '1550', '1', NULL),
+('4713', '2026-10-20', '2', '3163', '9', NULL, '1608', '1', NULL),
+('4714', '2026-10-21', '2', '3932', '9', NULL, '1631', '1', NULL),
+('4715', '2026-10-21', '2', '2650', '9', NULL, '1822', '1', NULL),
+('4716', '2026-10-21', '2', '3906', '9', NULL, '1622', '1', NULL),
+('4717', '2026-10-21', '2', '2753', '9', NULL, '1820', '1', NULL),
+('4718', '2026-10-21', '2', '3869', '9', NULL, '1650', '1', NULL),
+('4719', '2026-10-21', '2', '3870', '9', NULL, '1771', '1', NULL),
+('4720', '2026-10-21', '2', '1569', '9', NULL, '1606', '1', NULL),
+('4721', '2026-10-21', '2', '3160', '9', NULL, '1815', '1', NULL),
+('4722', '2026-10-21', '2', '3865', '9', NULL, '1584', '1', NULL),
+('4723', '2026-10-21', '2', '1940', '9', NULL, '1762', '1', NULL),
+('4724', '2026-10-21', '2', '1463', '9', NULL, '1610', '1', NULL),
+('4725', '2026-10-21', '2', '1347', '9', NULL, '1668', '1', NULL),
+('4726', '2026-10-21', '2', '1896', '9', NULL, '1731', '1', NULL),
+('4727', '2026-10-21', '2', '3863', '9', NULL, '1755', '1', NULL),
+('4728', '2026-10-21', '2', '1983', '9', NULL, '1788', '1', NULL),
+('4729', '2026-10-21', '2', '1895', '9', NULL, '1828', '1', NULL),
+('4730', '2026-10-21', '2', '3593', '9', NULL, '1662', '1', NULL),
+('4731', '2026-10-21', '2', '3933', '9', NULL, '1705', '1', NULL),
+('4732', '2026-10-22', '2', '2512', '9', NULL, '1842', '1', NULL),
+('4733', '2026-10-22', '2', '3149', '9', NULL, '1559', '1', NULL),
+('4734', '2026-10-22', '2', '2647', '9', NULL, '1684', '1', NULL),
+('4735', '2026-10-22', '2', '3917', '9', NULL, '1558', '1', NULL),
+('4736', '2026-10-22', '2', '1289', '9', NULL, '1691', '1', NULL),
+('4737', '2026-10-22', '2', '2268', '9', NULL, '1596', '1', NULL),
+('4738', '2026-10-22', '2', '1856', '9', NULL, '1581', '1', NULL),
+('4739', '2026-10-22', '2', '3862', '9', NULL, '1578', '1', NULL),
+('4740', '2026-10-23', '2', '2745', '9', NULL, '1577', '1', NULL),
+('4741', '2026-10-23', '2', '3286', '9', NULL, '1600', '1', NULL),
+('4742', '2026-10-23', '2', '3626', '9', NULL, '1565', '1', NULL),
+('4743', '2026-10-23', '2', '2661', '9', NULL, '1561', '1', NULL),
+('4744', '2026-10-23', '2', '1483', '9', NULL, '1562', '1', NULL),
+('4745', '2026-10-23', '2', '3199', '9', NULL, '1665', '1', NULL),
+('4746', '2026-10-23', '2', '2751', '9', NULL, '1664', '1', NULL),
+('4747', '2026-10-23', '2', '1479', '9', NULL, '1841', '1', NULL),
+('4748', '2026-10-23', '2', '3894', '9', NULL, '1656', '1', NULL),
+('4749', '2026-10-23', '2', '3283', '9', NULL, '1607', '1', NULL),
+('4750', '2026-10-26', '2', '102', '9', NULL, '1630', '1', NULL),
+('4751', '2026-10-26', '2', '1286', '9', NULL, '1665', '1', NULL),
+('4752', '2026-10-26', '2', '3859', '9', NULL, '1796', '1', NULL),
+('4753', '2026-10-26', '2', '723', '9', NULL, '1640', '1', NULL),
+('4754', '2026-10-26', '2', '3868', '9', NULL, '1601', '1', NULL),
+('4755', '2026-10-26', '2', '1480', '9', NULL, '1841', '1', NULL),
+('4756', '2026-10-26', '2', '1620', '9', NULL, '1815', '1', NULL),
+('4757', '2026-10-26', '2', '3589', '9', NULL, '1606', '1', NULL),
+('4758', '2026-10-26', '2', '3416', '9', NULL, '1610', '1', NULL),
+('4759', '2026-10-26', '2', '1359', '9', NULL, '1663', '1', NULL),
+('4760', '2026-10-26', '2', '281', '9', NULL, '1669', '1', NULL),
+('4761', '2026-10-27', '2', '3890', '9', NULL, '1633', '1', NULL),
+('4762', '2026-10-27', '2', '1290', '9', NULL, '1802', '1', NULL),
+('4763', '2026-10-27', '2', '3937', '9', NULL, '1615', '1', NULL),
+('4764', '2026-10-27', '2', '1354', '9', NULL, '1832', '1', NULL),
+('4765', '2026-10-29', '2', '2250', '9', NULL, '1815', '1', NULL),
+('4766', '2026-11-03', '2', '1785', '9', NULL, '1561', '1', NULL),
+('4767', '2026-11-03', '2', '1807', '9', NULL, '1596', '1', NULL),
+('4768', '2026-11-03', '2', '2260', '9', NULL, '1679', '1', NULL),
+('4769', '2026-11-03', '2', '3635', '9', NULL, '1583', '1', NULL),
+('4770', '2026-11-04', '2', '3913', '9', NULL, '1606', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('4771', '2026-11-04', '2', '1340', '9', NULL, '1668', '1', NULL),
+('4772', '2026-11-04', '2', '3163', '9', NULL, '1751', '1', NULL),
+('4773', '2026-11-04', '2', '3915', '9', NULL, '1844', '1', NULL),
+('4774', '2026-11-04', '2', '1986', '9', NULL, '1554', '1', NULL),
+('4775', '2026-11-05', '2', '3861', '9', NULL, '1691', '1', NULL),
+('4776', '2026-11-05', '2', '3149', '9', NULL, '1820', '1', NULL),
+('4777', '2026-11-05', '2', '1808', '9', NULL, '1684', '1', NULL),
+('4778', '2026-11-05', '2', '3910', '9', NULL, '1622', '1', NULL),
+('4779', '2026-11-05', '2', '676', '9', NULL, '1559', '1', NULL),
+('4780', '2026-11-05', '2', '1899', '9', NULL, '1665', '1', NULL),
+('4781', '2026-11-05', '2', '1634', '9', NULL, '1570', '1', NULL),
+('4782', '2026-11-09', '2', '1425', '9', NULL, '1652', '1', NULL),
+('4783', '2026-11-05', '2', '3568', '9', NULL, '1827', '1', NULL),
+('4784', '2026-11-06', '2', '1788', '9', NULL, '1562', '1', NULL),
+('4785', '2026-11-06', '2', '3933', '9', NULL, '1548', '1', NULL),
+('4786', '2026-11-06', '2', '2484', '9', NULL, '1566', '1', NULL),
+('4787', '2026-11-06', '2', '3932', '9', NULL, '1577', '1', NULL),
+('4788', '2026-11-06', '2', '2758', '9', NULL, '1664', '1', NULL),
+('4789', '2026-11-06', '2', '2487', '9', NULL, '1830', '1', NULL),
+('4790', '2026-11-06', '2', '2392', '9', NULL, '1634', '1', NULL),
+('4791', '2026-11-06', '2', '3437', '9', NULL, '1777', '1', NULL),
+('4792', '2026-11-06', '2', '3686', '9', NULL, '1606', '1', NULL),
+('4793', '2026-11-06', '2', '1502', '9', NULL, '1731', '1', NULL),
+('4794', '2026-11-06', '2', '3907', '9', NULL, '1844', '1', NULL),
+('4795', '2026-11-06', '2', '3924', '9', NULL, '1673', '1', NULL),
+('4796', '2026-11-09', '2', '1558', '9', NULL, '1559', '1', NULL),
+('4797', '2026-11-09', '2', '2748', '9', NULL, '1631', '1', NULL),
+('4798', '2026-11-09', '2', '970', '9', NULL, '1650', '1', NULL),
+('4799', '2026-11-09', '2', '2508', '9', NULL, '1687', '1', NULL),
+('4800', '2026-11-09', '2', '3896', '9', NULL, '1845', '1', NULL),
+('4801', '2026-11-09', '2', '1660', '9', NULL, '1639', '1', NULL),
+('4802', '2026-11-09', '3', '2296', '9', NULL, '1562', '1', NULL),
+('4803', '2026-11-09', '2', '2512', '9', NULL, '1687', '1', NULL),
+('4804', '2026-11-09', '2', '1457', '9', NULL, '1585', '1', NULL),
+('4805', '2026-11-09', '2', '250', '9', NULL, '1823', '1', NULL),
+('4806', '2026-11-09', '2', '1962', '9', NULL, '1554', '1', NULL),
+('4807', '2026-11-09', '2', '3414', '9', NULL, '1846', '1', NULL),
+('4808', '2026-11-09', '2', '3929', '9', NULL, '1791', '1', NULL),
+('4809', '2026-11-10', '2', '3624', '9', NULL, '1790', '1', NULL),
+('4810', '2026-11-10', '2', '3800', '9', NULL, '1762', '1', NULL),
+('4811', '2026-11-10', '2', '3890', '9', NULL, '1584', '1', NULL),
+('4812', '2026-11-10', '2', '3149', '9', NULL, '1805', '1', NULL),
+('4813', '2026-11-10', '2', '1480', '9', NULL, '1844', '1', NULL),
+('4814', '2026-11-10', '2', '1801', '9', NULL, '1668', '1', NULL),
+('4815', '2026-11-11', '2', '2715', '9', NULL, '1684', '1', NULL),
+('4816', '2026-11-11', '2', '3775', '9', NULL, '1568', '1', NULL),
+('4817', '2026-11-11', '2', '3611', '9', NULL, '1633', '1', NULL),
+('4818', '2026-11-11', '2', '3884', '9', NULL, '1649', '1', NULL),
+('4819', '2026-11-11', '2', '2722', '9', NULL, '1648', '1', NULL),
+('4820', '2026-11-11', '2', '3160', '9', NULL, '1798', '1', NULL),
+('4821', '2026-11-11', '2', '1645', '9', NULL, '1815', '1', NULL),
+('4822', '2026-11-11', '2', '1481', '9', NULL, '1812', '1', NULL),
+('4823', '2026-11-12', '2', '1289', '9', NULL, '1565', '1', NULL),
+('4824', '2026-11-12', '2', '1333', '9', NULL, '1563', '1', NULL),
+('4825', '2026-11-12', '2', '3595', '9', NULL, '1664', '1', NULL),
+('4826', '2026-11-12', '2', '728', '9', NULL, '1847', '1', NULL),
+('4827', '2026-11-12', '2', '1083', '9', NULL, '1547', '1', NULL),
+('4828', '2026-11-12', '2', '3865', '9', NULL, '1691', '1', NULL),
+('4829', '2026-11-12', '2', '3588', '9', NULL, '1606', '1', NULL),
+('4830', '2026-11-12', '2', '3417', '9', NULL, '1668', '1', NULL),
+('4831', '2026-11-12', '2', '1307', '9', NULL, '1581', '1', NULL),
+('4832', '2026-11-12', '2', '2335', '9', NULL, '1681', '1', NULL),
+('4833', '2026-11-12', '2', '788', '9', NULL, '1579', '1', NULL),
+('4834', '2026-11-12', '2', '1483', '9', NULL, '1844', '1', NULL),
+('4835', '2026-11-12', '2', '1567', '9', NULL, '1815', '1', NULL),
+('4836', '2026-11-13', '2', '1347', '9', NULL, '1684', '1', NULL),
+('4837', '2026-11-13', '2', '3861', '9', NULL, '1622', '1', NULL),
+('4838', '2026-11-13', '2', '2745', '9', NULL, '1600', '1', NULL),
+('4839', '2026-11-13', '2', '3505', '9', NULL, '1597', '1', NULL),
+('4840', '2026-11-13', '2', '1689', '9', NULL, '1566', '1', NULL),
+('4841', '2026-11-13', '2', '2755', '9', NULL, '1848', '1', NULL),
+('4842', '2026-11-13', '2', '3906', '9', NULL, '1595', '1', NULL),
+('4843', '2026-11-13', '2', '2244', '9', NULL, '1606', '1', NULL),
+('4844', '2026-11-13', '3', '1286', '9', NULL, '1689', '1', NULL),
+('4845', '2026-11-13', '3', '2256', '9', NULL, '1837', '1', NULL),
+('4846', '2026-11-13', '2', '1785', '9', NULL, '1844', '1', NULL),
+('4847', '2026-11-13', '2', '764', '9', NULL, '1586', '1', NULL),
+('4848', '2026-11-16', '2', '2245', '9', NULL, '1733', '1', NULL),
+('4849', '2026-11-16', '2', '793', '9', NULL, '1811', '1', NULL),
+('4850', '2026-11-17', '2', '132', '9', NULL, '1575', '1', NULL),
+('4851', '2026-11-17', '2', '3590', '9', NULL, '1606', '1', NULL),
+('4852', '2026-11-17', '2', '1568', '9', NULL, '1815', '1', NULL),
+('4853', '2025-11-17', '2', '1982', '9', NULL, '1554', '1', NULL),
+('4854', '2026-11-17', '2', '979', '9', NULL, '1762', '1', NULL),
+('4855', '2026-11-17', '2', '3916', '9', NULL, '1679', '1', NULL),
+('4856', '2026-11-17', '2', '3306', '9', NULL, '1850', '1', NULL),
+('4857', '2026-11-17', '2', '1292', '9', NULL, '1807', '1', NULL),
+('4858', '2026-11-17', '2', '1786', '9', NULL, '1844', '1', NULL),
+('4859', '2026-11-18', '2', '3933', '9', NULL, '1726', '1', NULL),
+('4860', '2026-11-18', '2', '3606', '9', NULL, '1548', '1', NULL),
+('4861', '2026-11-18', '2', '1370', '9', NULL, '1564', '1', NULL),
+('4862', '2026-11-18', '2', '1336', '9', NULL, '1684', '1', NULL),
+('4863', '2026-11-18', '2', '2386', '9', NULL, '1801', '1', NULL),
+('4864', '2026-11-18', '2', '3623', '9', NULL, '1665', '1', NULL),
+('4865', '2026-11-18', '2', '2250', '9', NULL, '1798', '1', NULL),
+('4866', '2026-11-18', '2', '966', '9', NULL, '1762', '1', NULL),
+('4867', '2026-11-18', '2', '2249', '9', NULL, '1554', '1', NULL),
+('4868', '2026-11-18', '2', '3591', '9', NULL, '1606', '1', NULL),
+('4869', '2026-11-18', '2', '1787', '9', NULL, '1844', '1', NULL),
+('4870', '2026-11-19', '2', '3909', '9', NULL, '1691', '1', NULL);
+INSERT INTO `emprestimo` (`idEmprestimo`, `DataEmprestimo`, `StatusEmprestimo`, `livro_idLivro`, `usuario_idUsuario`, `prof_idProf`, `aluno_idAluno`, `Quantidade_emp`, `DataCobranca`) VALUES
+('4871', '2026-11-19', '2', '2647', '9', NULL, '1596', '1', NULL),
+('4872', '2026-11-19', '2', '2764', '9', NULL, '1633', '1', NULL),
+('4873', '2026-11-19', '2', '1806', '9', NULL, '1834', '1', NULL),
+('4874', '2026-11-23', '2', '3224', '9', NULL, '1830', '1', NULL),
+('4875', '2026-11-23', '2', '1569', '9', NULL, '1791', '1', NULL),
+('4876', '2026-11-24', '2', '3627', '9', NULL, '1554', '1', NULL),
+('4877', '2026-11-27', '2', '3181', '9', NULL, '1781', '1', NULL);
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `genero`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `genero`;
+CREATE TABLE `genero` (
+  `idGenero` int(11) NOT NULL AUTO_INCREMENT,
+  `NomeGenero` varchar(50) NOT NULL,
+  PRIMARY KEY (`idGenero`)
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `genero` (`idGenero`, `NomeGenero`) VALUES
+('1', 'Autoajuda'),
+('2', 'Biografia'),
+('3', 'ClÃ¡ssico'),
+('4', 'Conto'),
+('5', 'Fantasia'),
+('6', 'FicÃ§Ã£o'),
+('7', 'Poesia'),
+('8', 'Romance'),
+('9', 'Outro'),
+('10', 'CrÃ´nica'),
+('11', 'Quadrinho'),
+('12', 'DidÃ¡tico'),
+('13', 'Mitologia'),
+('14', 'Teatro'),
+('15', 'infantojuvenil');
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `idioma`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `idioma`;
+CREATE TABLE `idioma` (
+  `idIdioma` int(11) NOT NULL AUTO_INCREMENT,
+  `Idioma` varchar(50) NOT NULL,
+  PRIMARY KEY (`idIdioma`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `idioma` (`idIdioma`, `Idioma`) VALUES
+('1', 'PortuguÃªs'),
+('2', 'InglÃªs'),
+('3', 'Espanhol');
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `livro`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `livro`;
+CREATE TABLE `livro` (
+  `idLivro` int(11) NOT NULL AUTO_INCREMENT,
+  `NomeLivro` varchar(100) NOT NULL,
+  `IBSMLivro` varchar(50) DEFAULT NULL,
+  `Tombo` varchar(200) NOT NULL,
+  `LocalLivro` varchar(250) DEFAULT NULL,
+  `PrateleiraLivro` varchar(100) DEFAULT NULL,
+  `ColunaLivro` varchar(100) DEFAULT NULL,
+  `autor_idAutor` int(11) NOT NULL,
+  `Genero_idGenero` int(11) NOT NULL,
+  `Idioma_idIdioma` int(11) NOT NULL,
+  `FotoLivro` blob DEFAULT NULL,
+  `EditoraLivro` varchar(100) DEFAULT NULL,
+  `EdicaoLivro` varchar(100) DEFAULT NULL,
+  `CaminhoFotoLivro` varchar(255) DEFAULT NULL,
+  `Quantidadelivros` int(11) NOT NULL,
+  `DidaticoLivro` varchar(10) DEFAULT NULL,
+  `autor_idAutor1` int(11) NOT NULL,
+  PRIMARY KEY (`idLivro`),
+  UNIQUE KEY `idLivro` (`idLivro`),
+  KEY `fk_Livro_Altor_idx` (`autor_idAutor`),
+  KEY `fk_Livro_Genero1_idx` (`Genero_idGenero`),
+  KEY `fk_Livro_Idioma1_idx` (`Idioma_idIdioma`),
+  KEY `fk_livro_autor1_idx` (`autor_idAutor1`),
+  CONSTRAINT `fk_Livro_Genero1` FOREIGN KEY (`Genero_idGenero`) REFERENCES `genero` (`idGenero`),
+  CONSTRAINT `fk_Livro_Idioma1` FOREIGN KEY (`Idioma_idIdioma`) REFERENCES `idioma` (`idIdioma`)
+) ENGINE=InnoDB AUTO_INCREMENT=4015 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('21', 'NÃ£o se iluda, nÃ£o', '158.1', '10.328', '-', NULL, NULL, '0', '1', '1', NULL, 'IntrÃ­nseca', '1', NULL, '1', NULL, '0'),
+('22', 'NÃ£o se enrola, nÃ£o', '155.2', '10.373', '', NULL, NULL, '0', '1', '1', NULL, 'IntrÃ­nseca', '1', NULL, '1', NULL, '0'),
+('25', 'Cidade das Cinzas', '', '10.280', '-', NULL, NULL, '0', '5', '1', NULL, 'Record Ltda', '-', NULL, '3', NULL, '0'),
+('26', 'Cidade dos Ossos', '-', '10.283', '-', NULL, NULL, '0', '6', '1', NULL, 'Record Ltda', '-', NULL, '3', NULL, '0'),
+('31', 'O mÃ¡gico de Oz (HQ)', '-', '10.298', '-', NULL, NULL, '0', '11', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '3', NULL, '0'),
+('32', 'As viagens de Gulliver', '-', '10.301', '-', NULL, NULL, '0', '6', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '3', NULL, '0'),
+('35', 'As mil e uma noites', '-', '10.311', '-', NULL, NULL, '0', '5', '1', NULL, 'L & Pm Editores', '-', NULL, '3', NULL, '0'),
+('37', 'Shamballa', '-', '10.317', '-', NULL, NULL, '0', '11', '1', NULL, 'Paninibooks', '-', NULL, '3', NULL, '0'),
+('38', 'CascÃ£o 50 anos (HQ)', '-', '10.320', '-', NULL, NULL, '0', '11', '1', NULL, 'Paninibooks', '-', NULL, '3', NULL, '0'),
+('40', 'A garota que vocÃª deixou para trÃ¡s', '-', '10.329', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '3', NULL, '0'),
+('46', 'O Alquimista', '-', '10.347', '-', NULL, NULL, '0', '8', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('51', 'Chico Bento: HistÃ³rias de pescador (HQ)', '-', '10.362', '-', NULL, NULL, '0', '11', '1', NULL, 'L & Pm ', '-', NULL, '3', NULL, '0'),
+('54', 'Cidade das Cinzas', '', '10.281', '-', NULL, NULL, '0', '5', '1', NULL, 'Record Ltda', '-', NULL, '3', NULL, '0'),
+('55', 'Cidade das Cinzas', '', '10.282', '-', NULL, NULL, '0', '5', '1', NULL, 'Record Ltda', '-', NULL, '3', NULL, '0'),
+('56', 'Cidade dos Ossos', '-', '10.284', '-', NULL, NULL, '0', '6', '1', NULL, 'Record Ltda', '-', NULL, '3', NULL, '0'),
+('57', 'Cidade dos Ossos', '-', '10.285', '-', NULL, NULL, '0', '6', '1', NULL, 'Record Ltda', '-', NULL, '3', NULL, '0'),
+('66', 'O mÃ¡gico de Oz (HQ)', '-', '10.299', '-', NULL, NULL, '0', '11', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '3', NULL, '0'),
+('67', 'O mÃ¡gico de Oz (HQ)', '-', '10.300', '-', NULL, NULL, '0', '11', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '3', NULL, '0'),
+('68', 'As Viagens de Gulliver', '-', '10.302', '-', NULL, NULL, '0', '11', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '3', NULL, '0'),
+('69', 'As viagens de Gulliver', '-', '10.303', '-', NULL, NULL, '0', '11', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '3', NULL, '0'),
+('70', 'Vinte mil lÃ©guas submarinas', '-', '10.304', '-', NULL, NULL, '0', '11', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '3', NULL, '0'),
+('71', 'Vinte mil lÃ©guas submarinas', '-', '10.305', '-', NULL, NULL, '0', '6', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '3', NULL, '0'),
+('72', 'Vinte mil lÃ©guas submarinas', '-', '10.306', '-', NULL, NULL, '0', '11', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '3', NULL, '0'),
+('76', 'Retalhos de uma vida', '=', '10.312', '-', NULL, NULL, '0', '2', '1', NULL, '-', '-', NULL, '1', NULL, '0'),
+('77', 'As mil e uma noites', '-', '10.312', '-', NULL, NULL, '0', '5', '1', NULL, 'L & Pm Editores', '-', NULL, '3', NULL, '0'),
+('78', 'As mil e uma noites', '-', '10.313', '-', NULL, NULL, '0', '11', '1', NULL, 'L & Pm Editores', '-', NULL, '3', NULL, '0'),
+('81', 'Shamballa', '-', '10.318', '-', NULL, NULL, '0', '11', '1', NULL, 'Paninibooks', '-', NULL, '3', NULL, '0'),
+('82', 'Shamballa', '-', '10.319', '-', NULL, NULL, '0', '11', '1', NULL, 'Paninibooks', '-', NULL, '3', NULL, '0'),
+('85', 'VocÃª Ã© insubstituÃ­vel', '-', '10.324', '-', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('86', 'VocÃª Ã© insubstituÃ­vel', '-', '10.325', '-', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('95', 'No mundo da Luna', '-', '10.339', '-', NULL, NULL, '0', '8', '1', NULL, 'VÃªnus', '-', NULL, '3', NULL, '0'),
+('101', 'O Alquimista', '-', '10.348', '-', NULL, NULL, '0', '8', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('102', 'O Alquimista', '-', '10.349', '-', NULL, NULL, '0', '8', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('105', 'O teorema Katherine', '-', '10.354', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '3', NULL, '0'),
+('118', 'Superman: Qual Ã© o preÃ§o do amanhÃ¢', '-', '10.370', '-', NULL, NULL, '0', '11', '1', NULL, 'Panini Comics', '-', NULL, '3', NULL, '0'),
+('121', 'Quem Ã© vocÃª, Alasca?', '-', '10.374', '-', NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '-', NULL, '3', NULL, '0'),
+('122', 'O vendedor de sonhos', '', '10.377', '-', NULL, NULL, '0', '6', '1', NULL, 'Planeta', '-', NULL, '3', NULL, '0'),
+('123', 'GestÃ£o da emoÃ§Ã£o', '-', '10.380', '-', NULL, NULL, '0', '1', '1', NULL, 'Saraiva', '-', NULL, '1', NULL, '0'),
+('124', 'Brida', '-', '10.383', '-', NULL, NULL, '0', '8', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('125', 'Maktub', '-', '10.386', '-', NULL, NULL, '0', '6', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('128', 'O caÃ§ador de pipas', '-', '10.395', '-', NULL, NULL, '0', '8', '1', NULL, 'Globo Livros', '-', NULL, '2', NULL, '0'),
+('129', 'TraiÃ§Ã£o entre amigas', '-', '10.397', '-', NULL, NULL, '0', '8', '1', NULL, 'Rocco', '-', NULL, '2', NULL, '0'),
+('130', 'Era uma vez minha primeira vez', '-', '10.399', '-', NULL, NULL, '0', '8', '1', NULL, 'Rocco', '-', NULL, '2', NULL, '0'),
+('131', 'ConfissÃµes de uma garota', '-', '10.401', '-', NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '-', NULL, '2', NULL, '0'),
+('132', 'HistÃ³rias ExtraordinÃ¡rias', '', '10.403', '-', NULL, NULL, '0', '4', '1', NULL, 'Martin Claret', '-', NULL, '2', NULL, '0'),
+('134', 'Quem Ã© vocÃª, Alasca?', '-', '10.376', '-', NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '-', NULL, '3', NULL, '0'),
+('135', 'O vendedor de sonhos', '', '10.378', '-', NULL, NULL, '0', '6', '1', NULL, 'Planeta', '-', NULL, '3', NULL, '0'),
+('136', 'O vendedor de sonhos', '', '10.379', '-', NULL, NULL, '0', '6', '1', NULL, 'Planeta', '-', NULL, '3', NULL, '0'),
+('137', 'GestÃ£o da emoÃ§Ã£o', '-', '10.381', '-', NULL, NULL, '0', '1', '1', NULL, 'Saraiva', '-', NULL, '1', NULL, '0'),
+('138', 'GestÃ£o da emoÃ§Ã£o', '-', '10.382', '-', NULL, NULL, '0', '1', '1', NULL, 'Saraiva', '-', NULL, '1', NULL, '0'),
+('140', 'Brida', '-', '10.384', '-', NULL, NULL, '0', '8', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('141', 'Brida', '-', '10.385', '-', NULL, NULL, '0', '8', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('142', 'Maktub', '-', '10.387', '-', NULL, NULL, '0', '6', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('143', 'Maktub', '-', '10.388', '-', NULL, NULL, '0', '6', '1', NULL, 'Sextante', '-', NULL, '3', NULL, '0'),
+('146', 'Anna e o beijo francÃªs', '-', '10.393', '-', NULL, NULL, '0', '8', '1', NULL, 'Novo Conceito', '-', NULL, '3', NULL, '0'),
+('147', 'Anna e o beijo francÃªs', '-', '10.394', '-', NULL, NULL, '0', '8', '1', NULL, 'Novo Conceito', '-', NULL, '3', NULL, '0'),
+('148', 'O caÃ§ador de pipas', '-', '10.396', '-', NULL, NULL, '0', '8', '1', NULL, 'Globo Livros', '-', NULL, '2', NULL, '0'),
+('149', 'TraiÃ§Ã£o entre amigas', '-', '10.398', '-', NULL, NULL, '0', '8', '1', NULL, 'Rocco', '-', NULL, '2', NULL, '0'),
+('150', 'Era uma vez minha primeira vez', '-', '10.400', '-', NULL, NULL, '0', '1', '1', NULL, 'Rocco', '-', NULL, '2', NULL, '0'),
+('151', 'ConfissÃµes de uma garota', '-', '10.402', '-', NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '-', NULL, '2', NULL, '0'),
+('152', 'HistÃ³rias ExtraordinÃ¡rias', '', '10.404', '-', NULL, NULL, '0', '4', '1', NULL, 'Martin Claret', '-', NULL, '2', NULL, '0'),
+('153', 'O morro dos ventos uivantes', '-', '10.405', '-', NULL, NULL, '0', '8', '1', NULL, 'Martin Closet', '-', NULL, '2', NULL, '0'),
+('155', 'O Fantasma de Canterville', '-', '10.407', '-', NULL, NULL, '0', '11', '1', NULL, 'Companhia Editora Nacional', '-', NULL, '3', NULL, '0'),
+('156', 'O fantasma de Canterville', '-', '10.408', '-', NULL, NULL, '0', '5', '1', NULL, 'Companhia Editora Nacional', '-', NULL, '3', NULL, '0'),
+('157', 'O fantasma de Canterville', '-', '10.409', '-', NULL, NULL, '0', '5', '1', NULL, 'Companhia Editora Nacional', '-', NULL, '3', NULL, '0'),
+('160', 'As vantagens de ser invisÃ­vel', '-', '10.412', '-', NULL, NULL, '0', '6', '1', NULL, 'Rocco', '-', NULL, '3', NULL, '0'),
+('166', 'A paixÃ£o segundo G.H.', '-', '10.418', '-', NULL, NULL, '0', '8', '1', NULL, 'Rocco', '-', NULL, '3', NULL, '0'),
+('167', 'A paixÃ£o segundo G.H.', '-', '10.419', '-', NULL, NULL, '0', '8', '1', NULL, 'Rocco', '-', NULL, '3', NULL, '0'),
+('168', 'A paixÃ£o segundo G.H.', '-', '10.420', '-', NULL, NULL, '0', '8', '1', NULL, 'Rocco', '-', NULL, '3', NULL, '0'),
+('169', 'Perto do coraÃ§Ã£o selvagem', '-', '10.491', '-', NULL, NULL, '0', '3', '1', NULL, 'Rocco', '-', NULL, '3', NULL, '0'),
+('170', 'Perto do coraÃ§Ã£o selvagem', '-', '10.492', '-', NULL, NULL, '0', '3', '1', NULL, 'Rocco', '-', NULL, '3', NULL, '0'),
+('171', 'Perto do coraÃ§Ã£o selvagem', '-', '10.493', '-', NULL, NULL, '0', '3', '1', NULL, 'Rocco', '-', NULL, '3', NULL, '0'),
+('175', 'Os miserÃ¡veis (HQ)', '-', '10.427', '-', NULL, NULL, '0', '11', '1', NULL, 'L & PM', '-', NULL, '2', NULL, '0'),
+('176', 'Os miserÃ¡veis (HQ)', '-', '10.428', '-', NULL, NULL, '0', '11', '1', NULL, 'L & PM', '-', NULL, '2', NULL, '0'),
+('178', 'Orgulho e Preconceito', '-', '10.430', '-', NULL, NULL, '0', '6', '1', NULL, 'Martin Claret', '-', NULL, '3', NULL, '0'),
+('180', 'O Jogador', '-', '10.432', '-', NULL, NULL, '0', '6', '1', NULL, 'Martin Claret', '-', NULL, '3', NULL, '0'),
+('181', 'O Jogador', '-', '10.433', '-', NULL, NULL, '0', '6', '1', NULL, 'Martin Claret', '-', NULL, '3', NULL, '0'),
+('183', 'O idiota', '-', '10.435', '-', NULL, NULL, '0', '6', '1', NULL, 'Martin Claret', '-', NULL, '3', NULL, '0'),
+('184', 'O idiota', '-', '10.436', '-', NULL, NULL, '0', '8', '1', NULL, 'Martin Claret', '-', NULL, '3', NULL, '0'),
+('185', 'O idiota', '-', '10.437', '-', NULL, NULL, '0', '6', '1', NULL, 'Martin Claret', '-', NULL, '3', NULL, '0'),
+('186', 'Odisseia', '-', '10.438', '-', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '-', NULL, '3', NULL, '0'),
+('187', 'Contos de amor, de loucura e de morte', '-', '10.441', '-', NULL, NULL, '0', '8', '1', NULL, 'Hedra', '-', NULL, '2', NULL, '0'),
+('188', 'Contos de amor, de loucura e de morte', '-', '10.442', '-', NULL, NULL, '0', '8', '1', NULL, 'Hedra', '-', NULL, '2', NULL, '0'),
+('189', 'Divina ComÃ©dia', '-', '10.442', '-', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret ', '-', NULL, '2', NULL, '0'),
+('190', 'Divina ComÃ©dia', '-', '10.443', '-', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret ', '-', NULL, '2', NULL, '0'),
+('194', 'Cinco minutos e a viuvinha', '-', '10.448', '-', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '-', NULL, '3', NULL, '0'),
+('196', 'Cinco minutos e a viuvinha', '-', '10.450', '-', NULL, NULL, '0', '8', '1', NULL, 'Ãtica', '-', NULL, '3', NULL, '0'),
+('197', 'O quinze', '-', '10.451', '-', NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '-', NULL, '3', NULL, '0'),
+('198', 'O quinze', '-', '10.452', '-', NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '-', NULL, '3', NULL, '0'),
+('199', 'O quinze', '-', '10.453', '-', NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '-', NULL, '3', NULL, '0'),
+('200', 'Todos os contos', '-', '10.454', '-', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '-', NULL, '2', NULL, '0'),
+('201', 'Todos os contos', '-', '10.455', '-', NULL, NULL, '0', '4', '1', NULL, 'Rocco', '-', NULL, '2', NULL, '0'),
+('202', 'Cordel', '-', '10.456', '-', NULL, NULL, '0', '9', '1', NULL, 'Hedra', '-', NULL, '3', NULL, '0'),
+('203', 'Cordel', '-', '10.457', '-', NULL, NULL, '0', '9', '1', NULL, 'Hedra', '-', NULL, '3', NULL, '0'),
+('204', 'Cordel', '-', '10.458', '-', NULL, NULL, '0', '9', '1', NULL, 'Hedra', '-', NULL, '3', NULL, '0'),
+('208', 'Os criminosos vieram para o chÃ¡', '-', '10.462', '-', NULL, NULL, '0', '6', '1', NULL, 'FTD', '-', NULL, '1', NULL, '0'),
+('209', 'Floresta Nacional de Araripe', '', '10.462', '-', NULL, NULL, '0', '9', '1', NULL, 'Tempo d\'Imagem', '-', NULL, '1', NULL, '0'),
+('210', 'Os miserÃ¡veis (HQ)', '-', '10.464', '-', NULL, NULL, '0', '11', '1', NULL, 'L & PM', '-', NULL, '1', NULL, '0'),
+('214', 'Cidade do Fogo Celestial', '-', '10.468', '-', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '-', NULL, '1', NULL, '0'),
+('215', 'Cidade do Fogo Celestial', '-', '10.469', '-', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '-', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('216', 'Cidade do Fogo Celestial', '-', '10.470', '-', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '-', NULL, '1', NULL, '0'),
+('217', 'Por lugares incrÃ­veis', '-', '10.471', '-', NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '-', NULL, '2', NULL, '0'),
+('219', 'O demÃ´nio do meio-dia', '-', '10.473', '-', NULL, NULL, '0', '6', '1', NULL, 'Companhia das letras', '-', NULL, '1', NULL, '0'),
+('220', 'SuperaÃ§Ã£o: enfrentando a dependÃªncia e a inseguran', '-', '10.474', '-', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '-', NULL, '1', NULL, '0'),
+('221', 'Eu, Safiya', '-', '10.476', '-', NULL, NULL, '0', '2', '1', NULL, 'Verus', '-', NULL, '1', NULL, '0'),
+('227', 'Anna Karenina', '', '10.482', '-', NULL, NULL, '0', '8', '1', NULL, 'Dover', '-', NULL, '3', NULL, '0'),
+('231', 'Romeu E Julieta. Tito AndrÃ´nico', '-', '10.486', '-', NULL, NULL, '0', '3', '1', NULL, 'Ediouro', '-', NULL, '1', NULL, '0'),
+('232', 'Hamlet', '-', '10.487', '-', NULL, NULL, '0', '3', '1', NULL, 'Escala educacional', '-', NULL, '1', NULL, '0'),
+('233', 'O grande escarcÃ©u', '-', '10.488', '-', NULL, NULL, '0', '8', '1', NULL, 'Moderna', '-', NULL, '1', NULL, '0'),
+('234', 'Maggie e a guerra do chocolate', '-', '10.489', '-', NULL, NULL, '0', '6', '1', NULL, 'Melhoramentos', '-', NULL, '1', NULL, '0'),
+('235', 'Depois de vocÃª', '-', '', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('236', 'Batalha espiritual', '-', '10.491', '-', NULL, NULL, '0', '1', '1', NULL, 'Petra', '-', NULL, '1', NULL, '0'),
+('237', 'MalÃ©vola', '-', '10.492', '-', NULL, NULL, '0', '5', '1', NULL, 'Universo dos livros', '-', NULL, '1', NULL, '0'),
+('238', 'CrepÃºsculo: ediÃ§Ã£o especial (10 anos)', '-', '10.493', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('240', 'Reforma agrÃ¡ria quando?', '-', '10.495', '-', NULL, NULL, '0', '9', '1', NULL, 'Senado Federal', '-', NULL, '1', NULL, '0'),
+('241', 'HistÃ³ria das lutas dos trabalhadores', '-', '10.496', '-', NULL, NULL, '0', '1', '1', NULL, 'Mauad X', '-', NULL, '1', NULL, '0'),
+('247', 'A casa do penhasco', '-', '10.502', '-', NULL, NULL, '0', '3', '1', NULL, 'L & PM', '-', NULL, '1', NULL, '0'),
+('250', 'A vida sabe o que faz', '-', '10.505', '-', NULL, NULL, '0', '8', '1', NULL, 'Centro de estudos, vida e consciÃªncia', '-', NULL, '1', NULL, '0'),
+('251', 'Poesia que transforma', '-', '10.506', '-', NULL, NULL, '0', '7', '1', NULL, 'Sextante', '-', NULL, '1', NULL, '0'),
+('252', 'As pedras Ã©lficas de Shannara', '-', '10.507', '-', NULL, NULL, '0', '5', '1', NULL, 'SaÃ­da de emergÃªncia ', '-', NULL, '1', NULL, '0'),
+('253', '20 passos para a paz interior', '-', '10.508', '-', NULL, NULL, '0', '1', '1', NULL, 'Agir', '-', NULL, '2', NULL, '0'),
+('254', '20 passos para a paz interior', '-', '10.509', '-', NULL, NULL, '0', '1', '1', NULL, 'Agir', '-', NULL, '2', NULL, '0'),
+('255', '10 respostas que vÃ£o mudar a sua vida', '-', '10.510', '-', NULL, NULL, '0', '1', '1', NULL, 'Petra', '-', NULL, '1', NULL, '0'),
+('256', 'Querido dane-se', '-', '10.511', '-', NULL, NULL, '0', '1', '1', NULL, 'BenvirÃ¡', '-', NULL, '1', NULL, '0'),
+('257', 'O cearence', '', '10.513', '-', NULL, NULL, '0', '9', '1', NULL, 'Escrituras', '-', NULL, '3', NULL, '0'),
+('258', 'O cearence', '', '10.514', '-', NULL, NULL, '0', '9', '1', NULL, 'Escrituras', '-', NULL, '3', NULL, '0'),
+('259', 'O cearence', '', '10.515', '-', NULL, NULL, '0', '9', '1', NULL, 'Escrituras', '-', NULL, '3', NULL, '0'),
+('260', 'Combate espiritual no dia a dia', '-', '10.516', '-', NULL, NULL, '0', '1', '1', NULL, 'Petra', '-', NULL, '1', NULL, '0'),
+('262', 'Ainda sou eu', '-', '10.518', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('263', 'Nada mais a perder', '-', '10.519', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('264', 'Um navio das noivas', '-', '10.520', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('265', 'Quem Ã© vocÃª, Alaska?', '-', '10.521', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('266', 'Cidades de Papel', '-', '10.522', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('267', 'Hades', '-', '10.523', '-', NULL, NULL, '0', '6', '1', NULL, 'Nova fronteira', '-', NULL, '1', NULL, '0'),
+('268', 'O poder da escolha', '-', '10.524', '-', NULL, NULL, '0', '1', '1', NULL, 'Vida e consciÃªncia', '-', NULL, '1', NULL, '0'),
+('270', 'Todo mundo tem um anjo da guarda', '-', '10.526', '-', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '-', NULL, '1', NULL, '0'),
+('271', 'A garota no trem', '-', '10.527', '-', NULL, NULL, '0', '1', '1', NULL, 'Record', '-', NULL, '1', NULL, '0'),
+('272', 'Os crimes', '-', '10.528', '-', NULL, NULL, '0', '6', '1', NULL, 'L & PM', '-', NULL, '1', NULL, '0'),
+('273', 'O melhor de mim', '', '10.529', '-', NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '-', NULL, '1', NULL, '0'),
+('274', 'O fio do destino', '-', '10.530', '-', NULL, NULL, '0', '8', '1', NULL, 'Centro de estudos, vida e consciÃªncia', '-', NULL, '1', NULL, '0'),
+('275', 'MatemÃ¡tica instrumental', '-', '10.531', '-', NULL, NULL, '0', '9', '1', NULL, 'Senac Nacional', '-', NULL, '1', NULL, '0'),
+('276', 'Qualidade em prestaÃ§Ãµes de serviÃ§os', '-', '10.532', '-', NULL, NULL, '0', '9', '1', NULL, 'Senac Nacional', '-', NULL, '1', NULL, '0'),
+('277', 'DislÃ©xico: eu ou a escola?', '-', '10.533', '-', NULL, NULL, '0', '9', '1', NULL, 'ExpressÃ£o GrÃ¡fica e Edit', '-', NULL, '1', NULL, '0'),
+('278', 'AlÃ©m das GÃ´ndulas', '-', '10.534', '1', NULL, NULL, '0', '9', '1', NULL, 'Senac', '-', NULL, '1', NULL, '0'),
+('279', 'O livro dos espÃ­ritos', '-', '10.535', '-', NULL, NULL, '0', '9', '1', NULL, 'IDE', '-', NULL, '1', NULL, '0'),
+('280', 'Cultivando virtudes', '-', '10.536', '-', NULL, NULL, '0', '1', '1', NULL, 'NEAJ', '-', NULL, '1', NULL, '0'),
+('281', 'O doador de memÃ³rias', '', '10.537', '-', NULL, NULL, '0', '5', '1', NULL, 'Arqueiro', '-', NULL, '1', NULL, '0'),
+('283', 'O mensageiro', '-', '10.539', '-', NULL, NULL, '0', '5', '1', NULL, 'Arqueiro', '-', NULL, '1', NULL, '0'),
+('284', 'Juntos para sempre', '-', '10.540', '-', NULL, NULL, '0', '8', '1', NULL, 'Harper Collins', '-', NULL, '1', NULL, '0'),
+('285', 'Anjos e demÃ´nios', '-', '10.541', '-', NULL, NULL, '0', '5', '1', NULL, 'Arqueiro', '-', NULL, '1', NULL, '0'),
+('286', 'O sÃ­mbolo perdido', '-', '10.542', '', NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '-', NULL, '1', NULL, '0'),
+('287', 'Garotos, garotas e outras matÃ©rias', '-', '10.543', '', NULL, NULL, '0', '6', '1', NULL, 'Galera Record', '-', NULL, '1', NULL, '0'),
+('288', 'Eu fico loko 2', '-', '10.544', '', NULL, NULL, '0', '2', '1', NULL, 'Novas pÃ¡ginas', '-', NULL, '1', NULL, '0'),
+('289', 'Guia definitivo da mÃ£e cristÃ£', '-', '10.545', '', NULL, NULL, '0', '9', '1', NULL, 'Thomas Nelson Brasil', '-', NULL, '1', NULL, '0'),
+('290', 'Pais brilhantes, professores fascinantes', '-', '10.546', '-', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '-', NULL, '1', NULL, '0'),
+('291', 'Glimmerglass: O encontro de dois mundos', '-', '10.547', '-', NULL, NULL, '0', '5', '1', NULL, 'Universo dos livros', '-', NULL, '1', NULL, '0'),
+('292', 'Labirinto no escuro ', '-', '10.548', '-', NULL, NULL, '0', '5', '1', NULL, 'Positivo', '-', NULL, '1', NULL, '0'),
+('293', 'LÃ³z: a evoluÃ§Ã£o ', '-', '10.549', '-', NULL, NULL, '0', '6', '1', NULL, 'Pandorga', '-', NULL, '1', NULL, '0'),
+('294', 'O menino que acredita em milagres', '-', '10.550', '-', NULL, NULL, '0', '2', '1', NULL, 'Universo dos livros', '-', NULL, '1', NULL, '0'),
+('295', 'Cem anos de rosas', '-', '10.551', '-', NULL, NULL, '0', '9', '1', NULL, 'Loyola', '-', NULL, '1', NULL, '0'),
+('296', 'Eva', '-', '10.552', '-', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '-', NULL, '1', NULL, '0'),
+('297', 'Por que vocÃª nÃ£o quer mais ir Ã  igreja?', '-', '10.553', '-', NULL, NULL, '0', '1', '1', NULL, 'Arqueiro', '-', NULL, '1', NULL, '0'),
+('298', 'O mistÃ©rio do reencontro', '', '10.554', '-', NULL, NULL, '0', '6', '1', NULL, 'Vida e ConsciÃªncia', '-', NULL, '1', NULL, '0'),
+('301', 'Julieta', '-', '10.556', '-', NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '-', NULL, '1', NULL, '0'),
+('302', 'Garota CristÃ£', '-', '10.557', '-', NULL, NULL, '0', '1', '1', NULL, 'Planeta', '-', NULL, '1', NULL, '0'),
+('303', 'Apaixonados', '-', '10.558', '-', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '-', NULL, '1', NULL, '0'),
+('304', 'Miga, sua louca', '-', '10.559', '-', NULL, NULL, '0', '9', '1', NULL, 'Universo dos livros', '-', NULL, '1', NULL, '0'),
+('305', 'NÃ£o conte nossos segredos', '-', '10.560', '-', NULL, NULL, '0', '6', '1', NULL, 'Hoo Editora', '-', NULL, '1', NULL, '0'),
+('306', 'CrepÃºsculo', '-', '10.561', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('307', 'Lua Nova', '', '10.562', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('308', 'Eclipse', '', '10.563', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('309', 'Amanhecer', '-', '10.564', '-', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('312', 'A fÃºria dos reis', '-', '10.567', '-', NULL, NULL, '0', '6', '1', NULL, 'Leya', '-', NULL, '2', NULL, '0'),
+('313', 'A fÃºria dos reis', '-', '10.568', '-', NULL, NULL, '0', '6', '1', NULL, 'Leya', '-', NULL, '2', NULL, '0'),
+('314', 'A tormenta de espadas', '-', '10.569', '-', NULL, NULL, '0', '6', '1', NULL, 'Leya', '-', NULL, '1', NULL, '0'),
+('315', 'A tormenta de espadas', '-', '10.570', '-', NULL, NULL, '0', '6', '1', NULL, 'Leya', '-', NULL, '1', NULL, '0'),
+('316', 'O festin dos corvos', '-', '10.571', '-', NULL, NULL, '0', '6', '1', NULL, 'Leya', '-', NULL, '2', NULL, '0'),
+('317', 'O festin dos corvos', '-', '10.572', '-', NULL, NULL, '0', '6', '1', NULL, 'Leya', '-', NULL, '2', NULL, '0'),
+('318', 'A danÃ§a dos dragÃµes', '-', '10.573', '-', NULL, NULL, '0', '6', '1', NULL, 'Leya', '-', NULL, '1', NULL, '0'),
+('319', 'A danÃ§a dos dragÃµes', '-', '10.574', '-', NULL, NULL, '0', '6', '1', NULL, 'Leya', '-', NULL, '1', NULL, '0'),
+('320', 'Eu sou Malala', '-', '10.575', '-', NULL, NULL, '0', '2', '1', NULL, 'Companhia das letras', '-', NULL, '1', NULL, '0'),
+('323', 'MemÃ³rias PÃ³stumas de BrÃ¡s Cubas', '-', '10.578', '-', NULL, NULL, '0', '3', '1', NULL, 'L & PM', '-', NULL, '1', NULL, '0'),
+('325', 'Dom Casmurro', '-', '10.580', '-', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '-', NULL, '1', NULL, '0'),
+('326', 'A menina que roubava livros', '-', '10.581', '-', NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('327', 'O Silmarillion', '', '10.582', '', NULL, NULL, '0', '6', '1', NULL, 'Harper Collins', '-', NULL, '1', NULL, '0'),
+('329', 'CoraÃ§Ã£o de tinta', '-', '10.584', '', NULL, NULL, '0', '8', '1', NULL, 'Companhia das letras', '-', NULL, '1', NULL, '0'),
+('331', 'ExtraordinÃ¡rio', '-', '10.585', '', NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('332', 'Frankstein', '-', '10.586', '', NULL, NULL, '0', '6', '1', NULL, 'Ã“tica', '-', NULL, '1', NULL, '0'),
+('334', 'Hamlet', '-', '10.588', '-', NULL, NULL, '0', '3', '1', NULL, 'Pequim  Classics', '-', NULL, '1', NULL, '0'),
+('335', 'O estrangeiro', '-', '10.589', '', NULL, NULL, '0', '8', '1', NULL, 'Record', '-', NULL, '1', NULL, '0'),
+('336', 'Um solitÃ¡rio Ã  espreita', '-', '10.590', '', NULL, NULL, '0', '6', '1', NULL, 'Companhia das letras', '-', NULL, '1', NULL, '0'),
+('337', 'Viagens de Gulliver', '-', '10.591', '-', NULL, NULL, '0', '5', '1', NULL, 'Ã“tica', '-', NULL, '1', NULL, '0'),
+('338', 'Os trÃªs mosqueteiros', '-', '10.592', '', NULL, NULL, '0', '3', '1', NULL, 'Farol LiterÃ¡rio', '-', NULL, '1', NULL, '0'),
+('340', 'Robson CrusoÃ©', '', '10.594', '', NULL, NULL, '0', '3', '1', NULL, 'Seipione', '-', NULL, '1', NULL, '0'),
+('341', 'Poemas escolhidos', '', '10.595', '', NULL, NULL, '0', '7', '1', NULL, 'Companhia das letras', '-', NULL, '1', NULL, '0'),
+('342', 'Morte e vida Severina ', '-', '10.596', '', NULL, NULL, '0', '7', '1', NULL, 'Objetiva', '-', NULL, '1', NULL, '0'),
+('343', '1984', '-', '10.597', '', NULL, NULL, '0', '3', '1', NULL, 'Companhia das letras', '-', NULL, '1', NULL, '0'),
+('345', 'VinÃ­cius de Moraes - Antologia PoÃ©tica', '', '10.599', '', NULL, NULL, '0', '7', '1', NULL, 'Companhia das Letras', '-', NULL, '1', NULL, '0'),
+('346', 'AdmirÃ¡vel mundo novo', '-', '10.600', '', NULL, NULL, '0', '6', '1', NULL, 'Globo', '-', NULL, '1', NULL, '0'),
+('351', 'A Bagaceira', '-', '10.605', '', NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '-', NULL, '2', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('352', 'A Bagaceira', '-', '10.606', '', NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '-', NULL, '2', NULL, '0'),
+('353', 'Crime e Castigo', '', '10.607', '', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '-', NULL, '1', NULL, '0'),
+('354', 'Orgulho e Preconceito', '-', '10.508', '', NULL, NULL, '0', '6', '1', NULL, 'Landmark', '-', NULL, '1', NULL, '0'),
+('357', 'Perto do CoraÃ§Ã£o Selvagem', '-', '10.611', '', NULL, NULL, '0', '3', '1', NULL, 'Rocco', '-', NULL, '2', NULL, '0'),
+('358', 'Perto do CoraÃ§Ã£o Selvagem', '-', '10.612', '', NULL, NULL, '0', '3', '1', NULL, 'Rocco', '-', NULL, '2', NULL, '0'),
+('359', 'MacunaÃ­ma', '-', '10.613', '', NULL, NULL, '0', '3', '1', NULL, 'Ciranda cultural', '-', NULL, '1', NULL, '0'),
+('360', 'Cenas brasileiras', '', '10.614', '', NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '-', NULL, '1', NULL, '0'),
+('361', 'Depois de vocÃª', '', '10.615', '', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('362', 'Como eu era antes de vocÃª', '', '10.616', '', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '-', NULL, '1', NULL, '0'),
+('363', 'ComÃ©dias para se ler na escola', '', '10.617', '', NULL, NULL, '0', '10', '1', NULL, 'Objetiva', '-', NULL, '1', NULL, '0'),
+('372', 'Vidas Secas', '-', '10.626', '', NULL, NULL, '0', '3', '1', NULL, 'Record', '-', NULL, '2', NULL, '0'),
+('373', 'Vidas Secas', '-', '10.627', '', NULL, NULL, '0', '3', '1', NULL, 'Record', '-', NULL, '2', NULL, '0'),
+('374', 'Senhora', '-', '10.628', '', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '-', NULL, '1', NULL, '0'),
+('375', 'CapitÃ£es da Areia', '-', '10.629', '', NULL, NULL, '0', '3', '1', NULL, 'Companhia das letras', '-', NULL, '2', NULL, '0'),
+('376', 'CapitÃ£es da Areia', '-', '10.630', '', NULL, NULL, '0', '3', '1', NULL, 'Companhia das letras', '-', NULL, '2', NULL, '0'),
+('377', 'Fragosas brenhas do MatarÃ©u', '-', '10.631', '', NULL, NULL, '0', '9', '1', NULL, 'Ã“tica', '-', NULL, '1', NULL, '0'),
+('378', 'O caÃ§ador de pipas', '-', '10.632', '', NULL, NULL, '0', '6', '1', NULL, 'Globo livros', '', NULL, '1', NULL, '0'),
+('379', 'EsperanÃ§a para a famÃ­lia', '-', '10.633', '', NULL, NULL, '0', '1', '1', NULL, 'Casa publicadora brasileira', '-', NULL, '1', NULL, '0'),
+('380', 'RespeitÃ¡vel publico', '', '10.634', '', NULL, NULL, '0', '6', '1', NULL, 'Dublinense', '', NULL, '2', NULL, '0'),
+('381', 'RespeitÃ¡vel publico', '', '10.635', '', NULL, NULL, '0', '6', '1', NULL, 'Dublinense', '', NULL, '2', NULL, '0'),
+('382', 'Longe das aldeias', '', '10.636', '', NULL, NULL, '0', '8', '1', NULL, 'Terceiro Selo', '', NULL, '2', NULL, '0'),
+('383', 'Longe das aldeias', '', '10.637', '', NULL, NULL, '0', '8', '1', NULL, 'terceiro selo', '', NULL, '2', NULL, '0'),
+('384', 'O Horror de Dunwinch', '', '10.638', '', NULL, NULL, '0', '4', '1', NULL, 'Livros da Raposa Vermelha', '', NULL, '2', NULL, '0'),
+('386', 'Corpo e amor', '', '10.639', '', NULL, NULL, '0', '1', '1', NULL, 'Gradiva', '', NULL, '2', NULL, '0'),
+('387', 'Corpo e amor', '', '10.640', '', NULL, NULL, '0', '1', '1', NULL, 'Gradiva', '', NULL, '2', NULL, '0'),
+('388', 'O surgimento dos pÃ¡ssaros', '', '10.642', '', NULL, NULL, '0', '4', '1', NULL, 'J. C.', '', NULL, '2', NULL, '0'),
+('389', 'O surgimento dos pÃ¡ssaros', '', '10.643', '', NULL, NULL, '0', '4', '1', NULL, 'J. C.', '', NULL, '2', NULL, '0'),
+('390', 'Olhos dÃ¡gua', '', '10.644', '', NULL, NULL, '0', '3', '1', NULL, 'Pallas mini', '', NULL, '2', NULL, '0'),
+('391', 'Olhos dÃ¡gua', '', '10.645', '', NULL, NULL, '0', '3', '1', NULL, 'Pallas mini', '', NULL, '2', NULL, '0'),
+('396', 'Sonhos rebobinados', '', '10.651', '', NULL, NULL, '0', '10', '1', NULL, 'ArquipÃ©lago Editorial', '', NULL, '2', NULL, '0'),
+('397', 'Sonhos rebobinados', '', '10.650', '', NULL, NULL, '0', '10', '1', NULL, 'ArquipÃ©lago Editorial', '', NULL, '2', NULL, '0'),
+('398', 'O Velho e o mar', '', '10.652', '', NULL, NULL, '0', '11', '1', NULL, 'Bertrand Brasil', '', NULL, '2', NULL, '0'),
+('399', 'O velho e o mar', '', '10.653', '', NULL, NULL, '0', '11', '1', NULL, 'Bertrand Brasil', '', NULL, '2', NULL, '0'),
+('400', 'O Velho e o mar', '', '10.654', '', NULL, NULL, '0', '11', '1', NULL, 'Bertrand Brasil', '', NULL, '2', NULL, '0'),
+('401', 'O reflexo perdido e outros contos', '', '10.655', '', NULL, NULL, '0', '4', '1', NULL, 'EstaÃ§Ã£o liberdade', '', NULL, '2', NULL, '0'),
+('402', 'Mendax, o ladrÃ£o de histÃ³rias', '', '10.656', '', NULL, NULL, '0', '10', '1', NULL, 'F. B. PublicaÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('403', 'Mnedax, o ladrao de historias', '', '10.657', '', NULL, NULL, '0', '10', '1', NULL, 'F. B. PublicaÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('404', 'O prÃ³ximo da fila', '', '10.658', '', NULL, NULL, '0', '8', '1', NULL, 'Verus Editora', '', NULL, '2', NULL, '0'),
+('405', 'O prÃ³ximo da fila', '', '10.659', '', NULL, NULL, '0', '8', '1', NULL, 'Verus Editora', '', NULL, '2', NULL, '0'),
+('406', 'Ilhados: tratado sobre guris', '', '10.660', '', NULL, NULL, '0', '4', '1', NULL, 'Todas as letras', '', NULL, '2', NULL, '0'),
+('407', 'ilhados: tratados sobre guris', '', '10.661', '', NULL, NULL, '0', '9', '1', NULL, 'Todas as letras', '', NULL, '2', NULL, '0'),
+('408', 'ilhados: tratados sobre guris', '', '10.662', '', NULL, NULL, '0', '9', '1', NULL, 'Todas as letras', '', NULL, '2', NULL, '0'),
+('412', 'Ouro dentro da cabeÃ§a', '', '10.666', '', NULL, NULL, '0', '6', '1', NULL, 'Editora VestÃ­gio', '', NULL, '2', NULL, '0'),
+('413', 'Ouro dentro da cabeÃ§a', '', '10.667', '', NULL, NULL, '0', '6', '1', NULL, 'Editora VestÃ­gio', '', NULL, '2', NULL, '0'),
+('414', 'Quarteto Magico', '', '10.668', '', NULL, NULL, '0', '5', '1', NULL, 'AutÃªntica editora', '', NULL, '2', NULL, '0'),
+('415', 'Quarteto Magico', '', '10.669', '', NULL, NULL, '0', '5', '1', NULL, 'AutÃªntica editora', '', NULL, '2', NULL, '0'),
+('416', 'Entre mundos: histÃ³ria e memÃ³ria dos sobreviventes', '', '10.670', '', NULL, NULL, '0', '9', '1', NULL, 'Perspectiva', '', NULL, '2', NULL, '0'),
+('417', 'Entre Mundos: Historia e memoria', '', '10.671', '', NULL, NULL, '0', '6', '1', NULL, 'Perspectiva', '', NULL, '2', NULL, '0'),
+('418', 'Kindred: LaÃ§os de sangue', '', '10.672', '', NULL, NULL, '0', '8', '1', NULL, 'Morro Branco', '', NULL, '2', NULL, '0'),
+('419', 'LaÃ§os de sangue', '', '10.673', '', NULL, NULL, '0', '8', '1', NULL, 'Morro Branco', '', NULL, '2', NULL, '0'),
+('420', 'Amar e uma coneÃ§Ã£o discada', '', '10.674', '', NULL, NULL, '0', '8', '1', NULL, 'FB PublicaÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('421', 'Amar e uma coneÃ§Ã£o discada', '', '10.675', '', NULL, NULL, '0', '8', '1', NULL, 'FB PublicaÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('422', 'Meus desacontecimentos', '', '10.676', '', NULL, NULL, '0', '9', '1', NULL, 'ArquipÃ©lago Editorial', '', NULL, '2', NULL, '0'),
+('424', 'ReuniÃ£o de poesia - AdÃ©lia Prado', '', '10.678', '', NULL, NULL, '0', '7', '1', NULL, 'BestSeller', '', NULL, '2', NULL, '0'),
+('426', 'Palavrear', '', '10.680', '', NULL, NULL, '0', '7', '1', NULL, 'Todavia', '', NULL, '2', NULL, '0'),
+('427', 'Palavrear', '', '10.681', '', NULL, NULL, '0', '7', '1', NULL, 'Todavia', '', NULL, '2', NULL, '0'),
+('430', 'Enquanto os dentes', '', '10.684', '', NULL, NULL, '0', '8', '1', NULL, 'Todavia', '', NULL, '2', NULL, '0'),
+('431', 'Enquanto os dentes', '', '10.685', '', NULL, NULL, '0', '8', '1', NULL, 'Todavia', '', NULL, '2', NULL, '0'),
+('432', 'Queria Brincar de mudar meu destino', '', '10.686', '', NULL, NULL, '0', '6', '1', NULL, 'Todavia', '', NULL, '2', NULL, '0'),
+('433', 'Queria brincar de mudar meu destino', '', '10.687', '', NULL, NULL, '0', '2', '1', NULL, 'Papirus', '', NULL, '2', NULL, '0'),
+('434', 'PonciÃ¡ VicÃªncio', '', '10.688', '', NULL, NULL, '0', '2', '1', NULL, 'Parapirus', '', NULL, '2', NULL, '0'),
+('435', 'PonciÃ¡ VicÃªncio', '', '10.689', '', NULL, NULL, '0', '2', '1', NULL, 'Pallas', '', NULL, '2', NULL, '0'),
+('436', 'Shakespiare Nas rimas do cordel', '', '10.690', '', NULL, NULL, '0', '7', '1', NULL, 'Caraminhoca', '', NULL, '2', NULL, '0'),
+('437', 'Shakespiare Nas rimas do cordel', '', '10.691', '', NULL, NULL, '0', '7', '1', NULL, 'Caraminhoca', '', NULL, '2', NULL, '0'),
+('438', 'Iluminuras', '', '10.692', '', NULL, NULL, '0', '4', '1', NULL, 'LÃª', '', NULL, '2', NULL, '0'),
+('439', 'Iluminuras', '', '10.693', '', NULL, NULL, '0', '4', '1', NULL, 'LÃª', '', NULL, '2', NULL, '0'),
+('440', 'Minha primeira vez', '', '10.694', '', NULL, NULL, '0', '10', '1', NULL, 'ArquipÃ©lago', '', NULL, '2', NULL, '0'),
+('441', 'Minha primeira vez', '', '10.695', '', NULL, NULL, '0', '10', '1', NULL, 'ArquipÃ©lago', '', NULL, '2', NULL, '0'),
+('442', 'Tudo que deixamos para trÃ¡z', '', '10.696', '', NULL, NULL, '0', '8', '1', NULL, 'Morro Branco', '', NULL, '2', NULL, '0'),
+('443', 'Tudo que deixamos para trÃ¡s', '', '10.697', '', NULL, NULL, '0', '6', '1', NULL, 'Morro Branco', '', NULL, '2', NULL, '0'),
+('444', 'No meio-fio', '', '10.698', '', NULL, NULL, '0', '6', '1', NULL, 'Ilelis', '', NULL, '2', NULL, '0'),
+('445', 'No meio-fio', '', '10.699', '', NULL, NULL, '0', '6', '1', NULL, 'Ilelis', '', NULL, '2', NULL, '0'),
+('446', 'As artimanhas de NapoleÃ£o', '', '10.700', '', NULL, NULL, '0', '10', '1', NULL, 'Tordesilhas', '', NULL, '2', NULL, '0'),
+('447', 'as artimanhas de NapoleÃ£o', '', '10.701', '', NULL, NULL, '0', '6', '1', NULL, 'Tordesilhas', '', NULL, '2', NULL, '0'),
+('448', 'as artimanhas de NapoleÃ£o', '', '10.702', '', NULL, NULL, '0', '6', '1', NULL, 'Tordesilhas', '', NULL, '2', NULL, '0'),
+('449', 'Mitologia NÃ³rdica', '', '10.703', '', NULL, NULL, '0', '13', '1', NULL, 'IntrÃ­nseca', '', NULL, '2', NULL, '0'),
+('450', 'A formula preferida do professor ', '', '10.704', '', NULL, NULL, '0', '6', '1', NULL, 'EstaÃ§Ã£o liberdade', '', NULL, '2', NULL, '0'),
+('451', 'Pratica pedagogica interdiciplinar', '', '10.705', '', NULL, NULL, '0', '9', '1', NULL, 'Ed. e Distribuidora educacional', '', NULL, '2', NULL, '0'),
+('452', 'Pscologia da educaÃ§Ã£o', '', '10.706', '', NULL, NULL, '0', '9', '1', NULL, 'Ed. e Distribuidora educacional', '', NULL, '2', NULL, '0'),
+('453', 'Pscologia da educaÃ§Ã£o', '', '10.707', '', NULL, NULL, '0', '9', '1', NULL, 'Ed. e Distribuidora educacional', '', NULL, '2', NULL, '0'),
+('454', 'Sociologia', '', '10.708', '', NULL, NULL, '0', '9', '1', NULL, 'Ed. e Distribuidora educacional', '', NULL, '2', NULL, '0'),
+('455', 'CiÃªncia Politica', '', '10.709', '', NULL, NULL, '0', '9', '1', NULL, 'Ed. e Distribuidora educacional', '', NULL, '2', NULL, '0'),
+('456', 'Pensamento pedagogico e sistemas educativos', '', '10.710', '', NULL, NULL, '0', '9', '1', NULL, 'Ed. e Distribuidora educacional', '', NULL, '2', NULL, '0'),
+('457', 'Pensamento pedagogico e sistemas educativos', '', '10.711', '', NULL, NULL, '0', '9', '1', NULL, 'Ed. e Distribuidora educacional', '', NULL, '2', NULL, '0'),
+('458', 'Didatica', '', '10.712', '', NULL, NULL, '0', '9', '1', NULL, 'Ed. e Distribuidora educacional', '', NULL, '2', NULL, '0'),
+('459', 'Didatica', '', '10.713', '', NULL, NULL, '0', '9', '1', NULL, 'Ed. e Distribuidora educacional', '', NULL, '2', NULL, '0'),
+('460', 'MacunaÃ­ma', '', '10.714', '', NULL, NULL, '0', '3', '1', NULL, 'PeirÃ³polis', '', NULL, '2', NULL, '0'),
+('461', 'MacunaÃ­ma', '', '10.715', '', NULL, NULL, '0', '3', '1', NULL, 'PeirÃ³polis', '', NULL, '2', NULL, '0'),
+('462', 'O principe e o mendigo', '', '10.716', '', NULL, NULL, '0', '5', '1', NULL, 'FarÃ³l LiterÃ¡rio', '', NULL, '2', NULL, '0'),
+('463', 'O principe e o mendigo', '', '10.717', '', NULL, NULL, '0', '5', '1', NULL, 'FarÃ³l LiterÃ¡rio', '', NULL, '2', NULL, '0'),
+('464', 'Becos da memoria', '', '10.718', '', NULL, NULL, '0', '8', '1', NULL, 'Pallas', '', NULL, '2', NULL, '0'),
+('465', 'Becos da memÃ³ria', '', '10.719', '', NULL, NULL, '0', '8', '1', NULL, 'Pallas', '', NULL, '2', NULL, '0'),
+('466', 'Quissama: O impÃ©rio dos capoeiras', '', '10.720', '', NULL, NULL, '0', '6', '1', NULL, 'Biruta', '', NULL, '2', NULL, '0'),
+('467', 'Quissama: O impÃ©rio dos capoeiras', '', '10.721', '', NULL, NULL, '0', '6', '1', NULL, 'Biruta', '', NULL, '2', NULL, '0'),
+('468', 'O peso da luz: Einstein no CearÃ¡', '', '10.722', '', NULL, NULL, '0', '6', '1', NULL, 'ArmazÃ©m da Cultura', '', NULL, '2', NULL, '0'),
+('469', 'O peso da luz', '', '10.723', '', NULL, NULL, '0', '6', '1', NULL, 'Ãrmazen da cultura', '', NULL, '2', NULL, '0'),
+('470', 'Lua de larvas', '', '10.724', '', NULL, NULL, '0', '6', '1', NULL, 'WMF Martins Fontes', '', NULL, '2', NULL, '0'),
+('471', 'Lua de larvas', '', '10.725', '', NULL, NULL, '0', '6', '1', NULL, 'WMF Martins Fontes', '', NULL, '2', NULL, '0'),
+('472', 'Amora', '', '10.726', '', NULL, NULL, '0', '6', '1', NULL, 'NÃ£o editora', '', NULL, '2', NULL, '0'),
+('473', 'Amora', '', '10.727', '', NULL, NULL, '0', '6', '1', NULL, 'NÃ£o editora', '', NULL, '2', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('474', 'Hercules, Plauto, Heuripedis, SÃ³focles', '', '10.728', '', NULL, NULL, '0', '9', '1', NULL, 'DIFEL', '', NULL, '2', NULL, '0'),
+('475', 'Hercules, Plauto, Heuripedis, SÃ³focles', '', '10.729', '', NULL, NULL, '0', '13', '1', NULL, 'DIFEL', '', NULL, '2', NULL, '0'),
+('476', 'Petrolina', '', '10.730', '', NULL, NULL, '0', '8', '1', NULL, 'GRUA', '', NULL, '2', NULL, '0'),
+('477', 'Petrolina', '', '10.731', '', NULL, NULL, '0', '8', '1', NULL, 'GRUA', '', NULL, '2', NULL, '0'),
+('478', 'Nanook: Ele esta chegando', '', '10.732', '', NULL, NULL, '0', '6', '1', NULL, 'Sociedade literÃ¡ria', '', NULL, '2', NULL, '0'),
+('479', 'Cobra norato', '', '10.733', '', NULL, NULL, '0', '6', '1', NULL, 'JosÃ© Olympio', '', NULL, '2', NULL, '0'),
+('480', 'Cobra Norato', '', '10.734', '', NULL, NULL, '0', '7', '1', NULL, 'JosÃ© Olympio', '', NULL, '2', NULL, '0'),
+('481', 'Retratos de Carolina', '', '10.735', '', NULL, NULL, '0', '6', '1', NULL, 'Casa Lygia Bojunga', '', NULL, '2', NULL, '0'),
+('482', 'Retratos de Carolina', '', '10.736', '', NULL, NULL, '0', '6', '1', NULL, 'Casa Lygia Bojunga', '', NULL, '2', NULL, '0'),
+('483', 'Sapatos de salto', '', '10.737', '', NULL, NULL, '0', '6', '1', NULL, 'Casa Lygia Bojunga', '', NULL, '2', NULL, '0'),
+('484', 'Sapatos de salto', '', '10.738', '', NULL, NULL, '0', '6', '1', NULL, 'Casa Lygia Bojunga', '', NULL, '2', NULL, '0'),
+('485', 'O labatruz e outras desventuras', '', '10.739', '', NULL, NULL, '0', '6', '1', NULL, 'Quatro cantos', '', NULL, '2', NULL, '0'),
+('486', 'Ruina Y leveza', '', '10.740', '', NULL, NULL, '0', '8', '1', NULL, 'NÃ£o Editora', '', NULL, '2', NULL, '0'),
+('487', 'Ruina Y leveza', '', '10.741', '', NULL, NULL, '0', '6', '1', NULL, 'NÃ£o editora', '', NULL, '2', NULL, '0'),
+('488', 'Pedra bonita', '', '10.742', '', NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '2', NULL, '0'),
+('489', 'Pedra bonita', '', '10.743', '', NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '2', NULL, '0'),
+('490', 'Pedra bonita', '', '10.744', '', NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '2', NULL, '0'),
+('491', 'O Quinze', '', '10.745', '', NULL, NULL, '0', '3', '1', NULL, 'Cameron', '', NULL, '2', NULL, '0'),
+('492', 'O Quinze', '', '10.746', '', NULL, NULL, '0', '3', '1', NULL, 'Cameron', '', NULL, '2', NULL, '0'),
+('494', 'O HerÃ³i improvÃ¡vel da sala 13b', '', '10.748', '', NULL, NULL, '0', '6', '1', NULL, 'Bertrand Brasil', '', NULL, '2', NULL, '0'),
+('495', 'O Gnomo', '', '10.749', '', NULL, NULL, '0', '6', '1', NULL, 'Sowilo', '', NULL, '2', NULL, '0'),
+('496', 'O Gnomo', '', '10.750', '', NULL, NULL, '0', '6', '1', NULL, 'Sowilo', '', NULL, '2', NULL, '0'),
+('497', 'O Gnomo', '', '10.751', '', NULL, NULL, '0', '6', '1', NULL, 'Sowilo', '', NULL, '2', NULL, '0'),
+('498', 'O Gnomo', '', '10.752', '', NULL, NULL, '0', '6', '1', NULL, 'Sowilo', '', NULL, '2', NULL, '0'),
+('499', 'Odisseia HQ', '', '10.753', '', NULL, NULL, '0', '11', '1', NULL, 'PeirÃ³polis', '', NULL, '2', NULL, '0'),
+('500', 'Odisseia em quadrinhos', '', '10.754', '', NULL, NULL, '0', '3', '1', NULL, 'PeirÃ³polis', '', NULL, '2', NULL, '0'),
+('501', 'Eros e psiquÃª, Piramo e Tisbe', '', '10.755', '', NULL, NULL, '0', '9', '1', NULL, 'Escrita Fina', '', NULL, '2', NULL, '0'),
+('502', 'Eros e psiquÃª, Piramo e Tisbe', '', '10.756', '', NULL, NULL, '0', '9', '1', NULL, 'Escrita Fina', '', NULL, '2', NULL, '0'),
+('505', 'Cervantes em cordel', '', '10.759', '', NULL, NULL, '0', '9', '1', NULL, 'Folia de letras', '', NULL, '2', NULL, '0'),
+('506', 'Prismas em Cordel', '', '10.760', '', NULL, NULL, '0', '9', '1', NULL, 'ArmazÃ©m da cultura', '', NULL, '2', NULL, '0'),
+('507', 'Prismas em Cordel', '', '10.761', '', NULL, NULL, '0', '9', '1', NULL, 'ArmazÃ©m da cultura', '', NULL, '2', NULL, '0'),
+('508', 'Grandes sertÃ£o veredas HQ', '', '10.762', '', NULL, NULL, '0', '3', '1', NULL, 'Editora Globo', '', NULL, '2', NULL, '0'),
+('509', 'Eu Sou Malala', '', '10.763', '', NULL, NULL, '0', '2', '1', NULL, 'Seguinte', '', NULL, '2', NULL, '0'),
+('510', 'Eu Sou Malala', '', '10.764', '', NULL, NULL, '0', '2', '1', NULL, 'Seguinte', '', NULL, '2', NULL, '0'),
+('511', 'Toda Poesia', '', '10.765', '', NULL, NULL, '0', '7', '1', NULL, 'Companhia das letras', '', NULL, '2', NULL, '0'),
+('512', 'Toda Poesia - Paulo Leminski', '', '10.766', '', NULL, NULL, '0', '7', '1', NULL, 'Companhia das letras', '', NULL, '2', NULL, '0'),
+('513', 'Elas por elas', '', '10.767', '', NULL, NULL, '0', '10', '1', NULL, 'Nova Fronteira', '', NULL, '2', NULL, '0'),
+('514', 'Elas por elas', '', '10.768', '', NULL, NULL, '0', '10', '1', NULL, 'Nova Fronteira', '', NULL, '2', NULL, '0'),
+('515', 'O ladrao honesto e outros contos', '', '10.769', '', NULL, NULL, '0', '4', '1', NULL, 'Kalinka', '', NULL, '2', NULL, '0'),
+('516', 'O ladrao honesto e outros contos', '', '10.770', '', NULL, NULL, '0', '4', '1', NULL, 'Kalinka', '', NULL, '2', NULL, '0'),
+('517', 'Desenganos da vida humana', '', '10.771', '', NULL, NULL, '0', '7', '1', NULL, 'EdLab', '', NULL, '2', NULL, '0'),
+('518', 'Desenganos da vida humana', '', '10.772', '', NULL, NULL, '0', '7', '1', NULL, 'EdLab', '', NULL, '2', NULL, '0'),
+('519', 'A terra uma sÃ³', '', '10.773', '', NULL, NULL, '0', '4', '1', NULL, 'EdLab', '', NULL, '2', NULL, '0'),
+('520', 'A terra uma sÃ³', '', '10.774', '', NULL, NULL, '0', '4', '1', NULL, 'EdLab', '', NULL, '2', NULL, '0'),
+('521', 'Noites egÃ­pscis', '', '10.775', '', NULL, NULL, '0', '6', '1', NULL, 'Kalinka', '', NULL, '2', NULL, '0'),
+('522', 'Noites egÃ­pscis', '', '10.776', '', NULL, NULL, '0', '6', '1', NULL, 'Kalinka', '', NULL, '2', NULL, '0'),
+('523', 'O irmÃ£o que tu me deste', '', '10.777', '', NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '', NULL, '2', NULL, '0'),
+('524', 'O irmÃ£o que tu me deste', '', '10.778', '', NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '', NULL, '2', NULL, '0'),
+('525', 'A velha Tzerguir e outros contos', '', '10.779', '', NULL, NULL, '0', '4', '1', NULL, 'Kalinka', '', NULL, '2', NULL, '0'),
+('526', 'A velha Tzerguir e outros contos', '', '10.780', '', NULL, NULL, '0', '4', '1', NULL, 'Kalinka', '', NULL, '2', NULL, '0'),
+('527', 'Da terra Ã  lua', '', '10.781', '', NULL, NULL, '0', '11', '1', NULL, 'Vitrine editora', '', NULL, '2', NULL, '0'),
+('528', 'Da Terra Ã  Lua', '', '10.782', '', NULL, NULL, '0', '11', '1', NULL, 'Vitrine Editora', '', NULL, '2', NULL, '0'),
+('529', 'Sejamos todas feministas', '', '10.783', '', NULL, NULL, '0', '9', '1', NULL, 'Reviravolta', '', NULL, '2', NULL, '0'),
+('530', 'Sejamos todas feministas', '', '10.784', '', NULL, NULL, '0', '9', '1', NULL, 'Reviravolta', '', NULL, '2', NULL, '0'),
+('531', 'Tres coisas sobre vocÃª', '', '10.785', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('532', 'Refugiados do Idomeni', '', '10.786', '', NULL, NULL, '0', '9', '1', NULL, 'ConfianÃ§a', '', NULL, '2', NULL, '0'),
+('533', 'Refugiados do Idomeni', '', '10.787', '', NULL, NULL, '0', '9', '1', NULL, 'ConfianÃ§a', '', NULL, '2', NULL, '0'),
+('534', 'Micromegas e outros contos', '', '10.788', '', NULL, NULL, '0', '4', '1', NULL, 'EdLab', '', NULL, '2', NULL, '0'),
+('535', 'Micromegas e outros contos', '', '10.789', '', NULL, NULL, '0', '4', '1', NULL, 'EdLab', '', NULL, '2', NULL, '0'),
+('536', 'Leo e as caixas de mÃºsica', '', '10.790', '', NULL, NULL, '0', '6', '1', NULL, 'Editora da Ponte', '', NULL, '2', NULL, '0'),
+('537', 'Leo e as caixas de mÃºsica', '', '10.791', '', NULL, NULL, '0', '6', '1', NULL, 'Editora da Ponte', '', NULL, '2', NULL, '0'),
+('538', 'Delta: um comando para o tempo', '', '10.792', '', NULL, NULL, '0', '6', '1', NULL, 'BambolÃª', '', NULL, '2', NULL, '0'),
+('539', 'Delta: um comando para o tempo', '', '10.793', '', NULL, NULL, '0', '6', '1', NULL, 'BambolÃª', '', NULL, '2', NULL, '0'),
+('540', 'DiÃ¡rios de Raqqa', '', '10.794', '', NULL, NULL, '0', '2', '1', NULL, 'Globo Kids', '', NULL, '2', NULL, '0'),
+('541', 'DiÃ¡rios de Raqqa', '', '10.795', '', NULL, NULL, '0', '2', '1', NULL, 'Globo Kids', '', NULL, '2', NULL, '0'),
+('542', 'De mim jÃ¡ nem se lembra', '', '10.796', '', NULL, NULL, '0', '6', '1', NULL, 'Claro Enigma', '', NULL, '2', NULL, '0'),
+('543', 'De mim jÃ¡ nem se lembra', '', '10.797', '', NULL, NULL, '0', '6', '1', NULL, 'EdLab', '', NULL, '2', NULL, '0'),
+('544', 'Frankenstein', '', '10.798', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '2', NULL, '0'),
+('545', 'Frankenstein', '', '10.799', '', NULL, NULL, '0', '3', '1', NULL, 'EdLab', '', NULL, '2', NULL, '0'),
+('546', 'Cora Coralina - Melhores poemas', '', '10.800', '', NULL, NULL, '0', '7', '1', NULL, 'A pÃ¡gina', '', NULL, '2', NULL, '0'),
+('547', 'Melhores poemas - Cora Coralina', '', '10.801', '', NULL, NULL, '0', '7', '1', NULL, 'Global', '', NULL, '2', NULL, '0'),
+('548', 'Melhores poemas - CecÃ­lia Meireles', '', '10.802', '', NULL, NULL, '0', '7', '1', NULL, 'Global', '', NULL, '2', NULL, '0'),
+('549', 'Melhores poemas - CecÃ­lia Meireles', '', '10.803', '', NULL, NULL, '0', '7', '1', NULL, 'Global', '', NULL, '2', NULL, '0'),
+('550', 'Aqui tem coisa', '', '10.804', '', NULL, NULL, '0', '6', '1', NULL, 'ConfianÃ§a', '', NULL, '2', NULL, '0'),
+('551', 'Aqui tem coisa', '', '10.805', '', NULL, NULL, '0', '6', '1', NULL, 'Hedra', '', NULL, '2', NULL, '0'),
+('552', 'Poeta-astrÃ³loga', '', '10.806', '', NULL, NULL, '0', '7', '1', NULL, 'Hedra', '', NULL, '2', NULL, '0'),
+('553', 'Poeta-astrÃ³loga', '', '10.807', '', NULL, NULL, '0', '7', '1', NULL, 'Hedra', '', NULL, '2', NULL, '0'),
+('554', 'Os ofÃ­cios da poesia', '', '10.808', '', NULL, NULL, '0', '7', '1', NULL, 'Hedra', '', NULL, '2', NULL, '0'),
+('555', 'Os ofÃ­cios da poesia', '', '10.809', '', NULL, NULL, '0', '7', '1', NULL, 'Hedra', '', NULL, '2', NULL, '0'),
+('556', 'Pescaria, jangadas e poesia', '', '10.810', '', NULL, NULL, '0', '7', '1', NULL, 'Hedra', '', NULL, '2', NULL, '0'),
+('557', 'Pescaria, jangadas e poesia', '', '10.811', '', NULL, NULL, '0', '7', '1', NULL, 'Hedra', '', NULL, '2', NULL, '0'),
+('558', 'Entre silÃªncios e gestos', '', '10.812', '', NULL, NULL, '0', '8', '1', NULL, 'FGV', '', NULL, '2', NULL, '0'),
+('559', 'Entre silÃªncios e gestos', '', '10.813', '', NULL, NULL, '0', '8', '1', NULL, 'FGV', '', NULL, '2', NULL, '0'),
+('560', 'O herÃ³i invisÃ­vel', '', '10.814', '', NULL, NULL, '0', '6', '1', NULL, 'EDIPUCRS', '', NULL, '2', NULL, '0'),
+('561', 'O herÃ³i invisÃ­vel', '', '10.815', '', NULL, NULL, '0', '2', '1', NULL, 'EDIPUCRS', '', NULL, '2', NULL, '0'),
+('562', 'Cadeiras proibidas', '', '10.816', '', NULL, NULL, '0', '6', '1', NULL, 'A pÃ¡gina', '', NULL, '2', NULL, '0'),
+('563', 'Cadeiras proibidas', '', '10.817', '', NULL, NULL, '0', '6', '1', NULL, 'A pÃ¡gina', '', NULL, '2', NULL, '0'),
+('564', 'Lisboa: um sonho, um pesadelo', '', '10.818', '', NULL, NULL, '0', '9', '1', NULL, 'FGV', '', NULL, '2', NULL, '0'),
+('565', 'Lisboa: um sonho, um pesadelo', '', '10.819', '', NULL, NULL, '0', '9', '1', NULL, 'FGV', '', NULL, '2', NULL, '0'),
+('566', 'O homem que plantava Ã¡rvore', '', '10.820', '', NULL, NULL, '0', '6', '1', NULL, '34', '', NULL, '2', NULL, '0'),
+('567', 'O homem que plantava Ã¡rvore', '', '10.821', '', NULL, NULL, '0', '6', '1', NULL, '34', '', NULL, '2', NULL, '0'),
+('568', 'Uma travessia perigosa', '', '10.822', '', NULL, NULL, '0', '6', '1', NULL, 'MediaÃ§Ã£o', '', NULL, '2', NULL, '0'),
+('569', 'Uma travessia perigosa', '', '10.823', '', NULL, NULL, '0', '6', '1', NULL, 'MediaÃ§Ã£o', '', NULL, '2', NULL, '0'),
+('570', 'Seara vermelha', '', '10.824', '', NULL, NULL, '0', '3', '1', NULL, 'Claro Enigma', '', NULL, '2', NULL, '0'),
+('571', 'Seara vermelha', '', '10.825', '', NULL, NULL, '0', '3', '1', NULL, 'Claro Enigma', '', NULL, '2', NULL, '0'),
+('572', 'Meu quintal Ã© maior do que o mundo', '', '10.826', '', NULL, NULL, '0', '6', '1', NULL, 'Reviravolta', '', NULL, '2', NULL, '0'),
+('573', 'Meu quintal Ã© maior do que o mundo', '', '10.827', '', NULL, NULL, '0', '6', '1', NULL, 'Reviravolta', '', NULL, '2', NULL, '0'),
+('574', 'InspiraÃ§Ã£o Nordestina Patativa do AssarÃ©', '', '10.828', '', NULL, NULL, '0', '9', '1', NULL, 'Circuito', '', NULL, '2', NULL, '0'),
+('575', 'InspiraÃ§Ã£o Nordestina Patativa do AssarÃ©', '', '10.829', '', NULL, NULL, '0', '9', '1', NULL, 'Circuito', '', NULL, '2', NULL, '0'),
+('576', 'A sucessora', '', '10.830', '', NULL, NULL, '0', '8', '1', NULL, 'Instante', '', NULL, '2', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('577', 'A sucessora', '', '10.831', '', NULL, NULL, '0', '8', '1', NULL, 'Instante', '', NULL, '2', NULL, '0'),
+('578', 'A conta gotas', '', '10.832', '', NULL, NULL, '0', '6', '1', NULL, 'MoitarÃ¡', '', NULL, '2', NULL, '0'),
+('579', 'A conta gotas', '', '10.833', '', NULL, NULL, '0', '6', '1', NULL, 'MoitarÃ¡', '', NULL, '2', NULL, '0'),
+('580', 'Ã‰digo Rei', '', '10.834', '', NULL, NULL, '0', '6', '1', NULL, 'Scriptorium', '', NULL, '2', NULL, '0'),
+('581', 'Ã‰digo Rei', '', '10.835', '', NULL, NULL, '0', '6', '1', NULL, 'Scriptorium', '', NULL, '2', NULL, '0'),
+('582', 'Quando me descobri negra', '', '10.836', '', NULL, NULL, '0', '8', '1', NULL, 'SESI-SP', '', NULL, '2', NULL, '0'),
+('583', 'Quando me descobri negra', '', '10.837', '', NULL, NULL, '0', '9', '1', NULL, 'SESI-SP', '', NULL, '2', NULL, '0'),
+('584', 'As gÃªmeas da famÃ­lia', '', '10.838', '', NULL, NULL, '0', '9', '1', NULL, 'Globo', '', NULL, '2', NULL, '0'),
+('585', 'As gÃªmeas da famÃ­lia', '', '10.839', '', NULL, NULL, '0', '9', '1', NULL, 'Globo', '', NULL, '2', NULL, '0'),
+('586', 'No coraÃ§Ã£o das trevas', '', '10.840', '', NULL, NULL, '0', '8', '1', NULL, 'Azougue', '', NULL, '2', NULL, '0'),
+('587', 'No coraÃ§Ã£o das trevas', '', '10.841', '', NULL, NULL, '0', '8', '1', NULL, 'Azougue', '', NULL, '2', NULL, '0'),
+('588', 'Narrativa da vida de Frederick Douglass', '', '10.842', '', NULL, NULL, '0', '2', '1', NULL, 'Plana', '', NULL, '2', NULL, '0'),
+('589', 'Narrativa da vida de Frederick Douglass', '', '10.843', '', NULL, NULL, '0', '2', '1', NULL, 'Plana', '', NULL, '2', NULL, '0'),
+('590', 'Contos de Sebastopol', '', '10.844', '', NULL, NULL, '0', '4', '1', NULL, 'Circuito', '', NULL, '2', NULL, '0'),
+('591', 'Contos de Sebastopol', '', '10.845', '', NULL, NULL, '0', '4', '1', NULL, 'Circuito', '', NULL, '2', NULL, '0'),
+('592', 'O beijo na parede', '', '10.846', '', NULL, NULL, '0', '8', '1', NULL, 'Sulina', '', NULL, '2', NULL, '0'),
+('593', 'O beijo na parede', '', '10.847', '', NULL, NULL, '0', '8', '1', NULL, 'Sulina', '', NULL, '2', NULL, '0'),
+('594', 'Urbano imaginÃ¡rio', '', '10.848', '', NULL, NULL, '0', '9', '1', NULL, 'SG Amarante', '', NULL, '2', NULL, '0'),
+('595', 'Urbano imaginÃ¡rio', '', '10.849', '', NULL, NULL, '0', '9', '1', NULL, 'SG Amarante', '', NULL, '2', NULL, '0'),
+('596', 'A flauta mÃ¡gica', '', '10.850', '', NULL, NULL, '0', '6', '1', NULL, 'SESI SP', '', NULL, '2', NULL, '0'),
+('597', 'A flauta mÃ¡gica', '', '10.851', '', NULL, NULL, '0', '6', '1', NULL, 'SESI SP', '', NULL, '2', NULL, '0'),
+('598', 'Na minha pele', '', '10.852', '', NULL, NULL, '0', '2', '1', NULL, 'Fontamar', '', NULL, '2', NULL, '0'),
+('599', 'Na minha pele', '', '10.853', '', NULL, NULL, '0', '9', '1', NULL, 'Fontamar', '', NULL, '2', NULL, '0'),
+('600', 'OiobomÃ©: a epopeia de uma naÃ§Ã£o', '', '10.854', '', NULL, NULL, '0', '9', '1', NULL, 'Edipass', '', NULL, '2', NULL, '0'),
+('602', 'Carolina HQ', '', '10.856', '', NULL, NULL, '0', '11', '1', NULL, 'Veneta', '', NULL, '2', NULL, '0'),
+('603', 'Carolina HQ', '', '10.857', '', NULL, NULL, '0', '11', '1', NULL, 'Veneta', '', NULL, '2', NULL, '0'),
+('606', 'Mare Notrum', '', '10.860', '', NULL, NULL, '0', '9', '1', NULL, 'ConfianÃ§a', '', NULL, '2', NULL, '0'),
+('607', 'Se o passado nÃ£o tivesse asas', '', '10.861', '', NULL, NULL, '0', '8', '1', NULL, 'Casa da Palavra', '', NULL, '2', NULL, '0'),
+('608', 'Se o passado nÃ£o tivess asas', '', '10.862', '', NULL, NULL, '0', '8', '1', NULL, 'Casa da palavra', '', NULL, '2', NULL, '0'),
+('609', 'A grande roda de histÃ³rias', '', '10.863', '', NULL, NULL, '0', '9', '1', NULL, 'ParabolÃ©a', '', NULL, '2', NULL, '0'),
+('610', 'A grande roda de histÃ³rias', '', '10.864', '', NULL, NULL, '0', '9', '1', NULL, 'ParabolÃ©', '', NULL, '2', NULL, '0'),
+('611', 'FlorescÃªncia', '', '10.865', '', NULL, NULL, '0', '6', '1', NULL, 'Novo sÃ©culo', '', NULL, '2', NULL, '0'),
+('613', 'Conversas sobre polÃ­tica', '', '10.867', '', NULL, NULL, '0', '10', '1', NULL, 'Camp. Editora Nacional', '', NULL, '2', NULL, '0'),
+('614', 'Conversas sobre polÃ­tica', '', '10.868', '', NULL, NULL, '0', '10', '1', NULL, 'Camp. Editora Nacional', '', NULL, '2', NULL, '0'),
+('615', '80 degraus', '', '10.869', '', NULL, NULL, '0', '9', '1', NULL, 'Palavras', '', NULL, '2', NULL, '0'),
+('616', '80 degraus', '', '10.870', '', NULL, NULL, '0', '9', '1', NULL, 'Palavras', '', NULL, '2', NULL, '0'),
+('619', 'Fernando Pessoa e outros pessoas', '', '10.873', '', NULL, NULL, '0', '9', '1', NULL, 'Maxiprint', '', NULL, '2', NULL, '0'),
+('620', 'Fernando Pessoa e outros pessoas', '', '10.874', '', NULL, NULL, '0', '9', '1', NULL, 'Maxiprint', '', NULL, '2', NULL, '0'),
+('621', 'O melhor poeta da minha rua', '', '10.875', '', NULL, NULL, '0', '7', '1', NULL, 'Maxiprint', '', NULL, '2', NULL, '0'),
+('622', 'O melhor poeta da minha rua', '', '10.876', '', NULL, NULL, '0', '7', '1', NULL, 'Maxiprint', '', NULL, '2', NULL, '0'),
+('623', 'O outro apaixonado por MarÃ­lia de Dirceu', '', '10.877', '', NULL, NULL, '0', '8', '1', NULL, 'Maxiprint', '', NULL, '2', NULL, '0'),
+('624', 'O outro apaixonado por MarÃ­lia de Dirceu', '', '10.878', '', NULL, NULL, '0', '8', '1', NULL, 'Maxiprint', '', NULL, '2', NULL, '0'),
+('625', 'Depois daquela viagem', '', '10.879', '', NULL, NULL, '0', '8', '1', NULL, 'SOMOS Sistemas de Ensino', '', NULL, '2', NULL, '0'),
+('626', 'Depois daquela viagem', '', '10.880', '', NULL, NULL, '0', '8', '1', NULL, 'SOMOS Sistemas de Ensino', '', NULL, '2', NULL, '0'),
+('627', 'Se eu nÃ£o sou negra, eu sou o quÃª', '', '10.881', '', NULL, NULL, '0', '9', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('628', 'Se eu nÃ£o sou negra, eu sou o quÃª', '', '10.882', '', NULL, NULL, '0', '9', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('629', 'A formaÃ§Ã£o integral do aluno', '', '10.883', '', NULL, NULL, '0', '9', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('630', 'A formaÃ§Ã£o integral do aluno', '', '10.884', '', NULL, NULL, '0', '9', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('631', 'Leitura e prÃ¡ticas discursivas Ã©tnico-raciais', '', '10.885', '', NULL, NULL, '0', '9', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('632', 'Leitura e prÃ¡ticas discursivas Ã©tnico-raciais', '', '10.886', '', NULL, NULL, '0', '9', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('633', 'SiriarÃ¡ e a grande Ã¡rvore do universo', '', '10.887', '', NULL, NULL, '0', '8', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('634', 'SiriarÃ¡ e a grande Ã¡rvore do universo', '', '10.888', '', NULL, NULL, '0', '8', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('635', 'Nesses dias', '', '10.889', '', NULL, NULL, '0', '7', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('636', 'Nesses dias', '', '10.890', '', NULL, NULL, '0', '7', '1', NULL, 'SEDUC', '', NULL, '2', NULL, '0'),
+('637', 'Para onde vamos Ã© sempre ontem', '', '10.891', '', NULL, NULL, '0', '7', '1', NULL, 'Positivo', '', NULL, '2', NULL, '0'),
+('638', 'Para onde vamos Ã© sempre ontem', '', '10.892', '', NULL, NULL, '0', '7', '1', NULL, 'Positivo', '', NULL, '2', NULL, '0'),
+('639', 'A estaÃ§Ã£o das pequenas coisas', '', '10.893', '', NULL, NULL, '0', '10', '1', NULL, 'PiÃ¡', '', NULL, '2', NULL, '0'),
+('640', 'A estaÃ§Ã£o das pequenas coisas', '', '10.894', '', NULL, NULL, '0', '10', '1', NULL, 'PiÃ¡', '', NULL, '2', NULL, '0'),
+('641', 'Essas pequenas ocasiÃµes que nos fazem quem somos', '', '10.895', '', NULL, NULL, '0', '8', '1', NULL, 'HUM PublicaÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('642', 'Essas pequenas ocasiÃµes que nos fazem quem somos', '', '10.896', '', NULL, NULL, '0', '8', '1', NULL, 'HUM PublicaÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('643', 'Pensatas pedagÃ³gicas', '', '10.897', '', NULL, NULL, '0', '9', '1', NULL, 'Vozes', '', NULL, '2', NULL, '0'),
+('644', 'A cidade do sol', '', '10.898', '', NULL, NULL, '0', '6', '1', NULL, 'Vozes', '', NULL, '2', NULL, '0'),
+('645', 'Manual do guerreiro da luz', '', '10.899', '', NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '', NULL, '2', NULL, '0'),
+('646', 'O amanhÃ£ a Deus pertence', '', '10.900', '', NULL, NULL, '0', '9', '1', NULL, 'Sextante', '', NULL, '2', NULL, '0'),
+('647', 'ChÃ¡ FilosÃ³fico', '', '10.901', '', NULL, NULL, '0', '9', '1', NULL, 'Centro de Estudos de Vida e ConsciÃªncia', '', NULL, '2', NULL, '0'),
+('648', 'Trinta e cinco garotas e uma coroa', '', '10.902', '', NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '', NULL, '2', NULL, '0'),
+('649', 'Apenas uma garota levarÃ¡ a coroa', '', '10.903', '', NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '', NULL, '2', NULL, '0'),
+('650', 'O suicÃ­dio de Schiller na indÃºstria da Morte', '', '10.904', '', NULL, NULL, '0', '2', '1', NULL, 'JJ', '', NULL, '2', NULL, '0'),
+('651', 'Contos de outros cantos', '', '10.905', '', NULL, NULL, '0', '4', '1', NULL, 'Encreca', '', NULL, '2', NULL, '0'),
+('652', 'A Moreninha', '', '10.906', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '2', NULL, '0'),
+('653', 'O poder da esperanÃ§a', '', '10.907', '', NULL, NULL, '0', '1', '1', NULL, 'Casa Publicadora Brasileira', '', NULL, '2', NULL, '0'),
+('654', 'O menino sem imaginaÃ§Ã£o', '', '10.908', '', NULL, NULL, '0', '6', '1', NULL, 'Ãtica', '', NULL, '2', NULL, '0'),
+('655', '101 atraÃ§Ãµes de TV que sintonizaram o Brasil', '', '10.909', '', NULL, NULL, '0', '9', '1', NULL, 'EstaÃ§Ã£o Brasil', '', NULL, '2', NULL, '0'),
+('656', 'Atlas geogrÃ¡fico Escolar', '', '10.910', '', NULL, NULL, '0', '2', '1', NULL, 'IBGE', '', NULL, '9', NULL, '0'),
+('659', 'O mandarim', '', '10.913', '', NULL, NULL, '0', '8', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('660', 'O primo BasÃ­lio', '', '10.914', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('661', 'A cidade e as serras', '', '10.915', '', NULL, NULL, '0', '9', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('662', 'Alves & Cia', '', '10.916', '', NULL, NULL, '0', '9', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('663', 'A RelÃ­quia', '', '10.917', '', NULL, NULL, '0', '5', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('664', 'MemÃ³rias PÃ³stumas de BrÃ¡s Cubas', '', '10.918', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('665', 'O alienista', '', '10.919', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('666', 'A mÃ£o e a luva', '', '10.920', '', NULL, NULL, '0', '6', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('667', 'VÃ¡rias HistÃ³rias', '', '10.921', '', NULL, NULL, '0', '9', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('668', 'Helena', '', '10.922', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('669', 'Dom Casmurro', '', '10.923', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('670', 'O cortiÃ§o', '', '10.924', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('671', 'O mulato', '', '10.925', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('672', 'Poemas de Alberto Coeiro', '', '10.926', '', NULL, NULL, '0', '7', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('673', 'O livro dos sonetos', '', '10.927', '', NULL, NULL, '0', '7', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('674', 'O demÃ´nio familiar', '', '10.928', '', NULL, NULL, '0', '6', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('676', 'A viuvinha', '', '10.930', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('678', 'Cinco minutos', '', '10.932', '', NULL, NULL, '0', '6', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('679', 'A luneta mÃ¡gica', '', '10.933', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('680', 'InocÃªncia', '', '10.934', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('681', 'Os Bruzundangas', '', '10.935', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('682', 'O Garimpeiro', '', '10.937', '', NULL, NULL, '0', '8', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('683', 'O Guarani', '', '10.938', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('685', 'A escrava Isaura', '', '10.940', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('686', 'EncarnaÃ§Ã£o', '', '10.941', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('687', 'A Moreninha', '', '10.942', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('688', 'Eurico, o PresbÃ­tero', '', '10.943', '', NULL, NULL, '0', '8', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('689', 'Os LusÃ­adas', '', '10.944', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('690', 'Os escravos', '', '10.945', '', NULL, NULL, '0', '9', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('691', 'O Ateneu', '', '10.946', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('692', 'Antologia poÃ©tica - Olavo Bilac', '', '10.947', '', NULL, NULL, '0', '7', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('693', 'Noite na taverna', '', '10.948', '', NULL, NULL, '0', '6', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('694', 'MarÃ­lia de Dirceu', '', '10.749', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('695', 'MamÃ³rias de um sargento de milÃ­cias', '', '10.950', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('696', 'O noviÃ§o', '', '10.951', '', NULL, NULL, '0', '8', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('697', 'As pupilas do senhor reitor', '', '10.952', '', NULL, NULL, '0', '8', '1', NULL, 'Brink Brasil', '', NULL, '2', NULL, '0'),
+('699', 'Dom Quixote', '', '10.954', '', NULL, NULL, '0', '3', '1', NULL, 'Richard EducaÃ§Ã£o', '', NULL, '2', NULL, '0'),
+('700', 'A colina dos suspiros', '', '10.955', '', NULL, NULL, '0', '8', '1', NULL, 'PintanguÃ¡', '', NULL, '2', NULL, '0'),
+('701', 'A mÃ¡quina de uma lÃ¡grima', '', '10.956', '', NULL, NULL, '0', '8', '1', NULL, 'Avaloia educacional', '', NULL, '2', NULL, '0'),
+('702', 'Mestres da paixÃ£o', '', '10.957', '', NULL, NULL, '0', '2', '1', NULL, 'Salamandra', '', NULL, '2', NULL, '0'),
+('703', 'A megera domada', '', '10.958', '', NULL, NULL, '0', '8', '1', NULL, 'SIEDUC', '', NULL, '2', NULL, '0'),
+('704', 'Dois amigos e um chato', '', '10.959', '', NULL, NULL, '0', '10', '1', NULL, 'Moderna', '', NULL, '2', NULL, '0'),
+('705', 'Nariz de vidro', '', '10.960', '', NULL, NULL, '0', '7', '1', NULL, 'Moderna', '', NULL, '2', NULL, '0'),
+('706', 'Tempo de histÃ³rias', '', '10.961', '', NULL, NULL, '0', '8', '1', NULL, 'Richmond EducaÃ§Ã£o', '', NULL, '2', NULL, '0'),
+('707', 'A mÃ¡quina', '', '10.962', '', NULL, NULL, '0', '8', '1', NULL, 'Salamandra', '', NULL, '2', NULL, '0'),
+('708', 'A melancia quadrada', '', '10.963', '', NULL, NULL, '0', '10', '1', NULL, 'Avalia Educacional', '', NULL, '2', NULL, '0'),
+('709', 'A morena da estaÃ§Ã£o', '', '10.964', '', NULL, NULL, '0', '10', '1', NULL, 'Sieduc', '', NULL, '2', NULL, '0'),
+('710', 'Sonho de uma noite de verÃ£o', '', '10.965', '', NULL, NULL, '0', '8', '1', NULL, 'PintanguÃ¡', '', NULL, '2', NULL, '0'),
+('711', 'Deadpool: trÃªs homens em conflito', '', '10.966', '', NULL, NULL, '0', '11', '1', NULL, 'Panini Comics', '', NULL, '2', NULL, '0'),
+('712', 'O CearÃ¡ decidiu: eleiÃ§Ãµes de 2006', '', '10.967', '', NULL, NULL, '0', '9', '1', NULL, 'Realce Editora', '', NULL, '2', NULL, '0'),
+('713', 'EleiÃ§Ãµes de 2018: um pleino atÃ­pico', '', '10.968', '', NULL, NULL, '0', '9', '1', NULL, 'LitorÃ¢nea grÃ¡fica e editora', '', NULL, '2', NULL, '0'),
+('714', 'Os depoimentos D Abertura', '', '10.969', '', NULL, NULL, '0', '9', '1', NULL, 'UVC', '', NULL, '2', NULL, '0'),
+('715', 'O voto direto', '', '10.970', '', NULL, NULL, '0', '9', '1', NULL, 'Editora LourenÃ§o Filho', '', NULL, '2', NULL, '0'),
+('716', 'HistÃ³ria abreviada das eleiÃ§Ãµes municipais', '', '10.971', '', NULL, NULL, '0', '9', '1', NULL, 'Alexandre Acioly', '', NULL, '2', NULL, '0'),
+('717', 'DislÃ©xico: eu ou a escola', '', '10.972', '', NULL, NULL, '0', '9', '1', NULL, 'ExpressÃ£o grÃ¡fica editora', '', NULL, '2', NULL, '0'),
+('718', 'EnciclopÃ©dia da PolÃ­tica Cearence', '', '10.973', '', NULL, NULL, '0', '9', '1', NULL, 'PREMIUS Editora', '', NULL, '2', NULL, '0'),
+('723', 'Percy Jackson V - O Ãºltimo olimpiano', '', '10.978', '', NULL, NULL, '0', '5', '1', NULL, 'IntrÃ­nseca', '', NULL, '2', NULL, '0'),
+('724', 'Curso de redaÃ§Ã£o para o ENEM', '', '10.979', '', NULL, NULL, '0', '12', '1', NULL, 'TPL', '', NULL, '2', NULL, '0'),
+('725', 'Curso de redaÃ§Ã£o para o ENEM', '', '10.980', '', NULL, NULL, '0', '12', '1', NULL, 'TPL', '', NULL, '2', NULL, '0'),
+('726', 'Curso de redaÃ§Ã£o para o ENEM', '', '10.981', '', NULL, NULL, '0', '12', '1', NULL, 'TPL', '', NULL, '2', NULL, '0'),
+('727', 'Curso de redaÃ§Ã£o para o ENEM', '', '10.982', '', NULL, NULL, '0', '12', '1', NULL, 'TPL', '', NULL, '2', NULL, '0'),
+('728', 'Curso de redaÃ§Ã£o para o ENEM', '', '10.983', '', NULL, NULL, '0', '12', '1', NULL, 'TPL', '', NULL, '2', NULL, '0'),
+('729', 'Curso de redaÃ§Ã£o para o ENEM', '', '10.984', '', NULL, NULL, '0', '12', '1', NULL, 'TPL', '', NULL, '2', NULL, '0'),
+('730', 'Curso de redaÃ§Ã£o para o ENEM', '', '10.985', '', NULL, NULL, '0', '12', '1', NULL, 'TPL', '', NULL, '2', NULL, '0'),
+('731', 'Curso de redaÃ§Ã£o para o ENEM', '', '10.986', '', NULL, NULL, '0', '12', '1', NULL, 'TPL', '', NULL, '2', NULL, '0'),
+('732', 'Curso de redaÃ§Ã£o para o ENEM', '', '10.987', '', NULL, NULL, '0', '12', '1', NULL, 'TPL', '', NULL, '2', NULL, '0'),
+('733', 'NÃ£o leve a vida tÃ£o a sÃ©rio', '', '10.988', '', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '', NULL, '2', NULL, '0'),
+('734', 'A casa torta', '', '10.989', '', NULL, NULL, '0', '6', '1', NULL, 'L & PM', '', NULL, '2', NULL, '0'),
+('736', 'Ansiedade: como enfrentar o mal do sÃ©culo', '', '10.991', '', NULL, NULL, '0', '1', '1', NULL, 'Saraiva', '', NULL, '2', NULL, '0'),
+('737', 'Ansiedade 2: autocontrole', '', '10.992', '', NULL, NULL, '0', '1', '1', NULL, 'Seguinte', '', NULL, '2', NULL, '0'),
+('739', 'DiÃ¡rio de uma ansiosa', '', '10.994', '', NULL, NULL, '0', '1', '1', NULL, 'Seguinte', '', NULL, '2', NULL, '0'),
+('740', 'CÃ©u sem estrelas', '', '10.995', '', NULL, NULL, '0', '6', '1', NULL, 'Seguinte', '', NULL, '2', NULL, '0'),
+('741', 'A elite', '', '10.996', '', NULL, NULL, '0', '8', '1', NULL, 'Faro Editorial', '', NULL, '2', NULL, '0'),
+('742', 'A herdeira', '', '10.997', '', NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '', NULL, '2', NULL, '0'),
+('743', 'A coroa', '', '10.998', '', NULL, NULL, '0', '8', '1', NULL, 'Faro editorial', '', NULL, '2', NULL, '0'),
+('746', 'Como amar a vida, as pessoas e a si mesmo', '', '11.001', '', NULL, NULL, '0', '1', '1', NULL, 'Agir', '', NULL, '2', NULL, '0'),
+('751', 'Amor e dever', '', '11.006', '', NULL, NULL, '0', '8', '1', NULL, 'Ciranda cultural', '', NULL, '2', NULL, '0'),
+('752', 'Glines, Obbi', '', '11.007', '', NULL, NULL, '0', '8', '1', NULL, 'Harlequin', '', NULL, '2', NULL, '0'),
+('753', 'Rainha das chamas', '', '11.008', '', NULL, NULL, '0', '5', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('754', 'Tudo por voce', '', '11.009', '', NULL, NULL, '0', '9', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('756', 'Menino do sertÃ£o', '', '11.011', '', NULL, NULL, '0', '8', '1', NULL, 'Drago Editorial', '', NULL, '2', NULL, '0'),
+('757', 'Menino do sertÃ£o', '', '11.012', '', NULL, NULL, '0', '3', '1', NULL, 'Drago editorial', '', NULL, '2', NULL, '0'),
+('758', 'Infinitamente bela, insuportavelmente efÃªmera', '', '11.013', '', NULL, NULL, '0', '10', '1', NULL, 'GrÃ¡fica Carol', '', NULL, '2', NULL, '0'),
+('759', 'Infinitamente bela, insuportavelmente efÃªmera', '', '11.014', '', NULL, NULL, '0', '10', '1', NULL, 'GrÃ¡fica Carol', '', NULL, '2', NULL, '0'),
+('760', 'Encontro com a morte', '', '11.015', '', NULL, NULL, '0', '6', '1', NULL, 'Grafica carol', '', NULL, '2', NULL, '0'),
+('763', 'A Abadia de Northange', '', '11.018', '', NULL, NULL, '0', '6', '1', NULL, 'Seguinte', '', NULL, '2', NULL, '0'),
+('764', 'Seja o amor da sua vida', '', '11.019', '', NULL, NULL, '0', '1', '1', NULL, 'Lafonte', '', NULL, '2', NULL, '0'),
+('768', 'Francisco de Assis', '', '11.023', '', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '', NULL, '2', NULL, '0'),
+('770', 'Por que os homens tÃªm medo de compromisso?', '', '11.025', '', NULL, NULL, '0', '1', '1', NULL, 'Melhoramentos', '', NULL, '2', NULL, '0'),
+('771', 'Vou ser pai', '', '11.026', '', NULL, NULL, '0', '2', '1', NULL, 'CDG editorial', '', NULL, '2', NULL, '0'),
+('772', 'A arte de ser infeliz', '', '11.027', '', NULL, NULL, '0', '1', '1', NULL, 'Ciranda cultural', '', NULL, '2', NULL, '0'),
+('776', 'HercÃ³bus ou planeta vermelho', '', '11.031', '', NULL, NULL, '0', '5', '1', NULL, 'WMF martins fontes', '', NULL, '2', NULL, '0'),
+('778', 'O Menino do dedo verde', '', '11.033', '', NULL, NULL, '0', '5', '1', NULL, 'Jose olimpio', '', NULL, '2', NULL, '0'),
+('779', 'O viuvinha e cinco minutos', '', '11.034', '', NULL, NULL, '0', '3', '1', NULL, 'Ediouro', '', NULL, '2', NULL, '0'),
+('780', 'Longo caminho de volta', '', '11.035', '', NULL, NULL, '0', '5', '1', NULL, 'FTD', '', NULL, '2', NULL, '0'),
+('781', 'Muito mais que cinco minutos', '', '11.036', '', NULL, NULL, '0', '2', '1', NULL, 'Paralela', '', NULL, '2', NULL, '0'),
+('782', 'Dona guidinha do poÃ§o', '', '11.037', '', NULL, NULL, '0', '5', '1', NULL, 'ABC editorial', '', NULL, '2', NULL, '0'),
+('783', 'ConfiÃ§oes de um garoto timido', '', '11.038', '', NULL, NULL, '0', '7', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('785', 'O amanha cheio de historias', '', '11.040', '', NULL, NULL, '0', '6', '1', NULL, 'FTD', '', NULL, '2', NULL, '0'),
+('786', 'Conflitos existenciais', '', '11.041', '', NULL, NULL, '0', '6', '1', NULL, 'Leal', '', NULL, '2', NULL, '0'),
+('787', 'A RepÃºblica', '', '11.042', '', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '', NULL, '2', NULL, '0'),
+('788', 'Para todos os garotos que ja amei', '', '11.043', '', NULL, NULL, '0', '8', '1', NULL, 'Intrinseca', '', NULL, '2', NULL, '0'),
+('790', 'Princesa adormecida', '', '11.045', '', NULL, NULL, '0', '5', '1', NULL, 'Galera record', '', NULL, '2', NULL, '0'),
+('792', 'SeleÃ§Ã£o de livros', '', '11.047', '', NULL, NULL, '0', '9', '1', NULL, 'ReaderÂ´s digest', '', NULL, '2', NULL, '0'),
+('793', 'Quem pensa, enriquece', '', '11.048', '', NULL, NULL, '0', '1', '1', NULL, 'Citadel', '', NULL, '2', NULL, '0'),
+('795', 'Eu sou Malala', '', '11.050', '', NULL, NULL, '0', '2', '1', NULL, 'Companhia das letras', '', NULL, '2', NULL, '0'),
+('796', 'Os filhos de SÃ³crates', '', '11.051', '', NULL, NULL, '0', '12', '1', NULL, 'DIFEL', '', NULL, '2', NULL, '0'),
+('797', 'Um escandalo teatro de horrores', '', '11.052', '', NULL, NULL, '0', '6', '1', NULL, 'Impresas universsitaria', '', NULL, '2', NULL, '0'),
+('798', 'Namoro blindado', '', '11.053', '', NULL, NULL, '0', '8', '1', NULL, 'Vida melhor editora', '', NULL, '2', NULL, '0'),
+('799', 'Casamento Blindado', '', '11.054', '', NULL, NULL, '0', '8', '1', NULL, 'Vida melhor editora', '', NULL, '2', NULL, '0'),
+('800', 'A lei da atraÃ§Ã£o', '', '11.055', '', NULL, NULL, '0', '6', '1', NULL, 'Leya', '', NULL, '2', NULL, '0'),
+('801', 'Torto arado', '', '11.056', '', NULL, NULL, '0', '8', '1', NULL, 'Embisa', '', NULL, '2', NULL, '0'),
+('802', 'O mundo de Sofia', '', '11.057', '', NULL, NULL, '0', '6', '1', NULL, 'A PÃ¡gina Store', '', NULL, '2', NULL, '0'),
+('803', 'Lovecraft H. P', '', '11.058', '', NULL, NULL, '0', '4', '1', NULL, 'Principis', '', NULL, '2', NULL, '0'),
+('804', 'O ano das bruxas', '', '11.059', '', NULL, NULL, '0', '5', '1', NULL, 'Dakside books', '', NULL, '2', NULL, '0'),
+('805', 'o calcanhar de aquiles', '', '11.060', '', NULL, NULL, '0', '9', '1', NULL, 'Arquipelago editorial', '', NULL, '2', NULL, '0'),
+('806', 'Olhares sobre AntÃ´nio Conselheiro', '', '11.061', '', NULL, NULL, '0', '9', '1', NULL, 'ExpressÃ£o grafica', '', NULL, '2', NULL, '0'),
+('807', 'Cinco minutos/ A viuvinha', '', '11.062', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '2', NULL, '0'),
+('808', 'Escrita infinita', '', '11.063', '', NULL, NULL, '0', '10', '1', NULL, 'Luazul', '', NULL, '2', NULL, '0'),
+('810', 'O Livro de Marta', '', '11.065', '', NULL, NULL, '0', '7', '1', NULL, 'ExpressÃ£o GrÃ¡fica Editora', '', NULL, '2', NULL, '0'),
+('812', 'O Mulato', '', '11.067', '', NULL, NULL, '0', '9', '1', NULL, 'Otica', '', NULL, '2', NULL, '0'),
+('813', 'Direito das obrigaÃ§Ãµes', '', '11.068', '', NULL, NULL, '0', '9', '1', NULL, 'Saraiva', '', NULL, '2', NULL, '0'),
+('814', 'Quando a cultura entra na moda', '', '11.069', '', NULL, NULL, '0', '9', '1', NULL, 'EdiÃ§oes ufc', '', NULL, '2', NULL, '0'),
+('815', 'Dom Quixote', '', '11.070', '', NULL, NULL, '0', '3', '1', NULL, 'Richmond educaÃ§Ã£o', '', NULL, '2', NULL, '0'),
+('816', 'Desejos', '', '11.071', '', NULL, NULL, '0', '8', '1', NULL, 'Galera record', '', NULL, '2', NULL, '0'),
+('821', 'Cyrano de Bergerac', '', '11.076', '', NULL, NULL, '0', '9', '1', NULL, 'Editora DMR', '', NULL, '2', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('822', 'Melhores Poemas - Paulo Leminski', '', '11.077', '', NULL, NULL, '0', '7', '1', NULL, 'ImÃ£ editorial', '', NULL, '2', NULL, '0'),
+('823', 'Passando-se', '', '11.078', '', NULL, NULL, '0', '6', '1', NULL, 'EdiÃ§oes ronin', '', NULL, '2', NULL, '0'),
+('824', 'Dinamene', '', '11.079', '', NULL, NULL, '0', '6', '1', NULL, 'Macmillan education', '', NULL, '2', NULL, '0'),
+('825', 'Robinson Crusoe', '', '11.080', '', NULL, NULL, '0', '6', '1', NULL, 'A pagina distribuidora', '', NULL, '2', NULL, '0'),
+('826', 'ItinerÃ¡rio de PasÃ¡rgada', '', '11.081', '', NULL, NULL, '0', '6', '1', NULL, 'Editora goia', '', NULL, '2', NULL, '0'),
+('827', 'Primeiras estÃ³rias', '', '11.082', '', NULL, NULL, '0', '4', '1', NULL, 'Editora Gaia', '', NULL, '2', NULL, '0'),
+('828', 'O melhor de nelson rodrigues', '', '11.083', '', NULL, NULL, '0', '9', '1', NULL, 'Pallas', '', NULL, '2', NULL, '0'),
+('829', 'Nada digo de ti, que em ti...', '', '11.084', '', NULL, NULL, '0', '6', '1', NULL, 'Arlecchino', '', NULL, '2', NULL, '0'),
+('830', 'O mÃ©dico e o mostro', '', '11.085', '', NULL, NULL, '0', '6', '1', NULL, 'A maquina de ideias', '', NULL, '2', NULL, '0'),
+('831', 'O breve lapso entre o ovo e a galinha', '', '11.086', '', NULL, NULL, '0', '6', '1', NULL, 'Bela brava', '', NULL, '2', NULL, '0'),
+('832', 'A mÃ¡scara da morte rubra', '', '11.087', '', NULL, NULL, '0', '4', '1', NULL, 'Mamute', '', NULL, '2', NULL, '0'),
+('833', 'A filha do escritor', '', '11.088', '', NULL, NULL, '0', '6', '1', NULL, 'Editora prosa nova', '', NULL, '2', NULL, '0'),
+('834', 'CrÃ´nicas do varal da casa ao lado', '', '11.089', '', NULL, NULL, '0', '10', '1', NULL, 'Editora Prosa Nova', '', NULL, '2', NULL, '0'),
+('835', 'Crescer Ã© perigoso', '', '11.090', '', NULL, NULL, '0', '6', '1', NULL, 'Editora projeto', '', NULL, '2', NULL, '0'),
+('836', 'reverso', '', '11.091', '', NULL, NULL, '0', '7', '1', NULL, 'Projeto', '', NULL, '2', NULL, '0'),
+('837', 'YE', '', '11.092', '', NULL, NULL, '0', '11', '1', NULL, 'SBN', '', NULL, '2', NULL, '0'),
+('838', 'Orando salmos', '', '11.093', '', NULL, NULL, '0', '9', '1', NULL, 'Nemo', '', NULL, '2', NULL, '0'),
+('839', 'Aprendendo a cair', '', '11.094', '', NULL, NULL, '0', '11', '1', NULL, 'DLC', '', NULL, '2', NULL, '0'),
+('840', 'Pena de ganso', '', '11.095', '', NULL, NULL, '0', '9', '1', NULL, 'Camelot', '', NULL, '2', NULL, '0'),
+('841', 'O chamado de Cthullu', '', '11.096', '', NULL, NULL, '0', '4', '1', NULL, 'Encaixe', '', NULL, '2', NULL, '0'),
+('842', 'HistÃ³rias de nossa terra e de nossa gente', '', '11.097', '', NULL, NULL, '0', '10', '1', NULL, 'Encaixe', '', NULL, '2', NULL, '0'),
+('843', 'O alquimista', '', '11.098', '', NULL, NULL, '0', '9', '1', NULL, 'Paralela', '', NULL, '2', NULL, '0'),
+('844', 'O diario de um mago', '', '11.099', '', NULL, NULL, '0', '6', '1', NULL, 'Tomas nilson brasil', '', NULL, '2', NULL, '0'),
+('846', 'O revolver que sempre dispara', '', '11.101', '', NULL, NULL, '0', '6', '1', NULL, 'Casa oublicadora brasileira', '', NULL, '2', NULL, '0'),
+('847', 'O poder da esperanÃ§a', '', '11.102', '', NULL, NULL, '0', '1', '1', NULL, 'Casa Publicadora Brasileira', '', NULL, '2', NULL, '0'),
+('848', 'TentaÃ§Ã£o no pais dos iaques', '', '11.103', '', NULL, NULL, '0', '6', '1', NULL, 'J Olimpo', '', NULL, '2', NULL, '0'),
+('849', 'TentaÃ§Ã£o no pais dos iaques', '', '11.104', '', NULL, NULL, '0', '6', '1', NULL, 'Diario do nordeste', '', NULL, '2', NULL, '0'),
+('850', 'Antologia terra da luz', '', '11.105', '', NULL, NULL, '0', '7', '1', NULL, 'FTD', '', NULL, '2', NULL, '0'),
+('851', 'A voz de quem te ama', '', '11.106', '', NULL, NULL, '0', '6', '1', NULL, 'Leal', '', NULL, '2', NULL, '0'),
+('853', 'O ato de amor do povo', '', '11.108', '', NULL, NULL, '0', '8', '1', NULL, 'Nova frontira', '', NULL, '2', NULL, '0'),
+('854', 'Manuel Bandeira - Antologia PoÃ©tica', '', '11.109', '', NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '', NULL, '2', NULL, '0'),
+('855', 'Pare de reclamar, comece a viver', '', '11.110', '', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '', NULL, '2', NULL, '0'),
+('856', 'Pais brilhantes, professores fascinantes', '', '11.111', '', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '', NULL, '2', NULL, '0'),
+('860', 'Dias melhores virÃ£o', '', '11.115', '', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '', NULL, '2', NULL, '0'),
+('861', 'O poder da paciÃªncia', '', '11.116', '', NULL, NULL, '0', '1', '1', NULL, 'Arco 43', '', NULL, '2', NULL, '0'),
+('862', 'CivilizaÃ§Ã£o e outros contos HQ', '', '11.117', '', NULL, NULL, '0', '9', '1', NULL, 'Logos', '', NULL, '2', NULL, '0'),
+('863', 'Dois irmÃ£os HQ', '', '11.118', '', NULL, NULL, '0', '11', '1', NULL, 'Logos', '', NULL, '2', NULL, '0'),
+('864', 'O enfermeiro HQ', '', '11.119', '', NULL, NULL, '0', '9', '1', NULL, 'LogoskitÂ´s editorial', '', NULL, '2', NULL, '0'),
+('865', 'O espelho HQ', '', '11.120', '', NULL, NULL, '0', '9', '1', NULL, 'LogoskitÂ´s editorial', '', NULL, '2', NULL, '0'),
+('866', 'Um musico estraordinario HQ', '', '11.121', '', NULL, NULL, '0', '9', '1', NULL, 'Ze lapt editorial', '', NULL, '2', NULL, '0'),
+('867', 'Sua excelÃªncia, a escola', '', '11.122', '', NULL, NULL, '0', '11', '1', NULL, 'ZÃ© - Zapt Editora', '', NULL, '2', NULL, '0'),
+('868', 'Euclides da Conha em quadrinhos', '', '11.123', '', NULL, NULL, '0', '9', '1', NULL, 'Peiropolis', '', NULL, '2', NULL, '0'),
+('869', 'A Divina ComÃ©dia    HQ', '', '11.124', '', NULL, NULL, '0', '11', '1', NULL, 'PeirÃ³polis', '', NULL, '2', NULL, '0'),
+('870', 'Os sertÃµes A luta HQ', '', '11.125', '', NULL, NULL, '0', '9', '1', NULL, 'Ed melhoramentos', '', NULL, '2', NULL, '0'),
+('871', 'O Alienista HQ', '', '11.126', '', NULL, NULL, '0', '11', '1', NULL, 'Veneta', '', NULL, '2', NULL, '0'),
+('872', 'Sabrina HQ', '', '11.127', '', NULL, NULL, '0', '11', '1', NULL, 'Conrad ed', '', NULL, '2', NULL, '0'),
+('873', 'INDIVISÃVEL HQ', '', '11.128', '', NULL, NULL, '0', '11', '1', NULL, 'CONRAD', '', NULL, '2', NULL, '0'),
+('874', 'Spinning HQ', '', '11.129', '', NULL, NULL, '0', '11', '1', NULL, 'Veneta', '', NULL, '2', NULL, '0'),
+('876', 'O pagador de promessas HQ', '', '11.131', '', NULL, NULL, '0', '9', '1', NULL, 'Se educacional', '', NULL, '2', NULL, '0'),
+('877', 'Tabacaria e outros eus', '', '11.132', '', NULL, NULL, '0', '6', '1', NULL, 'Es timbo', '', NULL, '2', NULL, '0'),
+('878', 'Marie Curie no paÃ­s da ciÃªncia', '', '11.133', '', NULL, NULL, '0', '6', '1', NULL, 'Editora TimbÃ³', '', NULL, '2', NULL, '0'),
+('879', 'Inocencia em quadrinhos', '', '11.134', '', NULL, NULL, '0', '6', '1', NULL, 'Maxiprint', '', NULL, '2', NULL, '0'),
+('880', 'O Alienista  HQ', '', '11.135', '', NULL, NULL, '0', '11', '1', NULL, 'Casa de Letras', '', NULL, '2', NULL, '0'),
+('882', 'Memorias postumas de BrÃ¡s Cubas HQ', '', '11.137', '', NULL, NULL, '0', '6', '1', NULL, 'Via lactea', '', NULL, '2', NULL, '0'),
+('884', 'Crime e castigo em quadrinhos', '', '11.139', '', NULL, NULL, '0', '9', '1', NULL, 'Agencia o globo', '', NULL, '2', NULL, '0'),
+('885', 'A tempestade Shakespeare HQ', '', '11.140', '', NULL, NULL, '0', '9', '1', NULL, 'EdiÃ§oes sm', '', NULL, '2', NULL, '0'),
+('886', 'No caminho contaremos nossos sonhos', '', '11.141', '', NULL, NULL, '0', '6', '1', NULL, 'AgÃªncia O Globo', '', NULL, '2', NULL, '0'),
+('887', 'No corredor dos cabogos', '', '11.142', '', NULL, NULL, '0', '6', '1', NULL, 'Rio trade', '', NULL, '2', NULL, '0'),
+('888', 'Manjaleu e outros contos', '', '11.143', '', NULL, NULL, '0', '6', '1', NULL, 'Editora 34', '', NULL, '2', NULL, '0'),
+('889', 'Pelos olhos de sandra', '', '11.144', '', NULL, NULL, '0', '6', '1', NULL, 'Dublinesse', '', NULL, '2', NULL, '0'),
+('890', 'Malagueta, perus e bacanaÃ§o', '', '11.145', '', NULL, NULL, '0', '6', '1', NULL, 'Ed melhoramento', '', NULL, '2', NULL, '0'),
+('891', 'Vamos comprar um poeta', '', '11.146', '', NULL, NULL, '0', '7', '1', NULL, 'Van blod', '', NULL, '2', NULL, '0'),
+('892', 'Pose Procura Jack', '', '11.147', '', NULL, NULL, '0', '8', '1', NULL, 'Globo kids', '', NULL, '2', NULL, '0'),
+('893', 'A tragÃ©dia de Romeu e Julieta - recontada', '', '11.148', '', NULL, NULL, '0', '3', '1', NULL, 'Van Blad', '', NULL, '2', NULL, '0'),
+('894', 'a mÃ£e da mÃ£e de sua mÃ£e e suas filhas', '', '11.149', '', NULL, NULL, '0', '6', '1', NULL, 'Reticencias', '', NULL, '2', NULL, '0'),
+('895', 'Qualquer chÃ£o leva ao cÃ©u', '', '11.150', '', NULL, NULL, '0', '6', '1', NULL, 'Lexikon', '', NULL, '2', NULL, '0'),
+('897', '1984', '', '11.152', '', NULL, NULL, '0', '6', '1', NULL, 'Lexikon', '', NULL, '2', NULL, '0'),
+('898', 'Jogo da memoria', '', '11.153', '', NULL, NULL, '0', '5', '1', NULL, 'Virguia', '', NULL, '2', NULL, '0'),
+('899', 'A barca dos amantes', '', '11.154', '', NULL, NULL, '0', '6', '1', NULL, 'Agape', '', NULL, '2', NULL, '0'),
+('900', 'D. Pedro II a historia nÃ£o contada', '', '11.155', '', NULL, NULL, '0', '9', '1', NULL, 'Melhoramento', '', NULL, '2', NULL, '0'),
+('901', 'O efeito Frankenstein', '', '11.156', '', NULL, NULL, '0', '6', '1', NULL, 'Melhoramentos', '', NULL, '2', NULL, '0'),
+('902', 'SermÃµes', '', '11.157', '', NULL, NULL, '0', '1', '1', NULL, 'Florear livros', '', NULL, '2', NULL, '0'),
+('903', 'Memorias PÃ³stumas de BrÃ¡s Cubas - cordel', '', '11.157', '', NULL, NULL, '0', '7', '1', NULL, 'LÃª', '', NULL, '2', NULL, '0'),
+('904', 'Vicente em palavras', '', '11.159', '', NULL, NULL, '0', '9', '1', NULL, 'Yellowfante', '', NULL, '2', NULL, '0'),
+('905', 'O minimo imenso', '', '11.160', '', NULL, NULL, '0', '9', '1', NULL, 'TRGD', '', NULL, '2', NULL, '0'),
+('906', 'A professsorar eo nobel', '', '11.161', '', NULL, NULL, '0', '9', '1', NULL, 'Editora do brasil', '', NULL, '2', NULL, '0'),
+('907', 'Flegais', '', '11.162', '', NULL, NULL, '0', '9', '1', NULL, 'FB publicaÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('908', 'Felicidade clandestina', '', '11.163', '', NULL, NULL, '0', '3', '1', NULL, 'Gryphus', '', NULL, '2', NULL, '0'),
+('909', 'Mar 1.0', '', '11.164', '', NULL, NULL, '0', '9', '1', NULL, 'Gryphus', '', NULL, '2', NULL, '0'),
+('910', 'Quem me dera ser onda', '', '11.165', '', NULL, NULL, '0', '9', '1', NULL, 'Ed riviravolta', '', NULL, '2', NULL, '0'),
+('911', 'Grande sertÃ£o: veredas', '', '11.166', '', NULL, NULL, '0', '3', '1', NULL, 'Moderna', '', NULL, '2', NULL, '0'),
+('912', 'Nariz de vidro', '', '11.167', '', NULL, NULL, '0', '7', '1', NULL, 'Moderna', '', NULL, '2', NULL, '0'),
+('913', 'Cidade das somras danÃ§antes', '', '11.168', '', NULL, NULL, '0', '6', '1', NULL, 'Vida editorial', '', NULL, '2', NULL, '0'),
+('914', 'Labirinto do Fauno', '', '11.169', '', NULL, NULL, '0', '6', '1', NULL, 'Intrinseca', '', NULL, '2', NULL, '0'),
+('915', 'Retas de fuga', '', '11.170', '', NULL, NULL, '0', '6', '1', NULL, 'Intrinseca', '', NULL, '2', NULL, '0'),
+('916', 'Os inconfidentes uma historia de amor', '', '11.171', '', NULL, NULL, '0', '8', '1', NULL, 'Dragon', '', NULL, '2', NULL, '0'),
+('917', 'Dom casmurro o filme', '', '11.172', '', NULL, NULL, '0', '9', '1', NULL, 'Edelbra', '', NULL, '2', NULL, '0'),
+('918', 'Romeu and juliet', '', '11.173', '', NULL, NULL, '0', '8', '1', NULL, 'Avalia educacional', '', NULL, '2', NULL, '0'),
+('919', 'Cecilia que amava fernando', '', '11.174', '', NULL, NULL, '0', '8', '1', NULL, 'Prime', '', NULL, '2', NULL, '0'),
+('920', 'O menino que sobreviveu', '', '11.175', '', NULL, NULL, '0', '6', '1', NULL, 'Editora', '', NULL, '2', NULL, '0'),
+('921', 'A melancia quadrada ', '', '11.176', '', NULL, NULL, '0', '10', '1', NULL, 'Avalia Educacional', '', NULL, '2', NULL, '0'),
+('922', 'A metamorfose de Kafka HQ', '', '11.177', '', NULL, NULL, '0', '11', '1', NULL, 'Editora Caraminhoca', '', NULL, '2', NULL, '0'),
+('923', 'A morreninha HQ', '', '11.178', '', NULL, NULL, '0', '9', '1', NULL, 'Compor', '', NULL, '2', NULL, '0'),
+('924', 'A filha do alquimista', '', '11.179', '', NULL, NULL, '0', '6', '1', NULL, 'Compor', '', NULL, '2', NULL, '0'),
+('925', 'O mistero da estrela vÃ­per', '', '11.180', '', NULL, NULL, '0', '9', '1', NULL, 'Lofonte', '', NULL, '2', NULL, '0'),
+('926', '13 dos melhores contos de amor', '', '11.181', '', NULL, NULL, '0', '8', '1', NULL, 'Trama', '', NULL, '2', NULL, '0'),
+('927', 'Trilha de Leio uma jornada musica', '', '11.182', '', NULL, NULL, '0', '9', '1', NULL, 'Da silva prado', '', NULL, '2', NULL, '0'),
+('928', 'Contos macrabros: 13 historias sinistras da literatura brasileira', '', '11.183', '', NULL, NULL, '0', '9', '1', NULL, 'Lit editora', '', NULL, '2', NULL, '0'),
+('929', 'O ladrao de sonhos e outras historias', '', '11.184', '', NULL, NULL, '0', '9', '1', NULL, 'Pigmento', '', NULL, '2', NULL, '0'),
+('930', 'Eu(s): pequena antologia', '', '11.185', '', NULL, NULL, '0', '7', '1', NULL, 'ParÃ¡bola Editorial', '', NULL, '2', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('931', 'O campo de batalha a fantastica', '', '11.186', '', NULL, NULL, '0', '9', '1', NULL, 'Bicho coletivo', '', NULL, '2', NULL, '0'),
+('932', 'Nove lendas urbanas aterrorizantes', '', '11.187', '', NULL, NULL, '0', '9', '1', NULL, 'Ed confraria', '', NULL, '2', NULL, '0'),
+('933', 'Avante, soldados: para trÃ¡s', '', '11.188', '', NULL, NULL, '0', '9', '1', NULL, 'Dimi 72', '', NULL, '2', NULL, '0'),
+('934', 'Anne de Green Gables', '', '11.189', '', NULL, NULL, '0', '8', '1', NULL, 'Escala integrada', '', NULL, '2', NULL, '0'),
+('935', '52 balas de estalo', '', '11.190', '', NULL, NULL, '0', '10', '1', NULL, 'Caligrama', '', NULL, '2', NULL, '0'),
+('937', 'A colina dos suspiros', '', '11.192', '', NULL, NULL, '0', '9', '1', NULL, 'Editora pitanguÃ¡', '', NULL, '2', NULL, '0'),
+('938', 'A mulher de pÃ©s descalÃ§os', '', '11.193', '', NULL, NULL, '0', '8', '1', NULL, 'NÃ³s', '', NULL, '2', NULL, '0'),
+('940', 'NÃ£o pararei de gritar', '', '11.195', '', NULL, NULL, '0', '6', '1', NULL, 'Infoantans', '', NULL, '2', NULL, '0'),
+('941', 'Pride and prejudice', '', '11.196', '', NULL, NULL, '0', '9', '1', NULL, 'Ed mediaÃ§Ã£o', '', NULL, '2', NULL, '0'),
+('942', 'Sherlock Holmes - o cÃ£o dos Boskervilles', '', '11.197', '', NULL, NULL, '0', '5', '1', NULL, 'Ed proxis', '', NULL, '2', NULL, '0'),
+('943', 'Tratados da terra e gente do Brasil', '', '11.198', '', NULL, NULL, '0', '9', '1', NULL, 'Proper', '', NULL, '2', NULL, '0'),
+('944', 'Musas e musicas a mulher por...', '', '11.199', '', NULL, NULL, '0', '9', '1', NULL, 'Fakaexpress', '', NULL, '2', NULL, '0'),
+('945', 'O que quer uma mulher', '', '11.200', '', NULL, NULL, '0', '9', '1', NULL, 'Fabbrica de ideias es', '', NULL, '2', NULL, '0'),
+('946', 'Assasinato de expresso oriente', '', '11.201', '', NULL, NULL, '0', '9', '1', NULL, 'Rocco', '', NULL, '2', NULL, '0'),
+('947', 'As Ã¡gua-vivas nao sabem de si', '', '11.202', '', NULL, NULL, '0', '9', '1', NULL, 'L & PM', '', NULL, '2', NULL, '0'),
+('948', 'Olhares cartemas e haicais', '', '11.203', '', NULL, NULL, '0', '9', '1', NULL, 'InoÂ´s', '', NULL, '2', NULL, '0'),
+('949', 'Minissaia, batom e futebol', '', '11.204', '', NULL, NULL, '0', '9', '1', NULL, ' van blod', '', NULL, '2', NULL, '0'),
+('950', 'Ana neri a mÃ£e sitiada', '', '11.205', '', NULL, NULL, '0', '9', '1', NULL, ' roÃ§a nova', '', NULL, '2', NULL, '0'),
+('951', 'Muito prazer, sou MÃ¡rio de Andrade', '', '11.206', '', NULL, NULL, '0', '2', '1', NULL, ' Lotus Cultural', '', NULL, '2', NULL, '0'),
+('952', 'O gosto da apfelstrudel', '', '11.207', '', NULL, NULL, '0', '9', '1', NULL, 'Ed madre perola', '', NULL, '2', NULL, '0'),
+('953', 'A fazenda dos bichos', '', '11.208', '', NULL, NULL, '0', '6', '1', NULL, 'MadrepÃ©rola', '', NULL, '2', NULL, '0'),
+('955', 'Identidade', '', '11.210', '', NULL, NULL, '0', '9', '1', NULL, 'FB publicaÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('956', 'Os garotos alem da trillha', '', '11.211', '', NULL, NULL, '0', '9', '1', NULL, 'Ed moitarÃ¡', '', NULL, '2', NULL, '0'),
+('957', 'O jogo de ler o mundo', '', '11.212', '', NULL, NULL, '0', '7', '1', NULL, 'Editora MoitarÃ¡', '', NULL, '2', NULL, '0'),
+('958', 'Ãtalo Ferreira: o campeÃ£o do povo', '', '11.213', '', NULL, NULL, '0', '2', '1', NULL, 'TuDiLiBa Editorial', '', NULL, '2', NULL, '0'),
+('959', 'A demanda do Santo graal', '', '11.214', '', NULL, NULL, '0', '9', '1', NULL, 'Dragon', '', NULL, '2', NULL, '0'),
+('960', 'Teseu e Ariadne aventura', '', '11.215', '', NULL, NULL, '0', '13', '1', NULL, 'Lexikon', '', NULL, '2', NULL, '0'),
+('961', 'O corvo e outros poemas', '', '11.216', '', NULL, NULL, '0', '9', '1', NULL, 'Revistas de cultura', '', NULL, '2', NULL, '0'),
+('962', 'Poesiea br', '', '11.217', '', NULL, NULL, '0', '9', '1', NULL, 'FTD', '', NULL, '2', NULL, '0'),
+('963', 'O amanhÃ£ cheio de historias', '', '11.218', '', NULL, NULL, '0', '9', '1', NULL, 'Bec', '', NULL, '2', NULL, '0'),
+('964', 'O visconde partido ao meio', '', '11.219', '', NULL, NULL, '0', '6', '1', NULL, 'BecBooks', '', NULL, '2', NULL, '0'),
+('965', 'A sardinha ansiosa', '', '11.220', '', NULL, NULL, '0', '9', '1', NULL, 'Trukeca casa editorial', '', NULL, '2', NULL, '0'),
+('966', 'Um parafuso a mais', '', '11.221', '', NULL, NULL, '0', '10', '1', NULL, 'Edelbra', '', NULL, '2', NULL, '0'),
+('967', 'Historias de tirar o sono', '', '11.222', '', NULL, NULL, '0', '9', '1', NULL, 'Edelbra', '', NULL, '2', NULL, '0'),
+('968', 'CecÃ­lia Meireles - Antologia poÃ©tica', '', '11.223', '', NULL, NULL, '0', '11', '1', NULL, 'FTD', '', NULL, '2', NULL, '0'),
+('969', 'A roda da vida', '', '11.224', '', NULL, NULL, '0', '6', '1', NULL, 'Rokun', '', NULL, '2', NULL, '0'),
+('970', 'Dez dias no manicÃµmio', '', '11.225', '', NULL, NULL, '0', '9', '1', NULL, 'Astrolabio', '', NULL, '2', NULL, '0'),
+('971', 'Venha ver o pÃ´r do sol e outros ...', '', '11.226', '', NULL, NULL, '0', '9', '1', NULL, 'Astrolabio', '', NULL, '2', NULL, '0'),
+('972', 'Sagarana', '', '11.227', '', NULL, NULL, '0', '4', '1', NULL, 'Editora Nova Aguilar', '', NULL, '2', NULL, '0'),
+('973', 'O sedutor do sertÃ£o', '', '11.228', '', NULL, NULL, '0', '9', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('974', 'Eu, minha irmÃ£ e seus universo', '', '11.229', '', NULL, NULL, '0', '9', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('975', 'DraculaÂ´s guest comentarios', '', '11.230', '', NULL, NULL, '0', '9', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('976', 'Alek Ciaran e os guardiÃµes da escuridÃ£o', '', '11.231', '', NULL, NULL, '0', '6', '1', NULL, 'Panda Books', '', NULL, '2', NULL, '0'),
+('977', 'Sob  pÃµr do sol', '', '11.232', '', NULL, NULL, '0', '9', '1', NULL, 'RhJ', '', NULL, '2', NULL, '0'),
+('978', 'A grande ilusÃ£o', '', '11.233', '', NULL, NULL, '0', '9', '1', NULL, 'RhJ', '', NULL, '2', NULL, '0'),
+('979', 'Qual o problema das mulheres?', '', '11.234', '', NULL, NULL, '0', '10', '1', NULL, 'Galera record', '', NULL, '2', NULL, '0'),
+('980', 'Fantina cenas da escravidÃ£o', '', '11.235', '', NULL, NULL, '0', '9', '1', NULL, 'Galera record', '', NULL, '2', NULL, '0'),
+('981', '6 vezes louca', '', '11.236', '', NULL, NULL, '0', '9', '1', NULL, 'Ben benini', '', NULL, '2', NULL, '0'),
+('982', 'Quinze dias', '', '11.237', '', NULL, NULL, '0', '6', '1', NULL, 'Editora Globo', '', NULL, '2', NULL, '0'),
+('983', 'Viajens em volta do meu quarto', '', '11.238', '', NULL, NULL, '0', '9', '1', NULL, 'Ben benini', '', NULL, '2', NULL, '0'),
+('984', 'Depois daquele domingo', '', '11.239', '', NULL, NULL, '0', '9', '1', NULL, 'Editora 43', '', NULL, '2', NULL, '0'),
+('985', 'IrmÃ£os para sempre', '', '11.240', '', NULL, NULL, '0', '9', '1', NULL, 'Ilunimanuras', '', NULL, '2', NULL, '0'),
+('986', 'Contos satiricos do conselho xx', '', '11.241', '', NULL, NULL, '0', '9', '1', NULL, 'Edit', '', NULL, '2', NULL, '0'),
+('987', 'Romieta e julie', '', '11.242', '', NULL, NULL, '0', '5', '1', NULL, 'Semente editorial', '', NULL, '2', NULL, '0'),
+('988', 'Poemas de Pablo Neruda para jovens ', '', '11.243', '', NULL, NULL, '0', '7', '1', NULL, 'Acorde', '', NULL, '2', NULL, '0'),
+('989', 'HÃ¡ uma gota de poesia em cada rio', '', '11.244', '', NULL, NULL, '0', '7', '1', NULL, 'Zift', '', NULL, '2', NULL, '0'),
+('990', 'contos russos juvenis', '', '11.245', '', NULL, NULL, '0', '9', '1', NULL, 'Abacatti', '', NULL, '2', NULL, '0'),
+('993', 'Antologia de prosa e versos - Maria Firmina dos Reis', '', '11.248', '', NULL, NULL, '0', '7', '1', NULL, 'Acorde!', '', NULL, '2', NULL, '0'),
+('994', 'O grumete e o tupinambÃ¡', '', '11.249', '', NULL, NULL, '0', '9', '1', NULL, 'EdiÃ§oes MMM', '', NULL, '2', NULL, '0'),
+('995', 'Bob kurt', '', '11.250', '', NULL, NULL, '0', '9', '1', NULL, 'Quinteto editorial ', '', NULL, '2', NULL, '0'),
+('996', 'Dois hussardos', '', '11.251', '', NULL, NULL, '0', '9', '1', NULL, 'Quinteto editorial ', '', NULL, '2', NULL, '0'),
+('997', 'Prece a uma aldeia perdida', '', '11.252', '', NULL, NULL, '0', '7', '1', NULL, 'ArmazÃ©m da Cultura', '', NULL, '2', NULL, '0'),
+('998', 'A outra face', '', '11.253', '', NULL, NULL, '0', '6', '1', NULL, 'Iluminado', '', NULL, '2', NULL, '0'),
+('999', 'Caminho para ver estelas', '', '11.254', '', NULL, NULL, '0', '6', '1', NULL, 'Tote edutiea', '', NULL, '2', NULL, '0'),
+('1000', 'Calidoscopio de vidas', '', '11.255', '', NULL, NULL, '0', '6', '1', NULL, 'Semente editorial', '', NULL, '2', NULL, '0'),
+('1001', 'Meninos do Mato', '', '11.256', '', NULL, NULL, '0', '7', '1', NULL, 'Ãgape', '', NULL, '2', NULL, '0'),
+('1002', 'The mosque of the red death', '', '11.257', '', NULL, NULL, '0', '9', '1', NULL, 'Semente editorial', '', NULL, '2', NULL, '0'),
+('1003', 'Sofia', '', '11.258', '', NULL, NULL, '0', '9', '1', NULL, 'Seipione', '', NULL, '2', NULL, '0'),
+('1005', 'Confraria Van Gogh', '', '11.260', '', NULL, NULL, '0', '6', '1', NULL, 'Semente Editorial', '', NULL, '2', NULL, '0'),
+('1006', 'Cafeina', '', '11.261', '', NULL, NULL, '0', '9', '1', NULL, 'Melhoramento', '', NULL, '2', NULL, '0'),
+('1007', 'Travessia: memorial de um contador de histÃ³rias', '', '11.262', '', NULL, NULL, '0', '2', '1', NULL, 'Semente Editorial', '', NULL, '2', NULL, '0'),
+('1008', 'Tudo ao mesmo tempo agora', '', '11.263', '', NULL, NULL, '0', '8', '1', NULL, 'Mervemlho marinho', '', NULL, '2', NULL, '0'),
+('1009', 'Pantera no porÃ£o', '', '11.264', '', NULL, NULL, '0', '6', '1', NULL, 'Globo', '', NULL, '2', NULL, '0'),
+('1010', 'Ian nÃ£o estÃ¡ mais aqui', '', '11.265', '', NULL, NULL, '0', '9', '1', NULL, 'Agencia', '', NULL, '2', NULL, '0'),
+('1011', 'Beco do rosÃ¡rio', '', '11.266', '', NULL, NULL, '0', '11', '1', NULL, 'Miragem', '', NULL, '2', NULL, '0'),
+('1012', 'Auto da barca do inferno em Hq', '', '11.267', '', NULL, NULL, '0', '9', '1', NULL, 'Akapalo', '', NULL, '2', NULL, '0'),
+('1013', 'O dia seguinte', '', '11.268', '', NULL, NULL, '0', '9', '1', NULL, 'Zit Editora', '', NULL, '2', NULL, '0'),
+('1014', 'A misteriosa carta portuguesa', '', '11.269', '', NULL, NULL, '0', '9', '1', NULL, 'VMP ediÃ§oes', '', NULL, '2', NULL, '0'),
+('1015', 'Vermelho marinho', '', '11.270', '', NULL, NULL, '0', '9', '1', NULL, 'Agir', '', NULL, '2', NULL, '0'),
+('1016', 'O homem ilustrado', '', '11.271', '', NULL, NULL, '0', '9', '1', NULL, 'Dunlinesse', '', NULL, '2', NULL, '0'),
+('1017', 'A valentia das personagens secundarios', '', '11.272', '', NULL, NULL, '0', '6', '1', NULL, 'Lendo e aprendendedo', '', NULL, '2', NULL, '0'),
+('1018', 'Demerara', '', '11.273', '', NULL, NULL, '0', '6', '1', NULL, 'Mamute', '', NULL, '2', NULL, '0'),
+('1019', 'Rio de sonhos', '', '11.274', '', NULL, NULL, '0', '6', '1', NULL, 'Ed sm', '', NULL, '2', NULL, '0'),
+('1020', 'A despedida de fernando pessoa', '', '11.275', '', NULL, NULL, '0', '9', '1', NULL, 'Mar azul', '', NULL, '2', NULL, '0'),
+('1021', 'Sobre o tempo', '', '11.276', '', NULL, NULL, '0', '2', '1', NULL, 'ReticÃªncias', '', NULL, '2', NULL, '0'),
+('1022', 'A casa na rua mango', '', '11.277', '', NULL, NULL, '0', '9', '1', NULL, 'Trilha do saber', '', NULL, '2', NULL, '0'),
+('1023', 'CrÃ´nicas para jovens: de amor e amizade', '', '11.278', '', NULL, NULL, '0', '10', '1', NULL, 'Lendo e aprendendo', '', NULL, '2', NULL, '0'),
+('1025', 'O rapaz que nao era de liverpool', '', '11.280', '', NULL, NULL, '0', '9', '1', NULL, 'Arco 43', '', NULL, '2', NULL, '0'),
+('1026', 'Me encrequei de novo', '', '11.281', '', NULL, NULL, '0', '6', '1', NULL, 'Ed 25', '', NULL, '2', NULL, '0'),
+('1027', 'Numa pensÃ£o alimÃ£', '', '11.282', '', NULL, NULL, '0', '9', '1', NULL, 'Globo livros', '', NULL, '2', NULL, '0'),
+('1028', 'InvenÃ§Ã£o do desenho', '', '11.283', '', NULL, NULL, '0', '2', '1', NULL, 'Estante de Livros', '', NULL, '2', NULL, '0'),
+('1029', 'Os donos do inverno', '', '11.284', '', NULL, NULL, '0', '9', '1', NULL, 'Jardim livros', '', NULL, '2', NULL, '0'),
+('1030', 'Historia da provincia de santa cruz', '', '11.285', '', NULL, NULL, '0', '9', '1', NULL, 'Boitempos', '', NULL, '2', NULL, '0'),
+('1031', 'O caderno do jardineiro', '', '11.286', '', NULL, NULL, '0', '9', '1', NULL, 'Arlwcchimo', '', NULL, '2', NULL, '0'),
+('1032', 'A revoluÃ§Ã£o dos bichos HQ', '', '11.287', '', NULL, NULL, '0', '11', '1', NULL, 'Editora nova aguilar', '', NULL, '2', NULL, '0'),
+('1033', 'Os farileiros e outros contos HQ', '', '11.288', '', NULL, NULL, '0', '9', '1', NULL, 'Amare editora', '', NULL, '2', NULL, '0'),
+('1036', 'A margen da linha', '', '11.291', '', NULL, NULL, '0', '9', '1', NULL, 'Antes editora LTDa', '', NULL, '2', NULL, '0'),
+('1037', 'Dia de SÃ£o Nunca Ã  tarde', '', '11.292', '', NULL, NULL, '0', '6', '1', NULL, 'Jardim dos Livros', '', NULL, '2', NULL, '0'),
+('1038', 'Parageens', '', '11.293', '', NULL, NULL, '0', '9', '1', NULL, 'Circuito', '', NULL, '2', NULL, '0'),
+('1039', 'Pauliceia desvairada', '', '11.294', '', NULL, NULL, '0', '9', '1', NULL, 'N2i', '', NULL, '2', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('1040', 'Melhores contos', '', '11.295', '', NULL, NULL, '0', '4', '1', NULL, 'Agua viva', '', NULL, '2', NULL, '0'),
+('1041', 'A sombra', '', '11.296', '', NULL, NULL, '0', '4', '1', NULL, 'Tordesilhas', '', NULL, '2', NULL, '0'),
+('1042', 'A megera domada', '', '11.297', '', NULL, NULL, '0', '9', '1', NULL, 'Via lactea', '', NULL, '2', NULL, '0'),
+('1043', 'Antes do baile verde', '', '11.298', '', NULL, NULL, '0', '4', '1', NULL, 'Casas dos mundos', '', NULL, '2', NULL, '0'),
+('1044', 'A menina de Allepo', '', '11.299', '', NULL, NULL, '0', '8', '1', NULL, 'Petra', '', NULL, '2', NULL, '0'),
+('1045', 'Dublinenses', '', '11.300', '', NULL, NULL, '0', '6', '1', NULL, 'Andorinhas', '', NULL, '2', NULL, '0'),
+('1047', 'Encimos seis', '', '11.302', '', NULL, NULL, '0', '6', '1', NULL, 'Boi tempo', '', NULL, '2', NULL, '0'),
+('1048', 'Orgulho', '', '11.304', '', NULL, NULL, '0', '6', '1', NULL, 'Fenix', '', NULL, '2', NULL, '0'),
+('1049', 'Deslocamentos', '', '11.305', '', NULL, NULL, '0', '6', '1', NULL, 'Livros da raposa velha', '', NULL, '2', NULL, '0'),
+('1050', 'Um suplicio moderno e outros', '', '11.306', '', NULL, NULL, '0', '6', '1', NULL, 'Circuito', '', NULL, '2', NULL, '0'),
+('1051', 'Eu estava aqui ... e voce?', '', '11.307', '', NULL, NULL, '0', '6', '1', NULL, 'Rota imaginaria', '', NULL, '2', NULL, '0'),
+('1052', 'A muralha', '', '11.308', '', NULL, NULL, '0', '8', '1', NULL, 'Mundareu', '', NULL, '2', NULL, '0'),
+('1053', 'O pior dia de todos', '', '11.309', '', NULL, NULL, '0', '6', '1', NULL, 'Cameron', '', NULL, '2', NULL, '0'),
+('1054', 'As melhores historias da mitologia', '', '11.310', '', NULL, NULL, '0', '6', '1', NULL, 'Oaba', '', NULL, '2', NULL, '0'),
+('1055', 'Encontrando a liberdade', '', '11.311', '', NULL, NULL, '0', '2', '1', NULL, 'Boaba', '', NULL, '2', NULL, '0'),
+('1056', 'Encontrando a liberdadas conchambranÃ§as de quaderna', '', '11.312', '', NULL, NULL, '0', '6', '1', NULL, 'VMP ediÃ§oes', '', NULL, '2', NULL, '0'),
+('1057', 'Papel-manteiga para embulhar segredos: cartas culinÃ¡rias', '', '11.313', '', NULL, NULL, '0', '9', '1', NULL, 'MemÃ³ria Visual', '', NULL, '2', NULL, '0'),
+('1058', 'O mundo que habita em nÃ³s', '', '11.314', '', NULL, NULL, '0', '6', '1', NULL, 'Miragem', '', NULL, '2', NULL, '0'),
+('1059', 'Poeta popular paraense', '', '11.315', '', NULL, NULL, '0', '7', '1', NULL, 'Tordesilhas', '', NULL, '2', NULL, '0'),
+('1060', 'Duas tardes e outros encontros', '', '11.316', '', NULL, NULL, '0', '6', '1', NULL, 'Sb sistemas de ensino', '', NULL, '2', NULL, '0'),
+('1061', 'As feras cumplices', '', '11.317', '', NULL, NULL, '0', '6', '1', NULL, 'Vestigio', '', NULL, '2', NULL, '0'),
+('1062', 'Os amigos que fiz', '', '11.318', '', NULL, NULL, '0', '6', '1', NULL, 'Ed modreperula', '', NULL, '2', NULL, '0'),
+('1063', 'A armadilha', '', '11.319', '', NULL, NULL, '0', '6', '1', NULL, 'Badabum', '', NULL, '2', NULL, '0'),
+('1064', 'Bagagem', '', '11.320', '', NULL, NULL, '0', '7', '1', NULL, 'Cameron', '', NULL, '2', NULL, '0'),
+('1065', 'Contos contidos', '', '11.321', '', NULL, NULL, '0', '6', '1', NULL, 'CLB', '', NULL, '2', NULL, '0'),
+('1067', 'Objetos de poder a maldiÃ§Ã£o', '', '11.323', '', NULL, NULL, '0', '6', '1', NULL, 'Alua', '', NULL, '2', NULL, '0'),
+('1068', 'Morada das lombraÃ§as', '', '11.324', '', NULL, NULL, '0', '6', '1', NULL, 'Moderna', '', NULL, '2', NULL, '0'),
+('1069', 'De volta Ã  caixa de dejesos', '', '11.325', '', NULL, NULL, '0', '6', '1', NULL, 'Ed projeto', '', NULL, '2', NULL, '0'),
+('1070', 'Trago na boca a memoria do ...', '', '11.326', '', NULL, NULL, '0', '6', '1', NULL, 'Ed oceano', '', NULL, '2', NULL, '0'),
+('1071', 'PÃ­lulas azuis', '', '11.327', '', NULL, NULL, '0', '11', '1', NULL, 'VestÃ­gio', '', NULL, '2', NULL, '0'),
+('1072', 'Vozes do horror', '', '11.328', '', NULL, NULL, '0', '6', '1', NULL, 'Ed olho de vidro', '', NULL, '2', NULL, '0'),
+('1073', 'Mecbeth HQ', '', '11.329', '', NULL, NULL, '0', '6', '1', NULL, 'Gaivota', '', NULL, '2', NULL, '0'),
+('1074', 'Macunaima em cordel', '', '11.330', '', NULL, NULL, '0', '6', '1', NULL, 'Casa do mundo', '', NULL, '2', NULL, '0'),
+('1075', 'Enamorados', '', '11.331', '', NULL, NULL, '0', '6', '1', NULL, 'Esc fina', '', NULL, '2', NULL, '0'),
+('1076', 'Os jaceres', '', '11.332', '', NULL, NULL, '0', '6', '1', NULL, 'Salamandra', '', NULL, '2', NULL, '0'),
+('1077', 'Aluado e outros contos', '', '11.333', '', NULL, NULL, '0', '6', '1', NULL, 'Youkali', '', NULL, '2', NULL, '0'),
+('1078', 'Dois amigos e um chato', '', '11.334', '', NULL, NULL, '0', '10', '1', NULL, 'Moderna', '', NULL, '2', NULL, '0'),
+('1079', 'Gilganesh', '', '11.335', '', NULL, NULL, '0', '6', '1', NULL, 'Ed BMH', '', NULL, '2', NULL, '0'),
+('1080', 'Momo e o sonho do tempo', '', '11.336', '', NULL, NULL, '0', '6', '1', NULL, 'Oceana', '', NULL, '2', NULL, '0'),
+('1081', 'Louto', '', '11.337', '', NULL, NULL, '0', '6', '1', NULL, 'Mee', '', NULL, '2', NULL, '0'),
+('1082', 'Uma historia possivel', '', '11.338', '', NULL, NULL, '0', '6', '1', NULL, 'Record', '', NULL, '2', NULL, '0'),
+('1083', 'A menina que nÃ£o queria ser top model', '', '11.339', '', NULL, NULL, '0', '8', '1', NULL, 'Record', '', NULL, '2', NULL, '0'),
+('1085', 'Dom quixote de la plancha', '', '11.341', '', NULL, NULL, '0', '5', '1', NULL, 'Carochinha', '', NULL, '2', NULL, '0'),
+('1086', 'A maquina ', '', '11.342', '', NULL, NULL, '0', '6', '1', NULL, 'Ed digital', '', NULL, '2', NULL, '0'),
+('1087', 'O peru de natal e outros', '', '11.343', '', NULL, NULL, '0', '3', '1', NULL, 'Navegare', '', NULL, '2', NULL, '0'),
+('1088', 'Ensaio sobre a cegueira', '', '11.344', '', NULL, NULL, '0', '3', '1', NULL, 'Edlab', '', NULL, '2', NULL, '0'),
+('1090', 'm conto de natal', '', '11.346', '', NULL, NULL, '0', '9', '1', NULL, 'FTD', '', NULL, '2', NULL, '0'),
+('1091', 'Espelhos', '', '11.347', '', NULL, NULL, '0', '9', '1', NULL, 'Quinteto', '', NULL, '2', NULL, '0'),
+('1092', 'NÃ³s', '', '11.348', '', NULL, NULL, '0', '6', '1', NULL, 'Aleph', '', NULL, '2', NULL, '0'),
+('1093', 'Ingleses no Brasil', '', '11.349', '', NULL, NULL, '0', '9', '1', NULL, 'N2ifolia', '', NULL, '2', NULL, '0'),
+('1094', 'Mitos de amor', '', '11.350', '', NULL, NULL, '0', '13', '1', NULL, 'Almada Livros', '', NULL, '2', NULL, '0'),
+('1095', 'Fogo morto', '', '11.351', '', NULL, NULL, '0', '9', '1', NULL, 'AZ ed', '', NULL, '2', NULL, '0'),
+('1096', 'A sombra do vento', '', '11.352', '', NULL, NULL, '0', '9', '1', NULL, 'Palavrinhas', '', NULL, '2', NULL, '0'),
+('1097', 'Cem anos de solidÃ£o', '', '11.353', '', NULL, NULL, '0', '9', '1', NULL, 'Berlendis e vercchica', '', NULL, '2', NULL, '0'),
+('1098', 'O sitio dos bixos', '', '11.354', '', NULL, NULL, '0', '9', '1', NULL, 'Conteporanea', '', NULL, '2', NULL, '0'),
+('1099', 'Sonho de uma noite de verÃ£o', '', '11.355', '', NULL, NULL, '0', '9', '1', NULL, 'Globo editora', '', NULL, '2', NULL, '0'),
+('1101', 'Diario de adÃ£o e eva', '', '11.357', '', NULL, NULL, '0', '9', '1', NULL, 'Gldipsass', '', NULL, '2', NULL, '0'),
+('1103', 'Quincas borba em hq', '', '11.359', '', NULL, NULL, '0', '9', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('1104', 'NÃ£o: poemas', '', '11.360', '', NULL, NULL, '0', '9', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('1105', 'Pelos olhos de minha mae', '', '11.361', '', NULL, NULL, '0', '9', '1', NULL, 'MGE', '', NULL, '2', NULL, '0'),
+('1106', 'Dentro de mim ninguem entra', '', '11.362', '', NULL, NULL, '0', '9', '1', NULL, 'Evolution', '', NULL, '2', NULL, '0'),
+('1107', 'Outro', '', '11.363', '', NULL, NULL, '0', '9', '1', NULL, 'Ubu ed', '', NULL, '2', NULL, '0'),
+('1108', 'Vai, DJ', '', '11.364', '', NULL, NULL, '0', '9', '1', NULL, 'Biruta', '', NULL, '2', NULL, '0'),
+('1109', 'Contos de guy de maupassant', '', '11.365', '', NULL, NULL, '0', '9', '1', NULL, 'Indico', '', NULL, '2', NULL, '0'),
+('1110', 'O pequeno prÃ­ncipe em cordel', '', '11.366', '', NULL, NULL, '0', '7', '1', NULL, 'Penninha EdiÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('1111', 'Popol vuh', '', '11.367', '', NULL, NULL, '0', '13', '1', NULL, 'UBU Editora', '', NULL, '2', NULL, '0'),
+('1112', 'Feliz aniverssario clarice', '', '11.368', '', NULL, NULL, '0', '9', '1', NULL, 'Inmos', '', NULL, '2', NULL, '0'),
+('1113', 'Um rio chamado tempo', '', '11.369', '', NULL, NULL, '0', '9', '1', NULL, 'Altentica', '', NULL, '2', NULL, '0'),
+('1114', 'Carta a minha filha', '', '11.370', '', NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '', NULL, '2', NULL, '0'),
+('1115', 'Paris, 98!', '', '11.371', '', NULL, NULL, '0', '10', '1', NULL, 'Criativamente', '', NULL, '2', NULL, '0'),
+('1116', 'Quem chamarei de lar?', '', '11.372', '', NULL, NULL, '0', '9', '1', NULL, 'Troia editora', '', NULL, '2', NULL, '0'),
+('1118', 'Assasinato na biblioteca', '', '11.374', '', NULL, NULL, '0', '9', '1', NULL, 'Jose olimpio', '', NULL, '2', NULL, '0'),
+('1119', 'Contos mais que minimos', '', '11.375', '', NULL, NULL, '0', '9', '1', NULL, 'Jose olimpio', '', NULL, '2', NULL, '0'),
+('1121', 'As vidas e as mortes de Frankenstein', '', '11.377', '', NULL, NULL, '0', '6', '1', NULL, 'Troia Editora', '', NULL, '2', NULL, '0'),
+('1122', 'Melhores crÃ´nicas', '', '11.378', '', NULL, NULL, '0', '10', '1', NULL, 'FÃ¡brica de ideias', '', NULL, '2', NULL, '0'),
+('1123', 'Vai encarar?', '', '11.379', '', NULL, NULL, '0', '9', '1', NULL, 'Editora prosa nova', '', NULL, '2', NULL, '0'),
+('1124', 'Penelope manda lembranÃ§as', '', '11.380', '', NULL, NULL, '0', '9', '1', NULL, 'Macmillan education', '', NULL, '2', NULL, '0'),
+('1125', 'O pomo da discordia', '', '11.381', '', NULL, NULL, '0', '9', '1', NULL, 'Macmillan education', '', NULL, '2', NULL, '0'),
+('1126', 'Marie Curie: uma vida dedicada Ã  CiÃªncia', '', '11.382', '', NULL, NULL, '0', '2', '1', NULL, 'Navegare', '', NULL, '2', NULL, '0'),
+('1127', 'Vozes do retrato', '', '11.383', '', NULL, NULL, '0', '9', '1', NULL, 'Edi roÃ§a nova', '', NULL, '2', NULL, '0'),
+('1128', ' CrÃ´nicas para jovens: de bichos e pessoas', '', '11.384', '', NULL, NULL, '0', '10', '1', NULL, 'JPA', '', NULL, '2', NULL, '0'),
+('1129', 'A rua do terror', '', '11.385', '', NULL, NULL, '0', '4', '1', NULL, 'Globo Editora', '', NULL, '2', NULL, '0'),
+('1130', 'VocaÃ§Ã£o de contador', '', '11.386', '', NULL, NULL, '0', '9', '1', NULL, 'Editora projeto', '', NULL, '2', NULL, '0'),
+('1131', 'Ant de contos indigenas e enz', '', '11.387', '', NULL, NULL, '0', '9', '1', NULL, 'Editora projeto', '', NULL, '2', NULL, '0'),
+('1132', 'Florestas e o sherlock holmes um estudo em vermelho do mundo', '', '11.388', '', NULL, NULL, '0', '9', '1', NULL, 'Agape', '', NULL, '2', NULL, '0'),
+('1133', 'Fausto 1', '', '11.389', '', NULL, NULL, '0', '9', '1', NULL, 'Fimac', '', NULL, '2', NULL, '0'),
+('1134', 'A ilha do tesolro', '', '11.390', '', NULL, NULL, '0', '9', '1', NULL, 'Trilha do saber', '', NULL, '2', NULL, '0'),
+('1135', 'Viajantes do vento', '', '11.391', '', NULL, NULL, '0', '9', '1', NULL, 'Agape', '', NULL, '2', NULL, '0'),
+('1136', 'Melhores contos de rubens braga', '', '11.392', '', NULL, NULL, '0', '9', '1', NULL, 'Infoantans', '', NULL, '2', NULL, '0'),
+('1137', 'Ecos de um mundo nÃ£o percebido', '', '11.393', '', NULL, NULL, '0', '9', '1', NULL, 'Infoantans', '', NULL, '2', NULL, '0'),
+('1138', 'Quase memÃ³ria: quase romance', '', '11.394', '', NULL, NULL, '0', '8', '1', NULL, 'Edipar', '', NULL, '2', NULL, '0'),
+('1139', 'Estrelas de nabo e mais historias', '', '11.395', '', NULL, NULL, '0', '9', '1', NULL, 'Set educacional', '', NULL, '2', NULL, '0'),
+('1140', 'O castelo ao lado', '', '11.396', '', NULL, NULL, '0', '10', '1', NULL, 'Sandra', '', NULL, '2', NULL, '0'),
+('1141', 'Do rock ao clÃ¡ssico', '', '11.397', '', NULL, NULL, '0', '10', '1', NULL, 'Bom de Ler', '', NULL, '2', NULL, '0'),
+('1142', 'Poemas para jovens inquietos', '', '11.398', '', NULL, NULL, '0', '7', '1', NULL, 'Buqui', '', NULL, '2', NULL, '0'),
+('1144', 'RoshÃ´mon e outros contos', '', '11.400', '', NULL, NULL, '0', '9', '1', NULL, 'Agape', '', NULL, '2', NULL, '0'),
+('1145', 'A gigantesca barba do mal HQ', '', '11.401', '', NULL, NULL, '0', '11', '1', NULL, 'Fimac', '', NULL, '2', NULL, '0'),
+('1146', 'Escalando sonhos', '', '11.402', '', NULL, NULL, '0', '9', '1', NULL, 'Kets Editora', '', NULL, '2', NULL, '0'),
+('1147', 'Olhar de espanto', '', '11.403', '', NULL, NULL, '0', '9', '1', NULL, 'FimacMacmillan education', '', NULL, '2', NULL, '0'),
+('1148', 'Encontros Ã  hora morta', '', '11.404', '', NULL, NULL, '0', '9', '1', NULL, 'FimacMacmillan education', '', NULL, '2', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('1149', 'A hora da estrela', '', '11.405', '', NULL, NULL, '0', '3', '1', NULL, 'Milenium ediÃ§oes', '', NULL, '2', NULL, '0'),
+('1150', 'O surgimento da noite', '', '11.406', '', NULL, NULL, '0', '13', '1', NULL, 'N-1EdiÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('1151', 'A estepe', '', '11.407', '', NULL, NULL, '0', '9', '1', NULL, 'Milenium ediÃ§oes', '', NULL, '2', NULL, '0'),
+('1152', 'Prisioneiro B - 3087', '', '11.408', '', NULL, NULL, '0', '9', '1', NULL, 'Edelbra', '', NULL, '2', NULL, '0'),
+('1153', 'O passaro de fogo e outros contos', '', '11.409', '', NULL, NULL, '0', '9', '1', NULL, 'Edelbra', '', NULL, '2', NULL, '0'),
+('1154', 'A morte da terra', '', '11.410', '', NULL, NULL, '0', '9', '1', NULL, 'Edelbra', '', NULL, '2', NULL, '0'),
+('1155', 'O aprendiz do oriente', '', '11.411', '', NULL, NULL, '0', '9', '1', NULL, 'Trilha do saber', '', NULL, '2', NULL, '0'),
+('1156', 'Grogue', '', '11.412', '', NULL, NULL, '0', '9', '1', NULL, 'Agape', '', NULL, '2', NULL, '0'),
+('1157', 'Nos estilhaÃ§os de espelho ', '', '11.413', '', NULL, NULL, '0', '9', '1', NULL, 'Dragon', '', NULL, '2', NULL, '0'),
+('1158', 'Se ue podesse, Danila...', '', '11.414', '', NULL, NULL, '0', '9', '1', NULL, 'Dragon', '', NULL, '2', NULL, '0'),
+('1159', 'Eterno', '', '11.415', '', NULL, NULL, '0', '9', '1', NULL, 'Trilha do saber', '', NULL, '2', NULL, '0'),
+('1160', 'Os sinos da agonia', '', '11.416', '', NULL, NULL, '0', '9', '1', NULL, 'Alyllon', '', NULL, '2', NULL, '0'),
+('1161', 'O espalhador de passarinhos', '', '11.417', '', NULL, NULL, '0', '10', '1', NULL, 'ArquipÃ©lago', '', NULL, '2', NULL, '0'),
+('1162', 'O olhar da plateia', '', '11.418', '', NULL, NULL, '0', '9', '1', NULL, 'Globo', '', NULL, '2', NULL, '0'),
+('1163', 'Fassar da boa preguiÃ§a', '', '11.419', '', NULL, NULL, '0', '9', '1', NULL, 'Milenium ediÃ§oes', '', NULL, '2', NULL, '0'),
+('1166', 'Morte e vida severina', '', '11.422', '', NULL, NULL, '0', '9', '1', NULL, 'Trilha do saber', '', NULL, '2', NULL, '0'),
+('1167', 'O filho do reno', '', '11.423', '', NULL, NULL, '0', '9', '1', NULL, 'Set educacional', '', NULL, '2', NULL, '0'),
+('1168', 'Contos da infancia e da adolese', '', '11.424', '', NULL, NULL, '0', '9', '1', NULL, 'Fimac', '', NULL, '2', NULL, '0'),
+('1169', 'Amor e guerra em canudos', '', '11.425', '', NULL, NULL, '0', '9', '1', NULL, 'Fimac', '', NULL, '2', NULL, '0'),
+('1170', 'A maldiÃ§Ã£o da rainha do rock', '', '11.426', '', NULL, NULL, '0', '9', '1', NULL, 'DIFEL', '', NULL, '2', NULL, '0'),
+('1171', 'Ã sombra do ciume', '', '11.427', '', NULL, NULL, '0', '9', '1', NULL, 'Agape', '', NULL, '2', NULL, '0'),
+('1172', 'Nossa casa estÃ¡ em chamas', '', '11.428', '', NULL, NULL, '0', '2', '1', NULL, 'Fabbrica de ideias', '', NULL, '2', NULL, '0'),
+('1173', 'O menino de alepo', '', '11.429', '', NULL, NULL, '0', '9', '1', NULL, 'Fimac', '', NULL, '2', NULL, '0'),
+('1174', 'O livros secreto', '', '11.430', '', NULL, NULL, '0', '9', '1', NULL, 'MGE', '', NULL, '2', NULL, '0'),
+('1175', 'A revoluÃ§Ã£o dos bichos', '', '11.431', '', NULL, NULL, '0', '3', '1', NULL, 'Oceano EdiÃ§Ãµes', '', NULL, '2', NULL, '0'),
+('1176', 'Redemiuinho em dia quente', '', '11.432', '', NULL, NULL, '0', '9', '1', NULL, 'Alyllon', '', NULL, '2', NULL, '0'),
+('1178', 'PeÃ§as de um domino', '', '11.434', '', NULL, NULL, '0', '9', '1', NULL, 'TRGD', '', NULL, '2', NULL, '0'),
+('1179', 'O apanhador no campo de centeio', '', '11.435', '', NULL, NULL, '0', '8', '1', NULL, 'Todavia', '', NULL, '2', NULL, '0'),
+('1180', 'Na barriga do lobo', '', '11.436', '', NULL, NULL, '0', '10', '1', NULL, 'Moderna', '', NULL, '2', NULL, '0'),
+('1181', 'Folhas molhadas', '', '11.437', '', NULL, NULL, '0', '7', '1', NULL, 'JC', '', NULL, '2', NULL, '0'),
+('1182', 'Gente de Hemso', '', '11.438', '', NULL, NULL, '0', '6', '1', NULL, 'Papagaio', '', NULL, '2', NULL, '0'),
+('1183', 'MaurÃ­cia', '', '11.439', '', NULL, NULL, '0', '9', '1', NULL, 'BaobÃ¡', '', NULL, '2', NULL, '0'),
+('1184', 'Historias de cego', '', '11.440', '', NULL, NULL, '0', '10', '1', NULL, 'Oficina Raquel', '', NULL, '2', NULL, '0'),
+('1185', 'A causa secreta', '', '11.441', '', NULL, NULL, '0', '9', '1', NULL, 'TRGD', '', NULL, '2', NULL, '0'),
+('1186', 'Anayde Beiriz: uma biografia em quadrinhos', '', '11.442', '', NULL, NULL, '0', '11', '1', NULL, 'JC', '', NULL, '2', NULL, '0'),
+('1187', 'O cortiÃ§o HQ', '', '11.443', '', NULL, NULL, '0', '11', '1', NULL, 'Intrinseca', '', NULL, '2', NULL, '0'),
+('1188', 'LampiÃ£o e o vovo na cidade', '', '11.444', '', NULL, NULL, '0', '9', '1', NULL, 'Edelbra', '', NULL, '2', NULL, '0'),
+('1189', 'A morena da estaÃ§Ã£o', '', '11.445', '', NULL, NULL, '0', '10', '1', NULL, 'Ed riviravolta', '', NULL, '2', NULL, '0'),
+('1190', 'Pedro e InÃªs de Castro', '', '11.446', '', NULL, NULL, '0', '6', '1', NULL, 'TRGD Editorial', '', NULL, '2', NULL, '0'),
+('1191', 'Insubmissas lagrimas de mulher', '', '11.447', '', NULL, NULL, '0', '4', '1', NULL, 'Toda via', '', NULL, '2', NULL, '0'),
+('1192', 'A teoria do iceberg', '', '11.448', '', NULL, NULL, '0', '9', '1', NULL, 'Trilha do saber', '', NULL, '2', NULL, '0'),
+('1193', 'Oh, margem! Reinventa os rios!', '', '11.449', '', NULL, NULL, '0', '10', '1', NULL, 'Oficina Raquel', '', NULL, '2', NULL, '0'),
+('1194', 'O mar que nos abraÃ§a', '', '11.450', '', NULL, NULL, '0', '9', '1', NULL, 'J c', '', NULL, '2', NULL, '0'),
+('1195', 'Memorias de um defunto autor', '', '11.451', '', NULL, NULL, '0', '9', '1', NULL, 'J c', '', NULL, '2', NULL, '0'),
+('1196', 'Alguma Poesia', '', '11.452', '', NULL, NULL, '0', '7', '1', NULL, 'Claroenigma', '', NULL, '2', NULL, '0'),
+('1197', 'A tela que nos habita', '', '11.453', '', NULL, NULL, '0', '9', '1', NULL, 'Papagai', '', NULL, '2', NULL, '0'),
+('1198', 'A casa assombrada', '', '11.454', '', NULL, NULL, '0', '4', '1', NULL, 'Clave', '', NULL, '2', NULL, '0'),
+('1199', 'A estrada enluarada e outras', '', '11.455', '', NULL, NULL, '0', '9', '1', NULL, 'Ofc raquel', '', NULL, '2', NULL, '0'),
+('1200', '88 historias contos e minicontos', '', '11.456', '', NULL, NULL, '0', '9', '1', NULL, 'Sieduc', '', NULL, '2', NULL, '0'),
+('1201', 'O arroz da palma', '', '11.457', '', NULL, NULL, '0', '9', '1', NULL, 'Trilha do saber', '', NULL, '2', NULL, '0'),
+('1202', 'Esses livros dentro da gente', '', '11.458', '', NULL, NULL, '0', '9', '1', NULL, 'Signo', '', NULL, '2', NULL, '0'),
+('1203', 'Cabra - cega', '', '11.459', '', NULL, NULL, '0', '9', '1', NULL, 'Novo ser', '', NULL, '2', NULL, '0'),
+('1204', 'AdmirÃ¡vel mundo novo', '', '11.460', '', NULL, NULL, '0', '6', '1', NULL, 'Editora Globo', '', NULL, '2', NULL, '0'),
+('1205', 'O Hobbit', '', '11.461', '', NULL, NULL, '0', '6', '1', NULL, 'Otica', '', NULL, '2', NULL, '0'),
+('1206', 'Longa pÃ©tala de mar', '', '11.462', '', NULL, NULL, '0', '8', '1', NULL, 'Bertrand Brasil', '', NULL, '2', NULL, '0'),
+('1207', 'A angustia das pequenas coisa', '', '11.463', '', NULL, NULL, '0', '9', '1', NULL, 'Okapalo', '', NULL, '2', NULL, '0'),
+('1208', 'Poemas ecolhidos por gregorio de motos', '', '11.467', '', NULL, NULL, '0', '9', '1', NULL, 'Morro branco', '', NULL, '2', NULL, '0'),
+('1209', 'A pensaÃ§Ã£o de dona berta', '', '11.468', '', NULL, NULL, '0', '9', '1', NULL, 'Cartez', '', NULL, '2', NULL, '0'),
+('1210', 'Dente de leite', '', '11.469', '', NULL, NULL, '0', '9', '1', NULL, 'Inperial novo milerio', '', NULL, '2', NULL, '0'),
+('1211', 'Rede de abusos', '', '11.470', '', NULL, NULL, '0', '9', '1', NULL, 'Fimac', '', NULL, '2', NULL, '0'),
+('1212', 'Vidas secas', '', '11.471', '', NULL, NULL, '0', '3', '1', NULL, 'Ãgape', '', NULL, '2', NULL, '0'),
+('1213', 'O magico de verdade', '', '11.479', '', NULL, NULL, '0', '9', '1', NULL, 'Infoantans', '', NULL, '2', NULL, '0'),
+('1214', 'O trono no morro', '', '11.480', '', NULL, NULL, '0', '6', '1', NULL, 'Infoantans', '', NULL, '2', NULL, '0'),
+('1215', 'Como subir em arvores', '', '11.481', '', NULL, NULL, '0', '9', '1', NULL, 'Infoantans', '', NULL, '2', NULL, '0'),
+('1216', 'Semente de bruxa', '', '11.482', '', NULL, NULL, '0', '5', '1', NULL, 'ReaderÂ´s digest', '', NULL, '2', NULL, '0'),
+('1217', 'A lenda do violeiro invejoso', '', '11482', '', NULL, NULL, '0', '8', '1', NULL, 'JPA', '', NULL, '1', NULL, '0'),
+('1218', 'Viva Ludovico', '', '11.483', '', NULL, NULL, '0', '6', '1', NULL, 'Quatro Cantos ', '', NULL, '1', NULL, '0'),
+('1219', 'Antologia PoÃ©tica', '', '11484', '', NULL, NULL, '0', '7', '1', NULL, 'A PÃ¡gina', '', NULL, '1', NULL, '0'),
+('1220', 'Sonho de uma noite de verÃ£o', '', '11484', '', NULL, NULL, '0', '9', '1', NULL, 'PitanguÃ¡', '', NULL, '1', NULL, '0'),
+('1221', 'Perguntas que me fazem sobre o Holocausto', '', '11.485', '', NULL, NULL, '0', '2', '1', NULL, 'Oceana', '', NULL, '0', NULL, '0'),
+('1222', 'A brecha', '', '11486', '', NULL, NULL, '0', '8', '1', NULL, 'Estrela Cultural', '', NULL, '1', NULL, '0'),
+('1224', 'JÃºlia: nos campos conflagrados do Senhor', '', '11488', '', NULL, NULL, '0', '6', '1', NULL, 'Dueto', '', NULL, '1', NULL, '0'),
+('1225', 'O vale de solombra', '', '11489', '', NULL, NULL, '0', '6', '1', NULL, 'GeraÃ§Ã£o Editorial', '', NULL, '1', NULL, '0'),
+('1226', 'TrÃªs dias e mais alguns', '', '11.490', '', NULL, NULL, '0', '6', '1', NULL, 'FGV Editora', '', NULL, '1', NULL, '0'),
+('1227', 'D. Pedro: a histÃ³ria nÃ£o contada', '', '11491', '', NULL, NULL, '0', '2', '1', NULL, '', '', NULL, '1', NULL, '0'),
+('1228', 'Melhores crÃ´nicas - Rubem Braga', '', '11.492', '', NULL, NULL, '0', '10', '1', NULL, 'Boa Viagem', '', NULL, '1', NULL, '0'),
+('1229', 'ExpediÃ§Ã£o Vera Cruz', '', '11.493', '', NULL, NULL, '0', '9', '1', NULL, 'Vermelho Marinho', '', NULL, '1', NULL, '0'),
+('1230', 'Sonata em Auschwitz', '', '11494', '', NULL, NULL, '0', '9', '1', NULL, 'Record', '', NULL, '1', NULL, '0'),
+('1231', 'Eles nÃ£o usam black-tie', '', '11495', '', NULL, NULL, '0', '6', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '', NULL, '1', NULL, '0'),
+('1232', 'Namida: as lÃ¡grimas de uma princesa', '', '11496', '', NULL, NULL, '0', '6', '1', NULL, 'Oficina de Ideias', '', NULL, '1', NULL, '0'),
+('1233', 'Viagem FantÃ¡stica', '', '11.497', '', NULL, NULL, '0', '10', '1', NULL, 'DimensÃ£o', '', NULL, '1', NULL, '0'),
+('1234', 'TÃ£o eu, tÃ£o vocÃª', '', '11.498', '', NULL, NULL, '0', '10', '1', NULL, 'Edelbra', '', NULL, '1', NULL, '0'),
+('1235', 'Bandida', '', '11499', '', NULL, NULL, '0', '6', '1', NULL, 'Tote Editora', '', NULL, '1', NULL, '0'),
+('1236', 'Vicent Van Gogh: a noite estrelada', '', '11.500', '', NULL, NULL, '0', '2', '1', NULL, 'Porto de Ideias', '', NULL, '1', NULL, '0'),
+('1237', 'Frankenstein ou O Prometeu', '', '11501', '', NULL, NULL, '0', '5', '1', NULL, 'Magia dos Livros', '', NULL, '1', NULL, '0'),
+('1239', 'Teogonia & Trabalhos & dias', '', '11503', '', NULL, NULL, '0', '3', '1', NULL, 'Magrela', '', NULL, '1', NULL, '0'),
+('1240', 'A gente vai se separar', '', '11504', '', NULL, NULL, '0', '8', '1', NULL, 'Vangi EdiÃ§Ãµes', '', NULL, '1', NULL, '0'),
+('1241', 'O Vestido', '', '11.505', '', NULL, NULL, '0', '8', '1', NULL, 'GeraÃ§Ã£o Editorial', '', NULL, '2', NULL, '0'),
+('1242', 'A Metamorfose', '', '11.506', '', NULL, NULL, '0', '6', '1', NULL, 'Editora Praxis', '', NULL, '3', NULL, '0'),
+('1243', 'Pedro PÃ¡ramo', '', '11507', '', NULL, NULL, '0', '6', '1', NULL, 'JosÃ© Olympio', '', NULL, '1', NULL, '0'),
+('1244', 'Mestres da PaixÃ£o', '', '11.508', '', NULL, NULL, '0', '2', '1', NULL, 'Salamandra', '', NULL, '1', NULL, '0'),
+('1245', 'O filho eterno', '', '11509', '', NULL, NULL, '0', '8', '1', NULL, 'Distribuidora Record', '', NULL, '0', NULL, '0'),
+('1246', 'Literatura, pÃ£o e poesia', '', '11.510', '', NULL, NULL, '0', '10', '1', NULL, 'GaudÃ­ Editorial', '', NULL, '1', NULL, '0'),
+('1247', 'Coisas de gente viva', '', '11511', '', NULL, NULL, '0', '1', '1', NULL, 'Da Silva Prado', '', NULL, '1', NULL, '0'),
+('1248', 'A aventura de Picasso no Brasil', '', '11512', '', NULL, NULL, '0', '2', '1', NULL, 'Criadeira Livros', '', NULL, '1', NULL, '0'),
+('1249', 'La Dansarina', '', '11.513', '', NULL, NULL, '0', '11', '1', NULL, 'Editora HR', '', NULL, '0', NULL, '0'),
+('1250', 'O Alienista HQ', '', '11514', '', NULL, NULL, '0', '11', '1', NULL, 'Editora Lechat', '', NULL, '1', NULL, '0'),
+('1251', 'Sobre as coisas', '', '11515', '', NULL, NULL, '0', '9', '1', NULL, 'Editora Guaxinim', '', NULL, '1', NULL, '0'),
+('1252', 'Mobilidade', '', '11516', '', NULL, NULL, '0', '9', '1', NULL, 'SG-Amarante', '', NULL, '1', NULL, '0'),
+('1253', 'A chegada', '', '11.517', '', NULL, NULL, '0', '11', '1', NULL, 'MoitarÃ¡', '', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('1254', 'A mercadoria mais preciosa', '', '11.518', '', NULL, NULL, '0', '4', '1', NULL, 'BaiÃ£o', '', NULL, '1', NULL, '0'),
+('1255', 'Os sabiÃ¡s da crÃ´nica', '', '11.519', '', NULL, NULL, '0', '10', '1', NULL, 'AutÃªntica', '', NULL, '1', NULL, '0'),
+('1256', 'Demian', '', '11.520', '', NULL, NULL, '0', '6', '1', NULL, 'Record', '', NULL, '1', NULL, '0'),
+('1257', 'Fronteiras', '', '11521', '', NULL, NULL, '0', '6', '1', NULL, 'EDIPUCRS', '', NULL, '1', NULL, '0'),
+('1258', 'Daqui pra baixo', '', '11.522', '', NULL, NULL, '0', '7', '1', NULL, 'IntrÃ­nseca', '', NULL, '1', NULL, '0'),
+('1259', 'A infÃ¢ncia de Nikita', '', '11523', '', NULL, NULL, '0', '6', '1', NULL, 'Kalinka', '', NULL, '1', NULL, '0'),
+('1260', 'NÃ£o tÃ£o longe', '', '11524', '', NULL, NULL, '0', '9', '1', NULL, 'Criadeira Livros', '', NULL, '1', NULL, '0'),
+('1261', 'A cama', '', '11525', '', NULL, NULL, '0', '8', '1', NULL, 'Casa Lygia Bojunga', '', NULL, '1', NULL, '0'),
+('1262', 'O Alienista', '', '11526', '', NULL, NULL, '0', '3', '1', NULL, 'Piseagrama', '', NULL, '3', NULL, '0'),
+('1263', 'O som de um coraÃ§Ã£o vazio', '', '11527', '', NULL, NULL, '0', '8', '1', NULL, 'Editora BambolÃª', '', NULL, '1', NULL, '0'),
+('1264', 'Embarque imediato', '', '11528', '', NULL, NULL, '0', '6', '1', NULL, 'Bicho coletivo', '', NULL, '1', NULL, '0'),
+('1265', 'Cuide dos pais antes que seja tarde', '', '11.529', '', NULL, NULL, '0', '1', '1', NULL, 'Paz e Terra', '', NULL, '1', NULL, '0'),
+('1266', 'DesmineraÃ§Ã£o', '', '11.530', '', NULL, NULL, '0', '7', '1', NULL, 'Penninha EdiÃ§Ãµes', '', NULL, '1', NULL, '0'),
+('1267', 'Menino de Engenho', '', '11531', '', NULL, NULL, '0', '8', '1', NULL, 'GaudÃ­ Editorial', '', NULL, '0', NULL, '0'),
+('1268', 'Sentimentos: achados e perdidos', '', '11532', '', NULL, NULL, '0', '8', '1', NULL, 'FGV  Editora', '', NULL, '1', NULL, '0'),
+('1269', 'No meio da multidÃ£o', '', '11533', '', NULL, NULL, '0', '8', '1', NULL, 'Edelbra', '', NULL, '1', NULL, '0'),
+('1270', 'Clara, violino e orquestra', '', '11533', '', NULL, NULL, '0', '9', '1', NULL, 'La Fontaine', '', NULL, '1', NULL, '0'),
+('1271', 'A sorte pulou da janela', '', '11535', '', NULL, NULL, '0', '8', '1', NULL, 'DimensÃ£o', '', NULL, '1', NULL, '0'),
+('1272', 'HistÃ³rias para quase todos os gostos', '', '11.536', '', NULL, NULL, '0', '10', '1', NULL, 'Mutante', '', NULL, '1', NULL, '0'),
+('1273', 'Contos canhotos', '', '11537', '', NULL, NULL, '0', '4', '1', NULL, 'Sowilo', '', NULL, '1', NULL, '0'),
+('1274', 'Quando a Lua Ã© cheia', '', '11538', '', NULL, NULL, '0', '4', '1', NULL, 'Pantograf', '', NULL, '1', NULL, '0'),
+('1275', 'Tomoromu: a Ã¡rvore do mundo', '', '11539', '', NULL, NULL, '0', '9', '1', NULL, 'Rodopio', '', NULL, '1', NULL, '0'),
+('1276', 'As Santas', '', '11540', '', NULL, NULL, '0', '8', '1', NULL, 'OSS', '', NULL, '1', NULL, '0'),
+('1277', 'Uma canÃ§Ã£o para vocÃª', '', '11541', '', NULL, NULL, '0', '8', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1278', 'ManuelzÃ£o e Miguilim', '', '11542', '', NULL, NULL, '0', '3', '1', NULL, 'Editora Gaia', '', NULL, '2', NULL, '0'),
+('1279', 'Quatro dias na vida de Joel', '', '11543', '', NULL, NULL, '0', '6', '1', NULL, 'Toca Livros', '', NULL, '0', NULL, '0'),
+('1280', 'Stephen HerÃ³i', '', '11544', '', NULL, NULL, '0', '6', '1', NULL, 'Magrela', '', NULL, '1', NULL, '0'),
+('1281', 'Quando somos todos quase', '', '11545', '', NULL, NULL, '0', '6', '1', NULL, 'BesouroBox', '', NULL, '1', NULL, '0'),
+('1282', 'As rugosidades do caos', '', '11.546', '', NULL, NULL, '0', '7', '1', NULL, 'Quatro Cantos', '', NULL, '1', NULL, '0'),
+('1283', 'Fahrenheit  451', '', '11.547', '', NULL, NULL, '0', '6', '1', NULL, 'Livros da Raposa Vermelha', '', NULL, '2', NULL, '0'),
+('1284', 'Tudo que o seu coraÃ§Ã£o precisa te falar', '158.1', '11.683', '', NULL, NULL, '0', '1', '1', NULL, 'Novo sÃ©culo', '1Âª', NULL, '1', NULL, '0'),
+('1285', 'A pata da gazela', '869.93', '11680', '', NULL, NULL, '0', '8', '1', NULL, 'Martin Claret', '3Âª', NULL, '1', NULL, '0'),
+('1286', 'As coisas que vocÃª sÃ³ vÃª quando desacelera', '299.9', '11.682', '', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '1Âª', NULL, '1', NULL, '0'),
+('1289', 'Todas as suas imperfeiÃ§Ãµes', '', '11685', '', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '1', NULL, '1', NULL, '0'),
+('1290', 'As mil partes do meu coraÃ§Ã£o', '', '11686', '', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '1', NULL, '1', NULL, '0'),
+('1292', 'AtÃ© o verÃ£o terminar', '', '11.688', '', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '1', NULL, '1', NULL, '0'),
+('1294', 'O lado feio do amor', '', '11690', '', NULL, NULL, '0', '8', '1', NULL, '', '1', NULL, '1', NULL, '0'),
+('1295', 'AristÃ³teles e Dante descobrem os segredos do universo', '', '12.007', '', NULL, NULL, '0', '6', '1', NULL, 'Seguinte', '1', NULL, '1', NULL, '0'),
+('1296', 'AristÃ³teles e Dante mergulham nas Ã¡guas do mundo', '', '11692', '', NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '1', NULL, '1', NULL, '0'),
+('1297', 'Morte na MesopotÃ¢mia', '', '11693', '', NULL, NULL, '0', '3', '1', NULL, 'L & PM', '', NULL, '1', NULL, '0'),
+('1298', 'Morte no Nilo', '', '11694', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '1', NULL, '0'),
+('1299', 'Assassinato no Expresso Oriente', '', '11695', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '2', NULL, '0'),
+('1301', 'Cai o pano', '', '11697', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '1', NULL, '0'),
+('1302', 'Morte na praia', '', '11699', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '1', NULL, '0'),
+('1303', 'Convite para um homicÃ­dio', '', '11.700', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '1', NULL, '0'),
+('1304', 'Morte em BagdÃ¡', '', '', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '1', NULL, '0'),
+('1305', 'Era uma vez minha primeira vez', '028.5', '11701', '', NULL, NULL, '0', '1', '1', NULL, '', '1', NULL, '1', NULL, '0'),
+('1306', 'ConfissÃµes de uma garota excluÃ­da, mal-amada e um pouco dramÃ¡tica', '869.3', '11.702', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '', NULL, '1', NULL, '0'),
+('1307', 'O chamado de Cthulhu', '', '11704', '', NULL, NULL, '0', '4', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('1308', 'A sombra sobre Innsmouth', '', '11705', '', NULL, NULL, '0', '4', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('1309', 'O caso de Charles Dexter Ward', '810.863', '11706', '', NULL, NULL, '0', '4', '1', NULL, 'Pandorga', '', NULL, '0', NULL, '0'),
+('1310', 'O navio branco', '810.863', '11.706', '', NULL, NULL, '0', '4', '1', NULL, 'Pandorga', '', NULL, '1', NULL, '0'),
+('1311', 'A chave de prata', '', '11708', '', NULL, NULL, '0', '4', '1', NULL, 'Pandorga', '', NULL, '1', NULL, '0'),
+('1312', 'STAR WARS - A TRILOGIA', '', '11709', '', NULL, NULL, '0', '6', '1', NULL, '', '1', NULL, '1', NULL, '0'),
+('1313', 'Divina ComÃ©dia  (HQ)', '', '11710', '', NULL, NULL, '0', '3', '1', NULL, '', '', NULL, '1', NULL, '0'),
+('1314', 'A maldiÃ§Ã£o das fadas', '808.899282', '11323', '', NULL, NULL, '0', '5', '1', NULL, 'VigÃ­lia', '1', NULL, '1', NULL, '0'),
+('1315', 'O CÃ³digo Da Vinci', '813', '10008', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '', NULL, '24', NULL, '0'),
+('1316', 'O CÃ³digo Da Vinci', '813', '9998', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1', NULL, '24', NULL, '0'),
+('1317', 'O CÃ³digo Da Vinci', '813', '9984', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1', NULL, '24', NULL, '0'),
+('1318', 'O CÃ³digo Da Vinci', '813', '9993', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1', NULL, '24', NULL, '0'),
+('1319', '0 CÃ³digo Da Vinci', '813', '9982', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1', NULL, '24', NULL, '0'),
+('1323', 'DEATH NOTE III ', '741.5', 'MG 09', '', NULL, NULL, '0', '11', '1', NULL, 'Japorama Editora e ComunicaÃ§Ã£o', '1', NULL, '1', NULL, '0'),
+('1324', 'DEATH NOTE IV', '741.5', 'MG 10', '', NULL, NULL, '0', '11', '1', NULL, 'Japorama Editora e ComunicaÃ§Ã£o', '1', NULL, '1', NULL, '0'),
+('1325', 'DEATH NOTE V', '741.5', 'MG 11', '', NULL, NULL, '0', '11', '1', NULL, 'Japorama Editora e ComunicaÃ§Ã£o', '1', NULL, '1', NULL, '0'),
+('1326', 'DEATH NOTE VI', '741.5', 'MG 12', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1327', 'JUJUTSU 0', '741.5', 'MG 33', '', NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '', NULL, '1', NULL, '0'),
+('1328', 'JUJUTSU 3', '741.5', 'MG 35', '', NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '', NULL, '1', NULL, '0'),
+('1333', 'JUJUTSU 6', '741.5', 'MG 58', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1336', 'JUJUTSU 11', '741.5', 'MG 30', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1337', 'JUJUTSU 12', '741.5', 'MG 20', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '0', NULL, '0'),
+('1338', 'JUJUTSU 13', '741.5', 'MG 05', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1340', 'JUJUTSU 15', '741.5', 'MG 70', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1346', 'JUJUTSU 4', '741.5', 'MG 28', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1347', 'JUJUTSU 10', '741.5', 'MG 29', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1348', 'DEMON SLAYER 1', '741.5', 'MG 49', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1350', 'DEMON SLAYER 4', '741.5', 'MG 52', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1353', 'DEMON SLAYER 7', '741.5', 'MG 55', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1354', 'DEMON SLAYER 8', '741.5', 'MG 60', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1355', 'DEMON SLAYER 9', '741.5', 'MG 65', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1356', 'DEMON SLAYER 10', '741.5', 'MG 61', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1357', 'DEMON SLAYER 11', '741.5', 'MG 51', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1358', 'DEMON SLAYER 16', '741.5', 'MG 73', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1359', 'DEMON SLAYER 17', '741.5', 'MG 74', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1360', 'DEMON SLAYER 18', '741.5', 'MG 76', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1361', 'DEMON SLAYER 19', '741.5', 'MG 50', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1362', 'DEMON SLAYER 20', '741.5', 'MG 62', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1364', 'DEMON SLAYER 23', '741.5', 'MG 75', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1365', 'Em alguma parte alguma', '', '9513', '', NULL, NULL, '0', '7', '1', NULL, 'JosÃ© Olympio', '', NULL, '1', NULL, '0'),
+('1366', 'Encontros Ã  hora morta', '', '11404', '', NULL, NULL, '0', '4', '1', NULL, 'Confraria', '', NULL, '1', NULL, '0'),
+('1367', 'Moby Dick HQ', '', '8657', '', NULL, NULL, '0', '11', '1', NULL, 'Farol LiterÃ¡rio', '', NULL, '1', NULL, '0'),
+('1368', 'CÃ©u sem estrelas', '', '10995', '', NULL, NULL, '0', '1', '1', NULL, 'Seguinte', '1', NULL, '1', NULL, '0'),
+('1370', 'ATAQUE DOS TITÃƒS 3', '741.5', 'FL 64', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1371', 'ATAQUE DOS TITÃƒS 4', '741.5', 'FL 65', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1372', 'ATAQUE DOS TITÃƒS 5', '741.5', 'FL 69', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1373', 'ATAQUE DOS TITÃƒS 6', '741.5', 'FL 70', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1374', 'ATAQUE DOS TITÃƒS 7', '741.5', 'FL 71', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1375', 'ATAQUE DOS TITÃƒS 8', '741.5', 'FL  72', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1376', 'ATAQUE DOS TITÃƒS 9', '741.5', 'FL 73', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1377', 'ATAQUE DOS TITÃƒS 10', '741.5', 'FL 74', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1378', 'ATAQUE DOS TITÃƒS 12', '741.5', 'FL 90', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('1379', 'ATAQUE DOS TITÃƒS 22', '741.5', 'MG 54', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL ', '', NULL, '1', NULL, '0'),
+('1395', 'BLEACH 3', '741.5', 'MG 72', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1400', 'DRAGON BALL  VOL 4', '741.5', 'MG 81', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1401', 'FINAL FANTASY: LOST STRANGER VOL 2', '741.5', 'MG 78', '', NULL, NULL, '0', '11', '1', NULL, 'JAPORAMA EDITORA E COMUNICAÃ‡ÃƒO', '', NULL, '1', NULL, '0'),
+('1402', 'LOBO SOLITÃRIO 22', '741.5', 'MG 66', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1406', 'ONE PIECE 83', '741.5', 'MG 63', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1407', 'ONE PIECE 84', '741.5', 'MG 32', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1408', 'ONE PIECE 85', '', 'MG 37', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1412', 'ONE PIECE 88', '741.5', 'MG 40', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1413', 'ONE PIECE 86', '741.5', 'MG 38', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1414', 'ONE PIECE 87', '741.5', 'MG 39', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1416', 'O fantasma da Ã“pera', '843', '11.713', '', NULL, NULL, '0', '3', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('1417', 'Retalhos de uma vida', '', '11.715', '', NULL, NULL, '0', '2', '1', NULL, 'GrÃ¡fica CanindÃ©', '', NULL, '1', NULL, '0'),
+('1418', 'A ilha do tesouro', '823', '11389', '', NULL, NULL, '0', '3', '1', NULL, 'Carochinha', '', NULL, '1', NULL, '0'),
+('1419', 'Me liga!', '', '11548', '', NULL, NULL, '0', '6', '1', NULL, 'Evoluir', '', NULL, '1', NULL, '0'),
+('1421', 'Meu rosto nÃ£o serÃ¡ como o teu', '', '11550', '', NULL, NULL, '0', '4', '1', NULL, 'Imperial Novo MilÃªnio', '', NULL, '1', NULL, '0'),
+('1422', 'Amara e beijo frio', '', '11551', '', NULL, NULL, '0', '8', '1', NULL, 'Duna Dueto', '', NULL, '1', NULL, '0'),
+('1423', 'A Ãºltima mensagem de Hiroshima', '', '11.552', '', NULL, NULL, '0', '2', '1', NULL, 'Universo dos Livros', '', NULL, '1', NULL, '0'),
+('1424', 'A famÃ­lia Dionti', '', '11553', '', NULL, NULL, '0', '6', '1', NULL, 'Berlendis e Vertecchia', '', NULL, '1', NULL, '0'),
+('1425', 'A pequena prisÃ£o', '', '11554', '', NULL, NULL, '0', '2', '1', NULL, 'N-1', '', NULL, '1', NULL, '0'),
+('1426', 'Relembro: tramas em famÃ­lia', '', '11555', '', NULL, NULL, '0', '8', '1', NULL, 'Editora da Ponte', '', NULL, '1', NULL, '0'),
+('1427', 'Tarja branca: o libreto que faltava', '', '11.556', '', NULL, NULL, '0', '10', '1', NULL, 'Editora Prosa Nova', '', NULL, '1', NULL, '0'),
+('1428', 'Cartas a uma negra', '', '11.558', '', NULL, NULL, '0', '9', '1', NULL, 'Taim', '', NULL, '1', NULL, '0'),
+('1429', 'E eu nÃ£o sou uma mulher?', '', '11559', '', NULL, NULL, '0', '2', '1', NULL, 'Livros de CriaÃ§Ã£o', '', NULL, '1', NULL, '0'),
+('1430', 'O reformatÃ³rio Nickel', '', '11560', '', NULL, NULL, '0', '6', '1', NULL, 'Casa dos Livros Editora', '', NULL, '1', NULL, '0'),
+('1431', 'Um outro Brooklyn', '', '11.561', '', NULL, NULL, '0', '8', '1', NULL, 'Embira', '', NULL, '1', NULL, '0'),
+('1432', 'Eu destilo melanina e mel', '', '11716', '', NULL, NULL, '0', '7', '1', NULL, 'Pingo de Ouro', '', NULL, '1', NULL, '0'),
+('1433', 'incidentes da vida de uma escrava', '', '11562', '', NULL, NULL, '0', '2', '1', NULL, 'Nexus ProduÃ§Ãµes ArtÃ­sticas', '', NULL, '1', NULL, '0'),
+('1434', 'Narrativa de William Wells', '', '11563', '', NULL, NULL, '0', '2', '1', NULL, 'RelicÃ¡rio', '', NULL, '1', NULL, '0'),
+('1435', 'MaurÃ­cio: a saga do gÃªnio musical', '', '11564', '', NULL, NULL, '0', '8', '1', NULL, 'Editora da Ponte', '', NULL, '1', NULL, '0'),
+('1436', 'IrmÃ£os Pretos (HQ)', '', '11565', '', NULL, NULL, '0', '6', '1', NULL, 'Comboio de Corda Editora', '', NULL, '1', NULL, '0'),
+('1437', 'Que nem marÃ©', '', '11566', '', NULL, NULL, '0', '6', '1', NULL, 'Rakun', '', NULL, '1', NULL, '0'),
+('1438', 'Contos africanos dos paÃ­ses', '', '11567', '', NULL, NULL, '0', '4', '1', NULL, 'Ãtica', '', NULL, '1', NULL, '0'),
+('1439', 'Monstro', '', '11.568', '', NULL, NULL, '0', '6', '1', NULL, 'Martins Fontes', '', NULL, '1', NULL, '0'),
+('1440', 'CidadÃ£ de segunda classe', '', '11569', '', NULL, NULL, '0', '8', '1', NULL, 'Ateniense', '', NULL, '1', NULL, '0'),
+('1441', 'ELZA', '', '11.670', '', NULL, NULL, '0', '2', '1', NULL, 'Pingo de Ouro', '', NULL, '1', NULL, '0'),
+('1442', 'Hibisco Roxo', '', '11671', '', NULL, NULL, '0', '6', '1', NULL, 'Bec Books', '', NULL, '1', NULL, '0'),
+('1443', 'Quissama; territÃ³rio inimigo', '', '', '', NULL, NULL, '0', '6', '1', NULL, 'Biruta', '', NULL, '1', NULL, '0'),
+('1444', 'NamÃ­bia, NÃ£o!', '', '11673', '', NULL, NULL, '0', '9', '1', NULL, 'A MÃ¡quina de Ideias', '', NULL, '1', NULL, '0'),
+('1445', 'A histÃ³ria de Mary Prince', '', '11674', '', NULL, NULL, '0', '9', '1', NULL, 'Editora BMH', '', NULL, '1', NULL, '0'),
+('1446', 'Incidentes na vida de uma menina escrava', '', '11.675', '', NULL, NULL, '0', '2', '1', NULL, 'Taim', '', NULL, '1', NULL, '0'),
+('1447', 'PreÃ§o de noiva', '', '11.676', '', NULL, NULL, '0', '8', '1', NULL, 'Vienense', '', NULL, '1', NULL, '0'),
+('1448', 'Quimera', '', '11677', '', NULL, NULL, '0', '4', '1', NULL, 'Palavras Projetos Editoriais', '', NULL, '1', NULL, '0'),
+('1449', 'Miss Davis: a vida e as lutas (HQ)', '', '11678', '', NULL, NULL, '0', '2', '1', NULL, 'Vitrine Editora', '', NULL, '1', NULL, '0'),
+('1450', 'Aya de Yopougon', '', '11679', '', NULL, NULL, '0', '9', '1', NULL, 'Newtec', '', NULL, '1', NULL, '0'),
+('1451', 'Diva', '', '11684', '', NULL, NULL, '0', '3', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('1453', 'Uma canÃ§Ã£o para vocÃª', '869.3', '11541', '', NULL, NULL, '0', '6', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1454', 'Contos macabros', '869.93', '11.183', '', NULL, NULL, '0', '4', '1', NULL, 'Zit Editora', '', NULL, '1', NULL, '0'),
+('1455', 'O navio branco ', '810.863', '11707', '', NULL, NULL, '0', '4', '1', NULL, 'Pandorga', '', NULL, '1', NULL, '0'),
+('1457', 'Mais forte do que nunca', '', '11021', '', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '', NULL, '1', NULL, '0'),
+('1458', 'NÃ³z', '', '11348', '', NULL, NULL, '0', '5', '1', NULL, 'Aleph', '', NULL, '1', NULL, '0'),
+('1459', 'Diva', '', '11684', '', NULL, NULL, '0', '3', '1', NULL, 'Principis', '', NULL, '3', NULL, '0'),
+('1460', 'O campo de batalha  (TEATRO)', '', '11186', '', NULL, NULL, '0', '9', '1', NULL, 'Bicho Coletivo', '', NULL, '1', NULL, '0'),
+('1461', 'D. PEDRO II: a histÃ³ria nÃ£o contada', '', '', '', NULL, NULL, '0', '1', '1', NULL, '', '', NULL, '0', NULL, '0'),
+('1462', 'D. PEDRO II: a histÃ³ria nÃ£o contada', '', '11155', '', NULL, NULL, '0', '2', '1', NULL, 'Ãgape', '', NULL, '1', NULL, '0'),
+('1463', 'NARUTO 4', '741.5', 'MG 80', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1464', 'NARUTO 6', '741.5', 'MG 79', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1465', 'NARUTO12', '741.5', 'MG 03', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1466', 'NARUTO 3', '', 'MG 14', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1467', 'NARUTO 23', '741.5', 'MG 25', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1468', 'NARUTO 30', '741.5', 'MG 41', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1469', 'NARUTO 33', '741.5', 'MG 31', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1470', 'NARUTO 36', '741.5', 'MG  42', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1471', 'NARUTO 37', '741.5', 'MG 24', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1472', 'NARUTO 51', '741.5', 'MG 45', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1473', 'NARUTO 64', '741.5', 'FL 33', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1475', '1984 ', '', '11152', '', NULL, NULL, '0', '6', '1', NULL, 'Lexikon', '', NULL, '1', NULL, '0'),
+('1476', 'Triste fim de Policarpo Quaresma HQ  ', '', '11.136', '', NULL, NULL, '0', '3', '1', NULL, 'Maxiprint', '', NULL, '1', NULL, '0'),
+('1479', 'ONE PIECE 09', '741.5', 'MG 87', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1480', 'ONE PIECE 10', '741.5', 'MG 88', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1481', 'ONE PIECE 11', '741.5', 'MG 89', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1483', 'ONE PIECE 12', '7451.5', 'MG 90', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1485', 'DEMON SLAYER 3', '741.5', 'MG 85', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1486', 'DEMON SLAYER 12', '741.5', 'MG 86', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1487', 'TrÃªs coisas sobre vocÃª', '813', '10911', '', NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '1', NULL, '1', NULL, '0'),
+('1488', 'ANA E A MARGEM DO RIO ', '869.93', '5653', '', NULL, NULL, '0', '8', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '1', NULL, '1', NULL, '0'),
+('1489', 'Sonata em Auschwitz', '', '11.494', '', NULL, NULL, '0', '8', '1', NULL, 'Record', '', NULL, '1', NULL, '0'),
+('1491', 'NARUTO 65', '741.5', 'MG 13', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1492', 'NARUTO  67 ', '741.5', 'FL 34', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1495', 'Ãgua Viva (5872)', '', '5872', '', NULL, NULL, '0', '3', '1', NULL, '', '', NULL, '1', NULL, '0'),
+('1497', 'Chaves: a histÃ³ria oficial ilustrada', '', '11.745', '', NULL, NULL, '0', '2', '1', NULL, 'Universo dos livros', '', NULL, '1', NULL, '0'),
+('1498', 'PATATIVA DO ASSARÃ‰ - ANTOLOGIA POÃ‰TICA', '869.0', '4297', '', NULL, NULL, '0', '7', '1', NULL, 'EdiÃ§Ãµes DemÃ³crito Rocha', '1', NULL, '1', NULL, '0'),
+('1499', 'Carolina HQ ', 'B869.3', '10.855', '', NULL, NULL, '0', '11', '1', NULL, 'Veneta', '2', NULL, '2', NULL, '0'),
+('1500', 'AS COLINAS NEGRAS', '978-85-982-5911-6', '11.746', '', NULL, NULL, '0', '5', '1', NULL, 'Pouchain Ramos', '', NULL, '1', NULL, '0'),
+('1501', 'O universo, os deuses, os homens', '292.13', '4823', '', NULL, NULL, '0', '13', '1', NULL, 'Companhia das Letras', '', NULL, '1', NULL, '0'),
+('1502', 'Escondendo Edith', '920.994053', '8360', '', NULL, NULL, '0', '2', '1', NULL, 'Melhoramentos', '', NULL, '1', NULL, '0'),
+('1503', 'Orgulho e Preconceito ', '823', '11.024', '', NULL, NULL, '0', '6', '1', NULL, 'Martin Claret', '', NULL, '4', NULL, '0'),
+('1504', 'O Retrato de Dorian Gray ', '823', '11.046', '', NULL, NULL, '0', '8', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('1505', 'ConfissÃµes de um garoto tÃ­mido, nerde e ligeiramente apaixonado', '869.3', '11.038', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '', NULL, '1', NULL, '0'),
+('1506', 'PERCY JACKSON II - O MAR DE MONSTROS ', '028.5', '10.975', '', NULL, NULL, '0', '5', '1', NULL, 'INTRÃNSECA', '', NULL, '2', NULL, '0'),
+('1507', 'PERCY JACKSON III - A MALDIÃ‡ÃƒO DO TITÃƒ ', '', '11.022', '', NULL, NULL, '0', '5', '1', NULL, 'INTRÃNSECA', '', NULL, '1', NULL, '0'),
+('1509', 'A garota do lago', '813', '10.999', '', NULL, NULL, '0', '6', '1', NULL, 'Faro Editorial', '', NULL, '3', NULL, '0'),
+('1510', 'Frankenstein ', '028.5', '11.703', '', NULL, NULL, '0', '6', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('1511', 'Frankenstein ', '028.5', '11.714', '', NULL, NULL, '0', '3', '1', NULL, 'Principis', '', NULL, '3', NULL, '0'),
+('1512', 'NÃƒO SE HUMILHA, NÃƒO ', '155.2', '11.702', '', NULL, NULL, '0', '1', '1', NULL, 'INTRÃNSECA', '1', NULL, '1', NULL, '0'),
+('1513', 'LUCÃOLA ', '869.93', '10.445', '', NULL, NULL, '0', '3', '1', NULL, 'MARTIN CLARET', '3', NULL, '0', NULL, '0'),
+('1515', 'LUCÃOLA  ', '869.93', '10.446', '', NULL, NULL, '0', '3', '1', NULL, 'MARTIN CLARET', '3', NULL, '3', NULL, '0'),
+('1516', 'LUCÃOLA ', '869.93', '10.447', '', NULL, NULL, '0', '3', '1', NULL, 'MARTIN CLARET', '3', NULL, '1', NULL, '0'),
+('1517', 'A mÃ£o misteriosa ', '823', '11.698', '', NULL, NULL, '0', '3', '1', NULL, 'L & PM Pocket', '1', NULL, '1', NULL, '0'),
+('1518', 'O diÃ¡rio de Anne Frank', '940.53492', '11.032', '', NULL, NULL, '0', '2', '1', NULL, 'RECORD', '76', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('1519', 'CafeÃ­na (11.261)', 'B869.3', '11.261', '', NULL, NULL, '0', '6', '1', NULL, 'ÃGAPE', '2', NULL, '1', NULL, '0'),
+('1520', 'O pequeno prÃ­ncipe ', '028.5', '10.342', '', NULL, NULL, '0', '3', '1', NULL, 'GeraÃ§Ã£o Editorial', '', NULL, '4', NULL, '0'),
+('1521', 'O pequeno prÃ­ncipe ', '028.5', '10.343', '', NULL, NULL, '0', '3', '1', NULL, 'GeraÃ§Ã£o Editorial', '', NULL, '4', NULL, '0'),
+('1522', 'O pequeno prÃ­ncipe', '028.5', '10.601', '', NULL, NULL, '0', '3', '1', NULL, 'AutÃªntica', '1', NULL, '4', NULL, '0'),
+('1523', 'O pequeno prÃ­ncipe ', '028.5', '11.072', '', NULL, NULL, '0', '3', '1', NULL, 'Camelot', '', NULL, '1', NULL, '0'),
+('1524', 'Emma', '823', '11.039', '', NULL, NULL, '0', '8', '1', NULL, 'PRINCIPIS', '', NULL, '1', NULL, '0'),
+('1525', 'CONTOS MACABROS ', '', '11.151', '', NULL, NULL, '0', '11', '1', NULL, 'RETICÃŠNCIAS', '', NULL, '1', NULL, '0'),
+('1526', 'A revoluÃ§Ã£o dos bichos ', '', '10.598', '', NULL, NULL, '0', '3', '1', NULL, 'Companhia das Letras', '', NULL, '1', NULL, '0'),
+('1527', 'O herÃ³i improvÃ¡vel da sala 13B (11.749)', '819.13', '11.749', '', NULL, NULL, '0', '6', '1', NULL, 'Bertrand Brasil', '2', NULL, '2', NULL, '0'),
+('1529', 'CrÃ´nicas para jovens: de amor e amizade', '869.8', '11.748', '', NULL, NULL, '0', '10', '1', NULL, 'LENDO E APRENDENDO', '', NULL, '3', NULL, '0'),
+('1530', 'CRÃ”NICAS PARA JOVENS ', '869.8', '11.747', '', NULL, NULL, '0', '10', '1', NULL, 'LENDO E APRENDENDO', '', NULL, '3', NULL, '0'),
+('1531', 'DiÃ¡rio de um adolescente apaixonado', '869.93', '11.000', '', NULL, NULL, '0', '2', '1', NULL, 'Novo Conceito', '', NULL, '1', NULL, '0'),
+('1532', 'O poder do ChÃµwa', 'I58.I', '11.064', '', NULL, NULL, '0', '1', '1', NULL, 'Novo SÃ©culo', '', NULL, '1', NULL, '0'),
+('1533', 'Amor e guerra em Canudos', '', '11.425', '', NULL, NULL, '0', '8', '1', NULL, 'Yellowfante', '', NULL, '1', NULL, '0'),
+('1535', 'DEMON SLAYER 22', '741.5', 'MG 92', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1536', 'O prÃ­ncipe (FL15)', '320', 'FL  15', '', NULL, NULL, '0', '3', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('1537', 'Contos clÃ¡ssicos de vampiro ', '820', '10.108', '', NULL, NULL, '0', '4', '1', NULL, 'Hedra EducaÃ§Ã£o', '', NULL, '1', NULL, '0'),
+('1539', 'Deadpool - TrÃªs homens em conflito', '741.5', '11.750', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('1540', 'Marley & eu ', '636.7', '5896', '', NULL, NULL, '0', '6', '1', NULL, 'Ediouro', '', NULL, '2', NULL, '0'),
+('1541', 'Marley & eu ', '636.7', '11.742', '', NULL, NULL, '0', '6', '1', NULL, 'PrestÃ­gio', '', NULL, '1', NULL, '0'),
+('1542', 'Aqui tem coisa  7267', '398.2', '7267', '', NULL, NULL, '0', '7', '1', NULL, 'Hedra', '', NULL, '1', NULL, '0'),
+('1543', 'Sonho de uma noite de verÃ£o (11.484)', '028.5', '11.484', '', NULL, NULL, '0', '3', '1', NULL, 'PitanguÃ¡', '', NULL, '2', NULL, '0'),
+('1544', 'HistÃ³rias de tirar o sono (11.222)', '808.8', '11.222', '', NULL, NULL, '0', '4', '1', NULL, 'Rakun', '', NULL, '1', NULL, '0'),
+('1545', 'DEATH NOTE I ', '741.5', 'MG 07', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '2', NULL, '0'),
+('1546', 'DEATH NOTE II ', '741.5', 'MG 08', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1547', 'DEATH NOTE II ', '741.5', 'MG 56', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '2', NULL, '0'),
+('1548', 'A  Elite (11.017)', '028.5', '11.017', '', NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '', NULL, '1', NULL, '0'),
+('1549', 'Romeu e Julieta ', '', '11.264', '', NULL, NULL, '0', '3', '1', NULL, 'Editora do Brasil', '', NULL, '1', NULL, '0'),
+('1550', 'DrÃ¡cula ', '', '11.719', '', NULL, NULL, '0', '3', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('1551', 'ViolÃªncia e paixÃ£o (5674)', '869.93', '5.674', '', NULL, NULL, '0', '4', '1', NULL, 'Scipione', '', NULL, '1', NULL, '0'),
+('1552', 'Viagem Virtual ', '978.8', '5118', '', NULL, NULL, '0', '6', '1', NULL, 'Larousse do Brasil', '', NULL, '1', NULL, '0'),
+('1553', 'Orgulho e preconceito ', '823', '10.429', '', NULL, NULL, '0', '6', '1', NULL, 'Martin Claret', '', NULL, '5', NULL, '0'),
+('1554', 'Orgulho e preconceito', '823', '10431', '', NULL, NULL, '0', '6', '1', NULL, 'Martin Claret', '', NULL, '5', NULL, '0'),
+('1555', 'Quatro vidas de um cachorro ', '813', '10.517', '', NULL, NULL, '0', '8', '1', NULL, 'Harper Collins', '', NULL, '1', NULL, '0'),
+('1556', 'O caÃ§ador de histÃ³rias ', '028.5', '4257', '', NULL, NULL, '0', '4', '1', NULL, 'Martins Fontes', '', NULL, '1', NULL, '0'),
+('1557', 'Patativa do AssarÃ© - CordÃ©is', '85-7282-081-7', '4024', '', NULL, NULL, '0', '7', '1', NULL, 'EUFC', '', NULL, '1', NULL, '0'),
+('1558', 'A SELEÃ‡ÃƒO 10.016', '028.5', '10.016', '', NULL, NULL, '0', '8', '1', NULL, '', '1', NULL, '2', NULL, '0'),
+('1559', 'A SELEÃ‡ÃƒO 10.974', '028.5', '10.974', '', NULL, NULL, '0', '8', '1', NULL, 'SEGUINTE', '1', NULL, '2', NULL, '0'),
+('1560', 'Os miserÃ¡veis HQ 11.130', '741.5', '11.130', '', NULL, NULL, '0', '3', '1', NULL, 'Mar azul', '', NULL, '1', NULL, '0'),
+('1567', 'MY HERO ACADEMIA  6 ', '741.5', 'FL 94', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1568', 'MY HERO ACADEMIA 7 ', '741.5', 'FL 95', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1569', 'MY HERO ACADEMIA 8 ', '741.5', 'FL 96', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1570', 'RazÃ£o e sensibilidade ', '823', '11.744', '', NULL, NULL, '0', '8', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('1571', 'PERSUASÃƒO 11.743', '823', '11.743', '', NULL, NULL, '0', '8', '1', NULL, 'PRINCIPIS', '', NULL, '1', NULL, '0'),
+('1572', 'O sertanejo e a moÃ§a encantada - 7136', '028.5', '7136', '', NULL, NULL, '0', '4', '1', NULL, 'Casa da prosa', '1', NULL, '0', NULL, '0'),
+('1573', 'Harry Potter e a cÃ¢mara secreta ', '028.5', '10.291', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '3', NULL, '0'),
+('1574', 'Harry Potter e a cÃ¢mara secreta ', '028.5', '10.290', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '3', NULL, '0'),
+('1575', 'Harry Potter e a cÃ¢mara secreta ', '028.5', '10.289', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '3', NULL, '0'),
+('1576', 'Harry Potter e a pedra filosofal ', '028.5', '10.288', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1577', 'Harry Potter e a pedra filosofal ', '028.5', '10.286', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1578', 'Harry Potter e a pedra filosofal ', '028.5', '10.622', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1579', 'Harry Potter e o enigma do prÃ­ncipe ', '028.5', '10.498', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1580', 'Harry Potter e o enigma do prÃ­ncipe ', '028.5', '10.625', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '2', NULL, '0'),
+('1581', 'Harry Potter e o cÃ¡lice de fogo', '028.5', '10.623', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1582', 'Harry Potter e a Ordem da FÃªnix', '028.5', '10.497', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1583', 'Harry Potter e o prisioneiro de Azkaban', '028.5', '10.293', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1584', 'Harry Potter e a crianÃ§a amaldiÃ§oada ', '028.5', '10.619', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1586', 'ÃŠxtase', '813', '10.465', '', NULL, NULL, '0', '8', '1', NULL, 'GALERA RECORD', '23', NULL, '2', NULL, '0'),
+('1588', 'FALLEN - 10.278', '813', '10.278', '', NULL, NULL, '0', '8', '1', NULL, 'GALERA RECORD', '61', NULL, '2', NULL, '0'),
+('1589', 'FALLEN - 10.277', '813', '10.277', '', NULL, NULL, '0', '8', '1', NULL, 'GALERA RECORD', '', NULL, '2', NULL, '0'),
+('1590', 'PAIXÃƒO - 10.295', '813', '10.295', '', NULL, NULL, '0', '8', '1', NULL, 'GALERA RECORD', '35', NULL, '1', NULL, '0'),
+('1591', 'Ãgua para elefantes - 10.335', '813', '10.335', '', NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '', NULL, '1', NULL, '0'),
+('1592', 'DRAGON BALL SUPER  16 ', '741.5', 'FL 86', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1593', 'DRAGON BALL SUPER  17 ', '741.5', 'FL 87', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1594', 'DRAGON BALL SUPER 18 ', '741.5', 'FL 88', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1595', 'DRAGON BALL SUPER 20 ', '741.5', 'FL 89', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1596', 'O NAVIO NEGREIRO E OUTROS  POEMAS - 7050', '869.91', '7050', '', NULL, NULL, '0', '7', '1', NULL, 'SARAIVA', '', NULL, '1', NULL, '0'),
+('1597', 'Poemas abolicionistas - 2508', '869.91', '2508', '', NULL, NULL, '0', '1', '1', NULL, 'Ediouro', '2', NULL, '1', NULL, '0'),
+('1598', 'O fim da ansiedade ', '616.8', '11.100', '', NULL, NULL, '0', '1', '1', NULL, 'Thomas Nelson Brasil', '1', NULL, '1', NULL, '0'),
+('1599', 'O tronco do IpÃª ', '85 08 04507 7', '7.158', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '16', NULL, '0', NULL, '0'),
+('1600', 'Mentes brilhantes, mentes treinadas ', '153.9', '11.112', '', NULL, NULL, '0', '1', '1', NULL, 'Academia de InteligÃªncia', '3', NULL, '0', NULL, '0'),
+('1601', 'Ansiedade 3: CiÃºme  ', '869.93', '10.512', '', NULL, NULL, '0', '1', '1', NULL, 'BenvirÃ¡', '', NULL, '0', NULL, '0'),
+('1603', 'A ESCOLHA  - KIERA KASS', '028.5', '10.903', '', NULL, NULL, '0', '8', '1', NULL, 'SEGUINTE', '', NULL, '2', NULL, '0'),
+('1604', 'ATAQUE DOS TITÃƒS 13 ', '741.5', 'FL 99', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1605', 'A cabana', '813', '10.603', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '', NULL, '1', NULL, '0'),
+('1606', 'A cabana ', '813', '10.180', '', NULL, NULL, '0', '6', '1', NULL, 'Sextante', '', NULL, '1', NULL, '0'),
+('1607', 'Em busca do sentido da vida ', '869.93', '10.390', '', NULL, NULL, '0', '1', '1', NULL, 'Planeta', '', NULL, '1', NULL, '0'),
+('1608', 'Mentes depressivas', '616.8', '10.274', '', NULL, NULL, '0', '1', '1', NULL, 'Principium', '', NULL, '2', NULL, '0'),
+('1610', 'Quando o sofrimento bater Ã  sua porta ', '248.4', '10.344', '', NULL, NULL, '0', '1', '1', NULL, 'Planeta', '1', NULL, '2', NULL, '0'),
+('1611', 'Quando o sofrimento bater Ã  sua porta', '248.4', '10.346', '', NULL, NULL, '0', '1', '1', NULL, 'Planeta', '', NULL, '2', NULL, '0'),
+('1612', 'Mentes depressivas ', '616.8', '10.276', '', NULL, NULL, '0', '1', '1', NULL, 'Principium', '', NULL, '3', NULL, '0'),
+('1615', 'Lira dos vinte anos', '869.91', '8171', '', NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '', NULL, '1', NULL, '0'),
+('1616', 'Lira dos vinte anos', '869.91', '8.173', '', NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '', NULL, '1', NULL, '0'),
+('1618', 'Nunca desista de seus sonhos ', '', '11.114', '', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '', NULL, '1', NULL, '0'),
+('1619', 'VocÃª Ã© insubstituÃ­vel ', '458.1', '11.752', '', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '', NULL, '1', NULL, '0'),
+('1620', 'MY HERO ACADEMIA  2 ', '741.5', 'FL 105', '', NULL, NULL, '0', '11', '1', NULL, 'JB', '', NULL, '1', NULL, '0'),
+('1622', 'A GUERRA DOS TRONOS - LIVRO 1 (11.753)', '813', '11.753', '', NULL, NULL, '0', '5', '1', NULL, 'SUMA', '1', NULL, '1', NULL, '0'),
+('1623', 'O Ã³dio que vocÃª semeia -10.682', '028.5', '10.682', '', NULL, NULL, '0', '6', '1', NULL, 'Cameron', '', NULL, '2', NULL, '0'),
+('1624', 'Pollyanna moÃ§a - 10.424', '028.5', '10.424', '', NULL, NULL, '0', '8', '1', NULL, 'Via Leitura', '', NULL, '3', NULL, '0'),
+('1625', 'Pollyanna moÃ§a - 10.425', '028.5', '10.425', '', NULL, NULL, '0', '8', '1', NULL, 'Via Leitura', '', NULL, '3', NULL, '0'),
+('1626', 'Pollyanna moÃ§a - 10.426', '028.5', '10.426', '', NULL, NULL, '0', '8', '1', NULL, 'Via Leitura', '', NULL, '3', NULL, '0'),
+('1627', 'O efeito sombra ', '154.2', '10.459', '', NULL, NULL, '0', '1', '1', NULL, 'Lua de Papel', '', NULL, '1', NULL, '0'),
+('1628', 'Entre deuses e monstros 4141', '028.5', '4141', '', NULL, NULL, '0', '9', '1', NULL, 'CÃ³dice', '', NULL, '1', NULL, '0'),
+('1629', 'A cidade do sol - 10.898', '891.593', '10.898', '', NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '', NULL, '1', NULL, '0'),
+('1630', 'Sobrevivendo no inferno', '782.4216490981', 'FL 107', '', NULL, NULL, '0', '9', '1', NULL, 'Companhia das Letras', '', NULL, '1', NULL, '0'),
+('1631', '30 minutos para mudar o seu dia ', '978-85-7677-480-8', 'FL 108', '', NULL, NULL, '0', '1', '1', NULL, 'CanÃ§Ã£o Nova', '', NULL, '1', NULL, '0'),
+('1633', 'A princesa salva a si mesma neste livro ', '811.6', '11.340', '', NULL, NULL, '0', '7', '1', NULL, 'LeYa Brasil', '1', NULL, '1', NULL, '0'),
+('1634', 'Percy Jackson I - O ladrÃ£o de Raios ', '028.5', '11.020', '', NULL, NULL, '0', '5', '1', NULL, 'IntrÃ­nseca', '', NULL, '1', NULL, '0'),
+('1635', 'Tormenta - 11.247', '813', '11.247', '', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '', NULL, '1', NULL, '0'),
+('1637', 'O vento nos salgueiros ', '028.5', '8687', '', NULL, NULL, '0', '6', '1', NULL, 'Richmond EducaÃ§Ã£o', '', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('1638', 'Ã‰ assim que comeÃ§a ', '813', '11.689', '', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '', NULL, '1', NULL, '0'),
+('1639', 'Ã‰ assim que comeÃ§a ', '813', '11.718', '', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '', NULL, '2', NULL, '0'),
+('1640', 'A bruxa nÃ£o vai para a fogueira neste livro', '', '11.074', '', NULL, NULL, '0', '7', '1', NULL, 'Texto', '', NULL, '1', NULL, '0'),
+('1641', 'A hospedeira 11.044', '028.5', '11.044', '', NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '', NULL, '1', NULL, '0'),
+('1643', 'Uma menina estranha ', '618.9', '10.155', '', NULL, NULL, '0', '2', '1', NULL, 'Editora das Letrinhas', '', NULL, '2', NULL, '0'),
+('1644', 'Uma menina estranha ', '618.9', '10.156', '', NULL, NULL, '0', '2', '1', NULL, 'Editora das Letrinhas', '', NULL, '2', NULL, '0'),
+('1645', 'MY HERO ACADEMIA 5', '741.5', 'FL 105', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1646', 'Joias de famÃ­lia ', '869.93', '4857', '', NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '', NULL, '1', NULL, '0'),
+('1647', 'Literatura oral no Brasil - 5334', '398.2', '5334', '', NULL, NULL, '0', '3', '1', NULL, 'Global', '', NULL, '1', NULL, '0'),
+('1648', 'Sherlock Holmes: um estudo em vermelho - 10.872', '823', '10.872', '', NULL, NULL, '0', '3', '1', NULL, 'Companhia Editora Nacional', '', NULL, '2', NULL, '0'),
+('1649', 'Sherlock Holmes: um estudo em vermelho - 10.871', '823', '10.871', '', NULL, NULL, '0', '3', '1', NULL, 'Companhia Editora Nacional', '', NULL, '2', NULL, '0'),
+('1650', 'Sherlock Holmes: um estudo em vermelho - 11.390', '823', '11.390', '', NULL, NULL, '0', '3', '1', NULL, 'Editora Wisdom', '', NULL, '1', NULL, '0'),
+('1651', 'Estive em Lisboa e lembrei de vocÃª ', '869.93', '8418', '', NULL, NULL, '0', '6', '1', NULL, 'A pÃ¡gina', '', NULL, '1', NULL, '0'),
+('1652', 'O poder do hÃ¡bito ', '158.1', '11.756', '', NULL, NULL, '0', '1', '1', NULL, 'Objetiva', '', NULL, '1', NULL, '0'),
+('1653', 'O gato preto e outros contos de terror ', '028.5', '10.647', '', NULL, NULL, '0', '4', '1', NULL, 'Livros da Raposa Vermelha', '', NULL, '0', NULL, '0'),
+('1654', 'A garota do Lago', '813', '11.246', '', NULL, NULL, '0', '6', '1', NULL, 'Faro Editorial', '', NULL, '3', NULL, '0'),
+('1655', 'O coronel e o lobisomem ', '869.93', '2334', '', NULL, NULL, '0', '8', '1', NULL, 'Rocco', '46', NULL, '3', NULL, '0'),
+('1656', 'PedaÃ§os da alma ', 'B869.1', '11.066', '', NULL, NULL, '0', '7', '1', NULL, 'Ed. do autor', '11.066', NULL, '1', NULL, '0'),
+('1658', 'As melhores histÃ³rias da MÃ´nica - VOL 01', '741.5', 'FL 109', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1659', 'As melhores histÃ³rias da MÃ´nica - VOL 2', '741.5', 'FL 110', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1660', 'NÃ£o se apega, nÃ£o', '158.1', '10.332', '', NULL, NULL, '0', '1', '1', NULL, 'INTRÃNSECA', '', NULL, '1', NULL, '0'),
+('1661', 'As amigas que fiz - 11.318', 'B869.3', '11.318', '', NULL, NULL, '0', '6', '1', NULL, 'Rota imaginÃ¡ria', '', NULL, '1', NULL, '0'),
+('1662', 'ATAQUE DOS TITÃƒS 1 ', '741.5', 'FL 114', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1663', 'Ã‰ assim que acaba ', '028.5', '11.687', '', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '', NULL, '1', NULL, '0'),
+('1664', 'O vestido ', '869.93', '5870', '', NULL, NULL, '0', '8', '1', NULL, 'GeraÃ§Ã£o Editorial ', '', NULL, '1', NULL, '0'),
+('1665', 'Enquanto eu nÃ£o te encontro ', '', '11.711', '', NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '', NULL, '1', NULL, '0'),
+('1666', 'Poemas escolhidos - Ferreira Gullar ', '869.91', '9387', '', NULL, NULL, '0', '7', '1', NULL, 'Ediouro', '', NULL, '1', NULL, '0'),
+('1667', 'Me encrenquei de novo - 11.281', '808.8', '11.281', '', NULL, NULL, '0', '6', '1', NULL, 'Mar Azul', '', NULL, '1', NULL, '0'),
+('1668', 'Arthur e a guerra dos dois mundos ', '028.5', '5880', '', NULL, NULL, '0', '6', '1', NULL, 'Martins', '', NULL, '1', NULL, '0'),
+('1669', 'O retrato de Dorian Gray - 11.301', '828.9', '11.301', '', NULL, NULL, '0', '6', '1', NULL, 'Panda Books', '', NULL, '4', NULL, '0'),
+('1670', 'O conto da ilha desconhecida - 5.753', '869.341', '5753', '', NULL, NULL, '0', '4', '1', NULL, 'Companhia das Letras', '', NULL, '1', NULL, '0'),
+('1671', 'Chama e cinzas ', '869.3', '11.373', '', NULL, NULL, '0', '8', '1', NULL, 'Editora Instante', '', NULL, '1', NULL, '0'),
+('1672', 'Companhia TrÃªs Marias - 8330', '028.5', '8.330', '', NULL, NULL, '0', '5', '1', NULL, 'Girafinha', '', NULL, '1', NULL, '0'),
+('1673', 'O Ateneu - 10.593', '869.93', '10.593', '', NULL, NULL, '0', '3', '1', NULL, 'Zahar', '', NULL, '1', NULL, '0'),
+('1674', 'Assassinato na biblioteca ', '869.3', '11.374', '', NULL, NULL, '0', '6', '1', NULL, 'Prumo', '', NULL, '1', NULL, '0'),
+('1675', 'Branca como o leite, vermelha como o sangue -  9.507', '853', '9.507', '', NULL, NULL, '0', '8', '1', NULL, 'Bertrand Brasil', '', NULL, '1', NULL, '0'),
+('1676', 'Felicidade clandestina - 5.667', '869.93', '5.667', '', NULL, NULL, '0', '3', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1677', 'Vestibular sem sofrimento ', '159.9', '5.375', '', NULL, NULL, '0', '1', '1', NULL, 'Gutenberg', '', NULL, '1', NULL, '0'),
+('1679', 'Herbert West: Reanimator e outras histÃ³rias - 11.058', '813', '11.058', '', NULL, NULL, '0', '4', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('1680', 'Luz da lua - antologia poÃ©tica', '028.5', '8.667', '', NULL, NULL, '0', '7', '1', NULL, 'Uno EducaÃ§Ã£o', '', NULL, '1', NULL, '0'),
+('1681', 'O enterro prematuro - 9.469', '813.0872', '9.469', '', NULL, NULL, '0', '4', '1', NULL, 'PublicaÃ§Ãµes Mercuryo Novo Tempo', '', NULL, '1', NULL, '0'),
+('1682', 'MÃ£e Ãfrica: mitos, lendas, fÃ¡bulas e contos ', '398.20896', '5739', '', NULL, NULL, '0', '4', '1', NULL, 'Paulus', '', NULL, '1', NULL, '0'),
+('1683', 'O fabricante de ilusÃµes - 8.708', '028.5', '8.708', '', NULL, NULL, '0', '4', '1', NULL, 'CivilizaÃ§Ã£o brasileira', '', NULL, '1', NULL, '0'),
+('1684', 'Anne Frank: a memÃ³ria do Holocausto ', '028.5', '11.356', '', NULL, NULL, '0', '2', '1', NULL, 'Navegare', '', NULL, '0', NULL, '0'),
+('1685', 'Moletom - 11.290', '869.301', '11.290', '', NULL, NULL, '0', '8', '1', NULL, 'Globo Livros', '', NULL, '1', NULL, '0'),
+('1686', 'Dois ou + corpos no mesmo espaÃ§o ', 'B869.1', '11.549', '', NULL, NULL, '0', '7', '1', NULL, 'Perspectiva', '', NULL, '1', NULL, '0'),
+('1687', 'Detetive Ã  deriva ', '821.1', '10.647', '', NULL, NULL, '0', '10', '1', NULL, 'ArquipÃ©lado Editorial', '', NULL, '1', NULL, '0'),
+('1688', 'Assassinato no Expresso Oriente ', '', '11.201', '', NULL, NULL, '0', '3', '1', NULL, 'L & PM', '', NULL, '1', NULL, '0'),
+('1689', 'A garota do lago', '813', '11.681', '', NULL, NULL, '0', '6', '1', NULL, 'Faro Editorial', '', NULL, '3', NULL, '0'),
+('1690', 'CrÃ´nicas para jovens: de amor e amizade ', '028.5', '9.446', '', NULL, NULL, '0', '10', '1', NULL, 'Lendo e Aprendendo', '', NULL, '1', NULL, '0'),
+('1691', 'O Silmarillion - 10.582', '823', '10.582', '', NULL, NULL, '0', '6', '1', NULL, 'HarperCollins', '', NULL, '1', NULL, '0'),
+('1693', 'Quilombos: identidade e histÃ³ria - 10.168', '981', '10.168', '', NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '', NULL, '1', NULL, '0'),
+('1694', 'MemÃ³rias PÃ³stumas de BrÃ¡s Cubas - 10.578', '869.93', '10.578', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM  ', '', NULL, '1', NULL, '0'),
+('1695', ' Livro de sonetos - VinÃ­cius de Moraes', '869.91', '8604', '', NULL, NULL, '0', '7', '1', NULL, 'Claroenigma', '', NULL, '1', NULL, '0'),
+('1696', 'CrÃ´nicas do crack ', '869', '11.420', '', NULL, NULL, '0', '10', '1', NULL, 'Papagaio', '', NULL, '1', NULL, '0'),
+('1697', 'O diÃ¡rio de Anne Frank - HQ ', '', '10.307', '', NULL, NULL, '0', '11', '1', NULL, 'Nemo', '', NULL, '1', NULL, '0'),
+('1698', 'Quem tem medo de vampiro? - 5830', '869.93', '5830', '', NULL, NULL, '0', '4', '1', NULL, 'Ãtica', '', NULL, '1', NULL, '0'),
+('1699', 'Contos de mistÃ©rio e assombros  ', '028.5', '9429', '', NULL, NULL, '0', '4', '1', NULL, 'Cortez', '', NULL, '1', NULL, '0'),
+('1700', 'Um estudo em vermelho - 11.390', 'E823', '11.390', '', NULL, NULL, '0', '6', '1', NULL, 'Editora Wisdom', '', NULL, '1', NULL, '0'),
+('1701', 'Uma armadilha para IfigÃªnia - 5835', '028.5', '5835', '', NULL, NULL, '0', '6', '1', NULL, 'EdiÃ§Ãµes SM', '', NULL, '1', NULL, '0'),
+('1702', 'A culpa Ã© das estrelas - 10.609', '813', '10.609', '', NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '', NULL, '1', NULL, '0'),
+('1703', 'Quilombos: identidade e histÃ³ria -  10.169', '981', '10.169', '', NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '', NULL, '1', NULL, '0'),
+('1704', 'O diÃ¡rio de Anne Frank  - HQ ', '940.53492', '10.663', '', NULL, NULL, '0', '11', '1', NULL, 'Record', '', NULL, '1', NULL, '0'),
+('1705', 'Odisseia HQ - 10.754', '741.5', '10.754', '', NULL, NULL, '0', '3', '1', NULL, 'PeirÃ³polis', '', NULL, '1', NULL, '0'),
+('1706', 'Ansiedade 2: autocontrole ', '152.46', '11.759', '', NULL, NULL, '0', '1', '1', NULL, 'BenvirÃ¡', '', NULL, '1', NULL, '0'),
+('1707', 'O outro lado do tabuleiro -4194', '028.5', '4194', '', NULL, NULL, '0', '6', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '1', NULL, '1', NULL, '0'),
+('1708', 'Quando tudo muda', '028.5', '10.648', '', NULL, NULL, '0', '6', '1', NULL, 'Panda Books', '1', NULL, '2', NULL, '0'),
+('1709', 'Noite sem fim - 11.696', '823', '11.696', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '2', NULL, '0'),
+('1710', 'Noite sem fim -11.433', '823', '11.433', '', NULL, NULL, '0', '3', '1', NULL, 'Newtec', '1', NULL, '2', NULL, '0'),
+('1711', 'Orgulho - 11.304', '813', '11.304', '', NULL, NULL, '0', '6', '1', NULL, 'Casa dos Livros', '', NULL, '1', NULL, '0'),
+('1712', 'Harry Potter e a CrianÃ§a AmaldiÃ§oada ', '823', '10.953', '', NULL, NULL, '0', '5', '1', NULL, 'Rocco', '', NULL, '2', NULL, '0'),
+('1713', 'Noite na Taverna ', '869.93', '2690', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '2', NULL, '0'),
+('1714', 'O Sertanejo ', '869.93', '2638', '', NULL, NULL, '0', '3', '1', NULL, 'DiÃ¡rio do Nordeste', '', NULL, '0', NULL, '0'),
+('1716', 'O negro no Brasil- 10.163', '370.981', '10.163', '', NULL, NULL, '0', '9', '1', NULL, '', '', NULL, '0', NULL, '0'),
+('1717', 'Fernando e Isaura', '869.93', '10.271', '', NULL, NULL, '0', '8', '1', NULL, 'BagaÃ§o', '', NULL, '0', NULL, '0'),
+('1719', 'Balada da InfÃ¢ncia perdida ', '869.93', '5115', '', NULL, NULL, '0', '8', '1', NULL, 'Record', '', NULL, '1', NULL, '0'),
+('1720', 'Solombra 5961', '869.91', '5961', '', NULL, NULL, '0', '7', '1', NULL, 'Vida Melhor', '', NULL, '1', NULL, '0'),
+('1721', 'CapitÃ£es da areia 4832', '869.93', '4832', '', NULL, NULL, '0', '3', '1', NULL, 'Record', '', NULL, '0', NULL, '0'),
+('1722', 'Contos de yokai: fantasmas do JapÃ£o ', '895.6', '11.158', '', NULL, NULL, '0', '4', '1', NULL, 'Florear ', '', NULL, '1', NULL, '0'),
+('1723', 'O CortiÃ§o em cordel ', '028.5', '11.259', '', NULL, NULL, '0', '7', '1', NULL, 'Tote Editora', '', NULL, '1', NULL, '0'),
+('1724', 'DiÃ¡rio do Chaves ', '808.8', '11.760', '', NULL, NULL, '0', '9', '1', NULL, 'SUMA', '', NULL, '1', NULL, '0'),
+('1725', 'BLEACH REMIX 20', '741.5', 'MG 93', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1726', 'JÃšLIO CÃ‰SAR - 11.761', '028.5', '11.761', '', NULL, NULL, '0', '9', '1', NULL, 'READER\'S DIGEST', '', NULL, '1', NULL, '0'),
+('1727', 'Retalhos HQ - 8719', '741.5', '8719', '', NULL, NULL, '0', '11', '1', NULL, 'Boa Viagem', '', NULL, '1', NULL, '0'),
+('1728', 'DiÃ¡rios de AdÃ£o e Eva - 11.357', '813', '11.357', '', NULL, NULL, '0', '6', '1', NULL, 'EdLab Press', '', NULL, '1', NULL, '0'),
+('1729', 'Reis, viajantes e vampiros ', '028.5', '5906', '', NULL, NULL, '0', '4', '1', NULL, 'Bertrand Brasil', '', NULL, '1', NULL, '0'),
+('1730', 'O Quinze ', '741.5', '9058', '', NULL, NULL, '0', '11', '1', NULL, 'Ãtica', '', NULL, '0', NULL, '0'),
+('1731', 'MemÃ³rias de um sargento de milÃ­cias ', '869.93', '689', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1732', 'InocÃªncia ', '869.93', '2708', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1733', 'Iracema', '869.93', '10.931', '', NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '', NULL, '0', NULL, '0'),
+('1734', 'Cinco minutos - 10.932', '869.93', '10.932', '', NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '0', NULL, '0'),
+('1735', 'Cinco minutos; A viuvinha - 10449', '869.93', '10.449', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '0', NULL, '0'),
+('1736', 'MatemÃ¡tica divertida e curiosa', '', '4585', '', NULL, NULL, '0', '9', '1', NULL, 'Record', '', NULL, '1', NULL, '0'),
+('1737', 'Iracema', '869.93', '8996', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '0', NULL, '0'),
+('1738', 'A HistÃ³ria do Amor de Fernando e Isaura ', 'B869.93', '11.487', '', NULL, NULL, '0', '8', '1', NULL, 'Duetto', '', NULL, '1', NULL, '0'),
+('1739', 'LucÃ­ola', '896.93', '10.446', '', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '', NULL, '0', NULL, '0'),
+('1740', 'A Moreninha', '869.93', '9897', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '0', NULL, '0'),
+('1742', 'O Cabeleira ', '869.93', '2706', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1743', 'Diva - 4809', '85-7556', '4809', '', NULL, NULL, '0', '3', '1', NULL, 'Escala', '', NULL, '0', NULL, '0'),
+('1744', 'O Guarani - 5194', '869.93', '5194', '', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '', NULL, '0', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('1745', 'Ubirajara LC243', '028.5', 'LC243', '', NULL, NULL, '0', '3', '1', NULL, 'Martins Fontes', '', NULL, '0', NULL, '0'),
+('1746', 'Cinco minutos/A viuvinha 2630', '869.93', '2630', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1747', 'O Sertanejo ', '869.93', '2637', '', NULL, NULL, '0', '3', '1', NULL, 'DiÃ¡rio do Nordeste', '', NULL, '0', NULL, '0'),
+('1748', 'Ubirajara ', '869.93', '2631', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1749', 'A Moreninha', '869.93', '4808', '', NULL, NULL, '0', '3', '1', NULL, 'Escala', '', NULL, '0', NULL, '0'),
+('1751', 'Cinco minutos/ A viuvinha 10.448', '869.93', '10.448', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '0', NULL, '0'),
+('1752', 'A  Arte da Guerra ', '355', '9837', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM POCKET', '', NULL, '0', NULL, '0'),
+('1753', 'Poliana cresceu - 11.376', '028.5', '11.376', '', NULL, NULL, '0', '6', '1', NULL, 'Escala Integrada', '', NULL, '1', NULL, '0'),
+('1755', 'A pata da gazela - 2641', '869.93', '2641', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1756', 'O Seminarista', '869.93', '7280', '', NULL, NULL, '0', '3', '1', NULL, 'Moderna', '', NULL, '0', NULL, '0'),
+('1757', 'InocÃªncia  - 7937', '869.93', '7937', '', NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '', NULL, '0', NULL, '0'),
+('1758', 'A Escrava Isaura - 695', '869.93', '695', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1759', 'InocÃªncia ', '869.93', '2707', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1760', 'Menino de engenho  - 3928', '869.93', '3928', '', NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '0', NULL, '0'),
+('1761', 'Aventura em BagdÃ¡ 11.712', '823', '11.712', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '1', NULL, '0'),
+('1762', 'O gÃªnio do crime 2615', '028.5', '2615', '', NULL, NULL, '0', '6', '1', NULL, 'Ediouro', '', NULL, '1', NULL, '0'),
+('1763', 'A metamorfose', '833', '10.583', '', NULL, NULL, '0', '6', '1', NULL, 'Via Leitura', '', NULL, '0', NULL, '0'),
+('1765', 'Humberto de Campos: contos e crÃ´nicas - 11.322', '869.93', '11.322', '', NULL, NULL, '0', '4', '1', NULL, 'VMP EdiÃ§Ãµes', '', NULL, '1', NULL, '0'),
+('1766', 'Carlos Drummond de Andrade -  Antologia poÃ©tica ', '869.91', '5440', '', NULL, NULL, '0', '7', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '', NULL, '1', NULL, '0'),
+('1767', 'Triste fim de Policarpo Quaresma HQ ', '741.5', '9.100', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '0', NULL, '0'),
+('1768', 'ATAQUE DOS TITÃƒS 2', '741.5', 'FL 63', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1769', 'LucÃ­ola ', '869.93', '10.445', '', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret ', '', NULL, '0', NULL, '0'),
+('1770', 'Iracema', '869.93', '10.931', '', NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '', NULL, '1', NULL, '0'),
+('1771', 'Senhora - 8063', '869.93', '8063', '', NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '', NULL, '0', NULL, '0'),
+('1772', 'O ESPETACULAR HOMEM ARANHA 4 (2019) - A LIGA', '741.5', 'HQ 202', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('1773', 'MARVEL LEGADO ', '741.5', 'HQ 196', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1774', 'O Seminarista ', '869.93', '2701', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1775', 'ONE PIECE 81 ', '741.5', 'MG 64', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1776', 'Cinco minutos e A viuvinha - 10.450', '869.93', '10.450', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '1', NULL, '0'),
+('1777', 'Lendas brasileiras ', '028.5', '8695', '', NULL, NULL, '0', '4', '1', NULL, 'Gaia', '', NULL, '1', NULL, '0'),
+('1778', 'O QUE O SOL FAZ COM AS FLORES - FL 10', 'C811', 'FL 10', '', NULL, NULL, '0', '7', '1', NULL, 'PLANETA DO BRASIL', '', NULL, '1', NULL, '0'),
+('1781', 'MY HERO ACADEMIA 17 ', '741.5', 'FL 20', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1782', 'MY HERO ACADEMIA 30 ', '741.5', 'FL 21', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1783', 'MY HERO ACADEMIA 31', '741.5', 'FL 22', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1784', 'MY HERO ACADEMIA 15 ', '741.5', 'FL 19', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1785', 'ONE PIECE  13 ', '741.5', 'MG 91', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1786', 'ONE PIECE 14 ', '741.5', 'MG 96', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1787', 'ONE PIECE 15 ', '741.5', 'MG 95', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1788', 'ONE PIECE 16 ', '741.5', 'MG 97', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1789', 'ONE PIECE  17 ', '741.5', 'MG 98', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1790', 'ONE PIECE 67 ', '741.5', 'MG 94', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1791', 'Poesia.br: uma viagem pela poesia brasileira 11.217', '978-65', '11.217', '', NULL, NULL, '0', '7', '1', NULL, 'Revista de Cultura', '', NULL, '1', NULL, '0'),
+('1792', 'ONE PIECE 82 ', '741.5', 'MG 23', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1793', 'JUJUTSU 14 ', '741.5', 'MG 06', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1794', 'DRAGON BALL SUPER 21 ', '741.5', 'FL 76', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1795', 'Horror em dose dupla ', '813', '11.960', '', NULL, NULL, '0', '4', '1', NULL, 'Florear Livros', '', NULL, '1', NULL, '0'),
+('1796', 'A Moreninha', '869.93', '10.267', '', NULL, NULL, '0', '3', '1', NULL, 'Prazer de ler', '', NULL, '0', NULL, '0'),
+('1797', 'MemÃ³rias de um sargento de milÃ­cias ', '869.93', '688', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1799', 'A Escrava Isaura ', '869.93', '2704', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1800', 'Cinco minutos/ A Viuvinha', '869.93', '', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1801', 'JUJUTSU 16 ', '741.5', 'MG 99', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1802', 'JUJUTSU 17', '741.5', 'MG 100', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1803', 'JUJUTSU 18', '741.5', 'MG 101', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1804', 'JUJUTSU 19 ', '741.5', 'MG 102', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1805', 'JUJUTSU 20', '741.5', 'MG 103', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1806', 'JUJUTSU 21', '741.5', 'MG 104', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1807', 'JUJUTSU 5 ', '741.5', 'MG 57', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1808', 'JUJUTSU 8 ', '741.5', 'MG 71', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1809', 'Oito assassinatos perfeitos ', '813', '11.007', '', NULL, NULL, '0', '6', '1', NULL, 'Jangada', '', NULL, '1', NULL, '0'),
+('1810', 'Anne de Avonlea', '028.5', '11.029', '', NULL, NULL, '0', '8', '1', NULL, 'Ciranda Cultural', '', NULL, '2', NULL, '0'),
+('1811', 'Anne de Green Gables', '813', '11.002', '', NULL, NULL, '0', '8', '1', NULL, 'Ciranda Cultural', '', NULL, '3', NULL, '0'),
+('1812', 'Anne de Green Gables ', '813', '11.028', '', NULL, NULL, '0', '8', '1', NULL, 'Ciranda Cultural', '', NULL, '3', NULL, '0'),
+('1813', 'Anne da Ilha ', '813', '11.030', '', NULL, NULL, '0', '8', '1', NULL, 'Ciranda Cultural', '', NULL, '2', NULL, '0'),
+('1814', 'Anne e a casa dos sonhos', '813', '11.010', '', NULL, NULL, '0', '8', '1', NULL, 'Ciranda Cultural', '', NULL, '1', NULL, '0'),
+('1815', 'Contos de terror e de mistÃ©rio ', '028.5', '9404', '', NULL, NULL, '0', '4', '1', NULL, 'Editora do Brasil', '', NULL, '1', NULL, '0'),
+('1817', 'HistÃ³ria e cultura afro-brasileira -10.238', '306.08', '10.238', '', NULL, NULL, '0', '9', '1', NULL, 'Contexto', '', NULL, '0', NULL, '0'),
+('1818', 'HistÃ³ria e cultura afro-brasileira - 10.240', '306.08', '10.240', '', NULL, NULL, '0', '9', '1', NULL, 'Contexto', '', NULL, '0', NULL, '0'),
+('1819', 'Ela disse, ele disse ', '028.5', '10.314', '', NULL, NULL, '0', '1', '1', NULL, 'Rocco', '', NULL, '2', NULL, '0'),
+('1820', 'Ela disse, ele disse ', '028.5', '10.316', '', NULL, NULL, '0', '1', '1', NULL, 'Rocco', '', NULL, '2', NULL, '0'),
+('1821', 'Sombras no abismo ', '869.93', '11.209', '', NULL, NULL, '0', '4', '1', NULL, 'Oficina de Ideias', '', NULL, '1', NULL, '0'),
+('1822', 'Assassinato na floresta ', '028.5', '962', '', NULL, NULL, '0', '6', '1', NULL, 'FTD', '', NULL, '1', NULL, '0'),
+('1823', 'NARUTO 10 ', '741.5', 'MG 4', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1824', 'O FIO D\'ÃGUA DO QUILOMBO - 10.188', '981', '10.188', '', NULL, NULL, '0', '9', '1', NULL, 'PRUMO', '', NULL, '0', NULL, '0'),
+('1825', 'CASTRO ALVES - 5659', '928.69', '5659', '', NULL, NULL, '0', '2', '1', NULL, 'CLARO ENIGMA', '', NULL, '1', NULL, '0'),
+('1826', 'OS BRUZUNDANGAS - 2686', '869.93', '2686', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1827', 'O Jogador ', '891.7', '10.434', '', NULL, NULL, '0', '6', '1', NULL, 'MARTIN CLARET', '', NULL, '0', NULL, '0'),
+('1828', 'Quanto pior for a pessoa com quem vocÃª vive, melhor para vocÃª ', '85-86892-01-7', '11.113', '', NULL, NULL, '0', '1', '1', NULL, 'SanÃ¡bria', '', NULL, '1', NULL, '0'),
+('1829', 'Contos contidos -- 5723', '869.93', '5723', '', NULL, NULL, '0', '4', '1', NULL, 'RHJ', '', NULL, '1', NULL, '0'),
+('1830', 'VALE DO ARCO-ÃRIS ', '028.5', '11.005', '', NULL, NULL, '0', '8', '1', NULL, 'CIRANDA CULTURAL', '', NULL, '1', NULL, '0'),
+('1831', 'Meus poemas preferidos -7097', '869.91', '7097', '', NULL, NULL, '0', '7', '1', NULL, 'Ediouroi', '', NULL, '1', NULL, '0'),
+('1832', 'Cabo de guerra - 10.857', '869.93', '10.857', '', NULL, NULL, '0', '8', '1', NULL, 'Boitempo', '', NULL, '2', NULL, '0'),
+('1833', 'Cabo de guerra - 10.858', '869.93', '10.858', '', NULL, NULL, '0', '8', '1', NULL, 'Boitempo', '', NULL, '1', NULL, '0'),
+('1834', 'DRAGON BALL SUPER 19 ', '741.5', 'FL 75', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1835', 'De olho em Zumbi dos Palmares ', '923.281', '10.159', '', NULL, NULL, '0', '9', '1', NULL, 'Claro Enigma', '', NULL, '0', NULL, '0'),
+('1836', 'O Quinze ', '869.93', '10.747', '', NULL, NULL, '0', '8', '1', NULL, 'Cameron', '', NULL, '0', NULL, '0'),
+('1837', 'MÃ¡rio de Andrade - 5966', '869.93', '5966', '', NULL, NULL, '0', '8', '1', NULL, 'Agir', '', NULL, '1', NULL, '0'),
+('1838', 'A trÃ©gua ', '868.9', '5852', '', NULL, NULL, '0', '8', '1', NULL, 'Objetiva', '', NULL, '1', NULL, '0'),
+('1840', 'Isaac Newton e sua maÃ§Ã£ -  4305', '028.5', '4305', '', NULL, NULL, '0', '9', '1', NULL, 'Companhia das Letras', '', NULL, '0', NULL, '0'),
+('1841', 'MacunaÃ­ma em Cordel - 11.330', '398.5', '11.330', '', NULL, NULL, '0', '7', '1', NULL, 'Folia de Letras', '', NULL, '1', NULL, '0'),
+('1842', 'Robin Hood, a lenda  de um foragido ', '741.5', '8651', '', NULL, NULL, '0', '11', '1', NULL, 'EdiÃ§Ãµes SM', '', NULL, '1', NULL, '0'),
+('1843', 'A Moreninha', '869.93', '9896', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '0', NULL, '0'),
+('1845', 'Todos os sonetos ', '869.91', '1098', '', NULL, NULL, '0', '7', '1', NULL, 'L&PM', '', NULL, '1', NULL, '0'),
+('1846', 'Todos os sonetos', '869.91', '1097', '', NULL, NULL, '0', '7', '1', NULL, 'L&PM', '', NULL, '2', NULL, '0'),
+('1847', 'A pata da gazela -2641', '869.93', '2641', '', NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '0', NULL, '0'),
+('1848', 'De olho em Zumbi dos Palmares - 10.157', '923.281', '10.157', '', NULL, NULL, '0', '2', '1', NULL, 'Claro Enigma', '', NULL, '0', NULL, '0'),
+('1849', 'HUNTER X HUNTER  16 ', '741.5', 'FL 45', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1850', 'HUNTER X HUNTER  6 ', '741.5', 'FL 44', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1851', 'PEQUENO MANUAL  ANTIRRACISTA ', '305.8', 'FL 51', '', NULL, NULL, '0', '9', '1', NULL, 'COMPANHIA DAS LETRAS', '', NULL, '1', NULL, '0'),
+('1852', 'REAL 06 ', '741.5', 'MG 19', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1853', 'REAL 09 ', '741.5', 'MG 105', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('1854', 'REAL  10 ', '741.5', 'MG 106', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1855', 'REAL 11 ', '741.5', 'MG 107', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1856', 'REAL 12 ', '741.5', 'MG 108', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1857', 'REAL 13 ', '741.5', 'MG 109', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1858', 'REAL 14 ', '741.5', 'MG 110', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1859', 'REAL  15 ', '741.5', 'MG 111', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1860', 'REAL 01 ', '741.5', 'MG 17', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1861', 'REAL 02 ', '741.5', 'MG 18', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1862', 'REAL 03 ', '741.5', 'MG 36', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1863', 'REAL 04 ', '741.5', 'MG 43', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1864', 'REAL 05 ', '741.5', 'MG 44', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1865', 'REAL 07 ', '741.5', 'MG 68', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1866', 'REAL 08 ', '741.5', 'MG 82', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1867', 'Eu tudoamo: antologia de poemas ', 'B869.1', '11.434', '', NULL, NULL, '0', '7', '1', NULL, 'Circuito', '', NULL, '1', NULL, '0'),
+('1868', 'DEMON SLAYER 5 ', '', 'MG 112', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1869', 'DEMON SLAYER 13', '741.5', 'MG 113', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1870', 'DEMON SLAYER 14', '741.5', 'MG 114', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1871', 'DEMON SLAYER 15', '741.5', 'MG 115', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1872', 'DEMON SLAYER 21', '741.5', 'MG 116', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1873', 'O amanhÃ£ a Deus pertence - 10.900', '133.93', '10.900', '', NULL, NULL, '0', '8', '1', NULL, 'Centro de Estudos Vida e ConsciÃªncia', '', NULL, '1', NULL, '0'),
+('1874', 'A Moreninha', '869.93', '4807', '', NULL, NULL, '0', '3', '1', NULL, 'Escala', '', NULL, '0', NULL, '0'),
+('1875', 'Menino de engenho - 2290', '869.93', '2290', '', NULL, NULL, '0', '3', '1', NULL, '', '', NULL, '0', NULL, '0'),
+('1876', 'ATAQUE DOS TITÃƒS 11 ', '741', 'FL 26', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1877', 'RE:ZERO 3 - VOL 1 ', '741.5', 'MG 26', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1878', 'RE:ZERO 3 - VOL 2 ', '741.5', 'MG 27', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1879', 'RE: ZERO 3 - VOL 3 ', '741.5', 'MG 28', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1880', 'RE:ZERO 3 - VOL 4 ', '741.5', 'MG 02', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1881', 'RE:ZERO 3 - VOL 5 ', '741.5', 'MG 01', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1882', 'RE:ZERO 3 - VOL 6 ', '741.5', 'MG 46', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1883', 'RE:ZERO 3 - VOL 8 ', '741.5', 'MG 47', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1884', 'RE:ZERO 3 - VOL 9 ', '741.5', 'MG 83', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1885', 'RE:ZERO 3 - VOL 10 ', '741.5', 'MG 48', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1886', 'FINAL FANTASY : LOST STRANGER VOL 1 ', '741.5', 'MG 77', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1887', 'FINAL FANTASY: LOST STRANGER VOL 2 ', '741.5', 'MG 78', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1888', 'A marca de uma lÃ¡grima ', '028.5', '10.577', '', NULL, NULL, '0', '8', '1', NULL, 'Moderna', '', NULL, '3', NULL, '0'),
+('1889', 'A marca de uma lÃ¡grima ', '028.5', '11.502', '', NULL, NULL, '0', '8', '1', NULL, 'Avalia Educacional', '', NULL, '1', NULL, '0'),
+('1890', 'A Moreninha', '969.93', '9895', '', NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '0', NULL, '0'),
+('1891', 'Iracema', '869.93', '9027', '', NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '1', NULL, '0'),
+('1892', 'JUJUTSU 1 ', '741.5', 'MG 21', '', NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1893', 'MY HERO ACADEMIA 18', '', 'FL 23', '', NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1894', 'Quebre os seus sapatinhos de cristal ', '811', 'FL 01', '', NULL, NULL, '0', '7', '1', NULL, 'Leya', '', NULL, '1', NULL, '0'),
+('1895', 'Novembro ', '028.5', 'FL 32', '', NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '', NULL, '1', NULL, '0'),
+('1896', 'FaÃ§a  a sua coroa de gelo brilhar ', '811', 'FL 02', '', NULL, NULL, '0', '7', '1', NULL, 'Leya', '', NULL, '1', NULL, '0'),
+('1897', 'Anjos e demÃ´nios - 11.774', '813', '11.774', '', NULL, NULL, '0', '6', '1', NULL, 'Sextante', '', NULL, '1', NULL, '0'),
+('1898', 'INFERNO - 11.773', '813', '11.773', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '', NULL, '1', NULL, '0'),
+('1899', ' O vendedor de sonhos  1 - O chamado ', '869.3', '11.772', '', NULL, NULL, '0', '1', '1', NULL, 'Planeta', '', NULL, '1', NULL, '0'),
+('1900', 'ConfissÃµes de um garoto talentoso, purpurinado e (intimamente) discriminado', '869.3', '11.769', '', NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '', NULL, '1', NULL, '0'),
+('1901', 'VocÃª sabia?   11.771', '001.94', '11.771', '', NULL, NULL, '0', '9', '1', NULL, 'Planeta', '', NULL, '1', NULL, '0'),
+('1902', 'HistÃ³rias para aquecer o coraÃ§Ã£o dos adolescentes ', '11.770', '11.770', '', NULL, NULL, '0', '1', '1', NULL, 'Sextante', '', NULL, '1', NULL, '0'),
+('1903', 'NÃ£o se iluda, nÃ£o ', '155.2', '11.754', '', NULL, NULL, '0', '1', '1', NULL, 'IntrÃ­nseca', '', NULL, '1', NULL, '0'),
+('1904', 'Gabriela, Cravo e Canela ', '869.93', '5106', '', NULL, NULL, '0', '3', '1', NULL, 'Record', '', NULL, '1', NULL, '0'),
+('1905', 'Os piratas fantasmas ', '823', '11.191', '', NULL, NULL, '0', '8', '1', NULL, 'IBEP', '', NULL, '1', NULL, '0'),
+('1906', 'Querido bebÃª ', 'B869.3', '11.399', '', NULL, NULL, '0', '6', '1', NULL, 'MemÃ³ria Visual', '', NULL, '1', NULL, '0'),
+('1907', 'A grande histÃ³ria de Alexandre - 8732', '028.5', '8732', '', NULL, NULL, '0', '3', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('1908', 'Chico Bento: verdade ', '741.5', 'FL 03', '', NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '', NULL, '1', NULL, '0'),
+('1909', 'Chico Bento: arvorada ', '741.5', 'FL 04', '', NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '', NULL, '1', NULL, '0'),
+('1910', 'Anne de Avonlea ', '028.5', '11.003', '', NULL, NULL, '0', '8', '1', NULL, 'Ciranda Cultural', '', NULL, '1', NULL, '0'),
+('1911', 'Einstein - o reformulador do Universo ', '85-88023-32-6', '8408', '', NULL, NULL, '0', '9', '1', NULL, 'Odysseus', '', NULL, '1', NULL, '0'),
+('1912', 'Anne de Windy Poplars', NULL, 'FL - 08', NULL, NULL, NULL, '0', '8', '1', NULL, 'Ciranda Cultural', '1Âª', NULL, '1', NULL, '0'),
+('1913', 'QUISSAMA - TerritÃ³rio inimigo ', NULL, '11.672', NULL, NULL, NULL, '0', '6', '1', NULL, 'Biruta', '2Âª', NULL, '1', NULL, '0'),
+('1914', 'Casa de pensÃ£o', NULL, '2700', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '2', NULL, '0'),
+('1916', 'BESTIARIUS 1', NULL, 'FL 33', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1917', 'BESTIARIUS 2', NULL, 'FL  34', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1918', 'BESTIARIUS 3', NULL, 'FL 35', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1919', 'BESTIARIUS 4', NULL, 'FL  36', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1920', 'BESTIARIUS  5', NULL, 'FL 37', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1921', 'BESTIARIUS 6', NULL, 'FL 38', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1922', 'BESTIARIUS  7', NULL, 'FL 39', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1925', 'KAMEN RIDER 1', NULL, 'FL 05', NULL, NULL, NULL, '0', '11', '1', NULL, 'NEW POP', '1', NULL, '1', NULL, '0'),
+('1926', 'KAMEN RIDER 2', NULL, 'FL 06', NULL, NULL, NULL, '0', '11', '1', NULL, 'NEWPOP', '1', NULL, '1', NULL, '0'),
+('1927', 'KAMEN RIDER 3', NULL, 'FL 07', NULL, NULL, NULL, '0', '11', '1', NULL, 'NEWPOP', '1', NULL, '1', NULL, '0'),
+('1928', 'JUJUTSU  2', NULL, 'MG 22', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1929', 'O burrinho pedrÃªs', NULL, '10.110', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ediouro PoublicaÃ§Ãµes', '1', NULL, '1', NULL, '0'),
+('1930', 'ManoelzÃ£o e Miguillim', NULL, '2.304', NULL, NULL, NULL, '0', '3', '1', NULL, 'Nova Fronteira', '1', NULL, '1', NULL, '0'),
+('1931', 'Perto do coraÃ§Ã£o selvagem', NULL, '10.422', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '1', NULL, '1', NULL, '0'),
+('1932', 'De amor e amizade', NULL, '9.446', NULL, NULL, NULL, '0', '10', '1', NULL, 'La', '1', NULL, '1', NULL, '0'),
+('1933', 'A hora da estrela', NULL, '11.405', NULL, NULL, NULL, '0', '3', '1', NULL, 'Sociedade LiterÃ¡ria', '1', NULL, '1', NULL, '0'),
+('1934', 'Felicidade Clandestina', NULL, '11.163', NULL, NULL, NULL, '0', '4', '1', NULL, 'Prumo', '1', NULL, '1', NULL, '0'),
+('1935', 'Perto do coraÃ§Ã£o selvagem', NULL, '10.612', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '2', NULL, '3', NULL, '0'),
+('1936', 'A paixÃ£o segundo G.H', NULL, '10.419', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '2', NULL, '3', NULL, '0'),
+('1937', 'A paixÃ£o segundo G.H.', NULL, '10.420', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '3', NULL, '3', NULL, '0'),
+('1938', 'Perto do coraÃ§Ã£o selvagem', NULL, '10.421', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '1', NULL, '3', NULL, '0'),
+('1939', 'LaÃ§os de famÃ­lia', NULL, '670', NULL, NULL, NULL, '0', '4', '1', NULL, 'Rocco', '1', NULL, '1', NULL, '0'),
+('1940', 'A paixÃ£o segundo G.H.', NULL, '10.418', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '1', NULL, '3', NULL, '0'),
+('1941', 'Perto do coraÃ§Ã£o selvagem', NULL, '10.611', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '1', NULL, '3', NULL, '0'),
+('1942', 'LaÃ§os de famÃ­lia', NULL, '4908', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '2', NULL, '3', NULL, '0'),
+('1943', 'No UrubuquaquÃ¡, no PinhÃ©m', NULL, '2.305', NULL, NULL, NULL, '0', '3', '1', NULL, 'Nova fronteira', '9', NULL, '1', NULL, '0'),
+('1944', 'ManoelzÃ£o e Miguillim', NULL, '4.558', NULL, NULL, NULL, '0', '3', '1', NULL, 'Nova fronteira', '11', NULL, '3', NULL, '0'),
+('1945', 'ManoelzÃ£o e Miguillim', NULL, '4.559', NULL, NULL, NULL, '0', '3', '1', NULL, 'Nova Fronteira', '11', NULL, '3', NULL, '0'),
+('1946', 'Estas EstÃ³rias', NULL, '8.376', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ediouro PublicaÃ§Ãµes', '6', NULL, '1', NULL, '0'),
+('1947', 'No UrubuquaquÃ¡, no PinhÃ©m', NULL, '764', NULL, NULL, NULL, '0', '3', '1', NULL, 'Nova Fronteira', '1', NULL, '3', NULL, '0'),
+('1948', 'JoÃ£o Cabral de Melo Neto', NULL, '3.103', NULL, NULL, NULL, '0', '3', '1', NULL, 'EDLA VAN STEEN', '3', NULL, '3', NULL, '0'),
+('1949', 'JoÃ£o Cabral de Melo Neto', NULL, '3.102', NULL, NULL, NULL, '0', '3', '1', NULL, 'EDLA VAN STEEN', '2', NULL, '3', NULL, '0'),
+('1950', 'JoÃ£o Cabral de Melo Neto', NULL, '3.104', NULL, NULL, NULL, '0', '3', '1', NULL, 'EDLA VAN STEEN', '1', NULL, '3', NULL, '0'),
+('1951', 'O diÃ¡rio de Anne Frank - HQ', NULL, '10.308', NULL, NULL, NULL, '0', '11', '1', NULL, 'Nemo', '', NULL, '2', NULL, '0'),
+('1952', 'Ã‰ assim que acaba', NULL, '11.717', NULL, NULL, NULL, '0', '8', '1', NULL, 'Galera', '42', NULL, '2', NULL, '0'),
+('1953', 'O Ateneu', NULL, '693', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '', NULL, '2', NULL, '0'),
+('1955', 'O Hobbit', NULL, '11.031', NULL, NULL, NULL, '0', '6', '1', NULL, 'WMF Martins Fontes', '6Âª', NULL, '1', NULL, '0'),
+('1956', 'A escolhida', NULL, '10.538', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('1957', 'MemÃ³rias PÃ³stumas de BrÃ¡s Cubas', NULL, '10.578', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM ', '', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('1958', 'O crime do Padre Amaro', NULL, '4779', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '', NULL, '1', NULL, '0'),
+('1959', 'Robinson CrusoÃ©  HQ', NULL, '8333', NULL, NULL, NULL, '0', '11', '1', NULL, 'Salamandra', '2Âª', NULL, '1', NULL, '0'),
+('1960', 'Espelho mÃ¡gico', NULL, '4243', NULL, NULL, NULL, '0', '7', '1', NULL, 'Globo', '2Âª', NULL, '1', NULL, '0'),
+('1961', 'A escolha - Nicholas Sparks', NULL, '10.358', NULL, NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '2', NULL, '1', NULL, '0'),
+('1962', 'ATAQUE DOS TITÃƒS 19', NULL, 'FL 78', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1963', 'CecÃ­lia Meireles -  Antologia poÃ©tica', NULL, '11.223', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '4Âª', NULL, '1', NULL, '0'),
+('1964', 'A elite', NULL, '11.017', NULL, NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '1Âª', NULL, '2', NULL, '0'),
+('1965', 'A vida sabe o que faz', NULL, '10.505', NULL, NULL, NULL, '0', '8', '1', NULL, 'Vida e ConsciÃªncia', '1Âª', NULL, '1', NULL, '0'),
+('1966', 'A escolha - Nicholas Sparks', NULL, '10.356', NULL, NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '1Âª', NULL, '2', NULL, '0'),
+('1967', 'Folclore em Cordel', NULL, '7195', NULL, NULL, NULL, '0', '7', '1', NULL, 'CrisÃ¡lida', '', NULL, '1', NULL, '0'),
+('1968', 'O campeonato', NULL, '8367', NULL, NULL, NULL, '0', '6', '1', NULL, 'Lendo e aprendendo', '1Âª', NULL, '1', NULL, '0'),
+('1969', 'Orides Fontela - Poemas escolhidos ', NULL, '11.421', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nexus ProduÃ§Ãµes ArtÃ­sticas', '1Âª', NULL, '1', NULL, '0'),
+('1970', 'Prisioneiros da mente', NULL, 'FL 14', NULL, NULL, NULL, '0', '1', '1', NULL, 'Harper Collins', '', NULL, '1', NULL, '0'),
+('1971', '123 respostas sobre drogas', NULL, '2733', NULL, NULL, NULL, '0', '1', '1', NULL, 'Scipione', '1Âª', NULL, '1', NULL, '0'),
+('1972', 'FlorescÃªncia', NULL, '10.866', NULL, NULL, NULL, '0', '7', '1', NULL, 'Novo SÃ©culo Editora', '2Âª', NULL, '1', NULL, '0'),
+('1973', 'Olhai os lÃ­rios do campo', NULL, '5849', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia das Letras', '4Âª', NULL, '1', NULL, '0'),
+('1974', 'Entre a espada e a rosa', NULL, '8414', NULL, NULL, NULL, '0', '6', '1', NULL, 'Melhoramentos', '1Âª', NULL, '1', NULL, '0'),
+('1975', 'O Deus que destrÃ³i sonhos', NULL, 'FL 17', NULL, NULL, NULL, '0', '1', '1', NULL, 'Thomas Nelson Brasil', '1Âª', NULL, '1', NULL, '0'),
+('1976', 'ÃŠxtase', NULL, '10.466', NULL, NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '23Âª', NULL, '2', NULL, '0'),
+('1977', 'Anne de Ingleside', NULL, 'FL 09', NULL, NULL, NULL, '0', '8', '1', NULL, 'Ciranda Cultural ', '', NULL, '1', NULL, '0'),
+('1978', 'Os clÃ¡ssicos da polÃ­tica', NULL, '4822', NULL, NULL, NULL, '0', '12', '1', NULL, 'Ãtica', '', NULL, '1', NULL, '0'),
+('1979', 'A realidade do crack', NULL, 'FL 18', NULL, NULL, NULL, '0', '1', '1', NULL, 'Editora Flow', '', NULL, '1', NULL, '0'),
+('1980', 'O vendedor de sonhos 2 - A RevoluÃ§Ã£o dos AnÃ´nimos', NULL, 'FL 24', NULL, NULL, NULL, '0', '1', '1', NULL, 'Planeta', '5Âª', NULL, '1', NULL, '0'),
+('1981', 'O vendedor de sonhos 3 - O semeador de ideias', NULL, 'FL 25', NULL, NULL, NULL, '0', '1', '1', NULL, 'Culturama', '1Âª', NULL, '1', NULL, '0'),
+('1982', 'ATAQUE DOS TITÃƒS 25', NULL, 'FL 79', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI COMIS', '', NULL, '1', NULL, '0'),
+('1983', 'O mar me levou a vocÃª', NULL, 'FL 16', NULL, NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '', NULL, '1', NULL, '0'),
+('1984', 'ATAQUE DOS TITÃƒS 16', NULL, 'FL 67', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1985', 'DEMON SLAYER 2', NULL, 'MG 53', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1986', 'ATAQUE DOS TITÃƒS 17', NULL, 'FL 77', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('1987', 'Cavaleiros do ZodÃ­aco 2', NULL, 'HQ 171', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1988', 'Cavaleiros do ZodÃ­aco 3', NULL, 'HQ 172', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1990', 'Cavaleiros do ZodÃ­aco  4', NULL, 'HQ 173', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1991', 'Cavaleiros do ZodÃ­aco 5', NULL, 'HQ 174', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1992', 'Cavaleiros do ZodÃ­aco 6', NULL, 'HQ 175', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1993', 'Cavaleiros do ZodÃ­aco 7', NULL, 'HQ 176', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1994', 'Cavaleiros do ZodÃ­aco 8', NULL, 'HQ 177', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1995', 'Cavaleiros do ZodÃ­aco 9', NULL, 'HQ 178', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1996', 'Cavaleiros do ZodÃ­aco 10', NULL, 'HQ 179', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1997', 'Cavaleiros do ZodÃ­aco 11', NULL, 'HQ 180', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '0', NULL, '0'),
+('1998', 'Cavaleiros do ZodÃ­aco 12', NULL, 'HQ 181', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('1999', 'Cavaleiros do ZodÃ­aco 13', NULL, 'HQ  182', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC ', '', NULL, '1', NULL, '0'),
+('2000', 'Cavaleiros do ZodÃ­aco 14', NULL, 'HQ 183', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2001', 'Cavaleiros do ZodÃ­aco 15', NULL, 'HQ 184', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2002', 'Cavaleiros do ZodÃ­aco 16', NULL, 'HQ 185', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2003', 'Cavaleiros do ZodÃ­aco 17', NULL, 'HQ 186', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2004', 'Cavaleiros do ZodÃ­aco 18', NULL, 'HQ 187', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2005', 'Cavaleiros do ZodÃ­aco 19', NULL, 'HQ 188', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2006', 'Cavaleiros do ZodÃ­aco 20', NULL, 'HQ 189', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2007', 'Cavaleiros do ZodÃ­aco 21', NULL, 'HQ 190', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2008', 'Cavaleiros do ZodÃ­aco 22', NULL, 'HQ 191', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2009', 'Cavaleiros do ZodÃ­aco 23', NULL, 'HQ 192', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2010', 'Cavaleiros do ZodÃ­aco 24', NULL, 'HQ 193', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2011', 'Cavaleiros do ZodÃ­aco 25', NULL, 'HQ 194', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2012', 'Cavaleiros do ZodÃ­aco 1', NULL, 'HQ 170', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '', NULL, '1', NULL, '0'),
+('2013', 'A moreninha  HQ', NULL, '11.178', NULL, NULL, NULL, '0', '11', '1', NULL, 'La Fontaine', '', NULL, '1', NULL, '0'),
+('2014', 'Grogue', NULL, '554', NULL, NULL, NULL, '0', '8', '1', NULL, 'Studio Nobel', '', NULL, '1', NULL, '0'),
+('2015', 'DEMON SLAYER 6', NULL, 'MG 59', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('2016', 'Shakespeare - Macbeth HQ', NULL, '11.329', NULL, NULL, NULL, '0', '11', '1', NULL, 'Badabum', '', NULL, '1', NULL, '0'),
+('2017', 'Olhar de Espanto', NULL, '11.404', NULL, NULL, NULL, '0', '9', '1', NULL, 'Mazza', '1', NULL, '1', NULL, '0'),
+('2018', 'Zumbi dos Palmares', NULL, '11.289', NULL, NULL, NULL, '0', '9', '1', NULL, 'Editorial 25', '', NULL, '1', NULL, '0'),
+('2019', 'A cabana', NULL, '10.366', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '', NULL, '1', NULL, '0'),
+('2020', 'A cabana', NULL, '10.365', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '', NULL, '2', NULL, '0'),
+('2021', 'BATMAN - ÃšLTIMO CAVALEIRO DA TERRA  1', NULL, 'HQ 162', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI ', '', NULL, '1', NULL, '0'),
+('2022', 'BATMAN - ÃšLTIMO CAVALEIRO DA TERRA  2', NULL, 'HQ 138', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2023', 'BATMAN - ÃšLTIMO CAVALEIRO DA TERRA 3', NULL, 'HQ 139', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2024', 'BATMAN - GÃRGULA DE GOTHAM - LIVRO 1', NULL, 'HQ 157', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2025', 'BATMAN - O FIM DO CAVALEIRO DAS TREVAS', NULL, 'HQ 199', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2026', 'BATMAN: A MALDIÃ‡ÃƒO DO CAVALEIRO BRANCO  - LIVRO 1', NULL, 'HQ 148', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2027', 'BATMAN: A MALDIÃ‡ÃƒO DO CAVALEIRO BRANCO  - LIVRO 2', NULL, 'HQ 149', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2028', 'BATMAN: A MALDIÃ‡ÃƒO DO CAVALEIRO BRANCO  - LIVRO 3', NULL, 'HQ 150', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2029', 'BATMAN: A MALDIÃ‡ÃƒO DO CAVALEIRO BRANCO  - LIVRO 4', NULL, 'HQ 151', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2030', 'BATMAN: A MALDIÃ‡ÃƒO DO CAVALEIRO BRANCO  - LIVRO 5', NULL, 'HQ 152', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2031', 'BATMAN: A MALDIÃ‡ÃƒO DO CAVALEIRO BRANCO  - LIVRO 6', NULL, 'HQ 153', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2032', 'BATMAN: A MALDIÃ‡ÃƒO DO CAVALEIRO BRANCO  - LIVRO 7', NULL, 'HQ 154', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI ', '', NULL, '1', NULL, '0'),
+('2033', 'BATMAN: A MALDIÃ‡ÃƒO DO CAVALEIRO BRANCO  - LIVRO 8', NULL, 'HQ 155', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2034', 'BATMAN: A MALDIÃ‡ÃƒO DO CAVALEIRO BRANCO  - LIVRO 9', NULL, 'HQ  156', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2035', 'STAR WARS - A GUERRA DAS ESTRELAS 1', NULL, 'HQ 140', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2036', 'STAR WARS - A GUERRA DAS ESTRELAS 2', NULL, 'HQ 141', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '', NULL, '1', NULL, '0'),
+('2037', 'Minha vida de menina', NULL, '8429', NULL, NULL, NULL, '0', '9', '1', NULL, 'Boa Viagem', '', NULL, '2', NULL, '0'),
+('2038', 'Eu sou um gato', NULL, '5761', NULL, NULL, NULL, '0', '8', '1', NULL, 'EstaÃ§Ã£o Liberdade', '', NULL, '1', NULL, '0'),
+('2039', 'EsaÃº e JacÃ³ ', NULL, '2480', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '', NULL, '1', NULL, '0'),
+('2040', 'A RepÃºblica (Parte I) ', NULL, '9912', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala Educacional', '', NULL, '1', NULL, '0'),
+('2043', 'Auto da Compadecida', NULL, '4050', NULL, NULL, NULL, '0', '3', '1', NULL, 'Agir', '', NULL, '1', NULL, '0'),
+('2044', 'O mÃ¡gico de Oz', NULL, '10.298', NULL, NULL, NULL, '0', '11', '1', NULL, 'Farol LiterÃ¡rio', '', NULL, '1', NULL, '0'),
+('2045', 'Chico Bento - HistÃ³rias de pescador', NULL, '10.362', NULL, NULL, NULL, '0', '11', '1', NULL, 'L&PM Poccket', '', NULL, '1', NULL, '0'),
+('2046', 'Os SertÃµes - volume 1 ', NULL, '', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2047', 'Os SertÃµes - Volume II', NULL, '', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2048', 'Os SertÃµes - Volume III', NULL, '', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2049', 'CanaÃ£', NULL, '2716', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2050', 'O Ateneu', NULL, '2679', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2051', 'BrÃ¡s, Bexiga e Barra funda - Laranja da China', NULL, '2694', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2052', 'BrÃ¡s, Bexiga e Barra Funda - Laranja da China', NULL, '2695', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '1', NULL, '1', NULL, '0'),
+('2053', 'Clara dos Anjos', NULL, '4551', NULL, NULL, NULL, '0', '3', '1', NULL, 'Prazer de Ler', '', NULL, '1', NULL, '0'),
+('2054', 'Os Bruzundangas', NULL, '2687', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2055', 'Clara dos Anjos', NULL, '2685', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2056', 'O homem que sabia javanÃªs', NULL, '2684', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2057', 'Triste fim de Policarpo Quaresma', NULL, '2682', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2058', 'Triste fim de Policarpo Quaresma', NULL, '2683', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '1', NULL, '0'),
+('2059', 'RecordaÃ§Ãµes do escrivÃ£o IsaÃ­as Caminha', NULL, '2681', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '2', NULL, '0'),
+('2060', 'RecordaÃ§Ãµes do EscrivÃ£o IsaÃ­as Caminha', NULL, '2680', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '2', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2061', 'Os Bruzundangas', NULL, '2686', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '', NULL, '2', NULL, '0'),
+('2062', 'O triste fim de Policarpo Quaresma', NULL, '10.939', NULL, NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '1', NULL, '0'),
+('2063', 'Os Bruzundangas', NULL, 'CDD - 869.93', NULL, NULL, NULL, '0', '3', '1', NULL, 'Editora Ãtica', '', NULL, '1', NULL, '0'),
+('2064', 'Ariano Suassuna - um perfil biogrÃ¡fico', NULL, '5.745', NULL, NULL, NULL, '0', '3', '1', NULL, 'Zahar', '', NULL, '1', NULL, '0'),
+('2065', 'Os Bruzundangas', NULL, '2.441', NULL, NULL, NULL, '0', '3', '1', NULL, 'SÃ©rie bom livro', '', NULL, '1', NULL, '0'),
+('2066', 'Os Bruzundangas', NULL, '10.935', NULL, NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '', NULL, '1', NULL, '0'),
+('2067', 'O Quinze', NULL, '230', NULL, NULL, NULL, '0', '3', '1', NULL, '', '62Âª', NULL, '1', NULL, '0'),
+('2068', 'ManuelzÃ£o e Miguilim', NULL, '11.542', NULL, NULL, NULL, '0', '3', '1', NULL, 'Gaia', '', NULL, '1', NULL, '0'),
+('2069', 'Amor inteiro para meio-irmÃ£o', NULL, '1.068', NULL, NULL, NULL, '0', '3', '1', NULL, '', '', NULL, '1', NULL, '0'),
+('2070', 'Contos', NULL, '4.773', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '', NULL, '1', NULL, '0'),
+('2071', 'RecordaÃ§Ãµes do EscrivÃ£o IsaÃ­as Caminha', NULL, '4.788', NULL, NULL, NULL, '0', '3', '1', NULL, 'ESCALA', '', NULL, '1', NULL, '0'),
+('2072', 'Triste fim de Policarpo Quaresma', NULL, '4.765', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '', NULL, '1', NULL, '0'),
+('2073', 'RecordaÃ§Ãµes do escrivÃ£o IsaÃ­as Caminha', NULL, '4.787', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '', NULL, '1', NULL, '0'),
+('2074', 'Clara dos Anjos', NULL, '4.785', NULL, NULL, NULL, '0', '3', '1', NULL, '', '', NULL, '1', NULL, '0'),
+('2075', 'MacunaÃ­ma', NULL, '10.613', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '', NULL, '1', NULL, '0'),
+('2076', 'Amor de PerdiÃ§Ã£o', NULL, '4.767', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '1', NULL, '1', NULL, '0'),
+('2077', 'Retratos Narrados', NULL, '9.474', NULL, NULL, NULL, '0', '3', '1', NULL, 'Paulinas', '', NULL, '1', NULL, '0'),
+('2078', 'HistÃ³rias da velha TotÃ´nia', NULL, '', NULL, NULL, NULL, '0', '3', '1', NULL, 'Nova Fronteira', '7Âª', NULL, '1', NULL, '0'),
+('2080', 'RecordaÃ§Ãµes do escrivÃ£o IsaÃ­as Caminha', NULL, '832', NULL, NULL, NULL, '0', '3', '1', NULL, '', '', NULL, '1', NULL, '0'),
+('2082', 'Olhinhos de gato', NULL, '4.220', NULL, NULL, NULL, '0', '3', '1', NULL, 'Moderna', '', NULL, '1', NULL, '0'),
+('2083', 'Perto do coraÃ§Ã£o selvagem', NULL, '10.422', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '', NULL, '1', NULL, '0'),
+('2084', 'Villa-lobos - O aprendiz de feiticeiro', NULL, '4.300', NULL, NULL, NULL, '0', '3', '1', NULL, '', '2Âª', NULL, '1', NULL, '0'),
+('2085', 'A bela e a fera', NULL, '8332', NULL, NULL, NULL, '0', '3', '1', NULL, 'Sociedade LiterÃ¡ria', '', NULL, '1', NULL, '0'),
+('2086', 'CrÃ´nica para jovens: de amor e amizade', NULL, 'CL - 30', NULL, NULL, NULL, '0', '3', '1', NULL, 'La', '', NULL, '1', NULL, '0'),
+('2087', 'Ãgua Viva', NULL, '5.872', NULL, NULL, NULL, '0', '3', '1', NULL, 'Prumo', '', NULL, '1', NULL, '0'),
+('2088', 'CrÃ´nicas para jovens: de amor e amizade', NULL, '9.446', NULL, NULL, NULL, '0', '3', '1', NULL, 'LA', '', NULL, '1', NULL, '0'),
+('2089', 'Cenas Brasileiras', NULL, '740', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ativa', '', NULL, '1', NULL, '0'),
+('2090', 'O Quinze', NULL, '649', NULL, NULL, NULL, '0', '3', '1', NULL, '', '64Âª', NULL, '1', NULL, '0'),
+('2091', 'DÃ´ra, Doralina', NULL, '648', NULL, NULL, NULL, '0', '3', '1', NULL, 'Siciliano', '18Âª', NULL, '1', NULL, '0'),
+('2092', 'DÃ´ra, Doralina', NULL, '647', NULL, NULL, NULL, '0', '3', '1', NULL, 'Siciliano', '18Âª', NULL, '1', NULL, '0'),
+('2093', 'Rachel de Queiroz - melhores crÃ´nicas', NULL, '5453', NULL, NULL, NULL, '0', '10', '1', NULL, 'Gaudi', '', NULL, '1', NULL, '0'),
+('2094', 'O Quinze', NULL, '10.452', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '3', NULL, '0'),
+('2095', 'O Quinze', NULL, '3.923', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '3', NULL, '0'),
+('2096', 'O Quinze', NULL, '10.453', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '3', NULL, '0'),
+('2097', 'Um alpendre, uma rede, um aÃ§ude', NULL, '8.420', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '1', NULL, '0'),
+('2098', 'Memorial de Maria Moura', NULL, '2.310', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '1', NULL, '0'),
+('2099', 'CecÃ­lia Meireles - ColeÃ§Ã£o melhores crÃ´nicas', NULL, '7.239', NULL, NULL, NULL, '0', '10', '1', NULL, 'Global', '', NULL, '1', NULL, '0'),
+('2100', 'Trasilaportarsila', NULL, '5.475', NULL, NULL, NULL, '0', '3', '1', NULL, 'Celebris', '', NULL, '1', NULL, '0'),
+('2101', 'A bagaceira', NULL, '10.606', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '2', NULL, '0'),
+('2102', 'A bagaceira', NULL, '10.605', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '', NULL, '2', NULL, '0'),
+('2103', 'Pagu', NULL, '4.147', NULL, NULL, NULL, '0', '3', '1', NULL, 'Callis', '', NULL, '1', NULL, '0'),
+('2104', 'Os contos de Belazarte', NULL, '8.712', NULL, NULL, NULL, '0', '3', '1', NULL, 'Edigraf', '', NULL, '1', NULL, '0'),
+('2105', 'ItinerÃ¡rio de ParsÃ¡gada', NULL, '11.081', NULL, NULL, NULL, '0', '3', '1', NULL, 'A pÃ¡gina', '', NULL, '1', NULL, '0'),
+('2106', 'Amar, verbo instransitivo', NULL, '5.966', NULL, NULL, NULL, '0', '3', '1', NULL, 'Agir', '', NULL, '1', NULL, '0'),
+('2107', 'UrupÃªs', NULL, '658', NULL, NULL, NULL, '0', '3', '1', NULL, 'Brasiliense', '', NULL, '2', NULL, '0'),
+('2108', 'UrupÃªs', NULL, '2.287', NULL, NULL, NULL, '0', '3', '1', NULL, 'Brasiliense', '', NULL, '2', NULL, '0'),
+('2109', 'Cidades Mortas', NULL, '9.478', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo Livros', '', NULL, '1', NULL, '0'),
+('2110', 'Negrinha', NULL, '5.750', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo Livros', '', NULL, '1', NULL, '0'),
+('2111', 'ConfissÃµes de Minas', NULL, '9.417', NULL, NULL, NULL, '0', '3', '1', NULL, 'COSACNAIFY', '2Âª', NULL, '1', NULL, '0'),
+('2112', 'Felicidade Clandestina', NULL, '5.667', NULL, NULL, NULL, '0', '3', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('2113', 'Turma da MÃ´nica - Volume 32', NULL, 'HQ 72', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Comics', '', NULL, '1', NULL, '0'),
+('2114', 'Turma da MÃ´nica Jovem - Volume 42', NULL, 'HQ 159', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2115', 'Turma da MÃ´nica Jovem - Eu sou vocÃª', NULL, 'HQ 169', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2116', 'Turma da MÃ´nica Jovem - Volume 41', NULL, 'HQ 68', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2117', 'Turma da MÃ´nica Jovem - Volume 11', NULL, 'HQ 168', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2118', 'Turma da MÃ´nica Jovem - EmergÃªncia MÃ©dica', NULL, 'HQ 54', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2119', 'Turma da MÃ´nica Jovem - Somos todos nerds', NULL, 'HQ 31', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2120', 'Turma da MÃ´nica Jovem - O outro lado da moeda', NULL, 'HQ 32', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2121', 'Turma da MÃ´nica Jovem - O prÃ­ncipe perfeito', NULL, 'HQ 29', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2122', 'Turma da MÃ´nica Jovem - Volume 4', NULL, 'HQ 55', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2123', 'Turma da MÃ´nica Jovem - Encontro Marcado', NULL, 'HQ 165', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2124', 'Chico Bento: ConfusÃµes na cidade grande', NULL, 'HQ 76', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2126', 'Turma da MÃ´nica Jovem - Apatia', NULL, 'HQ 53', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2127', 'Turma da MÃ´nica Jovem - o dono do mundo (final)', NULL, 'HQ 30', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2128', 'Turma da MÃ´nica Jovem - O jogo dos Reis', NULL, 'HQ 164', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2129', 'Turma da MÃ´nica Jovem - Meu Ã­dolo', NULL, 'HQ 167', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2130', 'Turma da MÃ´nica Jovem - A decisÃ£o', NULL, 'HQ 27', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2131', 'Turma da MÃ´nica Jovem - Volume 7', NULL, 'HQ 162', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2132', 'Turma da MÃ´nica Jovem - Volume 34', NULL, 'HQ 26', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2133', 'Turma da MÃ´nica Jovem - volume 1', NULL, 'HQ 51', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2134', 'Turma da MÃ´nica Jovem - Volume 35', NULL, 'HQ 158', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2135', 'Turma da MÃ´nica Jovem - sangue fresco', NULL, 'HQ 89', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2136', 'Turma da MÃ´nica Jovem - volume 6', NULL, 'Rev. 160', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2137', 'Turma da MÃ´nica Jovem - Desencontros', NULL, 'HQ 166', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2138', 'Turma da MÃ´nica Jovem - Volume 8', NULL, 'HQ 163', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2139', 'Turma da MÃ´nica - nÂº 18', NULL, 'FL 112', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2140', 'Almanaque da Turma da MÃ´nica ', NULL, 'Rev. 64', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2141', 'Turma da MÃ´nica - A marca registrada', NULL, 'HQ 117', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2142', 'Turma da MÃ´nica - Correndo pro AbraÃ§o', NULL, 'HQ 127', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2143', 'Turma da MÃ´nica - Surpresas na PÃ¡scoa', NULL, 'Rev. 60', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2144', 'Almanaque da MÃ´nica', NULL, 'HQ 124', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2145', 'Almanaque da MÃ´nica', NULL, 'HQ 75', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2146', 'Turma da MÃ´nica - Xaveco', NULL, 'Rev. 122', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2147', 'Turma da MÃ´nica - Peixe em cima da Ã¡rvore', NULL, 'Rev. 123', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2148', 'Turma da MÃ´nica - desenhando no limoeiro', NULL, 'Rev. 108', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2149', 'Almanaque da MÃ´nica', NULL, 'HQ 126', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2150', 'Turma da MÃ´nica - A menina do intercÃ¢mbio', NULL, 'HQ 103', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2151', 'MÃ´nica - Sempre Alerta', NULL, 'Rev. 129', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2152', 'Turma da MÃ´nica - O plano das carinhas felizes', NULL, 'HQ 106', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2153', 'Turma da MÃ´nica Jovem - O poderoso do contra', NULL, 'HQ 104', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2154', 'Almanaque da MÃ´nica', NULL, 'HQ 80', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini ', '', NULL, '1', NULL, '0'),
+('2155', 'MÃ´nica - O dia em que o Anjinho virou cupido', NULL, 'Rev. 128', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2156', 'Turma da MÃ´nica', NULL, 'Rev. 46', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2157', 'Turma da MÃ´nica - Zumbizados', NULL, 'HQ 105', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2158', 'Almanaque da MÃ´nica', NULL, 'HQ 69', NULL, NULL, NULL, '0', '11', '1', NULL, 'Globo', '', NULL, '1', NULL, '0'),
+('2159', 'Chico Bento - histÃ³rias de pescador', NULL, '10.362', NULL, NULL, NULL, '0', '11', '1', NULL, 'L&PM', '', NULL, '1', NULL, '0'),
+('2160', 'Magali - A Ilha das Mulas', NULL, 'HQ 58', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2161', 'Almanaque da Magali', NULL, 'Rev. 92', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2162', 'Magali - A bruxinha travessa', NULL, 'Rev. 118', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2163', 'Magali - Uma pestinha de aniversÃ¡rio', NULL, 'Rev. 119', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2164', 'Magali - A irmandade do biscoito amanteigado', NULL, 'Rev. 96', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2165', 'Almanaque da Magali', NULL, 'FL 111', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2166', 'Magali - Os novos moradores', NULL, 'Rev. 120', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2168', 'Chico Bento - Pra vocÃª eu daria atÃ© a Lua', NULL, 'HQ 115', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2169', 'Chico Bento - O mistÃ©rio do saco sem fundo', NULL, 'HQ 112', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2170', 'Almanaque do Chico Bento', NULL, 'HQ 89', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2171', 'Chico Bento - Almas GÃªmeas', NULL, 'HQ 109', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2172', 'Chico Bento - Pau de Selfie', NULL, 'HQ 111', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2173', 'Almanaque do Chico Bento', NULL, 'HQ 65', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2175', 'Chico Bento - Grande Circo Abobrinha', NULL, 'HQ 113', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2176', 'Chico Bento - O mistÃ©rio', NULL, 'HQ 114', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini ', '', NULL, '1', NULL, '0'),
+('2177', 'Chico Bento - Os dois lados da Rosinha', NULL, 'HQ 57', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2178', 'Almanaque do Chico Bento ', NULL, 'HQ 17', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2179', 'Almanaque do Chico Bento ', NULL, 'HQ 87', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2180', 'Chico Bento - A menina da lagoa', NULL, 'HQ 110', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2181', 'Chico Bento - A caixa de pindora', NULL, 'HQ. 79', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '', NULL, '1', NULL, '0'),
+('2182', 'Cebolinha - Supercebolinha e Flocos', NULL, 'Rev. 86', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2183', 'Cebolinha - Aventuras num quarto vazio', NULL, 'Rev. 130', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2184', 'Cebolinha - O menino Calamujo', NULL, 'Rev. 132', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2185', 'Almanaque do Cebolinha ', NULL, 'Rev. 94', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2186', 'Cebolinha - ...E um convidado especial!', NULL, 'Rev. 136', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2187', 'Cebolinha - O mirabolante plano cachorrÃ£o', NULL, 'Rev. 133', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2188', 'Cebolinha - A namorada do Cebolinha', NULL, 'Rev. 135', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2189', 'Almanaque do Cebolinha ', NULL, 'Rev. 95', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2190', 'Cebolinha - Um amigÃ£o no aniversÃ¡rio', NULL, 'Rev. 134', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2191', 'Almanaque do Cebolinha ', NULL, 'Rev. 12', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2192', 'Cebolinha - Em busca do cabelo perdido', NULL, 'HQ. 77', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2193', 'Cebolinha - Meu monstrinho de estimaÃ§Ã£o', NULL, 'Rev. 82', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2194', 'Cebolinha - Quinze Minutos', NULL, 'Rev. 137', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2195', 'Almanaque do Cebolinha ', NULL, 'Rev. 125', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2196', 'Cebolinha - Quem bate?', NULL, 'Rev. 38', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2197', 'Cebolinha - uma festa de aniversÃ¡rio', NULL, 'Rev. 131', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2198', 'Almanaque temÃ¡tico do CascÃ£o', NULL, 'Rev. 25', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2199', 'CascÃ£o - O Ãºltimo dia do CascÃ£o', NULL, 'Rev. 85', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2200', 'CascÃ£o - o Ãºltimo dia do cascÃ£o', NULL, 'Rev. 85', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2201', 'Almanaque temÃ¡tico do CascÃ£o', NULL, 'Rev. 25', NULL, NULL, NULL, '0', '11', '1', NULL, 'MaurÃ­cio de Sousa editora', '', NULL, '1', NULL, '0'),
+('2202', 'A chegada ', NULL, '9.402', NULL, NULL, NULL, '0', '11', '1', NULL, 'SM', '', NULL, '1', NULL, '0'),
+('2203', 'Toda Mafalda', NULL, '4.089', NULL, NULL, NULL, '0', '11', '1', NULL, '', '', NULL, '1', NULL, '0'),
+('2204', 'A chegada ', NULL, '9.401', NULL, NULL, NULL, '0', '11', '1', NULL, 'SM', '', NULL, '1', NULL, '0'),
+('2205', 'O enternauta', NULL, '9.400', NULL, NULL, NULL, '0', '11', '1', NULL, 'Martins Fontes', '', NULL, '1', NULL, '0'),
+('2206', 'Dom Quixote', NULL, '4105', NULL, NULL, NULL, '0', '11', '1', NULL, 'PeirÃ³polis', '2Âª ediÃ§Ã£o', NULL, '1', NULL, '0'),
+('2207', 'LampiÃ£o', NULL, '4102', NULL, NULL, NULL, '0', '11', '1', NULL, 'Hedra', '', NULL, '1', NULL, '0'),
+('2208', 'Frankstein', NULL, '8.401', NULL, NULL, NULL, '0', '11', '1', NULL, 'Salamandra', '', NULL, '1', NULL, '0'),
+('2209', 'SantÃ´ e os pais da aviaÃ§Ã£o', NULL, '4107', NULL, NULL, NULL, '0', '11', '1', NULL, 'CIA das Letras', '1Âª', NULL, '1', NULL, '0'),
+('2210', 'A terceira margem do rio', NULL, '9535', NULL, NULL, NULL, '0', '11', '1', NULL, 'Ediouro', '', NULL, '1', NULL, '0'),
+('2211', 'Mapinguari', NULL, '11.358', NULL, NULL, NULL, '0', '11', '1', NULL, 'FTD', '1Âª', NULL, '1', NULL, '0'),
+('2212', 'Moby Dick', NULL, '4112', NULL, NULL, NULL, '0', '11', '1', NULL, 'DCL', '', NULL, '1', NULL, '0'),
+('2213', 'HistÃ³ria do Mundo', NULL, '5.731', NULL, NULL, NULL, '0', '11', '1', NULL, 'Jaboticaba', '', NULL, '1', NULL, '0'),
+('2214', 'O sonhador', NULL, '5.656', NULL, NULL, NULL, '0', '11', '1', NULL, 'Devir', '', NULL, '1', NULL, '0'),
+('2215', 'As viagens de Gulliver', NULL, '10.302', NULL, NULL, NULL, '0', '11', '1', NULL, 'FAROL HQ', '', NULL, '1', NULL, '0'),
+('2216', 'As viagens de Gulliver', NULL, '10.303', NULL, NULL, NULL, '0', '11', '1', NULL, 'FAROL HQ', '', NULL, '1', NULL, '0'),
+('2217', 'Vinte mil lÃ©guas submarinas', NULL, '10.304', NULL, NULL, NULL, '0', '11', '1', NULL, 'FAROL HQ', '', NULL, '1', NULL, '0'),
+('2218', 'O fantasma de Canterville', NULL, '10.407', NULL, NULL, NULL, '0', '11', '1', NULL, 'Campanha Editora Nacional', '', NULL, '1', NULL, '0'),
+('2219', 'Vinte mil lÃ©guas submarinas', NULL, '10.306', NULL, NULL, NULL, '0', '11', '1', NULL, 'FAROL HQ', '', NULL, '1', NULL, '0'),
+('2220', 'O homem que sabia javanÃªs', NULL, '5361', NULL, NULL, NULL, '0', '11', '1', NULL, 'Escala educacional', '', NULL, '1', NULL, '0'),
+('2221', 'A Nova CalifÃ³rnia', NULL, '5407', NULL, NULL, NULL, '0', '11', '1', NULL, 'Escala educacional', '', NULL, '1', NULL, '0'),
+('2222', 'Um mÃºsico extraordinÃ¡rio', NULL, '5363', NULL, NULL, NULL, '0', '11', '1', NULL, 'Escala Educacional', '', NULL, '1', NULL, '0'),
+('2223', 'Frankstein', NULL, '9533', NULL, NULL, NULL, '0', '11', '1', NULL, 'PeirÃ³polis', '', NULL, '1', NULL, '0'),
+('2224', 'Os Brasileiros', NULL, '8.402', NULL, NULL, NULL, '0', '11', '1', NULL, 'CONRAD', '', NULL, '1', NULL, '0'),
+('2225', 'DomÃ­nio PÃºblico', NULL, '9.479', NULL, NULL, NULL, '0', '11', '1', NULL, 'DCL', '', NULL, '1', NULL, '0'),
+('2226', 'Robinson CrusoÃ©', NULL, '8.333', NULL, NULL, NULL, '0', '11', '1', NULL, 'Salamandra', '', NULL, '1', NULL, '0'),
+('2227', 'Nietzsche HQ', NULL, '9.399', NULL, NULL, NULL, '0', '11', '1', NULL, 'Singular', '', NULL, '1', NULL, '0'),
+('2229', 'O Ateneu', NULL, '9480', NULL, NULL, NULL, '0', '11', '1', NULL, 'Abril EducaÃ§Ã£o', '', NULL, '1', NULL, '0'),
+('2230', 'Zoo', NULL, '8436', NULL, NULL, NULL, '0', '11', '1', NULL, 'HQM', '', NULL, '1', NULL, '0'),
+('2231', 'Crime e castigo', NULL, '5883', NULL, NULL, NULL, '0', '3', '1', NULL, 'Editora 34', '', NULL, '1', NULL, '0'),
+('2232', 'Manuscritos econÃ´mico-filosÃ³ficos', NULL, '11.776', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '4', NULL, '1', NULL, '0'),
+('2233', 'FÃ©don', NULL, '11.777', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '3', NULL, '1', NULL, '0'),
+('2234', 'Fedro', NULL, '11.778', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '2', NULL, '1', NULL, '0'),
+('2235', 'Apologia de SÃ³crates - Banquete', NULL, '11.779', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '5', NULL, '1', NULL, '0'),
+('2236', '10 LiÃ§Ãµes sobre Hume', NULL, '11.780', NULL, NULL, NULL, '0', '3', '1', NULL, 'Vozes', '1', NULL, '1', NULL, '0'),
+('2237', '10 LiÃ§Ãµes sobre Nietzche', NULL, '11.781', NULL, NULL, NULL, '0', '3', '1', NULL, 'Vozes', '1', NULL, '1', NULL, '0'),
+('2238', 'FundamentaÃ§Ã£o da MetafÃ­sica dos Costumes ', NULL, '11.783', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '2', NULL, '1', NULL, '0'),
+('2239', 'A Biblioteca da Meia-noite', NULL, 'FL 52', NULL, NULL, NULL, '0', '6', '1', NULL, 'Bertrand Brasil', '26 ', NULL, '1', NULL, '0'),
+('2240', 'Uma estranha em casa', NULL, 'FL 53', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '1Âª', NULL, '1', NULL, '0'),
+('2241', 'UM CASO PERDIDO', NULL, 'FL 54', NULL, NULL, NULL, '0', '8', '1', NULL, 'GALERA', '27', NULL, '1', NULL, '0'),
+('2242', 'SEM ESPERANÃ‡A', NULL, 'FL 55', NULL, NULL, NULL, '0', '8', '1', NULL, 'GALERA', '16', NULL, '1', NULL, '0'),
+('2243', 'EM BUSCA DE CINDERELA', NULL, 'FL56', NULL, NULL, NULL, '0', '8', '1', NULL, 'GALERA', '14', NULL, '1', NULL, '0'),
+('2244', 'MY HERO ACADEMIA 33', NULL, 'FL 27', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('2245', 'A revoluÃ§Ã£o dos bichos', NULL, '11.194', NULL, NULL, NULL, '0', '3', '1', NULL, 'Troia', '1', NULL, '1', NULL, '0'),
+('2246', 'MY HERO ACADEMIA 34', NULL, 'FL 28', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('2247', 'MY HERO ACADEMIA 29', NULL, 'FL 29', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('2248', 'NARUTO 21', NULL, 'MG 15', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2249', 'ATAQUE DOS TITÃƒS 26', NULL, 'FL 80', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2250', 'MY HERO ACADEMIA 3', NULL, 'FL 30', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('2251', 'FÃ­sica atÃ´mica e conhecimento humano', NULL, '4708', NULL, NULL, NULL, '0', '9', '1', NULL, 'Contraponto', '1', NULL, '1', NULL, '0'),
+('2252', 'PÃ¡ginas do Futuro', NULL, '9554', NULL, NULL, NULL, '0', '4', '1', NULL, 'Casa da Palavra', '', NULL, '1', NULL, '0'),
+('2253', 'Kafka e a boneca viajante', NULL, '5703', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martins', '1', NULL, '1', NULL, '0'),
+('2254', 'Morte e Vida Severina', NULL, '10.596', NULL, NULL, NULL, '0', '3', '1', NULL, 'Alfaguara', '', NULL, '1', NULL, '0'),
+('2255', 'A Arte da Guerra', NULL, '9862', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM  POCKET', '', NULL, '1', NULL, '0'),
+('2256', 'O segredo das tranÃ§as africanas e outras histÃ³rias', NULL, '5911', NULL, NULL, NULL, '0', '4', '1', NULL, 'Scipione', '', NULL, '1', NULL, '0'),
+('2257', 'PEQUENO MANUAL ANTIRRACISTA', NULL, '11.775', NULL, NULL, NULL, '0', '9', '1', NULL, 'COMPANHIA DAS LETRAS', '1', NULL, '2', NULL, '0'),
+('2258', 'DEMON SLAYER 3', NULL, 'MG 85', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2259', 'O EVANGELHO EM 30 PERGUNTAS', NULL, 'S/T', NULL, NULL, NULL, '0', '1', '1', NULL, 'EFRATA', '2', NULL, '1', NULL, '0'),
+('2260', 'DiÃ¡rio de uma paixÃ£o', NULL, 'FL 40', NULL, NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '1', NULL, '1', NULL, '0'),
+('2261', 'GUERRA E PAZ (Volume 1)', NULL, '11.766', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '1', NULL, '1', NULL, '0'),
+('2262', 'A arte da guerra', NULL, '9859', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '1', NULL, '0', NULL, '0'),
+('2263', 'Lira dos vinte anos', NULL, '8164', NULL, NULL, NULL, '0', '11', '1', NULL, 'Ciranda Cultural', '1', NULL, '20', NULL, '0'),
+('2264', 'Pessoas normais', NULL, '11.784', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('2265', 'Quem Ã© vocÃª, Alaska?', NULL, '10.374', NULL, NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '1', NULL, '1', NULL, '0'),
+('2266', 'A bruxa nÃ£o vai para a fogueira neste livro', NULL, '11.785', NULL, NULL, NULL, '0', '7', '1', NULL, 'LeYa Brasil', '1', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2267', 'A arte da guerra', NULL, '11.786', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '3', NULL, '1', NULL, '0'),
+('2268', 'JUJUTSU 04', NULL, 'MG 69', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2269', 'Todos os sonetos - Augusto dos Anjos', NULL, '1098', NULL, NULL, NULL, '0', '7', '1', NULL, 'L&PM POCKET', '1', NULL, '1', NULL, '0'),
+('2270', 'CONTOS OBSCUROS', NULL, '9452', NULL, NULL, NULL, '0', '4', '1', NULL, 'CASA DA PALAVRA', '1', NULL, '1', NULL, '0'),
+('2271', 'O menino GrapiÃºna', NULL, '4181', NULL, NULL, NULL, '0', '3', '1', NULL, 'Best Seller', '24', NULL, '1', NULL, '0'),
+('2272', 'Mediunidade: desafios e bÃªnÃ§Ã£os', NULL, '11.107', NULL, NULL, NULL, '0', '1', '1', NULL, 'Leal', '1', NULL, '1', NULL, '0'),
+('2273', 'Harry Potter e a crianÃ§a amaldiÃ§oada', NULL, '10.500', NULL, NULL, NULL, '0', '5', '1', NULL, 'Rocco', '1', NULL, '2', NULL, '0'),
+('2275', 'Curso de Filosofia', NULL, '4965', NULL, NULL, NULL, '0', '9', '1', NULL, 'Jorge Zahar', '13', NULL, '1', NULL, '0'),
+('2276', 'Eu e outras poesias', NULL, '2689', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC EDITORA', '1', NULL, '1', NULL, '0'),
+('2277', 'A revoluÃ§Ã£o do bichos', NULL, '4286', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '1', NULL, '1', NULL, '0'),
+('2278', 'Miss Edith e seu tio', NULL, '7208', NULL, NULL, NULL, '0', '11', '1', NULL, 'Escala Educacional', '1', NULL, '1', NULL, '0'),
+('2279', 'O que Ã© Sociologia', NULL, '7253', NULL, NULL, NULL, '0', '12', '1', NULL, 'Brasiliense', '1', NULL, '1', NULL, '0'),
+('2280', 'As Ã¡guas-vivas ', NULL, '11.202', NULL, NULL, NULL, '0', '6', '1', NULL, 'Rocco', '1', NULL, '1', NULL, '0'),
+('2281', 'Antes e depois de SÃ³crates', NULL, '4743', NULL, NULL, NULL, '0', '12', '1', NULL, 'Martins Fontes', '1', NULL, '1', NULL, '0'),
+('2282', 'O LeÃ£o da Noite Estrelada', NULL, '4256', NULL, NULL, NULL, '0', '5', '1', NULL, 'Editora Saraiva', '1', NULL, '1', NULL, '0'),
+('2283', 'Rose procura Jack', NULL, '11.147', NULL, NULL, NULL, '0', '6', '1', NULL, 'Melhoramentos', '1', NULL, '1', NULL, '0'),
+('2284', 'O GÃªnio do crime', NULL, '2615', NULL, NULL, NULL, '0', '6', '1', NULL, 'Ediouro', '19', NULL, '1', NULL, '0'),
+('2285', 'Sombras no asfalto', NULL, '9539', NULL, NULL, NULL, '0', '6', '1', NULL, 'A PÃ¡gina', '1', NULL, '1', NULL, '0'),
+('2286', 'MemÃ³rias de um sargento de milÃ­cias', NULL, '10.950', NULL, NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '1', NULL, '1', NULL, '0'),
+('2287', 'O outro passo da danÃ§a', NULL, '10.100', NULL, NULL, NULL, '0', '6', '1', NULL, 'Artes e ofÃ­cios', '2', NULL, '1', NULL, '0'),
+('2288', 'Ãfrica - Essa mÃ£e quase desconhecida', NULL, '6240', NULL, NULL, NULL, '0', '12', '1', NULL, 'FTD', '1', NULL, '1', NULL, '0'),
+('2289', 'Peixe grande', NULL, '5855', NULL, NULL, NULL, '0', '6', '1', NULL, 'Rocco', '1', NULL, '1', NULL, '0'),
+('2290', 'O trono no morro', NULL, '11.479', NULL, NULL, NULL, '0', '6', '1', NULL, 'Ãtica', '1', NULL, '2', NULL, '0'),
+('2292', 'Grande sertÃ£o: veredas  HQ', NULL, '10.762', NULL, NULL, NULL, '0', '11', '1', NULL, 'Globo', '1', NULL, '1', NULL, '0'),
+('2293', 'Almanaque do Chico Bento', NULL, 'RV 65', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI COMICS', '1', NULL, '1', NULL, '0'),
+('2294', 'MY HERO ACADEMIA 27', NULL, 'FL 31', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('2295', 'DRAGON BALL SUPER 22', NULL, 'FL 92', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI COMICS', '1', NULL, '1', NULL, '0'),
+('2296', 'ONE PIECE 18', NULL, 'FL 66', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2297', 'ONE PIECE 19', NULL, 'FL 67', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2298', 'Chico Bento MoÃ§o -Vida na RepÃºblica', NULL, 'HQ 76', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2299', 'Chico Bento MoÃ§o - MudanÃ§as', NULL, 'HQ 66', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2300', 'Turma da MÃ´nica Jovem - Volume 6', NULL, 'HQ 160', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2301', 'Turma da MÃ´nica Jovem - Volume 32', NULL, 'HQ 72', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Comics', '1', NULL, '1', NULL, '0'),
+('2302', 'Turma da MÃ´nica - Teatro de fantoches', NULL, 'HQ 46', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2303', 'MÃ”NICA - SURPRESAS NA PÃSCOA', NULL, 'HQ 60', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('2304', 'MÃ”NICA - CORRENDO PRO ABRAÃ‡O', NULL, 'HQ 127', NULL, NULL, NULL, '0', '10', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('2305', 'Almanaque da MÃ´nica', NULL, 'HQ 64', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2306', 'Almanaque da Turma da MÃ´nica ', NULL, 'HQ 61', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2307', 'Almanaque do Chico Bento', NULL, 'HQ 89', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2308', 'Chico Bento - Um adestrador quase perfeito', NULL, 'HQ 116', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2309', 'Turma da MÃ´nica - O curioso caso do peixe', NULL, 'HQ 123', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2310', 'Almanaque da Magali ', NULL, 'HQ 92', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2311', 'MAGALI - A bruxinha travessa', NULL, 'HQ 118', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('2312', 'MAGALI -  Um pestinha de aniversÃ¡rio', NULL, 'HQ 119', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('2313', 'MAGALI - Os novos moradores', NULL, 'HQ 120', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('2314', 'ALMANAQUE DA MAGALI', NULL, 'HQ 91', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('2315', 'MAGALI - A irmandade do biscoito amanteigado', NULL, 'HQ  96', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('2316', 'MAGALI - A ilha das mulas', NULL, 'HQ 58', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini', '1', NULL, '1', NULL, '0'),
+('2317', 'ALMANAQUE DA MAGALI', NULL, 'HQ 121', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('2319', 'Amor de perdiÃ§Ã£o', NULL, '4767', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '1', NULL, '1', NULL, '0'),
+('2321', 'RessurreiÃ§Ã£o ', NULL, '2478', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '1', NULL, '1', NULL, '0'),
+('2322', 'Viagem Ã  Lua de canoa', NULL, '8693', NULL, NULL, NULL, '0', '6', '1', NULL, 'Nankin', '1', NULL, '1', NULL, '0'),
+('2323', 'NÃ³s passaremos em branco', NULL, '9380', NULL, NULL, NULL, '0', '10', '1', NULL, 'ArquipÃ©lago Editorial', '1', NULL, '1', NULL, '0'),
+('2324', 'Cisne de feltro', NULL, '4906', NULL, NULL, NULL, '0', '10', '1', NULL, 'CivilizacÃ£o Brasileira', '2', NULL, '1', NULL, '0'),
+('2325', 'BalÃ© do Pato', NULL, '9516', NULL, NULL, NULL, '0', '10', '1', NULL, 'Anglo', '1', NULL, '1', NULL, '0'),
+('2326', 'O imaginÃ¡rio cotidiano', NULL, '4262', NULL, NULL, NULL, '0', '10', '1', NULL, 'Gaia', '4', NULL, '1', NULL, '0'),
+('2327', 'Dos valores do inimigo', NULL, '4320', NULL, NULL, NULL, '0', '10', '1', NULL, 'UFC', '1', NULL, '1', NULL, '0'),
+('2328', 'JoÃ£o do Rio', NULL, '9412', NULL, NULL, NULL, '0', '10', '1', NULL, 'JosÃ© OlÃ­mpio', '5', NULL, '1', NULL, '0'),
+('2329', '30 CrÃ´nicas escolhidas ', NULL, '5974', NULL, NULL, NULL, '0', '10', '1', NULL, 'Cosac Naify', '1', NULL, '1', NULL, '0'),
+('2330', 'Um pÃ© de milho', NULL, '5657', NULL, NULL, NULL, '0', '10', '1', NULL, 'CivilizacÃ£o Brasileira', '8', NULL, '1', NULL, '0'),
+('2331', 'Recado de Primavera', NULL, '9471', NULL, NULL, NULL, '0', '10', '1', NULL, 'Verus', '1', NULL, '1', NULL, '0'),
+('2332', 'A PÃ¡tria de Chuteiras', NULL, '9519', NULL, NULL, NULL, '0', '10', '1', NULL, 'Nova Fronteira', '', NULL, '1', NULL, '0'),
+('2333', 'ColeÃ§Ã£o Melhores CrÃ´nicas: IgnÃ¡cio de Loyola', NULL, '5755', NULL, NULL, NULL, '0', '10', '1', NULL, 'Global', '1', NULL, '1', NULL, '0'),
+('2334', 'Antologia da crÃ´nica brasileira', NULL, '5472', NULL, NULL, NULL, '0', '10', '1', NULL, 'Moderna', '1', NULL, '1', NULL, '0'),
+('2335', 'MoÃ§a com Flor na Boca', NULL, '4317', NULL, NULL, NULL, '0', '10', '1', NULL, 'UFC', '1', NULL, '1', NULL, '0'),
+('2336', 'MoÃ§a com Flor na Boca', NULL, '4318', NULL, NULL, NULL, '0', '10', '1', NULL, 'UFC', '1', NULL, '1', NULL, '0'),
+('2337', 'ColeÃ§Ã£o Melhores CrÃ´nicas - Manuel Bandeira', NULL, '7241', NULL, NULL, NULL, '0', '10', '1', NULL, 'Global', '1', NULL, '1', NULL, '0'),
+('2338', 'Casa dos Braga: MemÃ³ria de infÃ¢ncia', NULL, '4192', NULL, NULL, NULL, '0', '2', '1', NULL, 'CivilizacÃ£o Brasileira', '7', NULL, '1', NULL, '0'),
+('2339', 'Entre a boca da noite e a madrugada', NULL, '8698', NULL, NULL, NULL, '0', '10', '1', NULL, 'UFC', '1', NULL, '1', NULL, '0'),
+('2340', 'Auto-retrato e outras crÃ´nicas', NULL, '5187', NULL, NULL, NULL, '0', '10', '1', NULL, 'Record', '6', NULL, '1', NULL, '0'),
+('2341', 'As crÃ´nicas marcianas', NULL, '5714', NULL, NULL, NULL, '0', '10', '1', NULL, 'Globo', '1', NULL, '1', NULL, '0'),
+('2342', 'O retorno e terno', NULL, '572', NULL, NULL, NULL, '0', '10', '1', NULL, 'Papirus', '9', NULL, '1', NULL, '0'),
+('2343', 'Affonso Romano ColeÃ§Ã£o melhores CrÃ´nicas', NULL, '7252', NULL, NULL, NULL, '0', '10', '1', NULL, 'Global', '1', NULL, '1', NULL, '0'),
+('2344', 'O melhor da crÃ´nica brasileira', NULL, '7250', NULL, NULL, NULL, '0', '10', '1', NULL, 'JosÃ© Olympio', '1', NULL, '1', NULL, '0'),
+('2345', 'Antes de Madonna', NULL, '607', NULL, NULL, NULL, '0', '10', '1', NULL, 'Letras & Letras ', '1', NULL, '1', NULL, '0'),
+('2346', 'Vamos Comer', NULL, '961', NULL, NULL, NULL, '0', '10', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o', '1', NULL, '1', NULL, '0'),
+('2347', 'FÃ¡bulas do amor distante', NULL, '4294', NULL, NULL, NULL, '0', '10', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '5', NULL, '1', NULL, '0'),
+('2348', 'Tempo de Descabelar ', NULL, '5758', NULL, NULL, NULL, '0', '10', '1', NULL, 'Dubolsinho', '1', NULL, '1', NULL, '0'),
+('2349', '200 CrÃ´nicas Escolhidas', NULL, '2336', NULL, NULL, NULL, '0', '10', '1', NULL, 'Record', '21', NULL, '1', NULL, '0'),
+('2350', 'ColeÃ§Ã£o melhores crÃ´nicas - JosÃ© de Alencar', NULL, '3099', NULL, NULL, NULL, '0', '10', '1', NULL, 'Global', '1', NULL, '0', NULL, '0'),
+('2351', 'A HistÃ³ria das Coisas', NULL, '10204', NULL, NULL, NULL, '0', '9', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1', NULL, '1', NULL, '0'),
+('2352', 'A RevoluÃ§Ã£o CientÃ­fica', NULL, '5508', NULL, NULL, NULL, '0', '9', '1', NULL, 'Jorge Zahar', '1', NULL, '1', NULL, '0'),
+('2353', 'A Descoberta do Amor em Prosa', NULL, '268', NULL, NULL, NULL, '0', '10', '1', NULL, 'Companhia Editora Nacional', '1', NULL, '1', NULL, '0'),
+('2354', 'A cadeira do dentista e outras crÃ´nicas', NULL, '737', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2355', 'O golpe do aniversariante', NULL, '7160', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '3', NULL, '1', NULL, '0'),
+('2356', 'Para Gostar de Ler Volume 2', NULL, '723', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2357', 'Para Gostar de Ler - Volume 7', NULL, '729', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '17', NULL, '1', NULL, '0'),
+('2358', 'Para Gostar de Ler Volume 1', NULL, '721', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '26', NULL, '1', NULL, '0'),
+('2359', 'Para Gostar de Ler Volume 3', NULL, '724', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '18', NULL, '1', NULL, '0'),
+('2360', 'Para Gostar de Ler Volume 3', NULL, '725', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '18', NULL, '1', NULL, '0'),
+('2361', 'Para Gostar de Ler Volume 7', NULL, '730', NULL, NULL, NULL, '0', '1', '1', NULL, 'Ãtica', '17', NULL, '1', NULL, '0'),
+('2362', 'Para Gostar de Ler Volume 13', NULL, '736', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '10', NULL, '1', NULL, '0'),
+('2363', 'Para Gostar de Ler Volume 15', NULL, '738', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '7', NULL, '1', NULL, '0'),
+('2364', 'Para Gostar de Ler - Volume 5', NULL, '728', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '11', NULL, '1', NULL, '0'),
+('2365', 'Para Gostar de Ler Volume 17', NULL, '599', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '4', NULL, '1', NULL, '0'),
+('2366', 'Para Gostar de Ler Volume 12', NULL, '734', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '8', NULL, '1', NULL, '0'),
+('2367', 'O nariz', NULL, '4211', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '12', NULL, '1', NULL, '0'),
+('2368', 'O ladrÃ£o de sonhos', NULL, '395', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2370', 'O vampiro de Curitiba', NULL, '659', NULL, NULL, NULL, '0', '9', '1', NULL, 'Record', '19', NULL, '1', NULL, '0'),
+('2371', 'O comprador de aventuras', NULL, '7161', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '2', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2372', 'Primeiro Festival de Besteira Que Assola o PaÃ­s', NULL, '598', NULL, NULL, NULL, '0', '10', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '13', NULL, '1', NULL, '0'),
+('2373', 'Existe outra saÃ­da, sim', NULL, '4303', NULL, NULL, NULL, '0', '10', '1', NULL, 'EdiÃ§Ãµes DemÃ³crito', '1', NULL, '1', NULL, '0'),
+('2374', 'Martini Seco', NULL, '4209', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '17', NULL, '1', NULL, '0'),
+('2375', 'Esse nosso PortuguÃªs', NULL, '9371', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ediouro Passatempos e MultimÃ­dia', '1', NULL, '1', NULL, '0'),
+('2376', 'Minha mÃ£e nÃ£o dorme enquanto eu nÃ£o chegar', NULL, '5970', NULL, NULL, NULL, '0', '10', '1', NULL, 'L&PM', '11', NULL, '1', NULL, '0'),
+('2377', 'O gol Ã© necessÃ¡rio', NULL, '5786', NULL, NULL, NULL, '0', '10', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '4', NULL, '1', NULL, '0'),
+('2378', 'O imitador de gato ', NULL, '7092', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '2', NULL, '1', NULL, '0'),
+('2379', 'Grandes aventuras no Oriente', NULL, 'HQ 09', NULL, NULL, NULL, '0', '11', '1', NULL, 'Abril', '1', NULL, '1', NULL, '0'),
+('2380', 'Bafo de onÃ§a', NULL, 'HQ 06', NULL, NULL, NULL, '0', '11', '1', NULL, 'Abril', '1', NULL, '1', NULL, '0'),
+('2381', 'BIG', NULL, 'HQ 07', NULL, NULL, NULL, '0', '11', '1', NULL, 'Abril', '1', NULL, '1', NULL, '0'),
+('2382', 'Medeia o amor louco', NULL, '5884', NULL, NULL, NULL, '0', '9', '1', NULL, 'FTD', '1', NULL, '1', NULL, '0'),
+('2383', 'Vida a dois, vida solitÃ¡ria', NULL, '2494', NULL, NULL, NULL, '0', '1', '1', NULL, 'Rocco', '4', NULL, '1', NULL, '0'),
+('2384', 'Cordel Expedito SebastiÃ£o da Silva', NULL, '1043', NULL, NULL, NULL, '0', '7', '1', NULL, 'Hedra', '1', NULL, '1', NULL, '0'),
+('2385', 'Agora e para sempre, Lara Jenny', NULL, '11.802', NULL, NULL, NULL, '0', '6', '1', NULL, 'Intrinseca', '1', NULL, '1', NULL, '0'),
+('2386', 'P.S.: Ainda amo vocÃª', NULL, '11.803', NULL, NULL, NULL, '0', '6', '1', NULL, 'Intrinseca', '1', NULL, '1', NULL, '0'),
+('2387', 'O Deus que destrÃ³i sonhos', NULL, '11.801', NULL, NULL, NULL, '0', '1', '1', NULL, 'Thomas Nelson Brasil', '1', NULL, '1', NULL, '0'),
+('2388', 'Manisfield Park', NULL, '11.800', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olimpyo', '1', NULL, '1', NULL, '0'),
+('2389', 'CrÃ´nicas Avonlea', NULL, '11.789', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ciranda Cultural', '1', NULL, '1', NULL, '0'),
+('2390', 'Ansiedade', NULL, '11.787', NULL, NULL, NULL, '0', '1', '1', NULL, 'CDG', '1', NULL, '1', NULL, '0'),
+('2391', 'Os sete maridos de Evelyn Hugo', NULL, '11.790', NULL, NULL, NULL, '0', '6', '1', NULL, 'Paralela', '1', NULL, '1', NULL, '0'),
+('2392', 'A culpa Ã© das estrelas ', NULL, '10.610', NULL, NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '1', NULL, '2', NULL, '0'),
+('2393', ' AtreaiÃ§Ã£o de Natalie Hargrove', NULL, '11.788', NULL, NULL, NULL, '0', '6', '1', NULL, 'Galera Record', '1', NULL, '1', NULL, '0'),
+('2394', 'Fogo Morto', NULL, '8615', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '69', NULL, '1', NULL, '0'),
+('2395', 'Fogo Morto', NULL, '774', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '49', NULL, '1', NULL, '0'),
+('2396', 'HistÃ³rias da Velha TotÃ´nia ', NULL, '407', NULL, NULL, NULL, '0', '3', '1', NULL, 'Nova Fronteira', '6', NULL, '1', NULL, '0'),
+('2397', 'Menino de Engenho', NULL, '231', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '71', NULL, '1', NULL, '0'),
+('2398', 'Menino de Engenho', NULL, '5973', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '94', NULL, '1', NULL, '0'),
+('2399', 'Menino de Engenho', NULL, '3929', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '92', NULL, '1', NULL, '0'),
+('2400', 'Fogo Morto ', NULL, '2289', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '60', NULL, '1', NULL, '0'),
+('2401', 'Menino de Engenho', NULL, '2290', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '86', NULL, '1', NULL, '0'),
+('2402', 'Cangaceiros', NULL, '7231', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '13', NULL, '1', NULL, '0'),
+('2403', 'Menino de Engenho', NULL, '2731', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '85', NULL, '1', NULL, '0'),
+('2404', 'Menino de Engenho', NULL, '3930', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '92', NULL, '1', NULL, '0'),
+('2405', 'Menino de Engenho', NULL, '3928', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '92', NULL, '1', NULL, '0'),
+('2406', 'HistÃ³rias da Velha TotÃ´nia', NULL, '5924', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '18', NULL, '1', NULL, '0'),
+('2407', 'Doidinho', NULL, '4177', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '41', NULL, '1', NULL, '0'),
+('2408', 'Alexandre e outros herÃ³is', NULL, '4196', NULL, NULL, NULL, '0', '3', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '49', NULL, '1', NULL, '0'),
+('2409', 'InfÃ¢ncia ', NULL, '5828', NULL, NULL, NULL, '0', '3', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '39', NULL, '1', NULL, '0'),
+('2411', 'AngÃºstia', NULL, '2300', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '57', NULL, '1', NULL, '0'),
+('2412', 'S. Bernardo', NULL, '8417', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '88', NULL, '1', NULL, '0'),
+('2413', 'MemÃ³rias do CÃ¡rcere', NULL, '784', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '1', NULL, '1', NULL, '0'),
+('2414', 'MemÃ³rias do CÃ¡rcere', NULL, '2297', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '1', NULL, '1', NULL, '0'),
+('2415', 'MemÃ³rias do CÃ¡rcere', NULL, '2298', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '40', NULL, '1', NULL, '0'),
+('2416', 'Ecce Homo', NULL, '5138', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '1', NULL, '1', NULL, '0'),
+('2417', 'Pode me beijar se quiser', NULL, '5707', NULL, NULL, NULL, '0', '8', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2418', 'O segundo tempo', NULL, '9428', NULL, NULL, NULL, '0', '8', '1', NULL, 'Boa Viagem', '1', NULL, '1', NULL, '0'),
+('2419', 'O Diabo dos NÃºmeros', NULL, '4863', NULL, NULL, NULL, '0', '12', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('2420', 'O Diabo dos NÃºmeros ', NULL, '4845', NULL, NULL, NULL, '0', '12', '1', NULL, 'Companhia Das Letras', '1', NULL, '1', NULL, '0'),
+('2421', 'Tio Petros e a Conjectura de Goldbach', NULL, '4968', NULL, NULL, NULL, '0', '12', '1', NULL, 'Editora 34', '1', NULL, '1', NULL, '0'),
+('2422', 'CapitÃ£es da Areia', NULL, '2308', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '112', NULL, '1', NULL, '0'),
+('2424', 'CapitÃ£es da Areia', NULL, '4817', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '112', NULL, '1', NULL, '0'),
+('2425', 'CapitÃ£es da Areia', NULL, '4032', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '112', NULL, '1', NULL, '0'),
+('2426', 'CapitÃ£es da Areia', NULL, '4034', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '112', NULL, '1', NULL, '0'),
+('2427', 'Mar Morto', NULL, '5816', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia Das Letras', '1', NULL, '1', NULL, '0'),
+('2428', 'Mar Morto', NULL, '652', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '73', NULL, '1', NULL, '0'),
+('2429', 'Mar Morto', NULL, '2307', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '85', NULL, '1', NULL, '0'),
+('2430', 'A morte e a morte de Quincas berro dÃ¡gua', NULL, '5869', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia Das Letras ', '1', NULL, '1', NULL, '0'),
+('2431', 'Os Pastores da Noite', NULL, '9423', NULL, NULL, NULL, '0', '3', '1', NULL, 'Claro Enigma', '1', NULL, '1', NULL, '0'),
+('2432', 'Terras do Sem-fim', NULL, '9386', NULL, NULL, NULL, '0', '3', '1', NULL, 'Claro Enigma', '1', NULL, '1', NULL, '0'),
+('2433', 'Terras do Sem-fim', NULL, '8425', NULL, NULL, NULL, '0', '3', '1', NULL, 'Claro Enigma', '1', NULL, '1', NULL, '0'),
+('2434', 'Farda FardÃ£o Camisola de Dormir', NULL, '2711', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '17', NULL, '1', NULL, '0'),
+('2436', 'O Gato Malhado e a Andorinha SinhÃ¡', NULL, '5215', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '7', NULL, '1', NULL, '0'),
+('2437', 'A Morte e a Morte de Quincas Berro DÃ¡gua', NULL, '653', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '74', NULL, '1', NULL, '0'),
+('2438', 'Alexandre e outros herÃ³is', NULL, '5177', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '52', NULL, '1', NULL, '0'),
+('2439', 'MemÃ³rias do CÃ¡rcere', NULL, '785', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '34', NULL, '1', NULL, '0'),
+('2440', 'Filhos da Candinha', NULL, '5747', NULL, NULL, NULL, '0', '3', '1', NULL, 'Agir', '1', NULL, '1', NULL, '0'),
+('2441', 'Contos Novos', NULL, '9370', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ediouro', '2', NULL, '1', NULL, '0'),
+('2442', 'MacunaÃ­ma, O HerÃ³i sem nenhum carÃ¡ter', NULL, '4905', NULL, NULL, NULL, '0', '3', '1', NULL, 'Agir', '1', NULL, '1', NULL, '0'),
+('2443', 'Pauliceia Desvairada', NULL, '9462', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ediouro', '3', NULL, '1', NULL, '0'),
+('2444', 'CrÃ´nicas para jovens de amor e amizade', NULL, '9446', NULL, NULL, NULL, '0', '3', '1', NULL, 'Lendo & Aprendendo', '1', NULL, '1', NULL, '0'),
+('2445', 'Ãgua Viva', NULL, '5872', NULL, NULL, NULL, '0', '3', '1', NULL, 'Prumo', '1', NULL, '1', NULL, '0'),
+('2446', 'Ciranda de Pedra', NULL, '5439', NULL, NULL, NULL, '0', '3', '1', NULL, 'Prumo', '1', NULL, '1', NULL, '0'),
+('2447', 'Capitu', NULL, '576', NULL, NULL, NULL, '0', '3', '1', NULL, 'Siciliano', '1', NULL, '1', NULL, '0'),
+('2448', 'Pau Brasil', NULL, '5850', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '2', NULL, '1', NULL, '0'),
+('2449', 'Serafim Ponte Grande', NULL, '713', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '6', NULL, '1', NULL, '0'),
+('2450', 'Serafim Ponte Grande', NULL, '2322', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '9', NULL, '1', NULL, '0'),
+('2452', 'ColeÃ§Ã£o Melhores CrÃ´nicas ', NULL, '9451', NULL, NULL, NULL, '0', '3', '1', NULL, 'Global', '1', NULL, '1', NULL, '0'),
+('2453', 'HistÃ³rias de Alexandre', NULL, '5889', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '1', NULL, '1', NULL, '0'),
+('2454', 'Prosa', NULL, '698', NULL, NULL, NULL, '0', '3', '1', NULL, 'Nova Fronteira', '1', NULL, '1', NULL, '0'),
+('2455', 'Esta forÃ§a Estranha', NULL, '4174', NULL, NULL, NULL, '0', '3', '1', NULL, 'Saraiva', '1', NULL, '1', NULL, '0'),
+('2456', 'Te dou a Lua amanhÃ£...', NULL, '8433', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica ', '1', NULL, '1', NULL, '0'),
+('2458', 'Discurso do MÃ©todo', NULL, '5196', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '1', NULL, '1', NULL, '0'),
+('2459', 'CÃ¢ndido ou o Otimismo', NULL, '5197', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '1', NULL, '1', NULL, '0'),
+('2460', 'O Nascimento da RazÃ£o Negativa', NULL, '5275', NULL, NULL, NULL, '0', '3', '1', NULL, 'Moderna', '2', NULL, '1', NULL, '0'),
+('2461', 'A PolÃ­tica como ExercÃ­cio PedagÃ³gico', NULL, '5242', NULL, NULL, NULL, '0', '3', '1', NULL, 'Moderna', '2', NULL, '1', NULL, '0'),
+('2462', 'Ecce Homo', NULL, '4457', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '1', NULL, '1', NULL, '0'),
+('2463', 'Lira dos vinte anos', NULL, '8174', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '', NULL, '1', NULL, '0'),
+('2464', 'Feliz ano velho', NULL, '4963', NULL, NULL, NULL, '0', '2', '1', NULL, 'Objetiva', '1', NULL, '1', NULL, '0'),
+('2465', 'Lira dos vinte anos', NULL, '4774', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '1', NULL, '10', NULL, '0'),
+('2466', 'Manifesto do Partido Comunista 1848', NULL, '11.763', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM Pocket', '1', NULL, '1', NULL, '0'),
+('2467', 'Os 39 degraus', NULL, '9372', NULL, NULL, NULL, '0', '6', '1', NULL, 'Tordesilhas', '1', NULL, '1', NULL, '0'),
+('2468', 'CapÃ£o pecado', NULL, '4973', NULL, NULL, NULL, '0', '8', '1', NULL, 'Objetiva', '', NULL, '1', NULL, '0'),
+('2469', 'Dom Casmurro HQ', NULL, '9160', NULL, NULL, NULL, '0', '11', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2470', 'Dizem que os cÃ£es veem coisas', NULL, '5799', NULL, NULL, NULL, '0', '4', '1', NULL, 'UFC', '4', NULL, '1', NULL, '0'),
+('2471', 'Loucos por livros', NULL, '11.809', NULL, NULL, NULL, '0', '8', '1', NULL, 'VERUS', '7', NULL, '1', NULL, '0'),
+('2472', 'Confesse', NULL, '11.808', NULL, NULL, NULL, '0', '8', '1', NULL, 'Galera', '20', NULL, '1', NULL, '0'),
+('2473', 'A magia do amor ', NULL, '11.813', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '1', NULL, '1', NULL, '0'),
+('2474', 'A arte da guerra', NULL, '11.812', NULL, NULL, NULL, '0', '3', '1', NULL, 'Novo SÃ©culo', '1', NULL, '2', NULL, '0'),
+('2475', 'CoraÃ§Ã£o envenenado', NULL, '11.807', NULL, NULL, NULL, '0', '8', '1', NULL, 'Bertrand Brasil', '1', NULL, '1', NULL, '0'),
+('2476', 'Querer, poder, vencer', NULL, '11.805', NULL, NULL, NULL, '0', '2', '1', NULL, 'Planeta', '1', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2477', 'Chamas e cinzas', NULL, '11.373', NULL, NULL, NULL, '0', '8', '1', NULL, 'Instante', '1', NULL, '1', NULL, '0'),
+('2478', 'O prÃ­ncipe', NULL, 'FL 15', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '', NULL, '3', NULL, '0'),
+('2479', 'Viagem ao centro da Terra', NULL, '11.806', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('2480', 'Rotas de fuga', NULL, '11.170', NULL, NULL, NULL, '0', '7', '1', NULL, 'Promobook', '2', NULL, '1', NULL, '0'),
+('2481', 'O Deus que destrÃ³i sonhos', NULL, '11.804', NULL, NULL, NULL, '0', '1', '1', NULL, 'Thomas Nelson Brasil', '1', NULL, '3', NULL, '0'),
+('2482', 'Sonetos de birosca e poemas de terreiro', NULL, '11.816', NULL, NULL, NULL, '0', '7', '1', NULL, 'JosÃ© Olympio', '1', NULL, '1', NULL, '0'),
+('2483', 'O baÃº da gaiatice', NULL, '11.814', NULL, NULL, NULL, '0', '7', '1', NULL, 'Editora  AssarÃ© ', '3', NULL, '1', NULL, '0'),
+('2484', 'No dia do seu casamento', NULL, '11.817', NULL, NULL, NULL, '0', '8', '1', NULL, 'Verus', '1', NULL, '1', NULL, '0'),
+('2485', 'A morte Ã© um dia que vale a pena viver', NULL, '11.815', NULL, NULL, NULL, '0', '1', '1', NULL, 'Sextante', '11.815', NULL, '1', NULL, '0'),
+('2486', 'Desistir: uma estratÃ©gia de vida ', NULL, '11.818', NULL, NULL, NULL, '0', '1', '1', NULL, 'CDG Grupo editorial', '1', NULL, '1', NULL, '0'),
+('2487', 'Como ligar o foda-se e ter uma vida estressante ', NULL, '11.819', NULL, NULL, NULL, '0', '1', '1', NULL, 'Editora Prime', '1', NULL, '1', NULL, '0'),
+('2488', 'Os sete pecados capitais e a busca da felicidade', NULL, '11.820', NULL, NULL, NULL, '0', '1', '1', NULL, 'CDG Grupo Editorial', '1', NULL, '1', NULL, '0'),
+('2489', 'A morena da estaÃ§Ã£o ', NULL, '9403', NULL, NULL, NULL, '0', '10', '1', NULL, 'Moderna', '1', NULL, '1', NULL, '0'),
+('2490', '100 minutos para entender AristÃ³teles', NULL, '11.824', NULL, NULL, NULL, '0', '12', '1', NULL, 'Astral Cultural', '2', NULL, '1', NULL, '0'),
+('2491', '100 minutos para entender  Nietzsche', NULL, '11.823', NULL, NULL, NULL, '0', '12', '1', NULL, 'Astral Cultural', '2', NULL, '1', NULL, '0'),
+('2492', '100 minutos para entender PlatÃ£o', NULL, '11.822', NULL, NULL, NULL, '0', '12', '1', NULL, 'Astral Cultural', '2', NULL, '1', NULL, '0'),
+('2494', 'O prÃ­ncipe', NULL, '11.825', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '2', NULL, '3', NULL, '0'),
+('2495', 'O prÃ­ncipe', NULL, '11.826', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '2', NULL, '3', NULL, '0'),
+('2496', 'O amor cura', NULL, '11.828', NULL, NULL, NULL, '0', '1', '1', NULL, 'CDG Grupo Editorial', '1', NULL, '1', NULL, '0'),
+('2497', '#Um dia sem reclamar', NULL, '11.827', NULL, NULL, NULL, '0', '1', '1', NULL, 'CDG Grupo Editorial', '1', NULL, '1', NULL, '0'),
+('2498', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.721', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '1', NULL, '40', NULL, '0'),
+('2499', 'Cem sonetos de amor', NULL, '4280', NULL, NULL, NULL, '0', '7', '1', NULL, 'L&PM Pocket', '1', NULL, '1', NULL, '0'),
+('2500', 'CrÃ´nicas de Avonlea ', NULL, '11.789', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ciranda Cultural', '1', NULL, '1', NULL, '0'),
+('2501', '50 fÃ¡bulas da China fabulosa', NULL, '5918', NULL, NULL, NULL, '0', '4', '1', NULL, 'L&PM', '3', NULL, '1', NULL, '0'),
+('2502', 'Uma histÃ³ria de Natal', NULL, '641', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2503', 'Poemas de Pablo Neruda para jovens - HQ', NULL, '11;242', NULL, NULL, NULL, '0', '7', '1', NULL, 'AstrolÃ¡bio', '2', NULL, '1', NULL, '0'),
+('2504', 'As mil e uma noites: contos Ã¡rabes', NULL, '4118', NULL, NULL, NULL, '0', '4', '1', NULL, 'Revan', '4', NULL, '1', NULL, '0'),
+('2505', 'CÃ³digo Civil', NULL, '9740', NULL, NULL, NULL, '0', '9', '1', NULL, 'Rideel', '4', NULL, '1', NULL, '0'),
+('2506', 'Contos e lendas de cidades e mundos desaparecidos', NULL, '8689', NULL, NULL, NULL, '0', '4', '1', NULL, 'A PÃ¡gina', '1', NULL, '1', NULL, '0'),
+('2507', 'BATMAN: O NASCIMENTO DO DEMÃ”NIO ', NULL, '11.810', NULL, NULL, NULL, '0', '11', '1', NULL, 'EAGLEMOSS', '15', NULL, '1', NULL, '0'),
+('2508', 'BATMAN: ODISSEIA - PARTE 1', NULL, '11.831', NULL, NULL, NULL, '0', '11', '1', NULL, 'EAGLEMOSS', '1', NULL, '1', NULL, '0'),
+('2509', 'Contos de fadas japoneses', NULL, '11.833', NULL, NULL, NULL, '0', '4', '1', NULL, 'Novo SÃ©culo', '1', NULL, '1', NULL, '0'),
+('2510', 'O vampiro de Curitiba', NULL, '2341', NULL, NULL, NULL, '0', '9', '1', NULL, 'Record', '25', NULL, '1', NULL, '0'),
+('2511', 'BATMAN: O NASCIMENTO DO DEMÃ”NIO - PARTE 2', NULL, '11.811', NULL, NULL, NULL, '0', '11', '1', NULL, 'EAGLEMOSS', '16', NULL, '1', NULL, '0'),
+('2512', 'BATMAN: ODISSEIA  - PARTE 2', NULL, '11.832', NULL, NULL, NULL, '0', '11', '1', NULL, 'EAGLEMOSS', '1', NULL, '1', NULL, '0'),
+('2513', 'A lÃ­ngua de fora', NULL, '10.094', NULL, NULL, NULL, '0', '6', '1', NULL, 'Vieira & Lent', '1', NULL, '1', NULL, '0'),
+('2514', 'A Moreninha', NULL, '9884', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2515', 'A Moreninha', NULL, '9883', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2516', 'A Moreninha', NULL, '', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2517', 'A moreninha', NULL, '9892', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2518', 'A Moreninha ', NULL, '9899', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2519', 'A Moreninha ', NULL, '9890', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2520', 'A Moreninha', NULL, '9891', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2521', 'A Moreninha', NULL, '9889', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2522', 'A Moreninha', NULL, '9895', NULL, NULL, NULL, '0', '1', '1', NULL, 'LPMK', '1', NULL, '24', NULL, '0'),
+('2523', 'A Moreninha', NULL, '9896', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2524', 'A Moreninha', NULL, '9892', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2525', 'A Moreninha', NULL, '9888', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2526', 'A Moreninha', NULL, '9879', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2527', 'A Moreninha', NULL, '9899', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2528', 'A Moreninha', NULL, '9894', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2529', 'A Moreninha', NULL, '9877', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2530', 'A Moreninha', NULL, '9880', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2531', 'A Moreninha', NULL, '9887', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2532', 'A Moreninha', NULL, '9885', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2533', 'A Moreninha', NULL, '9898', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2534', 'A Moreninha', NULL, '9881', NULL, NULL, NULL, '0', '3', '1', NULL, 'LPM', '1', NULL, '24', NULL, '0'),
+('2535', 'Lira dos Vinte ', NULL, '8169', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2536', 'Lira dos Vinte Anos', NULL, '8153', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '0', NULL, '0'),
+('2537', 'Lira Dos Vinte Anos', NULL, '8154', NULL, NULL, NULL, '0', '3', '1', NULL, 'Cirando Cultural', '1', NULL, '28', NULL, '0'),
+('2538', 'Lira Dos Vinte Anos', NULL, '8147', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2539', 'Lira Dos Vinte Anos', NULL, '8161', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2540', 'Lira Dos Vinte Anos', NULL, '8165', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2541', 'Lira Dos Vinte Anos', NULL, '8168', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2542', 'Lira Dos Vinte Anos', NULL, '8151', NULL, NULL, NULL, '0', '2', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2543', 'Lira Dos Vinte Anos', NULL, '8178', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2544', 'Lira Dos Vinte Anos ', NULL, '8172', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2545', 'Lira dos Vinte Anos', NULL, '8180', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2546', 'Lira Dos Vinte Anos', NULL, '8162', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '28', NULL, '0'),
+('2547', 'ReuniÃ£o de poesia - AdÃ©lia Prado', NULL, '10.677', NULL, NULL, NULL, '0', '7', '1', NULL, 'Bestseller', '7', NULL, '1', NULL, '0'),
+('2548', 'A Normalista', NULL, '11.384', NULL, NULL, NULL, '0', '3', '1', NULL, 'FTD', '1', NULL, '4', NULL, '0'),
+('2549', 'O Seminarista', NULL, '11.835', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '28', NULL, '1', NULL, '0'),
+('2550', 'Amor de perdiÃ§Ã£o', NULL, '11.836', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '29', NULL, '1', NULL, '0'),
+('2551', 'LucÃ­ola', NULL, '11.837', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1', NULL, '4', NULL, '0'),
+('2552', 'MemÃ³rias pÃ³stumas de BrÃ¡s Cubas', NULL, '11.838', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2553', 'Os bandidos', NULL, 'HQ 05', NULL, NULL, NULL, '0', '11', '1', NULL, 'Abril', '1', NULL, '1', NULL, '0'),
+('2554', 'O livro dos cinco anÃ©is', NULL, '11.839', NULL, NULL, NULL, '0', '3', '1', NULL, 'Novo sÃ©culo', '1', NULL, '1', NULL, '0'),
+('2555', 'MacunaÃ­ma', NULL, '11.843', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '3', NULL, '1', NULL, '0'),
+('2556', 'Pauliceia Desvairada', NULL, '11.842', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '3', NULL, '1', NULL, '0'),
+('2557', 'Amar, verbo intransitivo', NULL, '11.841', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('2558', 'Contos novos', NULL, '11.840', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('2559', 'DicionÃ¡rio FrancÃªs - PortuguÃªs', NULL, '11.849', NULL, NULL, NULL, '0', '12', '1', NULL, 'RIDEEL', '1', NULL, '1', NULL, '0'),
+('2560', 'CrÃ­tica da RazÃ£o Pura', NULL, '11.844', NULL, NULL, NULL, '0', '12', '1', NULL, 'Martin Claret', '2', NULL, '1', NULL, '0'),
+('2561', 'HistÃ³ria Essencial da Filosofia 2', NULL, '11.845', NULL, NULL, NULL, '0', '12', '1', NULL, 'Universo dos Livros', '1', NULL, '1', NULL, '0'),
+('2562', 'HistÃ³ria Essencial da Filosofia 3', NULL, '11.846', NULL, NULL, NULL, '0', '12', '1', NULL, 'Universo dos Livros', '1', NULL, '1', NULL, '0'),
+('2563', 'HistÃ³ria Essencial da Filosofia 4', NULL, '11.847', NULL, NULL, NULL, '0', '12', '1', NULL, 'Universo dos Livros', '1', NULL, '1', NULL, '0'),
+('2564', 'HistÃ³ria Essencial da Filosofia 5', NULL, '11.848', NULL, NULL, NULL, '0', '12', '1', NULL, 'Universo dos Livros', '1', NULL, '1', NULL, '0'),
+('2565', 'Brida', NULL, '10.385', NULL, NULL, NULL, '0', '6', '1', NULL, 'Sextante', '1', NULL, '1', NULL, '0'),
+('2566', 'Iracema', NULL, '8998', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2567', 'Iracema', NULL, '9035', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2568', 'Iracema', NULL, '9013', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2569', 'Iracema', NULL, '9009', NULL, NULL, NULL, '0', '3', '1', NULL, 'Â´Ãtica', '1', NULL, '38', NULL, '0'),
+('2570', 'Iracema', NULL, '9003', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2571', 'Iracema', NULL, '9025', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2572', 'Iracema', NULL, '9034', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2573', 'Iracema', NULL, '8992', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2574', 'Iracema', NULL, '9015', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2576', 'Iracema', NULL, '9005', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2577', 'Iracema', NULL, '8995', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '1', NULL, '38', NULL, '0'),
+('2578', 'Iracema', NULL, '9026', NULL, NULL, NULL, '0', '2', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2579', 'Iracema', NULL, '9021', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2580', 'Iracema', NULL, '9016', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2581', 'Iracema', NULL, '9018', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2582', 'Iracema', NULL, '9011', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2583', 'Iracema', NULL, '9029', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2584', 'Iracema', NULL, '9021', NULL, NULL, NULL, '0', '2', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2585', 'Iracema', NULL, '9030', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2586', 'Iracema', NULL, '9006', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2587', 'Iracema', NULL, '9017', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2588', 'Iracema', NULL, '9019', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2589', 'Iracema', NULL, '9008', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2590', 'Iracema', NULL, '8999', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2591', 'Iracema', NULL, '9010', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2592', 'Iracema', NULL, '8993', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2593', 'Iracema', NULL, '9014', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2594', 'Iracema', NULL, '9023', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2595', 'Iracema', NULL, '9028', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2596', 'Iracema', NULL, '9706', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ã¡tica', '1', NULL, '38', NULL, '0'),
+('2597', 'Lira dos vinte anos ', NULL, '8181', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2598', 'Lira dos Vinte Anos', NULL, '8170', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2599', 'Lira Dos Vinte Anos', NULL, '8160', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2600', 'Lira dos Vinte Anos', NULL, '8155', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2601', 'Lira dos Vinte Anos', NULL, '8157', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2602', 'Lira dos Vinte Anos', NULL, '8176', NULL, NULL, NULL, '0', '3', '1', NULL, 'ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2603', 'Lira dos Vinte Anos', NULL, '8163', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2604', 'Lira dos Vinte Anos', NULL, '8149', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2605', 'Lira dos Vinte Anos', NULL, '8167', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2606', 'Lira dos Vinte Anos', NULL, '8156', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2607', 'Lira dos Vinte Anos', NULL, '8171', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2608', 'Lira dos Vinte Anos', NULL, '8175', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2609', 'Lira dos Vinte Anos', NULL, '8158', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1', NULL, '38', NULL, '0'),
+('2610', 'CoraÃ§Ã¢o Envenenado', NULL, '11807', NULL, NULL, NULL, '0', '8', '1', NULL, 'Bertrand Brasil', '1', NULL, '1', NULL, '0'),
+('2611', 'Auto da Barca do Inferno', NULL, '9816', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2612', 'Auto da Barca do Inferno', NULL, '9823', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2613', 'Auto da Barca do Inferno', NULL, '9827', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2614', 'Auto da Barca do Inferno', NULL, '9835', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2615', 'Auto da Barca do Inferno', NULL, '9819', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2616', 'Auto da Barca do Inferno', NULL, '9797', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2617', 'Auto da Barca do Inferno', NULL, '9821', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2618', 'Auto da Barca do Inferno', NULL, '9808', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2619', 'Auto da Barca do Inferno', NULL, '9820', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2620', 'Auto da Barca do Inferno', NULL, '9809', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2621', 'Auto da Barca do Inferno', NULL, '9802', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2622', 'Auto da Barca do Inferno', NULL, '9830', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2623', 'Auto da Barca do Inferno', NULL, '9817', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2624', 'Auto da Barca do Inferno', NULL, '9828', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2625', 'Auto da Barca do Inferno', NULL, '9810', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2626', 'Auto da Barca do Inferno', NULL, '9799', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2627', 'Auto da Barca do Inferno', NULL, '9834', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2628', 'Auto da Barca do Inferno', NULL, '9836', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2629', 'Auto da Barca do Inferno', NULL, '9304', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2630', 'Auto da Barca do Inferno', NULL, '9803', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2631', 'Auto da Barca do Inferno', NULL, '9815', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2632', 'Auto da Barca do Inferno', NULL, '9814', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2633', 'Auto da barca do Inferno', NULL, '9813', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2634', 'Auto da Barca do Inferno', NULL, '9825', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2635', 'Auto da Barca do Inferno', NULL, '9829', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2636', 'Auto da Barca do Inferno', NULL, '9824', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2637', 'Auto da Barca do Inferno', NULL, '9826', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2638', 'Auto da Barca do Inferno', NULL, '9822', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2639', 'Auto da Barca do Inferno', NULL, '9833', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2640', 'Auto da Barca do Inferno', NULL, '9818', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2641', 'Auto da Barca do Inferno', NULL, '9801', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2642', 'Auto da Barca do Inferno', NULL, '9811', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2643', 'Auto da Barca do Inferno', NULL, '9807', NULL, NULL, NULL, '0', '2', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2644', 'Auto da Barca do Inferno', NULL, '9812', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2645', 'Auto da Barca do Inferno', NULL, '9831', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hedra', '1', NULL, '35', NULL, '0'),
+('2646', 'O homem da areia', NULL, '8715', NULL, NULL, NULL, '0', '5', '1', NULL, 'Lendo e Aprendendo', '1', NULL, '1', NULL, '0'),
+('2647', 'JUJUTSU 7', NULL, 'MG 73', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2648', 'ONE PIECE 27', NULL, 'MG 118', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2649', 'MY HERO ACADEMIA 25', NULL, ' FL 97', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('2650', 'Imperfeitos', NULL, 'FL 41', NULL, NULL, NULL, '0', '8', '1', NULL, 'Faro Editorial', '1', NULL, '1', NULL, '0'),
+('2651', 'PersÃ©polis', NULL, '8447', NULL, NULL, NULL, '0', '11', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('2652', 'As lÃ¡grimas do assassino', NULL, '5788', NULL, NULL, NULL, '0', '6', '1', NULL, 'Melhoramentos', '1', NULL, '1', NULL, '0'),
+('2653', 'Madalena', NULL, '6128', NULL, NULL, NULL, '0', '8', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1', NULL, '6', NULL, '0'),
+('2654', 'Madalena', NULL, '6131', NULL, NULL, NULL, '0', '8', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1', NULL, '6', NULL, '0'),
+('2655', 'Madalena', NULL, '6132', NULL, NULL, NULL, '0', '8', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1', NULL, '6', NULL, '0'),
+('2656', 'Madalena', NULL, '6129', NULL, NULL, NULL, '0', '8', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1', NULL, '1', NULL, '0'),
+('2657', 'Madalena', NULL, '6130', NULL, NULL, NULL, '0', '8', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1', NULL, '6', NULL, '0'),
+('2658', 'Madalena', NULL, '6127', NULL, NULL, NULL, '6127', '8', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1', NULL, '6', NULL, '0'),
+('2659', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.722', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '40', NULL, '0'),
+('2660', 'Cadernos Negros', NULL, '5443', NULL, NULL, NULL, '0', '4', '1', NULL, 'Quilombhoje', '1', NULL, '1', NULL, '0'),
+('2661', 'O Seminarista', NULL, '11.857', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('2662', 'Os Escravos', NULL, '11.855', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('2663', 'MemÃ³rias de um Sargento de MilÃ­cias', NULL, '11.854', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('2664', 'Til', NULL, '11.856', NULL, NULL, NULL, '0', '3', '1', NULL, 'PÃ© da Letra', '1', NULL, '1', NULL, '0'),
+('2665', 'O homem que sabia javanÃªs e outros contos', NULL, '11.853', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('2666', 'O Presidente Negro', NULL, '11.852', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('2667', 'Dom Quixote', NULL, '11.858', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('2668', 'Cidades mortas e outros contos', NULL, '11.851', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '', NULL, '1', NULL, '0'),
+('2669', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.724', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0'),
+('2670', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.732', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '1', NULL, '0'),
+('2671', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.735', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0'),
+('2672', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.730', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0'),
+('2673', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.720', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0'),
+('2674', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.726', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0'),
+('2675', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.729', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0'),
+('2676', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.731', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0'),
+('2677', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.734', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0'),
+('2678', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.725', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2679', 'Curso de RedaÃ§Ã£o para o ENEM', NULL, '11.728', NULL, NULL, NULL, '0', '12', '1', NULL, 'TPL', '6', NULL, '50', NULL, '0'),
+('2680', '25 contos de Machado de Assis', NULL, '11.357', NULL, NULL, NULL, '0', '4', '1', NULL, 'ContemporÃ¢nea', '2', NULL, '1', NULL, '0'),
+('2681', 'Tempo de histÃ³rias', NULL, '4710', NULL, NULL, NULL, '0', '4', '1', NULL, 'Salamandra', '1', NULL, '1', NULL, '0'),
+('2682', 'InventÃ¡rio de segredos', NULL, '8405', NULL, NULL, NULL, '0', '7', '1', NULL, 'Biruta', '1', NULL, '1', NULL, '0'),
+('2683', 'O cortiÃ§o ', NULL, '10.579', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM POCKET', '', NULL, '1', NULL, '0'),
+('2684', 'A intÃ©rprete', NULL, 'FL 42', NULL, NULL, NULL, '0', '2', '1', NULL, 'Arqueiro', '1', NULL, '1', NULL, '0'),
+('2685', 'Direito das obrigaÃ§Ãµes', NULL, '11.068', NULL, NULL, NULL, '0', '9', '1', NULL, 'Saraiva', '2', NULL, '1', NULL, '0'),
+('2686', 'A traiÃ§Ã£o de Natalie Hargrove', NULL, '11.788', NULL, NULL, NULL, '0', '6', '1', NULL, 'Galera Record', '1', NULL, '1', NULL, '0'),
+('2687', 'RE:ZERO 3 - VOL 7', NULL, 'MG 84', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2689', 'Direitos humanos e cidadania', NULL, '2475', NULL, NULL, NULL, '0', '9', '1', NULL, 'Moderna', '8', NULL, '1', NULL, '0'),
+('2690', 'Vidas secas', NULL, '4836', NULL, NULL, NULL, '0', '3', '1', NULL, 'Record', '104', NULL, '1', NULL, '0'),
+('2691', 'Um dÃ¡lmata descontrolado', NULL, '5886', NULL, NULL, NULL, '0', '6', '1', NULL, 'Hedra', '1', NULL, '1', NULL, '0'),
+('2692', 'Eu e o silÃªncio do meu pai', NULL, '9551', NULL, NULL, NULL, '0', '6', '1', NULL, 'Biruta', '1', NULL, '1', NULL, '0'),
+('2693', 'Nunca serei um super-herÃ³i', NULL, '8666', NULL, NULL, NULL, '0', '8', '1', NULL, 'DimensÃ£o', '2', NULL, '1', NULL, '0'),
+('2694', 'Kubnoe Velva', NULL, '10195', NULL, NULL, NULL, '0', '5', '1', NULL, 'Objetiva', '1', NULL, '1', NULL, '0'),
+('2695', 'O fazedor de velhos', NULL, '5766', NULL, NULL, NULL, '0', '6', '1', NULL, 'Cosac naify', '1', NULL, '1', NULL, '0'),
+('2696', 'Vida e paixÃ£o de Pandonar,o cruel', NULL, '8696', NULL, NULL, NULL, '0', '6', '1', NULL, 'Objetiva', '1', NULL, '1', NULL, '0'),
+('2697', 'O mercado de Veneza', NULL, '8692', NULL, NULL, NULL, '0', '3', '1', NULL, 'DCL', '1', NULL, '1', NULL, '0'),
+('2698', 'Copo vazio ', NULL, '8407', NULL, NULL, NULL, '0', '8', '1', NULL, 'FTD', '1', NULL, '1', NULL, '0'),
+('2699', ' Longo caminho de volta', NULL, '11035', NULL, NULL, NULL, '0', '2', '1', NULL, 'FTD', '6', NULL, '1', NULL, '0'),
+('2700', 'O tesouro de Olinda ', NULL, '4244', NULL, NULL, NULL, '0', '6', '1', NULL, 'Melhoramento', '1', NULL, '1', NULL, '0'),
+('2701', 'Berenice detetive ', NULL, '2736', NULL, NULL, NULL, '0', '6', '1', NULL, 'Global', '13', NULL, '1', NULL, '0'),
+('2702', 'Viagem ao redor de Felipe', NULL, '8699', NULL, NULL, NULL, '0', '5', '1', NULL, 'Projeto', '2', NULL, '1', NULL, '0'),
+('2703', 'Alice de A a Z ', NULL, '9476', NULL, NULL, NULL, '0', '5', '1', NULL, 'RHJ', '1', NULL, '1', NULL, '0'),
+('2704', 'DifÃ­cil passagem', NULL, '4250', NULL, NULL, NULL, '0', '5', '1', NULL, 'Santa clara ', '3', NULL, '1', NULL, '0'),
+('2705', 'DiÃ¡rio do outro', NULL, '4171', NULL, NULL, NULL, '0', '2', '1', NULL, 'SARAIVA S.A.Livreiros editores', '15', NULL, '1', NULL, '0'),
+('2706', 'DiÃ¡rio de Biloca', NULL, '10095', NULL, NULL, NULL, '0', '2', '1', NULL, 'Saraiva', '23', NULL, '1', NULL, '0'),
+('2707', 'Justino,o retirante', NULL, '4172', NULL, NULL, NULL, '0', '6', '1', NULL, 'Atual', '45', NULL, '1', NULL, '0'),
+('2708', 'A colina dos suspiros', NULL, '7044', NULL, NULL, NULL, '0', '6', '1', NULL, 'Moderna ', '1', NULL, '1', NULL, '0'),
+('2709', 'Menino de Engenho', NULL, '11531', NULL, NULL, NULL, '0', '8', '1', NULL, 'GaudÃ­', '2', NULL, '1', NULL, '0'),
+('2711', 'O mistÃ©rio do caderninho preto', NULL, '4208', NULL, NULL, NULL, '0', '5', '1', NULL, 'Ã€tica', '1', NULL, '1', NULL, '0'),
+('2712', 'Depois daquela viagem ', NULL, '4204', NULL, NULL, NULL, '0', '2', '1', NULL, 'Ãtica ', '1', NULL, '1', NULL, '0'),
+('2713', 'A Ã¡rvore do mundo', NULL, '11539', NULL, NULL, NULL, '0', '6', '1', NULL, 'Rodopio', '1', NULL, '1', NULL, '0'),
+('2714', 'A RepÃºblica', NULL, '11.782', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '11', NULL, '2', NULL, '0'),
+('2715', 'JUJUTSU 9', NULL, 'MG 120', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2716', 'Sonhos FantÃ¡sticos', NULL, '5434', NULL, NULL, NULL, '0', '5', '1', NULL, 'BRIQUE-BOOK', '1', NULL, '1', NULL, '0'),
+('2717', 'NAMIDA: as lÃ¡grimas de uma princesa', NULL, '11.496', NULL, NULL, NULL, '0', '6', '1', NULL, 'Oficina de ideias ', '2', NULL, '1', NULL, '0'),
+('2718', ' A colina dos suspiros ', NULL, '11192', NULL, NULL, NULL, '0', '8', '1', NULL, 'PitanguÃ¡', '1', NULL, '0', NULL, '0'),
+('2719', 'CLARA violino e a orquestra ', NULL, '11534', NULL, NULL, NULL, '0', '6', '1', NULL, 'La Fontaine ', '1', NULL, '1', NULL, '0'),
+('2720', 'VAI ENCARAR?', NULL, '11379', NULL, NULL, NULL, '0', '8', '1', NULL, 'BambolÃª', '2', NULL, '1', NULL, '0'),
+('2721', 'RE: ZERO 18 - LIVRO', NULL, 'MG: 21', NULL, NULL, NULL, '0', '6', '1', NULL, 'NEW POP', '1', NULL, '1', NULL, '0'),
+('2722', 'Cenas de cinema', NULL, '9368', NULL, NULL, NULL, '0', '4', '1', NULL, 'Myrrha', '1', NULL, '1', NULL, '0'),
+('2723', 'Em busca do passado perdido', NULL, '11.075', NULL, NULL, NULL, '0', '8', '1', NULL, 'Bonbini', '1', NULL, '1', NULL, '0'),
+('2724', '20.000 LÃ©guas MatemÃ¡ticas ', NULL, '4631', NULL, NULL, NULL, '0', '9', '1', NULL, 'Jorge Zahar', '1', NULL, '1', NULL, '0'),
+('2725', 'Maquiavel - a lÃ³gica da forÃ§a', NULL, '5290', NULL, NULL, NULL, '0', '3', '1', NULL, 'Moderna', '2', NULL, '1', NULL, '0'),
+('2726', 'Voltaire - CÃ¢ndido ou o Otimismo', NULL, '4462', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '1', NULL, '1', NULL, '0'),
+('2727', 'Mia Couto - poemas escolhidos', NULL, '10.595', NULL, NULL, NULL, '0', '7', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('2728', 'Terras de palavras', NULL, '5843', NULL, NULL, NULL, '0', '4', '1', NULL, 'Pallas', '1', NULL, '1', NULL, '0'),
+('2729', 'Essencial - Franz Kafka', NULL, '9416', NULL, NULL, NULL, '0', '3', '1', NULL, 'PEARSON', '1', NULL, '1', NULL, '0'),
+('2730', 'A guerra dos mundos', NULL, '5675', NULL, NULL, NULL, '0', '6', '1', NULL, 'Objetiva', '1', NULL, '1', NULL, '0'),
+('2731', 'O clube dos caÃ§adores de cÃ³digos', NULL, '11.741', NULL, NULL, NULL, '0', '6', '1', NULL, 'Escarlate', '1', NULL, '1', NULL, '0'),
+('2732', 'Antologia de poemas para a infÃ¢ncia', NULL, '2501', NULL, NULL, NULL, '0', '7', '1', NULL, 'Ediouro', '2', NULL, '1', NULL, '0'),
+('2733', 'O homem que calculava', NULL, '4825', NULL, NULL, NULL, '0', '6', '1', NULL, 'Record', '72', NULL, '2', NULL, '0'),
+('2734', 'A essÃªncia do pensamento', NULL, '11.829', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '1', NULL, '1', NULL, '0'),
+('2735', 'Primeiros Cantos', NULL, '11.862', NULL, NULL, NULL, '0', '3', '1', NULL, 'Itatiaia', '2', NULL, '1', NULL, '0'),
+('2737', 'O MÃ¡gico de Oz', NULL, '11.860', NULL, NULL, NULL, '0', '5', '1', NULL, 'Faro Editorial', '3', NULL, '1', NULL, '0'),
+('2738', 'A evoluÃ§Ã£o psicolÃ³gica da crianÃ§a', NULL, '6982', NULL, NULL, NULL, '0', '12', '1', NULL, 'Martins Fontes', '1', NULL, '1', NULL, '0'),
+('2739', 'Que mistÃ©rio escondem os monÃ³litos?', NULL, '11.863', NULL, NULL, NULL, '0', '6', '1', NULL, 'GrÃ¡fica e Editora CanindÃ©', '1', NULL, '1', NULL, '0'),
+('2740', 'SE NÃƒO FOSSE VOCÃŠ', NULL, 'FL 46', NULL, NULL, NULL, '0', '8', '1', NULL, 'GALERA', '15', NULL, '1', NULL, '0'),
+('2741', 'EU BEIJEI SHARA WHEELER', NULL, 'FL 49', NULL, NULL, NULL, '0', '8', '1', NULL, 'SEGUINTE', '1', NULL, '1', NULL, '0'),
+('2742', 'MEMÃ“RIAS DE UM AMOR INESPERADO', NULL, 'FL 50', NULL, NULL, NULL, '0', '8', '1', NULL, 'ALT', '1', NULL, '1', NULL, '0'),
+('2743', 'ANTES QUE O CAFÃ‰ ESFRIE', NULL, 'FL 43', NULL, NULL, NULL, '0', '8', '1', NULL, 'VALENTINA', '15', NULL, '1', NULL, '0'),
+('2744', 'SOLO LEVELING 5', NULL, 'MG 121', NULL, NULL, NULL, '0', '11', '1', NULL, 'NEW POP', '1', NULL, '1', NULL, '0'),
+('2745', 'TALVEZ UM DIA ', NULL, 'FL 47', NULL, NULL, NULL, '0', '8', '1', NULL, 'RECORD', '22', NULL, '1', NULL, '0'),
+('2747', 'A Travessia', NULL, '10.555', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1', NULL, '1', NULL, '0'),
+('2748', 'Uma farsa de amor', NULL, '11.869', NULL, NULL, NULL, '0', '8', '1', NULL, 'Arqueiro', '1', NULL, '1', NULL, '0'),
+('2749', 'Eu e esse meu coraÃ§Ã£o', NULL, '11.868', NULL, NULL, NULL, '0', '8', '1', NULL, '1', '1', NULL, '1', NULL, '0'),
+('2750', 'EMMA', NULL, '11.870', NULL, NULL, NULL, '0', '8', '1', NULL, 'TRICAJU', '1', NULL, '2', NULL, '0'),
+('2751', 'ONE PIECE 1', NULL, 'MG 119', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2752', 'HUNTER X HUNTER 19', NULL, 'FL 59', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('2753', 'O DEUS QUE DESTRÃ“I SONHOS', NULL, '11.867', NULL, NULL, NULL, '0', '1', '1', NULL, 'THOMAS NELSON BRASIL', '1', NULL, '3', NULL, '0'),
+('2755', 'O homem mais rico da BabilÃ´nia ', NULL, '11.755', NULL, NULL, NULL, '0', '9', '1', NULL, 'Harper Collins', '1', NULL, '1', NULL, '0'),
+('2756', 'Romieta e Julieu', NULL, '11.242', NULL, NULL, NULL, '0', '9', '1', NULL, 'RHJ', '2', NULL, '1', NULL, '0'),
+('2757', 'A menina que roubava livros', NULL, '11.872', NULL, NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­seca', '2', NULL, '1', NULL, '0'),
+('2758', 'ONE PIECE 2', NULL, 'MG 122', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2759', 'MICRÃ”MEGAS', NULL, '9552', NULL, NULL, NULL, '0', '12', '1', NULL, 'AUTÃŠNTICA', '1', NULL, '1', NULL, '0'),
+('2760', 'HUNTER X HUNTER 18', NULL, 'FL 60', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('2761', 'MEMÃ“RIAS DE UM SARGENTO DE  MILÃCIAS', NULL, '8030', NULL, NULL, NULL, '0', '3', '1', NULL, 'GERMAPE', '', NULL, '1', NULL, '0'),
+('2762', 'O diÃ¡rio de Zlata', NULL, '7076', NULL, NULL, NULL, '0', '9', '1', NULL, 'Companhia das Letras', '', NULL, '2', NULL, '0'),
+('2763', 'O diÃ¡rio de Zlata', NULL, '4278', NULL, NULL, NULL, '0', '9', '1', NULL, 'Companhia das Letras', '1', NULL, '2', NULL, '0'),
+('2764', 'MEMÃ“RIAS DO SUBSOLO', NULL, '5858', NULL, NULL, NULL, '0', '3', '1', NULL, 'EDITORA 34', '4', NULL, '1', NULL, '0'),
+('2765', 'Cala a boca e me beija', NULL, '9414', NULL, NULL, NULL, '0', '10', '1', NULL, 'Verus', '1', NULL, '1', NULL, '0'),
+('2768', 'DESLOCAMENTOS', NULL, '11305', NULL, NULL, NULL, '0', '4', '1', NULL, 'SET EDUCACIONAL', '1', NULL, '1', NULL, '0'),
+('2769', 'O MAR QUE NOS ABRAÃ‡A ', NULL, '11450', NULL, NULL, NULL, '0', '4', '1', NULL, 'EPP PUBLICAÃ‡Ã•ES ', '2', NULL, '1', NULL, '0'),
+('2770', 'Sob o pÃ´r do sol', NULL, '11232', NULL, NULL, NULL, '0', '4', '1', NULL, 'Hedra LTDA ', '1', NULL, '1', NULL, '0'),
+('2771', 'PenÃ©lope manda lembranÃ§as ', NULL, '11380', NULL, NULL, NULL, '0', '4', '1', NULL, 'pigmento', '1', NULL, '1', NULL, '0'),
+('2772', 'Contos Escolhidos', NULL, '7013', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ediouro', '1', NULL, '1', NULL, '0'),
+('2773', 'Felicidade e outros contos', NULL, '5459', NULL, NULL, NULL, '0', '4', '1', NULL, 'Sindicatos Naciona dos Editores de livros ', '1', NULL, '1', NULL, '0'),
+('2774', 'Contos de amor', NULL, '9392', NULL, NULL, NULL, '0', '4', '1', NULL, 'Vida Melhor ', '1', NULL, '1', NULL, '0'),
+('2775', 'Quem conta ', NULL, '2741', NULL, NULL, NULL, '0', '4', '1', NULL, 'SÃ³nia Junqueira', '9', NULL, '1', NULL, '0'),
+('2776', 'O pior Ã© a duvida.', NULL, '7310', NULL, NULL, NULL, '0', '4', '1', NULL, 'Marcelo Alegria ', '1', NULL, '1', NULL, '0'),
+('2777', 'O pÃ¡ssaro de fogo e outros contos de fadas russos', NULL, '11409', NULL, NULL, NULL, '0', '4', '1', NULL, 'Eureka inovaÃ§Ãµes  ', '2', NULL, '1', NULL, '0'),
+('2778', 'LadrÃ£o de Sonhos e outras historias ', NULL, '11184', NULL, NULL, NULL, '0', '4', '1', NULL, 'Pigmento', '1', NULL, '1', NULL, '0'),
+('2779', 'O Homem do Furo na MÃ£o ', NULL, '703', NULL, NULL, NULL, '0', '4', '1', NULL, 'Grafica LTDA', '10', NULL, '1', NULL, '0'),
+('2780', 'Familia Terrivelmente Felizes', NULL, '5881', NULL, NULL, NULL, '0', '4', '1', NULL, 'Cosac Naify', '2', NULL, '1', NULL, '0'),
+('2781', 'Contos AplausÃ­veis', NULL, '8352', NULL, NULL, NULL, '0', '3', '1', NULL, 'Best Seller', '9', NULL, '1', NULL, '0'),
+('2782', 'A mÃ¡quina de ser', NULL, '5455', NULL, NULL, NULL, '0', '4', '1', NULL, 'Frente Editora Ltda ', '1', NULL, '1', NULL, '0'),
+('2783', 'O violino cigano ', NULL, '4168', NULL, NULL, NULL, '0', '4', '1', NULL, 'schwarcz LTDA', '1', NULL, '1', NULL, '0'),
+('2784', 'Marquesa de Santos', NULL, '5824', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bom  texto ', '1', NULL, '1', NULL, '0'),
+('2785', 'OS CONTOS DA ILHA DESCONHECIDA', NULL, '5753', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '24', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2786', 'A estrada enluarada e outras historia', NULL, '11455', NULL, NULL, NULL, '0', '4', '1', NULL, 'Arqui', '2', NULL, '1', NULL, '0'),
+('2787', 'Ilhados tratado sobre guri', NULL, '10662', NULL, NULL, NULL, '0', '4', '1', NULL, 'todas as letras', '1', NULL, '1', NULL, '0'),
+('2788', 'A mÃ¡quina', NULL, '11342', NULL, NULL, NULL, '0', '4', '1', NULL, 'salamandra ', '1\'', NULL, '1', NULL, '0'),
+('2789', 'Sete histÃ³rias', NULL, '5699', NULL, NULL, NULL, '0', '4', '1', NULL, 'GAIA', '4', NULL, '1', NULL, '0'),
+('2790', 'Poesia faz pensar', NULL, '9461', NULL, NULL, NULL, '0', '7', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2791', 'PANTERA NO PORÃƒO', NULL, '11.264', NULL, NULL, NULL, '0', '6', '1', NULL, 'FIMAC', '1', NULL, '1', NULL, '0'),
+('2792', 'Historias de FamÃ­lia ', NULL, '5676', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova Alexandria', '1', NULL, '1', NULL, '0'),
+('2793', 'Melhores Contos Rubem Braga', NULL, '11392', NULL, NULL, NULL, '0', '4', '1', NULL, 'LDM', '13', NULL, '1', NULL, '0'),
+('2794', 'Quem Tem Medo de Vampiro', NULL, '5830', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ã€tica', '1', NULL, '1', NULL, '0'),
+('2795', 'Chuva e Outros Contos', NULL, '4221', NULL, NULL, NULL, '0', '4', '1', NULL, 'Editora do Brasil', '1', NULL, '1', NULL, '0'),
+('2796', 'Sentimentos: Achados e Perdidos ', NULL, '11532', NULL, NULL, NULL, '0', '4', '1', NULL, 'FGV Editora', '1', NULL, '1', NULL, '0'),
+('2797', 'meus desacontecimentos', NULL, '10676', NULL, NULL, NULL, '0', '4', '1', NULL, 'ArquipÃ©lago editorial ', '2', NULL, '1', NULL, '0'),
+('2799', 'Longe das Aldeias ', NULL, '10637', NULL, NULL, NULL, '0', '4', '1', NULL, 'terceiro Selo', '1', NULL, '1', NULL, '0'),
+('2800', 'Dois amigos e  um chato', NULL, '10.959', NULL, NULL, NULL, '0', '10', '1', NULL, 'Moderna', '3', NULL, '1', NULL, '0'),
+('2801', 'Vozes do Retrato ', NULL, '11383', NULL, NULL, NULL, '0', '4', '1', NULL, 'Todas as Letras', '1', NULL, '1', NULL, '0'),
+('2802', 'O Olhar da Plateia', NULL, '11418', NULL, NULL, NULL, '0', '4', '1', NULL, 'Daimon ', '1', NULL, '1', NULL, '0'),
+('2803', 'Cadeiras Proibidas ', NULL, '10816', NULL, NULL, NULL, '0', '4', '1', NULL, 'A Pagina', '12', NULL, '1', NULL, '0'),
+('2804', 'Oito Contos de Amor', NULL, '743', NULL, NULL, NULL, '0', '4', '1', NULL, 'Eletronica', '1', NULL, '1', NULL, '0'),
+('2805', 'Um conto de natal', NULL, '11346', NULL, NULL, NULL, '0', '4', '1', NULL, 'BMH', '1', NULL, '1', NULL, '0'),
+('2806', 'Contos da infÃ¢ncia e da adolescÃªncia', NULL, '11424', NULL, NULL, NULL, '0', '4', '1', NULL, 'SGE', '1', NULL, '1', NULL, '0'),
+('2807', 'O amanha cheio de historias', NULL, '11040', NULL, NULL, NULL, '0', '4', '1', NULL, 'ftd', '1', NULL, '1', NULL, '0'),
+('2808', '13 melhores contos de amor', NULL, '11181', NULL, NULL, NULL, '0', '4', '1', NULL, 'Trama', '4', NULL, '1', NULL, '0'),
+('2809', 'Historias que os jornais nÃ£o contam', NULL, '8432', NULL, NULL, NULL, '0', '4', '1', NULL, 'Vida melhor', '2', NULL, '1', NULL, '0'),
+('2810', 'Duas tardes e outros encontros silenciosos ', NULL, '11316', NULL, NULL, NULL, '0', '4', '1', NULL, 'Boi tempo', '2', NULL, '1', NULL, '0'),
+('2811', 'Contos contidos ', NULL, '11321', NULL, NULL, NULL, '0', '4', '1', NULL, 'BaÃ³ba', '3', NULL, '1', NULL, '0'),
+('2812', 'O amanha cheio de historias', NULL, '11218', NULL, NULL, NULL, '0', '4', '1', NULL, 'ftd', '1', NULL, '1', NULL, '0'),
+('2813', 'Cadeiras Proibidas ', NULL, '10817', NULL, NULL, NULL, '0', '4', '1', NULL, 'A pagina', '12', NULL, '1', NULL, '0'),
+('2814', '88 Historias contos e minicontos ', NULL, '11456', NULL, NULL, NULL, '0', '4', '1', NULL, 'Cortez', '1', NULL, '1', NULL, '0'),
+('2815', 'Redemoinho em dia quente', NULL, '11432', NULL, NULL, NULL, '0', '4', '1', NULL, 'Capital das letras', '1', NULL, '1', NULL, '0'),
+('2816', 'Essas pequenas ocasiÃµes que nos fazem quem somos', NULL, '10895', NULL, NULL, NULL, '0', '4', '1', NULL, 'hum publicaÃ§Ãµes', '1', NULL, '1', NULL, '0'),
+('2817', 'Bebo chÃ¡ enquanto os patos Gransnham ', NULL, '5682', NULL, NULL, NULL, '0', '4', '1', NULL, 'mazza ediÃ§Ãµes', '1', NULL, '1', NULL, '0'),
+('2818', 'Chazam ', NULL, '9510', NULL, NULL, NULL, '0', '4', '1', NULL, '7 letras ', '1', NULL, '1', NULL, '0'),
+('2819', 'Numa pensÃ£o alemÃ£', NULL, '11282', NULL, NULL, NULL, '0', '4', '1', NULL, 'Reticencias ', '2', NULL, '1', NULL, '0'),
+('2820', ' Francisco de Assis HistÃ³rias contos e lendas', NULL, '11023', NULL, NULL, NULL, '0', '4', '1', NULL, 'Vozes ltd', '1', NULL, '1', NULL, '0'),
+('2821', 'Estrela de rabo e mais Historias ', NULL, '11395', NULL, NULL, NULL, '0', '4', '1', NULL, 'Vitrine', '4', NULL, '1', NULL, '0'),
+('2822', 'Enamorados ', NULL, '11331', NULL, NULL, NULL, '0', '4', '1', NULL, 'ProduÃ§Ãµes artÃ­sticas', '1', NULL, '1', NULL, '0'),
+('2823', 'Noites egÃ­pcias e outros contos', NULL, '10776', NULL, NULL, NULL, '0', '4', '1', NULL, 'Kalinka', '1', NULL, '1', NULL, '0'),
+('2824', 'Antes do baile verde', NULL, '11298', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bolifacio', '1', NULL, '1', NULL, '0'),
+('2825', 'Os melhores contos ', NULL, '4183', NULL, NULL, NULL, '0', '4', '1', NULL, 'Best seller', '22', NULL, '1', NULL, '0'),
+('2826', 'Essas pequenas ocasiÃµes que nos fazem quem somos', NULL, '10896', NULL, NULL, NULL, '0', '4', '1', NULL, 'Hum publicaÃ§Ãµes', '1', NULL, '1', NULL, '0'),
+('2827', 'O alienista o imortal e a cartomante', NULL, '11526', NULL, NULL, NULL, '0', '4', '1', NULL, 'Piseagrama', '1', NULL, '1', NULL, '0'),
+('2828', 'Manjaleu e outros contos do folclore mundial', NULL, '11143', NULL, NULL, NULL, '0', '4', '1', NULL, 'LaboratÃ³rio de ideias', '2', NULL, '1', NULL, '0'),
+('2829', 'Contos minimos ', NULL, '4185', NULL, NULL, NULL, '0', '4', '1', NULL, 'Best sellr ltda', '2', NULL, '1', NULL, '0'),
+('2830', 'Os melhores contos ', NULL, '229', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global', '2', NULL, '1', NULL, '0'),
+('2831', 'Os melhores contos ', NULL, '5140', NULL, NULL, NULL, '0', '4', '1', NULL, 'Record', '23', NULL, '1', NULL, '0'),
+('2832', 'Noites egipcias e outros contos ', NULL, '10775', NULL, NULL, NULL, '0', '4', '1', NULL, 'kalika', '1', NULL, '1', NULL, '0'),
+('2833', 'Pequena antologia do braga ', NULL, '4186', NULL, NULL, NULL, '0', '4', '1', NULL, 'Best seller ', '8', NULL, '1', NULL, '0'),
+('2834', 'Contos e cronicas ', NULL, '11322', NULL, NULL, NULL, '0', '4', '1', NULL, 'Vmp ediÃ§Ãµes', '2', NULL, '1', NULL, '0'),
+('2835', 'O herÃ³i invisÃ­vel ', NULL, '10814', NULL, NULL, NULL, '0', '4', '1', NULL, 'EDI Pucrs', '1', NULL, '1', NULL, '0'),
+('2836', 'As 17 cores do branco ', NULL, '9472', NULL, NULL, NULL, '0', '4', '1', NULL, 'Distr Record', '1', NULL, '1', NULL, '0'),
+('2837', 'Feliz aniversario Clarice', NULL, '11368', NULL, NULL, NULL, '0', '4', '1', NULL, 'Autentica', '2', NULL, '1', NULL, '0'),
+('2838', 'Sete DiÃ¡spora intimas ', NULL, '9374', NULL, NULL, NULL, '0', '4', '1', NULL, 'Mazza ediÃ§Ãµes', '1', NULL, '1', NULL, '0'),
+('2839', 'O mÃ­nimo Imenso ', NULL, '11161', NULL, NULL, NULL, '0', '4', '1', NULL, 'Yellowfante', '2', NULL, '1', NULL, '0'),
+('2840', 'Contos Mais que MÃ­nimos ', NULL, '11375', NULL, NULL, NULL, '0', '3', '1', NULL, 'Criativamente', '2', NULL, '1', NULL, '0'),
+('2841', 'Venha ver o por do sol e outros Contos ', NULL, '11226', NULL, NULL, NULL, '0', '4', '1', NULL, 'Sb sistema de ensino ', '1', NULL, '1', NULL, '0'),
+('2842', 'Contos Russos juvenis ', NULL, '11245', NULL, NULL, NULL, '0', '4', '1', NULL, 'kalinka', '1', NULL, '1', NULL, '0'),
+('2843', 'Um Suplicio Moderno e outros Contos ', NULL, '11306', NULL, NULL, NULL, '0', '4', '1', NULL, 'Circuito ', '1', NULL, '1', NULL, '0'),
+('2844', 'Malagueta, perus  e bacanaÃ§o', NULL, '11145', NULL, NULL, NULL, '0', '4', '1', NULL, '34', '2', NULL, '1', NULL, '0'),
+('2845', 'Grafias Urbanas', NULL, '8409', NULL, NULL, NULL, '0', '4', '1', NULL, 'scipone', '1', NULL, '1', NULL, '0'),
+('2846', 'A janela de esquina do meu primo:', NULL, '11407', NULL, NULL, NULL, '0', '4', '1', NULL, 'Cosac naify', '2', NULL, '1', NULL, '0'),
+('2847', 'com  certeza tenho amor', NULL, '10098', NULL, NULL, NULL, '0', '4', '1', NULL, 'GAUDI editorial', '2', NULL, '1', NULL, '0'),
+('2848', 'Correio do tempo', NULL, '9504', NULL, NULL, NULL, '0', '4', '1', NULL, 'Objetive', '1', NULL, '1', NULL, '0'),
+('2849', 'O cobrador que lia Heidegger', NULL, '8445', NULL, NULL, NULL, '0', '4', '1', NULL, 'AymarÃ¡', '1', NULL, '1', NULL, '0'),
+('2850', 'Historias de Carnaval', NULL, '8599', NULL, NULL, NULL, '0', '4', '1', NULL, 'Continente', '1', NULL, '1', NULL, '0'),
+('2851', 'historias de  futebol ', NULL, '5950', NULL, NULL, NULL, '0', '4', '1', NULL, 'Scipione', '1', NULL, '1', NULL, '0'),
+('2852', 'Volta ao mundo dos contos nas asas de  um  pÃ¡ssaro', NULL, '5715', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediÃ§Ãµes SM', '1', NULL, '1', NULL, '0'),
+('2853', 'os 100 melhores contos humor ', NULL, '4095', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ediouro', '1', NULL, '1', NULL, '0'),
+('2854', 'o que quer uma mulher', NULL, '11200', NULL, NULL, NULL, '0', '4', '1', NULL, 'fabbrica de ideias editoras ', '2', NULL, '1', NULL, '0'),
+('2855', '7 x 7 contos crus', NULL, '8322', NULL, NULL, NULL, '0', '4', '1', NULL, 'comboio de corda ', '1', NULL, '1', NULL, '0'),
+('2856', 'mar de historias fim do sÃ©culo ', NULL, '9413', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '6', NULL, '1', NULL, '0'),
+('2857', 'antologia meus contos prefeiridos', NULL, '4893', NULL, NULL, NULL, '0', '4', '1', NULL, 'rocco', '1', NULL, '1', NULL, '0'),
+('2858', 'antologia meus contos preferidos', NULL, '4907', NULL, NULL, NULL, '0', '4', '1', NULL, 'rocco', '1', NULL, '1', NULL, '0'),
+('2859', 'o ladrao honesto', NULL, '10770', NULL, NULL, NULL, '0', '4', '1', NULL, 'kalinka', '1', NULL, '1', NULL, '0'),
+('2860', 'me leva Brasil ', NULL, '5102', NULL, NULL, NULL, '0', '4', '1', NULL, 'globo', '1', NULL, '0', NULL, '0'),
+('2861', 'contos antolÃ³gicos de Roniwalter jatobÃ¡', NULL, '9529', NULL, NULL, NULL, '0', '4', '1', NULL, 'nova Alexandria', '1', NULL, '0', NULL, '0'),
+('2862', 'Aquarelas do Brasil contos da nossa musica popular', NULL, '4298', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro LTDA', '1', NULL, '0', NULL, '0'),
+('2863', '70 historinhas ', NULL, '5894', NULL, NULL, NULL, '0', '4', '1', NULL, 'record LTDA', '10', NULL, '0', NULL, '0'),
+('2864', 'A velha Izergul e outros contos', NULL, '10780', NULL, NULL, NULL, '0', '4', '1', NULL, 'kalinka', '1', NULL, '0', NULL, '0'),
+('2865', 'MC Melhores poemas ', NULL, '7259', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global', '8', NULL, '0', NULL, '0'),
+('2866', 'o melhor do conto brasileiro', NULL, '5511', NULL, NULL, NULL, '0', '4', '1', NULL, 'Jose olimpio LTDA', '15', NULL, '0', NULL, '0'),
+('2867', 'contos populares do brasil', NULL, '5180', NULL, NULL, NULL, '0', '4', '1', NULL, 'landy editora', '1', NULL, '0', NULL, '0'),
+('2868', 'o capote', NULL, '9442', NULL, NULL, NULL, '0', '4', '1', NULL, '34', '2', NULL, '0', NULL, '0'),
+('2869', 'contos de sebastopol', NULL, '10844', NULL, NULL, NULL, '0', '4', '1', NULL, 'circuito', '1', NULL, '0', NULL, '0'),
+('2870', 'contos de sebastopol', NULL, '10845', NULL, NULL, NULL, '0', '4', '1', NULL, 'circuito', '1', NULL, '0', NULL, '0'),
+('2871', 'o reflexo perdido e outros contos insensatos', NULL, '10655', NULL, NULL, NULL, '0', '4', '1', NULL, 'estaÃ§Ã£o liberdade', '1', NULL, '0', NULL, '0'),
+('2872', 'Coisas que o tempo levou ', NULL, '4017', NULL, NULL, NULL, '0', '4', '1', NULL, 'EdiÃ§Ãµes DemÃ³crito rocha', '1', NULL, '1', NULL, '0'),
+('2873', 'Os cavalinhos de platiplanto ', NULL, '419', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bertrand Brasil', '20', NULL, '1', NULL, '0'),
+('2874', 'Os cavalinhos de platiplanto', NULL, '5762', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bertrand Brasil', '25', NULL, '1', NULL, '0'),
+('2875', 'Os cavalinhos de Platiplanto', NULL, '2323', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bertrand Brasil', '23', NULL, '1', NULL, '0'),
+('2876', 'A morte da porta-estandarte Tati, a garota ', NULL, '8356', NULL, NULL, NULL, '0', '4', '1', NULL, 'JosÃ© Olympio ', '18', NULL, '1', NULL, '0'),
+('2877', 'Contos da montanha ', NULL, '5812', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova fronteira ', '7', NULL, '1', NULL, '0'),
+('2878', 'Contos da Montanha ', NULL, '5811', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova fronteira ', '7', NULL, '1', NULL, '0'),
+('2879', 'Contos da Montanha ', NULL, '5810', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova Fronteira ', '7', NULL, '1', NULL, '0'),
+('2880', 'Contos AntolÃ³gicos ', NULL, '5829', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova alexandria', '1', NULL, '1', NULL, '0'),
+('2881', 'Nove, Novena ', NULL, '228', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '4', NULL, '1', NULL, '0'),
+('2882', 'O PirotÃ©cnico Zacarias ', NULL, '8605', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('2883', 'Teresa que Esperava as Uvas ', NULL, '5939', NULL, NULL, NULL, '0', '4', '1', NULL, 'GeraÃ§Ã£o editorial ', '2', NULL, '1', NULL, '0'),
+('2884', 'Leituras de escritor ', NULL, '8372', NULL, NULL, NULL, '0', '4', '1', NULL, 'Comboio de corda ', '2', NULL, '1', NULL, '0'),
+('2885', 'historias pitorescas', NULL, '1035', NULL, NULL, NULL, '0', '4', '1', NULL, 'nova fronteira', '3', NULL, '0', NULL, '0'),
+('2886', 'plebiscitos outros contos', NULL, '1080', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '1', NULL, '0', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2887', 'CivilizaÃ§Ã£o e outros contos', NULL, '1076', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '1', NULL, '0', NULL, '0'),
+('2888', 'O alienista e o espelho', NULL, '1061', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '2', NULL, '0', NULL, '0'),
+('2889', 'O homem que sabia JavanÃªs ', NULL, '1067', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '2', NULL, '0', NULL, '0'),
+('2890', 'A confissÃ£o de leontina', NULL, '1082', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '1', NULL, '0', NULL, '0'),
+('2891', 'A confissÃ£o de leontina ', NULL, '1081', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '1', NULL, '0', NULL, '0'),
+('2892', 'civilizaÃ§Ã£o e outros contos  ', NULL, '1075', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '1', NULL, '0', NULL, '0'),
+('2893', 'Romance negro feliz ano novo e outros contos ', NULL, '1057', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '2', NULL, '0', NULL, '0'),
+('2894', 'O contistas e outras historias ', NULL, '1066', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '1', NULL, '0', NULL, '0'),
+('2895', 'Romance negro feliz ano novo e outros contos', NULL, '1060', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '2', NULL, '0', NULL, '0'),
+('2896', 'Plebiscitos e outros contos', NULL, '1079', NULL, NULL, NULL, '0', '4', '1', NULL, 'ediouro', '1', NULL, '0', NULL, '0'),
+('2897', 'Cobras em compota', NULL, '1681', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '0', NULL, '0'),
+('2898', 'cobras em compota', NULL, '6083', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '0', NULL, '0'),
+('2899', 'Cobras em compotas', NULL, '6079', NULL, NULL, NULL, '0', '3', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '0', NULL, '0'),
+('2900', 'cobras em compota', NULL, '6084', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '0', NULL, '0'),
+('2901', 'cobras em compotas', NULL, '6082', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '0', NULL, '0'),
+('2902', 'cobras em compotas', NULL, '6080', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '0', NULL, '0'),
+('2903', 'Cabelos molhados ', NULL, '6121', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '1', NULL, '0'),
+('2904', 'Cabelos molhados ', NULL, '6126', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '1', NULL, '0'),
+('2905', 'Cabelos molhados ', NULL, '6124', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '1', NULL, '0'),
+('2906', 'Cabelos molhados ', NULL, '6122', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '1', NULL, '0'),
+('2907', 'Cabelos molhados ', NULL, '6123', NULL, NULL, NULL, '0', '4', '1', NULL, 'MinistÃ©rio da educaÃ§Ã£o ', '1', NULL, '1', NULL, '0'),
+('2908', 'Melhores contos ', NULL, '11295', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova Aguiar', '2', NULL, '1', NULL, '0'),
+('2909', 'Contos reunidos ', NULL, '4897', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras', '3', NULL, '1', NULL, '0'),
+('2910', 'Contos reunidos ', NULL, '4912', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras', '3', NULL, '1', NULL, '0'),
+('2911', 'Antologia do vampiro interario', NULL, '9523', NULL, NULL, NULL, '0', '4', '1', NULL, 'Berlendis e vertecchia', '1', NULL, '1', NULL, '0'),
+('2912', 'Contos satÃ­ricos do conselheiro xx', NULL, '11241', NULL, NULL, NULL, '0', '4', '1', NULL, 'zit grÃ¡fica ', '2', NULL, '1', NULL, '0'),
+('2913', 'A viuvÃ¡ do vestido encarnado ', NULL, '4027', NULL, NULL, NULL, '0', '4', '1', NULL, 'Record', '1', NULL, '1', NULL, '0'),
+('2914', 'A viuvÃ¡ do vestido encarnado ', NULL, '4029', NULL, NULL, NULL, '0', '4', '1', NULL, 'Record', '1', NULL, '1', NULL, '0'),
+('2915', 'A viuvÃ¡ do vestido encarnado ', NULL, '4030', NULL, NULL, NULL, '0', '4', '1', NULL, 'Record', '1', NULL, '1', NULL, '0'),
+('2916', 'A viuvÃ¡ do vestido encarnado ', NULL, '4028', NULL, NULL, NULL, '0', '4', '1', NULL, 'Record', '1', NULL, '1', NULL, '0'),
+('2917', 'Contos reunidos ', NULL, '759', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '3', NULL, '1', NULL, '0'),
+('2918', 'Contos reunidos ', NULL, '2356', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '3', NULL, '1', NULL, '0'),
+('2919', 'Os melhores Contos Brasileiros de todos os Tempos', NULL, '8403', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ediouro', '3', NULL, '1', NULL, '0'),
+('2920', 'Contos tradicionais do Brasil', NULL, '3108', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '13', NULL, '1', NULL, '0'),
+('2921', 'Contos tradicionais do Brasil ', NULL, '5678', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '8', NULL, '1', NULL, '0'),
+('2922', 'Contos tradicionais do Brasil', NULL, '3107', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '13', NULL, '1', NULL, '0'),
+('2923', 'Contos tradicionais do Brasil', NULL, '3106', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '13', NULL, '1', NULL, '0'),
+('2924', 'Contos tradicionais do Brasil', NULL, '7059', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '8', NULL, '1', NULL, '0'),
+('2925', 'Contos tradicionais do Brasil', NULL, '3109', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global', '13', NULL, '1', NULL, '0'),
+('2926', 'Contos tradicionais do Brasil ', NULL, '5421', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '13', NULL, '1', NULL, '0'),
+('2927', 'Historias de humor ', NULL, 'Lc 296', NULL, NULL, NULL, '0', '4', '1', NULL, 'Scipione ', '1', NULL, '0', NULL, '0'),
+('2928', 'Historias de humor', NULL, 'lc 301', NULL, NULL, NULL, '0', '4', '1', NULL, 'scipione', '1', NULL, '0', NULL, '0'),
+('2929', 'historias de humor', NULL, 'lc 299', NULL, NULL, NULL, '0', '4', '1', NULL, 'scipione', '1', NULL, '0', NULL, '0'),
+('2930', 'Historias de humor', NULL, 'lc300', NULL, NULL, NULL, '0', '4', '1', NULL, 'scipione', '1', NULL, '0', NULL, '0'),
+('2931', 'historias de humor', NULL, 'lc 295', NULL, NULL, NULL, '0', '4', '1', NULL, 'scipione', '1', NULL, '0', NULL, '0'),
+('2932', 'Historias de humor ', NULL, 'lc 298', NULL, NULL, NULL, '0', '4', '1', NULL, 'scipione', '1', NULL, '1', NULL, '0'),
+('2933', 'historias de humor ', NULL, 'lc 302', NULL, NULL, NULL, '0', '4', '1', NULL, 'scipione', '1', NULL, '1', NULL, '0'),
+('2934', 'O Peru de Natal ', NULL, 'lc 14', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ã¡tica', '1', NULL, '1', NULL, '0'),
+('2935', 'O Peru de Natal ', NULL, 'lc 15', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2936', 'O peru de natal ', NULL, 'lc 12', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ãtica ', '1', NULL, '1', NULL, '0'),
+('2937', 'O peru de natal ', NULL, 'lc 16', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2938', 'O peru de natal ', NULL, 'lc 13', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2939', 'O peru de natal ', NULL, 'lc 09', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2940', 'O peru de natal ', NULL, 'lc 10', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ãtica', '1', NULL, '1', NULL, '0'),
+('2941', 'O novo manifesto ', NULL, 'lc 235', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins fonte ', '1', NULL, '1', NULL, '0'),
+('2942', 'Novo manifesto ', NULL, 'lc231', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins fontes ', '1', NULL, '1', NULL, '0'),
+('2943', 'O Novo Manifesto ', NULL, 'lc 236', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins fontes ', '1', NULL, '1', NULL, '0'),
+('2944', 'o Novo Manifesto ', NULL, 'lc 232', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins fontes ', '1', NULL, '1', NULL, '0'),
+('2945', 'O Novo manifesto ', NULL, 'lc 234', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins fontes ', '1', NULL, '1', NULL, '0'),
+('2946', 'O novo Manifesto ', NULL, 'lc 233', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins fontes ', '1', NULL, '1', NULL, '0'),
+('2947', 'O novo manifesto ', NULL, 'lc 237', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins fontes ', '1', NULL, '1', NULL, '0'),
+('2948', 'Literatura em minha casa ', NULL, 'lc 77', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('2949', 'Literatura em minha casa ', NULL, 'lc 76', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('2950', 'Literatura em minha casa ', NULL, 'lc 75', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('2951', 'Literatura em minha casa ', NULL, 'lc 74', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('2952', 'Literatura em minha casa ', NULL, 'lc 78', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('2953', 'Literatura em minha casa ', NULL, 'lc 79', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('2954', 'Literatura em minha casa ', NULL, 'lc 73', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('2955', 'Nossas palavras ', NULL, 'lc 170', NULL, NULL, NULL, '0', '4', '1', NULL, 'JosÃ© olympio ', '1', NULL, '1', NULL, '0'),
+('2956', 'Nossas palavras ', NULL, 'lc 169', NULL, NULL, NULL, '0', '4', '1', NULL, 'JosÃ© olympio ', '1', NULL, '1', NULL, '0'),
+('2957', 'Nossas palavras ', NULL, 'lc 167', NULL, NULL, NULL, '0', '4', '1', NULL, 'JosÃ© olympio ', '1', NULL, '1', NULL, '0'),
+('2958', 'Nossas palavras ', NULL, 'lc 173', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© olympio ', '1', NULL, '1', NULL, '0'),
+('2959', 'Nossas palavras ', NULL, 'lc 174', NULL, NULL, NULL, '0', '4', '1', NULL, 'JosÃ© olympio ', '1', NULL, '1', NULL, '0'),
+('2960', 'Nossas palavras', NULL, 'lc 172', NULL, NULL, NULL, '0', '4', '1', NULL, 'JosÃ© olympio ', '1', NULL, '1', NULL, '0'),
+('2961', 'Deixa que eu conto', NULL, 'lc 139', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '1', NULL, '1', NULL, '0'),
+('2962', 'Deixa que eu conto', NULL, 'lc 136', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '1', NULL, '1', NULL, '0'),
+('2963', 'Deixa que eu conto', NULL, 'lc 135', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '1', NULL, '1', NULL, '0'),
+('2964', 'Deixa que eu conto', NULL, 'lc 140', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '1', NULL, '1', NULL, '0'),
+('2965', 'Deixa que eu conto ', NULL, 'lc 137', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '1', NULL, '1', NULL, '0'),
+('2966', 'Deixa que eu conto ', NULL, 'lc 138', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '1', NULL, '1', NULL, '0'),
+('2967', 'Olhar de descoberta ', NULL, 'lc 205', NULL, NULL, NULL, '0', '4', '1', NULL, 'Melhoramentos ', '1', NULL, '1', NULL, '0'),
+('2968', 'Olhar de Descoberta ', NULL, 'lc 206', NULL, NULL, NULL, '0', '4', '1', NULL, 'Melhoramentos', '1', NULL, '1', NULL, '0'),
+('2969', 'Olhar de descoberta ', NULL, 'lc 200', NULL, NULL, NULL, '0', '4', '1', NULL, 'Melhoramento ', '1', NULL, '1', NULL, '0'),
+('2970', 'Olhar de descoberta ', NULL, 'lc 203', NULL, NULL, NULL, '0', '4', '1', NULL, 'Melhoramento', '1', NULL, '1', NULL, '0'),
+('2971', 'Olhar de descoberta ', NULL, 'lc 201', NULL, NULL, NULL, '0', '4', '1', NULL, 'Melhoramento', '1', NULL, '1', NULL, '0'),
+('2972', 'Olhar de descoberta ', NULL, 'lc 202', NULL, NULL, NULL, '0', '4', '1', NULL, 'Melhoramento ', '1', NULL, '1', NULL, '0'),
+('2973', 'O novo Manifesto ', NULL, 'lc 238', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins fontes ', '1', NULL, '1', NULL, '0'),
+('2974', 'As Eternas coincidÃªncias ', NULL, 'lc 43', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bertrand Brasil', '1', NULL, '1', NULL, '0'),
+('2975', 'As Eternas coincidÃªncias ', NULL, 'lc 45', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bertrand Brasil ', '1', NULL, '1', NULL, '0'),
+('2976', 'As Eternas coincidÃªncias ', NULL, 'lc 42', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bartrand Brasil ', '1', NULL, '1', NULL, '0'),
+('2977', 'As Eternas coincidÃªncias ', NULL, 'lc 46', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bertrand Brasil ', '1', NULL, '1', NULL, '0'),
+('2978', 'As Eternas coincidÃªncias ', NULL, 'lc 44', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bertrand Brasil ', '1', NULL, '1', NULL, '0'),
+('2979', 'As Eternas coincidÃªncias ', NULL, 'lc 41', NULL, NULL, NULL, '0', '4', '1', NULL, 'Bertrand Brasil ', '1', NULL, '1', NULL, '0'),
+('2980', 'Era uma vez um conto ', NULL, 'lc 106', NULL, NULL, NULL, '0', '4', '1', NULL, 'companhia das letrinhas ', '1', NULL, '1', NULL, '0'),
+('2981', 'Era uma vez um conto ', NULL, 'lc 108 ', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letrinhas ', '1', NULL, '1', NULL, '0'),
+('2982', 'Era uma vez um conto ', NULL, 'lc 104', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letrinhas ', '1', NULL, '1', NULL, '0'),
+('2983', 'Era uma vez um conto ', NULL, 'lc 105', NULL, NULL, NULL, '0', '4', '1', NULL, '', '1', NULL, '1', NULL, '0'),
+('2984', 'NinguÃ©m Ã© de ninguÃ©m', NULL, '10.525', NULL, NULL, NULL, '0', '9', '1', NULL, 'Centro de Estudos Vida ', '', NULL, '1', NULL, '0'),
+('2985', 'POKÃ‰MON  - HEART GOLD & SOUL SILVER - 01', NULL, 'FL 115', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('2986', 'RashÃ´mon e outros contos ', NULL, '11.400', NULL, NULL, NULL, '0', '4', '1', NULL, 'Lunna', '1', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('2987', 'A sombra do pai', NULL, '11.873', NULL, NULL, NULL, '0', '4', '1', NULL, 'Premius', '1', NULL, '1', NULL, '0'),
+('2988', 'Turma da MÃ´nica  48', NULL, 'FL 130', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '', NULL, '1', NULL, '0'),
+('2989', 'O silencio dos amantes', NULL, '7290', NULL, NULL, NULL, '0', '4', '1', NULL, 'record ', '5', NULL, '1', NULL, '0'),
+('2990', '70 historinhas  ', NULL, '679', NULL, NULL, NULL, '0', '4', '1', NULL, 'record ', '7', NULL, '1', NULL, '0'),
+('2991', 'um ninho de mafagafes cheio de mafagafinhos ', NULL, '9518', NULL, NULL, NULL, '0', '4', '1', NULL, 'republica federal do Brasil ', '2', NULL, '1', NULL, '0'),
+('2992', 'Contos de aprendiz', NULL, '4193', NULL, NULL, NULL, '0', '4', '1', NULL, 'civilizacao brasileira ', '49', NULL, '1', NULL, '0'),
+('2993', 'Melhores contos ', NULL, '5438', NULL, NULL, NULL, '0', '4', '1', NULL, 'gaia', '3', NULL, '1', NULL, '0'),
+('2994', 'Melhores contos ', NULL, '7256', NULL, NULL, NULL, '0', '4', '1', NULL, 'global ', '5', NULL, '0', NULL, '0'),
+('2995', 'Melhores contos ', NULL, '7258', NULL, NULL, NULL, '0', '4', '1', NULL, 'global', '1', NULL, '0', NULL, '0'),
+('2996', 'Melhores contos ', NULL, '7257', NULL, NULL, NULL, '0', '4', '1', NULL, 'global', '1', NULL, '1', NULL, '0'),
+('2997', 'Melhores contos ', NULL, '7009', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global', '12', NULL, '1', NULL, '0'),
+('2998', 'Melhores contos ', NULL, '7255', NULL, NULL, NULL, '0', '3', '1', NULL, 'global ', '6', NULL, '1', NULL, '0'),
+('2999', 'Melhores contos ', NULL, '7260', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global', '4', NULL, '0', NULL, '0'),
+('3000', 'Melhores contos ', NULL, '7244', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global', '2', NULL, '1', NULL, '0'),
+('3001', 'Melhores contos ', NULL, '7236', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global', '8', NULL, '1', NULL, '0'),
+('3002', 'Melhores contos ', NULL, '7266', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global', '12', NULL, '1', NULL, '0'),
+('3004', 'Amor a Brasileira Contos', NULL, '5757', NULL, NULL, NULL, '0', '4', '1', NULL, 'l. G. E. ', '1', NULL, '0', NULL, '0'),
+('3005', 'Micromegas e outros contos ', NULL, '10789', NULL, NULL, NULL, '0', '4', '1', NULL, 'LAB', '1', NULL, '1', NULL, '0'),
+('3006', 'Micromegas e outros contos ', NULL, '10788', NULL, NULL, NULL, '0', '4', '1', NULL, 'Edlab', '1', NULL, '1', NULL, '0'),
+('3007', 'A velha izerguil', NULL, '10779', NULL, NULL, NULL, '0', '4', '1', NULL, 'Kalinka', '1', NULL, '1', NULL, '0'),
+('3008', 'Melhores Contos', NULL, '2321', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global', '4', NULL, '1', NULL, '0'),
+('3009', 'SeminÃ¡rio dos Ratos', NULL, '8603', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('3011', 'Contos mais que minimos', NULL, '8370', NULL, NULL, NULL, '0', '4', '1', NULL, 'Tinta negra ', '1', NULL, '1', NULL, '0'),
+('3012', 'Sete contos ', NULL, '358', NULL, NULL, NULL, '0', '4', '1', NULL, 'SÃ£o Paulo ', '1', NULL, '1', NULL, '0'),
+('3013', 'O Labatruz e outras desventuras', NULL, '10339', NULL, NULL, NULL, '0', '4', '1', NULL, 'SÃ£o Paulo: quatro cantos ', '1', NULL, '1', NULL, '0'),
+('3014', 'De primeira Viagem ', NULL, '4266', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '2', NULL, '1', NULL, '0'),
+('3015', 'NÃ³s e outros Historias de diferentes Culturas', NULL, '741', NULL, NULL, NULL, '0', '4', '1', NULL, 'Atica', '1', NULL, '1', NULL, '0'),
+('3016', 'NÃ³s e outros Historias de diferentes Culturas', NULL, '742', NULL, NULL, NULL, '0', '4', '1', NULL, 'Atica', '1', NULL, '1', NULL, '0'),
+('3017', 'Para Gostar de Ler Volume 11', NULL, '732', NULL, NULL, NULL, '0', '4', '1', NULL, 'Atica', '8', NULL, '1', NULL, '0'),
+('3018', 'Gostar de Ler volume 12', NULL, '733', NULL, NULL, NULL, '0', '4', '1', NULL, 'Atica', '8', NULL, '1', NULL, '0'),
+('3019', 'Para Gostar de Ler Volume 11', NULL, '731', NULL, NULL, NULL, '0', '4', '1', NULL, 'Atica', '8', NULL, '1', NULL, '0'),
+('3020', 'Contos de outros cantos ', NULL, '10905', NULL, NULL, NULL, '0', '4', '1', NULL, 'Encrenca', '1', NULL, '1', NULL, '0'),
+('3021', 'Nossa Patria Nossa Lingua', NULL, '8609', NULL, NULL, NULL, '0', '4', '1', NULL, 'Panda books', '1', NULL, '1', NULL, '0'),
+('3022', 'O pendulo do relogio ', NULL, '8366', NULL, NULL, NULL, '0', '4', '1', NULL, 'Manoli', '1', NULL, '1', NULL, '0'),
+('3023', 'Leite do Peito ', NULL, '4265', NULL, NULL, NULL, '0', '4', '1', NULL, 'Mazza', '1', NULL, '1', NULL, '0'),
+('3024', 'Melhores contos ', NULL, '7235', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '1', NULL, '1', NULL, '0'),
+('3025', 'Venha ver o por do sol e outros contos ', NULL, '4246', NULL, NULL, NULL, '0', '4', '1', NULL, 'Atica', '20', NULL, '1', NULL, '0'),
+('3026', 'Dizem que os caes veem coisas ', NULL, '2735', NULL, NULL, NULL, '0', '4', '1', NULL, 'UFC', '4', NULL, '1', NULL, '0'),
+('3027', 'Gol de Padre ', NULL, '7162', NULL, NULL, NULL, '0', '4', '1', NULL, 'Atica', '7', NULL, '1', NULL, '0'),
+('3028', 'A estrutura da bolha de sabÃ£o ', NULL, '9408', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das Letras ', '1', NULL, '1', NULL, '0'),
+('3029', 'Perdidos na selva amazÃ³nica', NULL, '2745', NULL, NULL, NULL, '0', '4', '1', NULL, 'Edson de sousa Aguiar', '1', NULL, '1', NULL, '0'),
+('3030', 'Coletivo 21', NULL, '9441', NULL, NULL, NULL, '0', '4', '1', NULL, 'AutÃªntica ', '1', NULL, '1', NULL, '0'),
+('3031', 'O Carnaval dos animais ', NULL, '4249', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ediouro', '1', NULL, '1', NULL, '0'),
+('3032', 'Quarteto Magico', NULL, '10668', NULL, NULL, NULL, '0', '4', '1', NULL, 'AutÃªntica', '1', NULL, '1', NULL, '0'),
+('3033', 'TrapiÃ¡', NULL, '7305', NULL, NULL, NULL, '0', '4', '1', NULL, 'UFC', '5', NULL, '1', NULL, '0'),
+('3034', 'Quarteto Magico', NULL, '10669', NULL, NULL, NULL, '0', '4', '1', NULL, 'AutÃªntica', '1', NULL, '1', NULL, '0'),
+('3035', 'Entre a seca e a garoa', NULL, '745', NULL, NULL, NULL, '0', '4', '1', NULL, 'Atica', '1', NULL, '1', NULL, '0'),
+('3036', 'InvenÃ§Ã£o memoria ', NULL, '5825', NULL, NULL, NULL, '0', '4', '1', NULL, 'Prumo', '1', NULL, '1', NULL, '0'),
+('3037', 'Antes do baile verde', NULL, '8439', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das letras ', '1', NULL, '1', NULL, '0'),
+('3038', 'Os melhores contos', NULL, '216', NULL, NULL, NULL, '0', '4', '1', NULL, 'Global ', '3', NULL, '1', NULL, '0'),
+('3039', 'Conterraneos ', NULL, '7039', NULL, NULL, NULL, '0', '4', '1', NULL, 'Banco do Nordeste do Brasil ', '1', NULL, '1', NULL, '0'),
+('3040', 'Entre a seca e a garoa ', NULL, '715', NULL, NULL, NULL, '0', '3', '1', NULL, 'Atica', '1', NULL, '1', NULL, '0'),
+('3041', 'Contos da rua brocÃ¡', NULL, '604', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins fontes ', '1', NULL, '1', NULL, '0'),
+('3042', 'LeÃ£o de chacara ', NULL, '5467', NULL, NULL, NULL, '0', '4', '1', NULL, 'Cosac naify', '2', NULL, '1', NULL, '0'),
+('3043', 'Vesperas', NULL, '5783', NULL, NULL, NULL, '0', '4', '1', NULL, 'Prumo', '1', NULL, '1', NULL, '0'),
+('3044', 'Contos de aprendiz ', NULL, '657', NULL, NULL, NULL, '0', '4', '1', NULL, 'record', '36', NULL, '1', NULL, '0'),
+('3045', 'Paredes vazadas ', NULL, '391', NULL, NULL, NULL, '0', '4', '1', NULL, 'Memorias futuras ', '2', NULL, '1', NULL, '0'),
+('3046', 'Em pleno castigo ', NULL, '423', NULL, NULL, NULL, '0', '4', '1', NULL, 'Hucitec', '2', NULL, '1', NULL, '0'),
+('3047', 'Entre a Seca e a Garoa', NULL, '5658', NULL, NULL, NULL, '0', '4', '1', NULL, 'Abril educaÃ§Ã£o ', '1', NULL, '1', NULL, '0'),
+('3072', 'O conde de monte Cristo', NULL, '11859', NULL, NULL, NULL, '0', '5', '1', NULL, 'scipione ', '2', NULL, '1', NULL, '0'),
+('3073', 'Dom Quixote', NULL, '11070', NULL, NULL, NULL, '0', '5', '1', NULL, 'Richmond educaÃ§Ã£o ', '1', NULL, '0', NULL, '0'),
+('3074', 'Romance da onÃ§a dragona ', NULL, '5716', NULL, NULL, NULL, '0', '5', '1', NULL, 'Graphia ', '1', NULL, '1', NULL, '0'),
+('3075', 'Esses livros dentro da gente ', NULL, '11458', NULL, NULL, NULL, '0', '5', '1', NULL, 'Imperial', '2', NULL, '1', NULL, '0'),
+('3076', 'o grumente e o tuminamba', NULL, '11249', NULL, NULL, NULL, '0', '5', '1', NULL, 'RHJ', '2', NULL, '0', NULL, '0'),
+('3077', 'As gÃ©meas da famÃ­lia ', NULL, '10839', NULL, NULL, NULL, '0', '5', '1', NULL, 'Globo', '2', NULL, '0', NULL, '0'),
+('3078', 'cabra cega', NULL, '11459', NULL, NULL, NULL, '0', '5', '1', NULL, 'novo ser ', '2', NULL, '1', NULL, '0'),
+('3079', 'o corcel negro', NULL, '4189', NULL, NULL, NULL, '0', '5', '1', NULL, 'record', '2', NULL, '1', NULL, '0'),
+('3080', 'O aprendizado de pequena Ã¡rvore', NULL, '4191', NULL, NULL, NULL, '0', '5', '1', NULL, 'record', '3', NULL, '1', NULL, '0'),
+('3081', 'Tudo ao mesmo tempo agora', NULL, '11263', NULL, NULL, NULL, '0', '5', '1', NULL, 'scipione ', '1', NULL, '1', NULL, '0'),
+('3082', 'Grogue ', NULL, '11412', NULL, NULL, NULL, '0', '5', '1', NULL, 'IBEP', '1', NULL, '1', NULL, '0'),
+('3083', 'Sono de uma noite de verÃ£o', NULL, '11355', NULL, NULL, NULL, '0', '5', '1', NULL, 'Anzol', '1', NULL, '1', NULL, '0'),
+('3084', 'Minisaia Baton e futebol ', NULL, '11204', NULL, NULL, NULL, '0', '5', '1', NULL, 'IMOÂ´s', '2', NULL, '1', NULL, '0'),
+('3085', 'O vencedor ', NULL, '718', NULL, NULL, NULL, '0', '5', '1', NULL, 'Atica', '1', NULL, '1', NULL, '0'),
+('3086', 'A sardinha ansiosa', NULL, '11220', NULL, NULL, NULL, '0', '5', '1', NULL, 'trioleca casa ', '2', NULL, '1', NULL, '0'),
+('3087', 'As gÃ©meas da famÃ­lia ', NULL, '10838', NULL, NULL, NULL, '0', '5', '1', NULL, 'Globo', '2', NULL, '1', NULL, '0'),
+('3088', 'Lisboa: Um sonho ,um pesadelo', NULL, '10819', NULL, NULL, NULL, '0', '5', '1', NULL, 'FGV', '2', NULL, '0', NULL, '0'),
+('3089', 'CresÃ§er e perigoso', NULL, '11090', NULL, NULL, NULL, '0', '5', '1', NULL, 'scipione', '1', NULL, '1', NULL, '0'),
+('3090', 'O rapaz que nÃ£o era de liverpool', NULL, '11280', NULL, NULL, NULL, '0', '5', '1', NULL, 'SM', '3', NULL, '1', NULL, '0'),
+('3091', 'Vai encarar ? Lidando com a agressividade', NULL, '711', NULL, NULL, NULL, '0', '5', '1', NULL, 'Moderna', '1', NULL, '1', NULL, '0'),
+('3092', 'Uma Historia Possivel ', NULL, '11338', NULL, NULL, NULL, '0', '5', '1', NULL, 'olhodevidro', '1', NULL, '0', NULL, '0'),
+('3093', 'Jogo Da Memoria', NULL, '11153', NULL, NULL, NULL, '0', '5', '1', NULL, 'Bellaatrix', '2', NULL, '1', NULL, '0'),
+('3095', 'Bateu bobeira e outros babados ', NULL, '7047', NULL, NULL, NULL, '0', '5', '1', NULL, 'Moderna', '2', NULL, '1', NULL, '0'),
+('3096', 'No caminho dos sonhos', NULL, '4207', NULL, NULL, NULL, '0', '5', '1', NULL, 'Atica', '2', NULL, '1', NULL, '0'),
+('3097', 'o bilhete premiado ', NULL, '8419', NULL, NULL, NULL, '0', '5', '1', NULL, 'CominicaÃ§Ãµes', '1', NULL, '1', NULL, '0'),
+('3098', 'IrmÃ£os para sempre ', NULL, '11240', NULL, NULL, NULL, '0', '5', '1', NULL, 'Anzol', '1', NULL, '1', NULL, '0'),
+('3099', 'O irmÃ£o que tu me deste', NULL, '10777', NULL, NULL, NULL, '0', '5', '1', NULL, 'nova fronteira', '3', NULL, '1', NULL, '0'),
+('3100', 'Uma menina estranha ', NULL, '10.154', NULL, NULL, NULL, '0', '2', '1', NULL, 'Editora das Letrinhas', '1', NULL, '1', NULL, '0'),
+('3101', 'Bebel Hotel ', NULL, '8410', NULL, NULL, NULL, '0', '5', '1', NULL, 'scipione', '1', NULL, '1', NULL, '0'),
+('3102', 'Uma alegria selvagem ', NULL, '4175', NULL, NULL, NULL, '0', '5', '1', NULL, 'Manati', '3', NULL, '1', NULL, '0'),
+('3103', 'TrÃªs amizades', NULL, '9426', NULL, NULL, NULL, '0', '5', '1', NULL, 'Livraria saraiva', '1', NULL, '1', NULL, '0'),
+('3104', 'Meu pai nÃ£o mora mais aqui ', NULL, '5887', NULL, NULL, NULL, '0', '5', '1', NULL, 'Biruta', '1', NULL, '1', NULL, '0'),
+('3105', 'Os RepÃ³rteres Clandestinos', NULL, '9449', NULL, NULL, NULL, '0', '5', '1', NULL, 'Callis', '1', NULL, '1', NULL, '0'),
+('3106', 'Romeu e julieta', NULL, '8597', NULL, NULL, NULL, '0', '5', '1', NULL, 'Paulinas', '2', NULL, '1', NULL, '0'),
+('3107', 'Desenho Mudo', NULL, '8426', NULL, NULL, NULL, '0', '5', '1', NULL, 'Saraiva', '1', NULL, '1', NULL, '0'),
+('3108', 'Labirinto no escuro', NULL, '10548', NULL, NULL, NULL, '0', '5', '1', NULL, 'Positivo', '1', NULL, '1', NULL, '0'),
+('3109', 'Sangue Fresco', NULL, '10106', NULL, NULL, NULL, '0', '5', '1', NULL, 'Gaudi Editorial ', '26', NULL, '1', NULL, '0'),
+('3110', 'Os Garotos Alem da Trilha ', NULL, '11211', NULL, NULL, NULL, '0', '5', '1', NULL, 'FB', '2', NULL, '1', NULL, '0'),
+('3111', 'Pra onde vÃ£o os dias que passam ', NULL, '11366', NULL, NULL, NULL, '0', '5', '1', NULL, 'IMO`S', '2', NULL, '1', NULL, '0'),
+('3112', '80 Degraus', NULL, '10869', NULL, NULL, NULL, '0', '5', '1', NULL, 'Palavras ', '1', NULL, '1', NULL, '0'),
+('3113', 'Ana NÃ©ri A MÃ£e estimada', NULL, '11205', NULL, NULL, NULL, '0', '5', '1', NULL, 'Van Blade', '1', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('3114', 'O arqueÃ³logo do futuro ', NULL, '4226', NULL, NULL, NULL, '0', '5', '1', NULL, 'Planeta', '1', NULL, '1', NULL, '0'),
+('3115', 'Autobiografia de um super-herÃ³i', NULL, '5697', NULL, NULL, NULL, '0', '5', '1', NULL, 'HEDRA', '1', NULL, '1', NULL, '0'),
+('3117', 'Uma travessia perigosa', NULL, '10823', NULL, NULL, NULL, '0', '5', '1', NULL, 'MediaÃ§Ã£o', '1', NULL, '1', NULL, '0'),
+('3118', 'Alice no paÃ­s das maravilhas ', NULL, '11861', NULL, NULL, NULL, '0', '5', '1', NULL, 'Faro editorial ', '2', NULL, '1', NULL, '0'),
+('3119', 'Dinheiro do cÃ©u', NULL, '4143', NULL, NULL, NULL, '0', '5', '1', NULL, 'Gaia', '8', NULL, '1', NULL, '0'),
+('3120', 'Leo e as caixas de mÃºsicas ', NULL, '10791', NULL, NULL, NULL, '0', '5', '1', NULL, 'Editora da Ponte', '2', NULL, '1', NULL, '0'),
+('3121', 'IrmÃ£os pretos ', NULL, '5780', NULL, NULL, NULL, '0', '5', '1', NULL, 'SM', '1', NULL, '1', NULL, '0'),
+('3122', 'Antes que o mundo acabe', NULL, '4132', NULL, NULL, NULL, '0', '5', '1', NULL, 'Projeto', '8', NULL, '1', NULL, '0'),
+('3123', 'A hora da luta', NULL, '5306', NULL, NULL, NULL, '0', '5', '1', NULL, 'FTD', '14', NULL, '1', NULL, '0'),
+('3124', 'A Maquina ', NULL, '10962', NULL, NULL, NULL, '0', '5', '1', NULL, 'Salamandra ', '1', NULL, '1', NULL, '0'),
+('3125', 'ConfissÃµes de um vira-lata', NULL, '5738', NULL, NULL, NULL, '0', '5', '1', NULL, 'Ediouro', '35', NULL, '1', NULL, '0'),
+('3126', 'O princepe e o mendigo ', NULL, '10716', NULL, NULL, NULL, '0', '5', '1', NULL, 'Farol literÃ¡rio', '1', NULL, '1', NULL, '0'),
+('3127', 'O homem que contava historias', NULL, '4109', NULL, NULL, NULL, '0', '5', '1', NULL, 'Brinque-book', '2', NULL, '1', NULL, '0'),
+('3128', 'Pena de Ganso', NULL, '11095', NULL, NULL, NULL, '0', '5', '1', NULL, 'DCL', '1', NULL, '1', NULL, '0'),
+('3129', 'Os herdeiros do lobo ', NULL, '8655', NULL, NULL, NULL, '0', '5', '1', NULL, 'UDP', '1', NULL, '1', NULL, '0'),
+('3130', 'Whatever', NULL, '8362', NULL, NULL, NULL, '0', '4', '1', NULL, 'Artes e OfÃ­cios', '2', NULL, '1', NULL, '0'),
+('3131', 'Sete Historias ', NULL, '5699', NULL, NULL, NULL, '0', '4', '1', NULL, 'Gaia', '4', NULL, '1', NULL, '0'),
+('3132', 'Princesa Adormecida ', NULL, '11045', NULL, NULL, NULL, '0', '4', '1', NULL, 'Record', '11', NULL, '1', NULL, '0'),
+('3133', 'Berenice detetive', NULL, '2736', NULL, NULL, NULL, '0', '6', '1', NULL, 'Global', '1', NULL, '1', NULL, '0'),
+('3134', 'As Colinas Negras ', NULL, '11746', NULL, NULL, NULL, '0', '5', '1', NULL, 'Pouchain Ramos ', '1', NULL, '1', NULL, '0'),
+('3135', 'As Artimanhas de NapoleÃ£o ', NULL, '10701', NULL, NULL, NULL, '0', '6', '1', NULL, 'Tordesilas ', '2', NULL, '1', NULL, '0'),
+('3136', 'O Trono No Morro', NULL, '11479', NULL, NULL, NULL, '0', '5', '1', NULL, 'Ã€tica', '1', NULL, '1', NULL, '0'),
+('3137', 'O Magico de OZ', NULL, '11860', NULL, NULL, NULL, '0', '5', '1', NULL, 'Faro', '1', NULL, '0', NULL, '0'),
+('3138', 'A Colina dos Suspiros ', NULL, '10955', NULL, NULL, NULL, '0', '5', '1', NULL, 'Pitangua', '1', NULL, '1', NULL, '0'),
+('3139', 'quando tudo muda', NULL, '10649', NULL, NULL, NULL, '0', '5', '1', NULL, 'Panda Books ', '1', NULL, '1', NULL, '0'),
+('3140', 'dom quixote de la  plancha', NULL, '11341', NULL, NULL, NULL, '0', '5', '1', NULL, 'fina', '1', NULL, '1', NULL, '0'),
+('3141', 'a hora da luta ', NULL, '5306', NULL, NULL, NULL, '0', '5', '1', NULL, 'FTD', '14', NULL, '1', NULL, '0'),
+('3143', 'autobiografia de um super-heroi ', NULL, '5697', NULL, NULL, NULL, '0', '2', '1', NULL, 'Hedra', '1', NULL, '1', NULL, '0'),
+('3144', '80 degraus ', NULL, '10869', NULL, NULL, NULL, '0', '4', '1', NULL, 'PPE', '1', NULL, '1', NULL, '0'),
+('3145', 'labirinto no escuro ', NULL, '10548', NULL, NULL, NULL, '0', '5', '1', NULL, 'positivo', '1', NULL, '1', NULL, '0'),
+('3146', 'tres amizades', NULL, '9426', NULL, NULL, NULL, '0', '4', '1', NULL, 'saraiva', '1', NULL, '1', NULL, '0'),
+('3147', 'antes que o mundo acabe ', NULL, '4136', NULL, NULL, NULL, '0', '5', '1', NULL, 'projeto', '8', NULL, '1', NULL, '0'),
+('3148', 'POKÃ‰MON PLATINUM - 01', NULL, 'FL 127', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3149', 'A HIPÃ“TESE DO AMOR', NULL, 'FL 151', NULL, NULL, NULL, '0', '8', '1', NULL, 'ARQUEIRO', '1', NULL, '1', NULL, '0'),
+('3150', 'ONE PIECE 4', NULL, 'MG 124', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3151', 'Do contrato social', NULL, '11.876', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('3152', 'O mito da caverna', NULL, '11.877', NULL, NULL, NULL, '0', '3', '1', NULL, 'Camelot', '1', NULL, '1', NULL, '0'),
+('3153', 'O Banquete e Apologia de SÃ³crates', NULL, '11.878', NULL, NULL, NULL, '0', '3', '1', NULL, 'Camelot', '1', NULL, '1', NULL, '0'),
+('3154', 'Para saber envelhecer e a amizade', NULL, '11.874', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('3155', 'Manifesto do Partido Comunista', NULL, '11.875', NULL, NULL, NULL, '0', '3', '1', NULL, 'Camelot', '', NULL, '1', NULL, '0'),
+('3156', 'Odisseia', NULL, '10.439', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '3Âª', NULL, '2', NULL, '0'),
+('3157', 'MemÃ³rias de um sargento de milÃ­cias', NULL, '2505', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ediouro ', '2Âª', NULL, '1', NULL, '0'),
+('3158', 'HUNTER X HUNTER 12', NULL, 'FL 61', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('3159', 'HUNTER X HUNTER 20', NULL, 'FL 62', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('3160', 'MY HERO ACADEMIA 1', NULL, 'FL 103', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('3161', 'TURMA DA MÃ”NICA JOVEM  49 - NOITE ETERNA', NULL, 'FL 153', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1', NULL, '1', NULL, '0'),
+('3162', 'TURMA DA MÃ”NICA JOVEM 48 - BRINCANDO COM FOGO', NULL, 'FL 152', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1', NULL, '1', NULL, '0'),
+('3163', 'Melhor do que nos filmes', NULL, 'FL 48', NULL, NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '1', NULL, '1', NULL, '0'),
+('3167', 'POKÃ‰MON PLATINUM - 02', NULL, 'FL 128', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3169', 'POKÃ‰MON - DIAMOND & PEARL - 2', NULL, 'FL 140', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3170', 'A Megera Domada', NULL, '10.958', NULL, NULL, NULL, '0', '14', '1', NULL, 'Sieduc', '1', NULL, '2', NULL, '0'),
+('3171', 'Troia - o romance de uma guerra', NULL, '11.345', NULL, NULL, NULL, '0', '13', '1', NULL, 'Mutante', '', NULL, '1', NULL, '0'),
+('3173', 'Transplante de menina', NULL, '5926', NULL, NULL, NULL, '0', '2', '1', NULL, 'Uno', '1', NULL, '1', NULL, '0'),
+('3174', 'Aula de InglÃªs', NULL, '5473', NULL, NULL, NULL, '0', '8', '1', NULL, 'Casa Lygia Bojumga', '1', NULL, '1', NULL, '0'),
+('3175', 'A construÃ§Ã£o do CearÃ¡', NULL, '11.880', NULL, NULL, NULL, '0', '12', '1', NULL, 'Instituto Albanisa Sarasate', '1', NULL, '1', NULL, '0'),
+('3176', 'Explicando o Santo SudÃ¡rio', NULL, '11.879', NULL, NULL, NULL, '0', '12', '1', NULL, 'Ediouro', '1', NULL, '1', NULL, '0'),
+('3177', 'O cortiÃ§o', NULL, '11.881', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '33Âª', NULL, '1', NULL, '0'),
+('3178', 'Retalhos de uma vida', NULL, '11.882', NULL, NULL, NULL, '0', '10', '1', NULL, 'CanindÃ©', '1', NULL, '1', NULL, '0'),
+('3179', 'Lendas brasileiras - Centro-oeste e sul ', NULL, '5776', NULL, NULL, NULL, '0', '4', '1', NULL, 'Paulinas', '1', NULL, '1', NULL, '0'),
+('3180', 'Patativa do AssarÃ© - Cordeis', NULL, '4023', NULL, NULL, NULL, '0', '7', '1', NULL, 'EUFC', '1', NULL, '1', NULL, '0'),
+('3181', 'JOGOS VORAZES', NULL, 'FL 170', NULL, NULL, NULL, '0', '6', '1', NULL, 'Rocco', '1', NULL, '1', NULL, '0'),
+('3182', 'TALVEZ NÃƒO', NULL, 'FL 168', NULL, NULL, NULL, '0', '8', '1', NULL, 'RECORD', '22', NULL, '1', NULL, '0'),
+('3184', 'Toda poesia', NULL, '796', NULL, NULL, NULL, '0', '7', '1', NULL, 'JosÃ© Olympio', '6', NULL, '1', NULL, '0'),
+('3185', 'LÃ©o, o pardo', NULL, '6109', NULL, NULL, NULL, '0', '2', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1', NULL, '1', NULL, '0'),
+('3186', 'Duas Narrativas FantÃ¡sticas', NULL, '8716', NULL, NULL, NULL, '0', '3', '1', NULL, '34', '1', NULL, '1', NULL, '0'),
+('3187', 'O Grande Mentecapto', NULL, '4182', NULL, NULL, NULL, '0', '3', '1', NULL, 'Best Seller', '67', NULL, '1', NULL, '0'),
+('3188', 'POKÃ‰MON - DIAMOND & PEARL - 1', NULL, 'FL 139', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3189', 'O carteiro e o poeta', NULL, '5169', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '24', NULL, '1', NULL, '0'),
+('3190', 'Ãgua da pedra', NULL, '5156', NULL, NULL, NULL, '0', '7', '1', NULL, 'Escrituras', '1', NULL, '1', NULL, '0'),
+('3191', 'Morte e vida severina', NULL, '2518', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '8', NULL, '1', NULL, '0'),
+('3192', 'Almanaque do Pateta', NULL, 'HQ 22', NULL, NULL, NULL, '0', '11', '1', NULL, 'Abril', '1', NULL, '1', NULL, '0'),
+('3193', 'D.N.A.', NULL, '10.000', NULL, NULL, NULL, '0', '12', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('3194', 'Princesa adormecida', NULL, '11.045', NULL, NULL, NULL, '0', '5', '1', NULL, 'Galera', '11', NULL, '1', NULL, '0'),
+('3195', 'A morte de Ivan Ilitch', NULL, '9391', NULL, NULL, NULL, '0', '3', '1', NULL, '2Âª', '2', NULL, '1', NULL, '0'),
+('3196', 'Turma da MÃ´nica Jovem - Volume 48', NULL, 'FL 159', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3197', 'POKÃ‰MON - DIAMOND & PEARL - 3', NULL, 'FL 141', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3199', 'ONE PIECE 7', NULL, 'MG 127', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3200', 'Os vizinhos morrem nos romances', NULL, '9527', NULL, NULL, NULL, '0', '6', '1', NULL, 'DimensÃ£o', '1', NULL, '1', NULL, '0'),
+('3201', 'Menino de engenho', NULL, '2290', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio ', '86Âª', NULL, '6', NULL, '0'),
+('3202', 'Contos de amor, de loucura e de morte', NULL, '10.441', NULL, NULL, NULL, '0', '4', '1', NULL, 'Hedra', '1', NULL, '2', NULL, '0'),
+('3203', 'Felicidade Conjugal', NULL, '8318', NULL, NULL, NULL, '0', '3', '1', NULL, '34', '1Âª', NULL, '1', NULL, '0'),
+('3205', 'Ariadne contra o Minotauro', NULL, '5748', NULL, NULL, NULL, '0', '13', '1', NULL, 'SM', '1', NULL, '1', NULL, '0'),
+('3208', 'POKÃ‰MON - DIAMOND & PEARL -  4', NULL, 'FL 142', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3209', 'MY HERO ACADEMIA 28', NULL, 'FL 112', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1', NULL, '1', NULL, '0'),
+('3210', 'A EsperanÃ§a', NULL, 'FL 172', NULL, NULL, NULL, '0', '6', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3211', 'A psicologia do sonho ', NULL, '11.891', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1Âª', NULL, '1', NULL, '0'),
+('3212', 'A primeira vez que eu vi meu pai', NULL, '10.109', NULL, NULL, NULL, '0', '5', '1', NULL, 'Artes e OfÃ­cios', '1', NULL, '1', NULL, '0'),
+('3213', 'O Homem no teto', NULL, '629', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('3214', 'Bar e cafÃ© SÃ£o Jorge', NULL, '556', NULL, NULL, NULL, '0', '8', '1', NULL, 'Editora LÃª', '2Âª', NULL, '1', NULL, '0'),
+('3215', 'Outroso - um outro mundo', NULL, '4301', NULL, NULL, NULL, '0', '5', '1', NULL, 'Salamandra', '3Âª', NULL, '1', NULL, '0'),
+('3216', 'Enquanto os dentes', NULL, '10.683', NULL, NULL, NULL, '0', '8', '1', NULL, 'Todavia', '2Âª', NULL, '3', NULL, '0'),
+('3217', 'GestÃ£o da emoÃ§Ã£o', NULL, '10.380', NULL, NULL, NULL, '0', '1', '1', NULL, 'Saraiva', '1Âª', NULL, '2', NULL, '0'),
+('3218', 'Um trem chamado desejo ', NULL, '5879', NULL, NULL, NULL, '0', '14', '1', NULL, 'AutÃªntica', '1', NULL, '1', NULL, '0'),
+('3219', 'FernÃ£o Capelo Gaivota', NULL, '5208', NULL, NULL, NULL, '0', '6', '1', NULL, 'Record', '13Âª', NULL, '1', NULL, '0'),
+('3220', 'Tribos urbanas, vocÃª e eu: conversas ', NULL, '5305', NULL, NULL, NULL, '0', '9', '1', NULL, 'Paulinas', '1Âª', NULL, '1', NULL, '0'),
+('3221', 'Como motivar pessoas', NULL, '11.830', NULL, NULL, NULL, '0', '1', '1', NULL, 'Nobel', '1Âª', NULL, '1', NULL, '0'),
+('3222', 'Fazer amigos na era da solidÃ£o', NULL, '11.883', NULL, NULL, NULL, '0', '1', '1', NULL, 'Nacional', '1Âª', NULL, '1', NULL, '0'),
+('3223', 'Mentes depressivas', NULL, '10.275', NULL, NULL, NULL, '0', '1', '1', NULL, 'Principium', '1Âª', NULL, '3', NULL, '0'),
+('3224', 'Os segredos da mente milionÃ¡ria', NULL, '11.751', NULL, NULL, NULL, '0', '1', '1', NULL, 'Sextante', '1Âª', NULL, '1', NULL, '0'),
+('3225', 'O poder do agora', NULL, '11.864', NULL, NULL, NULL, '0', '1', '1', NULL, 'Sextante', '1Âª', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('3226', 'invente seu lado i', NULL, '11.871', NULL, NULL, NULL, '0', '1', '1', NULL, 'Buzz', '1Âª', NULL, '1', NULL, '0'),
+('3227', 'O vendedor de sonhos 3: o semeador de ideias', NULL, '11.893', NULL, NULL, NULL, '0', '1', '1', NULL, 'Culturama', '1Âª', NULL, '1', NULL, '0'),
+('3228', 'A sutil arte de ligar o foda-se', NULL, '11.894', NULL, NULL, NULL, '0', '1', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '1', NULL, '0'),
+('3229', 'O que eu faÃ§o com a saudade?', NULL, '11.896', NULL, NULL, NULL, '0', '1', '1', NULL, 'Planeta do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3230', 'Era uma vez um coraÃ§Ã£o partido', NULL, '11.888', NULL, NULL, NULL, '0', '6', '1', NULL, 'Gutenberg', '1Âª', NULL, '1', NULL, '0'),
+('3231', 'O mundo', NULL, '8613', NULL, NULL, NULL, '0', '6', '1', NULL, 'Planeta do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3232', 'Muito longe de casa: memÃ³rias ', NULL, '5450', NULL, NULL, NULL, '0', '2', '1', NULL, 'Ediouro', '1Âª', NULL, '1', NULL, '0'),
+('3233', 'Esmeralda: por que nÃ£o dancei', NULL, '8718', NULL, NULL, NULL, '0', '2', '1', NULL, 'Novo Continente', '1Âª', NULL, '1', NULL, '0'),
+('3234', 'Minhas histÃ³rias dos outros', NULL, '5641', NULL, NULL, NULL, '0', '2', '1', NULL, 'Planeta do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3235', 'Quem, eu?', NULL, '4156', NULL, NULL, NULL, '0', '2', '1', NULL, 'Atual', '1Âª', NULL, '1', NULL, '0'),
+('3236', 'O caso do filho encadernador', NULL, '4166', NULL, NULL, NULL, '0', '2', '1', NULL, 'Atual', '1Âª', NULL, '1', NULL, '0'),
+('3237', 'Ariano Suassuna: um perfil biogrÃ¡fico', NULL, '5745', NULL, NULL, NULL, '0', '2', '1', NULL, 'Jorge  Zahar', '1Âª', NULL, '1', NULL, '0'),
+('3238', 'Cobra Norato', NULL, '545', NULL, NULL, NULL, '0', '7', '1', NULL, 'JosÃ© Olympio', '18Âª', NULL, '1', NULL, '0'),
+('3239', 'Garibaldi & Manoela: uma histÃ³ria de amor', NULL, '5990', NULL, NULL, NULL, '0', '6', '1', NULL, 'L&PM', '1Âª', NULL, '2', NULL, '0'),
+('3240', 'Garibaldi & Manoela: uma histÃ³ria de amor', NULL, '5988', NULL, NULL, NULL, '0', '6', '1', NULL, 'L&PM', '1Âª', NULL, '2', NULL, '0'),
+('3241', 'Sexta-feira ou A vida selvagem', NULL, '4228', NULL, NULL, NULL, '0', '8', '1', NULL, 'Bertrand Brasil', '2Âª', NULL, '1', NULL, '0'),
+('3242', 'LÃ©o, o pardo', NULL, '6110', NULL, NULL, NULL, '0', '2', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '6', NULL, '0'),
+('3243', 'LÃ©o, o pardo', NULL, '6111', NULL, NULL, NULL, '0', '2', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '6', NULL, '0'),
+('3244', 'LÃ©o, o pardo', NULL, '6112', NULL, NULL, NULL, '0', '2', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '6', NULL, '0'),
+('3245', 'LÃ©o, o pardo', NULL, '6113', NULL, NULL, NULL, '0', '2', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '6', NULL, '0'),
+('3246', 'LÃ©o, o pardo', NULL, '6114', NULL, NULL, NULL, '0', '2', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '6', NULL, '0'),
+('3247', 'Cartas a um jovem poeta', NULL, '5935', NULL, NULL, NULL, '0', '9', '1', NULL, 'L&PM', '1Âª', NULL, '1', NULL, '0'),
+('3248', 'Quarto de despejo', NULL, '10.092', NULL, NULL, NULL, '0', '3', '1', NULL, 'Abril EducaÃ§Ã£o', '1Âª', NULL, '1', NULL, '0'),
+('3249', 'CrisÃ¢ntemo amarelo', NULL, '8601', NULL, NULL, NULL, '0', '6', '1', NULL, 'Cortez', '1Âª', NULL, '1', NULL, '0'),
+('3250', 'A cidade ilhada ', NULL, '8706', NULL, NULL, NULL, '0', '4', '1', NULL, 'Boa Viagem', '1Âª', NULL, '1', NULL, '0'),
+('3251', 'As meninas', NULL, '5763', NULL, NULL, NULL, '0', '8', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3252', 'A vinha dos esquecidos', NULL, '4321', NULL, NULL, NULL, '0', '8', '1', NULL, 'UFC', '1Âª', NULL, '1', NULL, '0'),
+('3253', 'O inocente', NULL, '2488', NULL, NULL, NULL, '0', '8', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3254', 'Amrik', NULL, '4847', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3255', 'Eu, robÃ´', NULL, '11.897', NULL, NULL, NULL, '0', '4', '1', NULL, 'Aleph', '2Âª', NULL, '1', NULL, '0'),
+('3256', 'Partilha de sombra', NULL, '8611', NULL, NULL, NULL, '0', '8', '1', NULL, 'Leitura', '3Âª', NULL, '1', NULL, '0'),
+('3257', 'Dois irmÃ£os', NULL, '5664', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3258', 'A sociedade literÃ¡ria e a torta de casca de batata', NULL, '9460', NULL, NULL, NULL, '0', '6', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3259', 'O centauro no jardim', NULL, '5943', NULL, NULL, NULL, '0', '8', '1', NULL, 'Claro Enigma', '1Âª', NULL, '1', NULL, '0'),
+('3260', 'Amrik', NULL, '4865', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '2', NULL, '0'),
+('3261', 'O UnitÃ¡rio', NULL, '8421', NULL, NULL, NULL, '0', '6', '1', NULL, 'JPA', '1Âª', NULL, '1', NULL, '0'),
+('3262', 'Batendo Ã  porta do cÃ©u', NULL, '11.898', NULL, NULL, NULL, '0', '8', '1', NULL, 'Biruta', '1Âª', NULL, '1', NULL, '0'),
+('3263', 'No fundo do poÃ§o', NULL, '11.899', NULL, NULL, NULL, '0', '8', '1', NULL, 'Ateniense', '1Âª', NULL, '1', NULL, '0'),
+('3264', 'A casca da serpente', NULL, '5857', NULL, NULL, NULL, '0', '8', '1', NULL, 'Bertrand', '7Âª', NULL, '1', NULL, '0'),
+('3265', 'A casa', NULL, '5798', NULL, NULL, NULL, '0', '8', '1', NULL, 'Editora UFC', '1Âª', NULL, '1', NULL, '0'),
+('3266', 'Dia de SÃ£o Nunca Ã  tarde', NULL, '5444', NULL, NULL, NULL, '0', '6', '1', NULL, 'GeraÃ§Ã£o Editorial', '1Âª', NULL, '1', NULL, '0'),
+('3267', 'Quem me dera ser onda', NULL, '5832', NULL, NULL, NULL, '0', '8', '1', NULL, 'Gryphus', '5832', NULL, '1', NULL, '0'),
+('3268', 'O selvagem da Ã³pera', NULL, '8704', NULL, NULL, NULL, '0', '6', '1', NULL, 'Ediouro', '3Âª', NULL, '1', NULL, '0'),
+('3269', 'O mundo de Flora', NULL, '7006', NULL, NULL, NULL, '0', '8', '1', NULL, 'UFC', '1Âª', NULL, '1', NULL, '0'),
+('3270', 'A Ãºltima fÃ¡bula', NULL, '4240', NULL, NULL, NULL, '0', '9', '1', NULL, 'Casa Amarela', '1Âª', NULL, '1', NULL, '0'),
+('3271', 'A armadilha', NULL, '11.319', NULL, NULL, NULL, '0', '6', '1', NULL, 'MundarÃ©u', '2Âª', NULL, '1', NULL, '0'),
+('3272', 'O amor Ã© um pÃ¡ssaro vermelho', NULL, '4270', NULL, NULL, NULL, '0', '8', '1', NULL, 'Planeta Jovem', '2Âª', NULL, '1', NULL, '0'),
+('3273', 'Fahrenheit 451', NULL, '8444', NULL, NULL, NULL, '0', '6', '1', NULL, 'Globo', '1Âª', NULL, '1', NULL, '0'),
+('3274', 'As vantagens de ser invisÃ­vel', NULL, '10.411', NULL, NULL, NULL, '0', '6', '1', NULL, 'Rocco', '1Âª', NULL, '2', NULL, '0'),
+('3275', 'TURMA DA MÃ”NICA JOVEM 52 - CONDESSA DO LIMOEIRO', NULL, 'FL 156', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI COMICS', '1', NULL, '1', NULL, '0'),
+('3276', 'POKÃ‰MON - DIAMOND & PEARL - 5', NULL, 'FL 143', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3277', 'CONTOS INACABADOS', NULL, '11.902', NULL, NULL, NULL, '0', '5', '1', NULL, 'HARPER KOLLINS', '1', NULL, '1', NULL, '0'),
+('3278', 'DEUSES AMERICANOS', NULL, '11.900', NULL, NULL, NULL, '0', '6', '1', NULL, 'INTRÃNSECA', '1', NULL, '1', NULL, '0'),
+('3279', 'O SILMARILLION ', NULL, '11.901', NULL, NULL, NULL, '0', '6', '1', NULL, 'HARPERCOLLINS', '1', NULL, '1', NULL, '0'),
+('3280', 'POKÃ‰MON - HEART GOLD - 2', NULL, 'FL 116', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL ', '1', NULL, '1', NULL, '0'),
+('3281', 'POKÃ‰MON DIAMOND & PEARL - 6', NULL, 'FL 144', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3282', 'Alice no paÃ­s das maravilhas ', NULL, '11.887', NULL, NULL, NULL, '0', '5', '1', NULL, 'DARKSIDE BOOKS', '1', NULL, '1', NULL, '0'),
+('3283', 'Leitura de verÃ£o', NULL, '11.886', NULL, NULL, NULL, '0', '6', '1', NULL, 'Verus', '15', NULL, '1', NULL, '0'),
+('3284', 'Vermelho, branco e sangue azul', NULL, 'FL 169', NULL, NULL, NULL, '0', '8', '1', NULL, 'Seguinte', '1', NULL, '1', NULL, '0'),
+('3285', 'Era uma vez um coraÃ§Ã£o partido', NULL, '11.888', NULL, NULL, NULL, '0', '6', '1', NULL, 'Gutenberg', '1', NULL, '1', NULL, '0'),
+('3286', 'Minha vida Ã© um K-drama', NULL, '11.884', NULL, NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '1', NULL, '1', NULL, '0'),
+('3287', 'A DIVINA COMÃ‰DIA - INFERNO', NULL, '11.903', NULL, NULL, NULL, '0', '3', '1', NULL, 'PRINCIPIS', '1', NULL, '1', NULL, '0'),
+('3288', 'TURMA DA MÃ”NICA JOVEM 50 - SONÃ‚MBULOS', NULL, 'FL 154', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '', NULL, '1', NULL, '0'),
+('3289', 'TURMA DA MÃ”NICA JOVEM 51 - FILHAS DO SOL', NULL, 'FL 51', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3290', 'A DIVINA COMÃŠDIA - PARAÃSO', NULL, '11.904', NULL, NULL, NULL, '0', '3', '1', NULL, 'PRINCIPIS', '1', NULL, '1', NULL, '0'),
+('3291', 'TALVEZ AGORA', NULL, '11.889', NULL, NULL, NULL, '0', '8', '1', NULL, 'GALERA RECORD', '10', NULL, '1', NULL, '0'),
+('3292', 'POKÃ‰MON - DIAMOND & PEARL  7', NULL, 'FL 145', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3293', 'POKÃ‰MON - DIAMOND & PEARL  8', NULL, 'FL 146', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3294', 'Codinome Duda', NULL, '5891', NULL, NULL, NULL, '0', '6', '1', NULL, 'Projeto', '10Âª', NULL, '1', NULL, '0'),
+('3295', 'A DIVINA COMÃ‰DIA - PURGATÃ“RIO', NULL, '11.905', NULL, NULL, NULL, '0', '3', '1', NULL, 'PRINCIPIS', '1', NULL, '1', NULL, '0'),
+('3302', 'DEADPOOL - CAPITÃƒO LOUCO', NULL, 'HQ 197', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI COMICS', '1', NULL, '1', NULL, '0'),
+('3303', 'MARVEL LEGADO', NULL, 'HQ 175', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI COMICS', '1', NULL, '0', NULL, '0'),
+('3304', 'HOMEM DE FERRO - A BUSCA POR TONY STARK - PARTE 2', NULL, 'HQ 203', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI ', '1', NULL, '1', NULL, '0'),
+('3305', 'O VELHO LOGAN - ALVO EM MOVIMENTO', NULL, 'HQ 201', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('3306', 'OS VINGADORES - OS MAIS PODEROSOS DA TERRA', NULL, 'HQ 198', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('3307', 'BATMAN - EU SOU BANE', NULL, 'HQ 195', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1', NULL, '1', NULL, '0'),
+('3308', 'FRANKENSTEIN', NULL, '8401', NULL, NULL, NULL, '0', '11', '1', NULL, 'SALAMANDRA', '2', NULL, '1', NULL, '0'),
+('3309', 'A volta do Fradim ', NULL, '8359', NULL, NULL, NULL, '0', '11', '1', NULL, 'GeraÃ§Ã£o Editorial', '6', NULL, '1', NULL, '0'),
+('3310', 'O nome do jogo', NULL, '4119', NULL, NULL, NULL, '0', '11', '1', NULL, 'Devir', '1', NULL, '1', NULL, '0'),
+('3311', 'Sonho de uma noite de verÃ£o', NULL, '9534', NULL, NULL, NULL, '0', '11', '1', NULL, 'Editora Nemo', '1', NULL, '1', NULL, '0'),
+('3312', 'A HistÃ³ria do Mundo ', NULL, '5731', NULL, NULL, NULL, '0', '11', '1', NULL, 'Jaboticaba', '1', NULL, '1', NULL, '0'),
+('3313', 'Dom Quixote', NULL, '7205', NULL, NULL, NULL, '0', '11', '1', NULL, 'Escala Educacional', '1', NULL, '1', NULL, '0'),
+('3314', 'A Metamorfose HQ', NULL, '4139', NULL, NULL, NULL, '0', '11', '1', NULL, 'Conrad', '1', NULL, '1', NULL, '0'),
+('3315', 'O cavaleiro inexistente', NULL, '5867', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('3316', 'PlatÃ£o, por mitos e hipÃ³teses', NULL, '5142', NULL, NULL, NULL, '0', '12', '1', NULL, 'Moderna', '2', NULL, '1', NULL, '0'),
+('3317', 'Schopenhauer: a decifraÃ§Ã£odo enigma do mundo', NULL, '2515', NULL, NULL, NULL, '0', '12', '1', NULL, 'Moderna', '1', NULL, '1', NULL, '0'),
+('3318', 'A Filosofia vai Ã  escola', NULL, '1875', NULL, NULL, NULL, '0', '12', '1', NULL, 'Summus', '3Âª', NULL, '1', NULL, '0'),
+('3319', 'AristÃ³teles: a plenitude como horizonte do ser', NULL, '5110', NULL, NULL, NULL, '0', '12', '1', NULL, 'Moderna', '2Âª', NULL, '1', NULL, '0'),
+('3320', 'OS PRÃ‰-SOCRÃTICOS', NULL, '11.850', NULL, NULL, NULL, '0', '12', '1', NULL, 'Nova Cultural', '1', NULL, '1', NULL, '0'),
+('3321', 'CAFÃ‰ PHILO: as grandes indagaÃ§Ãµes da Filosofia', NULL, '4975', NULL, NULL, NULL, '0', '12', '1', NULL, 'ZAHAR', '1', NULL, '1', NULL, '0'),
+('3322', 'Conhecimento e imaginaÃ§Ã£o: sociologia para o mÃ©dio', NULL, '9666', NULL, NULL, NULL, '0', '12', '1', NULL, 'AutÃªntica ', '1', NULL, '1', NULL, '0'),
+('3323', 'CÃ¢ndido, ou o Otimismo HQ', NULL, '7229', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala Educacional', '1', NULL, '1', NULL, '0'),
+('3324', 'SermÃµes', NULL, '11.156', NULL, NULL, NULL, '0', '3', '1', NULL, 'Andorinhas ', '1', NULL, '1', NULL, '0'),
+('3325', 'Assim falava Zaratustra', NULL, '5175', NULL, NULL, NULL, '0', '12', '1', NULL, 'Escala Educacional', '1', NULL, '1', NULL, '0'),
+('3326', 'O contrato social ', NULL, '5120', NULL, NULL, NULL, '0', '12', '1', NULL, 'Escala Educacional', '1', NULL, '1', NULL, '0'),
+('3327', 'Antes e depois de SÃ³crates', NULL, '4757', NULL, NULL, NULL, '0', '12', '1', NULL, 'Martins Fontes', '1', NULL, '1', NULL, '0'),
+('3328', 'Filosofia para jovens: uma iniciaÃ§Ã£o', NULL, '7143', NULL, NULL, NULL, '0', '12', '1', NULL, 'Vozes', '18', NULL, '1', NULL, '0'),
+('3329', 'Discurso sobre a dignidade do homem', NULL, '7099', NULL, NULL, NULL, '0', '12', '1', NULL, 'EdiÃ§Ãµes 70', '1', NULL, '1', NULL, '0'),
+('3330', 'Folosofia: caminhos para o seu ensino', NULL, '4709', NULL, NULL, NULL, '0', '12', '1', NULL, 'Lamparina', '1', NULL, '1', NULL, '0'),
+('3331', 'IntroduÃ§Ã£o ao filosofar', NULL, '7755', NULL, NULL, NULL, '0', '12', '1', NULL, 'Globo', '3', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('3332', 'Ã‰tica a NicÃ´maco', NULL, '5221', NULL, NULL, NULL, '0', '12', '1', NULL, 'Martin Claret', '1', NULL, '1', NULL, '0'),
+('3333', 'A Gala ciÃªncia', NULL, '11.764', NULL, NULL, NULL, '0', '12', '1', NULL, 'Martin Claret', '1', NULL, '1', NULL, '0'),
+('3334', 'Ecce Homo', NULL, '11.765', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martin Claret', '1', NULL, '3', NULL, '0'),
+('3335', 'ExercÃ­cios filosÃ³ficos', NULL, '4736', NULL, NULL, NULL, '0', '12', '1', NULL, 'Martins Fontes', '2', NULL, '2', NULL, '0'),
+('3336', 'ExercÃ­cios filosÃ³ficos', NULL, '4756', NULL, NULL, NULL, '0', '12', '1', NULL, 'Martins Fontes', '2', NULL, '1', NULL, '0'),
+('3337', 'Marx no sÃ©culo XXI', NULL, '7080', NULL, NULL, NULL, '0', '12', '1', NULL, 'Cortez', '2', NULL, '1', NULL, '0'),
+('3338', 'Curso de Filosofia', NULL, '4965', NULL, NULL, NULL, '0', '12', '1', NULL, 'ZAHAR', '13Âª', NULL, '1', NULL, '0'),
+('3339', 'EstÃ©tica filosÃ³fica para o Ensino MÃ©dio', NULL, '9672', NULL, NULL, NULL, '0', '12', '1', NULL, 'AutÃªntica', '1', NULL, '2', NULL, '0'),
+('3340', 'EstÃ©tica filosÃ³fica para o Ensino MÃ©dio', NULL, '9678', NULL, NULL, NULL, '0', '12', '1', NULL, 'AutÃªntica', '1', NULL, '1', NULL, '0'),
+('3341', 'Textos bÃ¡sicos de Filosofia', NULL, '4589', NULL, NULL, NULL, '0', '12', '1', NULL, 'ZAHAR', '5Âª', NULL, '1', NULL, '0'),
+('3342', 'CAFÃ‰ PHILO: as grandes indagaÃ§Ãµes da Filosofia', NULL, '4946', NULL, NULL, NULL, '0', '12', '1', NULL, 'ZAHAR', '1', NULL, '2', NULL, '0'),
+('3343', 'Filosofia com jovens', NULL, '5300', NULL, NULL, NULL, '0', '12', '1', NULL, 'Vozes', '3Âª', NULL, '1', NULL, '0'),
+('3344', 'O ouvido pensante', NULL, '7021', NULL, NULL, NULL, '0', '12', '1', NULL, 'UNESP', '1', NULL, '1', NULL, '0'),
+('3345', 'DicionÃ¡rio bÃ¡sico de Filosofia', NULL, '4854', NULL, NULL, NULL, '0', '12', '1', NULL, 'ZAHAR', '4Âª', NULL, '1', NULL, '0'),
+('3346', 'Explicando a Filosofia com arte', NULL, '8640', NULL, NULL, NULL, '0', '12', '1', NULL, 'Ediouro', '2Âª', NULL, '1', NULL, '0'),
+('3347', 'Felicidade conjugal', NULL, '8318', NULL, NULL, NULL, '0', '3', '1', NULL, 'Editora 34', '2Âª', NULL, '1', NULL, '0'),
+('3348', 'EstaÃ§Ã£o Carandiru', NULL, '5152', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia das Letras', 'q', NULL, '2', NULL, '0'),
+('3349', 'OLGA', NULL, '5695', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('3350', 'Murilo RubiÃ£o - obra completa', NULL, '9515', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('3351', 'Um solitÃ¡rio Ã  espreita', NULL, '10.590', NULL, NULL, NULL, '0', '10', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('3352', 'JosÃ© Albano', NULL, '2611', NULL, NULL, NULL, '0', '2', '1', NULL, 'DemÃ³crito Rocha', '1', NULL, '1', NULL, '0'),
+('3353', 'JÃ¡der de Carvalho', NULL, '2610', NULL, NULL, NULL, '0', '2', '1', NULL, 'EdiÃ§Ãµes DemÃ³crito Rocha', '1', NULL, '1', NULL, '0'),
+('3354', 'TarÃ¡s Bulba', NULL, '5962', NULL, NULL, NULL, '0', '9', '1', NULL, 'Editora 34', '2Âª', NULL, '1', NULL, '0'),
+('3355', 'A majestade do Xingu', NULL, '8707', NULL, NULL, NULL, '0', '6', '1', NULL, 'Boa Viagem', '1', NULL, '1', NULL, '0'),
+('3356', 'O barÃ£o nas Ã¡rvores', NULL, '8299', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('3357', 'Haroun e o mar de histÃ³rias', NULL, '9499', NULL, NULL, NULL, '0', '6', '1', NULL, 'Boa Viagem', '1', NULL, '1', NULL, '0'),
+('3358', 'A jangada de pedra', NULL, '5286', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1', NULL, '1', NULL, '0'),
+('3359', 'Meu tio matou um cara e outras histÃ³rias', NULL, '4282', NULL, NULL, NULL, '0', '4', '1', NULL, 'L & PM ', '1', NULL, '1', NULL, '0'),
+('3360', 'Cachorro Velho', NULL, '9466', NULL, NULL, NULL, '0', '6', '1', NULL, 'Pallas', '1', NULL, '1', NULL, '0'),
+('3361', 'Agosto', NULL, '5868', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1', NULL, '0', NULL, '0'),
+('3362', 'Lavoura arcaica', NULL, '9506', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '1', NULL, '0'),
+('3363', 'Lavoura arcaica ', NULL, '2329', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '2', NULL, '0'),
+('3364', 'Monodrama', NULL, '8705', NULL, NULL, NULL, '0', '7', '1', NULL, '7Letras', '1', NULL, '1', NULL, '0'),
+('3365', 'Contrafeito', NULL, '9405', NULL, NULL, NULL, '0', '6', '1', NULL, 'Terceiro nome', '1', NULL, '1', NULL, '0'),
+('3366', 'O pai Goriot', NULL, '5631', NULL, NULL, NULL, '0', '8', '1', NULL, 'EstaÃ§Ã£o Liberdade', '', NULL, '1', NULL, '0'),
+('3367', 'A estepe', NULL, '11.407', NULL, NULL, NULL, '0', '3', '1', NULL, 'Caligrama', '', NULL, '0', NULL, '0'),
+('3368', 'Os ratos', NULL, '5457', NULL, NULL, NULL, '0', '8', '1', NULL, 'Planeta do Brasil', '', NULL, '1', NULL, '0'),
+('3369', 'InstruÃ§Ãµes para salvar o mundo', NULL, '9521', NULL, NULL, NULL, '0', '6', '1', NULL, 'Ediouro', '2Âª', NULL, '1', NULL, '0'),
+('3370', 'Carta ao pai', NULL, '8365', NULL, NULL, NULL, '0', '9', '1', NULL, 'Boa Viagem', '1Âª', NULL, '1', NULL, '0'),
+('3371', 'A madona de cedro', NULL, '9384', NULL, NULL, NULL, '0', '8', '1', NULL, 'Vida Melhor', '2Âª', NULL, '1', NULL, '0'),
+('3372', 'Onze noites em JerusalÃ©m', NULL, '5839', NULL, NULL, NULL, '0', '6', '1', NULL, 'GRYPHUS', '1Âª', NULL, '1', NULL, '0'),
+('3373', 'A casa da paixÃ£o', NULL, '5202', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '3Âª', NULL, '1', NULL, '0'),
+('3374', 'Viagem em volta do meu quarto', NULL, '11.238', NULL, NULL, NULL, '0', '6', '1', NULL, 'AraucÃ¡ria', '1Âª', NULL, '1', NULL, '0'),
+('3375', 'Ã“rfÃ£os do Eldorado', NULL, '9382', NULL, NULL, NULL, '0', '6', '1', NULL, 'Boa Viagem', '1Âª', NULL, '1', NULL, '0'),
+('3376', 'A forÃ§a do destino', NULL, '5117', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '2Âª', NULL, '1', NULL, '0'),
+('3377', 'A mais loura de Lisboa', NULL, '2491', NULL, NULL, NULL, '0', '6', '1', NULL, 'Difel', '1Âª', NULL, '1', NULL, '0'),
+('3378', 'A casa', NULL, '5797', NULL, NULL, NULL, '0', '8', '1', NULL, 'UFC', '1Âª', NULL, '0', NULL, '0'),
+('3379', 'Os verdes abutres da colina', NULL, '643', NULL, NULL, NULL, '0', '8', '1', NULL, 'UFC', '6Âª', NULL, '1', NULL, '0'),
+('3380', 'O Sr. Pip', NULL, '5781', NULL, NULL, NULL, '0', '6', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3381', 'Novelas para um ano: Dona Mimma', NULL, '5432', NULL, NULL, NULL, '0', '6', '1', NULL, 'Berlendis &Vertecchia', '1Âª', NULL, '1', NULL, '0'),
+('3382', 'Teatro da obsessÃ£o: Nelson Rodrigues', NULL, '7140', NULL, NULL, NULL, '0', '14', '1', NULL, 'Global', '1Âª', NULL, '1', NULL, '0'),
+('3383', 'Os sofrimentos do jovem Werther', NULL, '5435', NULL, NULL, NULL, '0', '8', '1', NULL, 'EstaÃ§Ã£o Liberdade', '1Âª', NULL, '1', NULL, '0'),
+('3384', 'As cidade invisÃ­veis', NULL, '8610', NULL, NULL, NULL, '0', '6', '1', NULL, 'companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3385', 'Reflexos do baile', NULL, '5977', NULL, NULL, NULL, '0', '8', '1', NULL, 'Frente Editora', '1Âª', NULL, '1', NULL, '0'),
+('3386', 'Ã“pera dos mortos', NULL, '5751', NULL, NULL, NULL, '0', '8', '1', NULL, 'Prumo', '1Âª', NULL, '1', NULL, '0'),
+('3387', 'No presente', NULL, '8616', NULL, NULL, NULL, '0', '8', '1', NULL, 'EdiÃ§Ãµes GLS', '1Âª', NULL, '1', NULL, '0'),
+('3388', 'Uma histÃ³ria de famÃ­lia', NULL, '2514', NULL, NULL, NULL, '0', '8', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3389', 'Bandoleira', NULL, '5647', NULL, NULL, NULL, '0', '6', '1', NULL, 'Letras JurÃ­dicas', '1Âª', NULL, '1', NULL, '0'),
+('3390', 'Uma vida em segredo', NULL, '4251', NULL, NULL, NULL, '0', '6', '1', NULL, 'Ediouro', '31Âª', NULL, '1', NULL, '0'),
+('3391', 'A dama do Velho Chico', NULL, '5938', NULL, NULL, NULL, '0', '6', '1', NULL, 'Bom Texto', '', NULL, '1', NULL, '0'),
+('3392', 'A neve do Almirante', NULL, '2719', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3393', 'A vida exemplar de Rita Capuchon', NULL, '2497', NULL, NULL, NULL, '0', '8', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3394', 'Dois contra um', NULL, '2489', NULL, NULL, NULL, '0', '6', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3395', 'A morada do ser', NULL, '5470', NULL, NULL, NULL, '0', '6', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '1Âª', NULL, '1', NULL, '0'),
+('3396', 'JoÃ£o Ternura', NULL, '4176', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '10Âª', NULL, '1', NULL, '0'),
+('3397', 'Momo e o senhor do tempo', NULL, '215', NULL, NULL, NULL, '0', '8', '1', NULL, 'Martins Fontes', '2Âª', NULL, '1', NULL, '0'),
+('3398', 'Dias e dias', NULL, '8317', NULL, NULL, NULL, '0', '8', '1', NULL, 'A PÃ¡gina', '11Âª', NULL, '1', NULL, '0'),
+('3399', 'As parceiras', NULL, '5184', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '22Âª', NULL, '1', NULL, '0'),
+('3400', 'Solte os cachorros', NULL, '466', NULL, NULL, NULL, '0', '8', '1', NULL, 'Siciliano', '1Âª', NULL, '1', NULL, '0'),
+('3401', 'O filho de Judas', NULL, '468', NULL, NULL, NULL, '0', '4', '1', NULL, 'Cejup', '1Âª', NULL, '1', NULL, '0'),
+('3402', 'Jorge, um brasileiro', NULL, '5176', NULL, NULL, NULL, '0', '6', '1', NULL, 'Nova Fronteira', '10Âª', NULL, '1', NULL, '0'),
+('3403', 'Os verdes abutres da colina', NULL, '2729', NULL, NULL, NULL, '0', '8', '1', NULL, 'Livro TÃ©cnico', '8Âª', NULL, '1', NULL, '0'),
+('3404', 'O planalto e a estepe', NULL, '8308', NULL, NULL, NULL, '0', '8', '1', NULL, 'Leya', '1Âª', NULL, '1', NULL, '0'),
+('3405', 'O vendedor de passados', NULL, '5683', NULL, NULL, NULL, '0', '8', '1', NULL, 'Gryphus', '1Âª', NULL, '1', NULL, '0'),
+('3406', 'VisÃ£o do paraÃ­so', NULL, '2319', NULL, NULL, NULL, '0', '12', '1', NULL, 'Brasiliense', '6Âª', NULL, '1', NULL, '0'),
+('3407', 'Bar Don Juan', NULL, '5819', NULL, NULL, NULL, '0', '8', '1', NULL, 'Lacerda Editores', '1Âª', NULL, '1', NULL, '0'),
+('3408', 'Argo e seu dono', NULL, '5692', NULL, NULL, NULL, '0', '4', '1', NULL, 'Berlendis & Vertecchia Editores', '1Âª', NULL, '1', NULL, '0'),
+('3409', 'Demian', NULL, '4188', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '37Âª', NULL, '1', NULL, '0'),
+('3410', 'O outro pÃ© da sereia', NULL, '5433', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '', NULL, '1', NULL, '0'),
+('3411', 'A letra escarlate', NULL, '11.762', NULL, NULL, NULL, '0', '8', '1', NULL, 'Martin Claret', '1Âª', NULL, '1', NULL, '0'),
+('3412', 'Gentidades', NULL, '1093', NULL, NULL, NULL, '0', '9', '1', NULL, 'L&PM', '1Âª', NULL, '1', NULL, '0'),
+('3413', 'TURMA DA MÃ”NICA JOVEM 53 - A MÃQUINA DO MUNDO', NULL, 'FL 157', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3414', 'Meu sol de primavera', NULL, '11.907', NULL, NULL, NULL, '0', '8', '1', NULL, 'Mundo CristÃ£o', '1Âª', NULL, '1', NULL, '0'),
+('3415', 'A empregada ', NULL, '11.906', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3416', 'NARUTO 9', NULL, 'MG 132', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1Âª', NULL, '1', NULL, '0'),
+('3417', 'DRAGON BALL SUPER 7', NULL, 'FL 91', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1Âª', NULL, '1', NULL, '0'),
+('3418', 'Vila dos Confins', NULL, '802', NULL, NULL, NULL, '0', '6', '1', NULL, 'Ediouro', '2Âª', NULL, '1', NULL, '0'),
+('3419', 'InfÃ¢ncia: Maksim GÃ³rki', NULL, '5827', NULL, NULL, NULL, '0', '2', '1', NULL, 'Cosac Naify', '2Âª', NULL, '1', NULL, '0'),
+('3420', 'O harÃ©m da bananeiras', NULL, '5568', NULL, NULL, NULL, '0', '10', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3421', 'A madona de cedro', NULL, '4269', NULL, NULL, NULL, '0', '8', '1', NULL, 'CÃ³dice', '1Âª', NULL, '2', NULL, '0'),
+('3422', 'O Ãºltimo voo do flamingo', NULL, '9443', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3423', 'IrecÃª', NULL, '808', NULL, NULL, NULL, '0', '8', '1', NULL, 'Studio Nobel', '2Âª', NULL, '1', NULL, '0'),
+('3424', 'O risco do bordado', NULL, '217', NULL, NULL, NULL, '0', '8', '1', NULL, 'Francisco Alves', '14Âª', NULL, '1', NULL, '0'),
+('3425', 'O heliventilador de Resende', NULL, '2490', NULL, NULL, NULL, '0', '6', '1', NULL, '', '1Âª', NULL, '1', NULL, '0'),
+('3426', 'Com o diabo no corpo', NULL, '5652', NULL, NULL, NULL, '0', '8', '1', NULL, 'Contraponto', '1Âª', NULL, '1', NULL, '0'),
+('3427', 'Cinzas do Norte', NULL, '4874', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3428', 'RelembranÃ§as', NULL, '756', NULL, NULL, NULL, '0', '4', '1', NULL, 'EUFC', '2Âª', NULL, '1', NULL, '0'),
+('3429', 'A terceira margem', NULL, '10.201', NULL, NULL, NULL, '0', '12', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3430', 'O mundo', NULL, '8613', NULL, NULL, NULL, '0', '6', '1', NULL, 'Planeta do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3431', 'Leite derramado', NULL, '8437', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('3432', 'O coronel e o lobisomem', NULL, '4952', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '54Âª', NULL, '3', NULL, '0'),
+('3433', 'Pai patrÃ£o e Recanto', NULL, '5791', NULL, NULL, NULL, '0', '8', '1', NULL, 'Berlendis & Vertecchia', '2Âª', NULL, '1', NULL, '0'),
+('3434', 'Nove noites', NULL, '5690', NULL, NULL, NULL, '0', '8', '1', NULL, 'Claro Enigma', '2Âª', NULL, '1', NULL, '0'),
+('3435', 'Um paÃ­s sem chapÃ©u', NULL, '9434', NULL, NULL, NULL, '0', '6', '1', NULL, 'Editora 34', '1Âª', NULL, '1', NULL, '0'),
+('3436', 'Feliz ano velho', NULL, '4950', NULL, NULL, NULL, '0', '2', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3437', 'O albatroz azul', NULL, '8355', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3438', 'Bandoleira', NULL, '5646', NULL, NULL, NULL, '0', '6', '1', NULL, 'Letras JurÃ­dicas', '1Âª', NULL, '2', NULL, '0'),
+('3439', 'A vida exemplar de Rita Capuchon', NULL, '2498', NULL, NULL, NULL, '0', '8', '1', NULL, 'Rocco', '', NULL, '2', NULL, '0'),
+('3440', 'A casa', NULL, '5796', NULL, NULL, NULL, '0', '8', '1', NULL, 'UFC', '1Âª', NULL, '2', NULL, '0'),
+('3441', 'Ciranda de pedra', NULL, '2343', NULL, NULL, NULL, '0', '8', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3442', 'Minha guerra alheia', NULL, '9528', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '1Âª', NULL, '0', NULL, '0'),
+('3443', 'A jangada de pedra', NULL, '792', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3444', 'Ensaio sobre a cegueira', NULL, '7200', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3445', 'Cartas de amor', NULL, '5122', NULL, NULL, NULL, '0', '13', '1', NULL, 'Landy', '1Âª', NULL, '1', NULL, '0'),
+('3446', 'Os rios turvos', NULL, '5438', NULL, NULL, NULL, '0', '8', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3447', 'A jangada de pedra', NULL, '771', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '3', NULL, '0'),
+('3448', 'CapÃ£o pecado', NULL, '4958', NULL, NULL, NULL, '0', '8', '1', NULL, 'Objetiva', '1Âª', NULL, '2', NULL, '0'),
+('3449', 'O delicado abismo da loucura', NULL, '5877', NULL, NULL, NULL, '0', '6', '1', NULL, 'Iluminuras', '1Âª', NULL, '1', NULL, '0'),
+('3450', 'Memorial do convento', NULL, '4959', NULL, NULL, NULL, '0', '8', '1', NULL, 'Bertrand Brasil', '34Âª', NULL, '0', NULL, '0'),
+('3451', 'Lord Jim', NULL, '5834', NULL, NULL, NULL, '0', '6', '1', NULL, 'Revan', '1Âª', NULL, '1', NULL, '0'),
+('3452', 'Estorvo', NULL, '2742', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '', NULL, '1', NULL, '0'),
+('3453', 'O nobre sequestrador', NULL, '9459', NULL, NULL, NULL, '0', '8', '1', NULL, 'Cameron', '1Âª', NULL, '0', NULL, '0'),
+('3454', 'O coronel e o Lobisomem', NULL, '787', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '44Âª', NULL, '1', NULL, '0'),
+('3455', 'Memorial do convento', NULL, '4966', NULL, NULL, NULL, '0', '8', '1', NULL, 'Bertrand Brasil', '34Âª', NULL, '2', NULL, '0'),
+('3456', 'O filho eterno ', NULL, '9555', NULL, NULL, NULL, '0', '8', '1', NULL, 'Verus', '1Âª', NULL, '1', NULL, '0'),
+('3457', 'As filhas sem nome', NULL, '9397', NULL, NULL, NULL, '0', '6', '1', NULL, 'Boa Viagem', '1Âª', NULL, '1', NULL, '0'),
+('3458', 'A professora e o nobel: Gabriel GarcÃ­a MÃ¡rquez', NULL, '11.161', NULL, NULL, NULL, '0', '9', '1', NULL, 'TRGD', '1Âª', NULL, '1', NULL, '0'),
+('3459', 'Nove, novena: narrativas', NULL, '2317', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '4Âª', NULL, '1', NULL, '0'),
+('3460', 'Os cus de Judas', NULL, '5754', NULL, NULL, NULL, '0', '8', '1', NULL, 'Objetiva', '2Âª', NULL, '1', NULL, '0'),
+('3461', 'Os sonhos nÃ£o envelhecem', NULL, '5446', NULL, NULL, NULL, '0', '9', '1', NULL, 'GeraÃ§Ã£o Editorial', '5Âª', NULL, '1', NULL, '0'),
+('3462', 'Budapeste: romance', NULL, '4867', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '2', NULL, '0'),
+('3463', 'Budapeste: romance', NULL, '4849', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '2Âª', NULL, '2', NULL, '0'),
+('3464', 'A festa', NULL, '754', NULL, NULL, NULL, '0', '4', '1', NULL, 'GeraÃ§Ã£o Editorial', '9Âª', NULL, '1', NULL, '0'),
+('3465', 'Primavera num espelho partido', NULL, '8721', NULL, NULL, NULL, '0', '8', '1', NULL, 'Objetiva', '', NULL, '1', NULL, '0'),
+('3466', 'A elegÃ¢ncia do OuriÃ§o', NULL, '9383', NULL, NULL, NULL, '0', '8', '1', NULL, 'Pearson Education do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3467', 'Anarquistas, graÃ§as a Deus', NULL, '5265', NULL, NULL, NULL, '0', '2', '1', NULL, 'Record', '40Âª', NULL, '2', NULL, '0'),
+('3468', 'Anarquistas, graÃ§as a Deus', NULL, '5873', NULL, NULL, NULL, '0', '2', '1', NULL, 'Record', '40Âª', NULL, '2', NULL, '0'),
+('3469', 'Gabriel GarcÃ­a MÃ¡rquez: viagem Ã  semente', NULL, '5259', NULL, NULL, NULL, '0', '2', '1', NULL, 'Record', '1Âª', NULL, '1', NULL, '0'),
+('3470', 'O teorema do papagaio', NULL, '4862', NULL, NULL, NULL, '0', '6', '1', NULL, 'Companhia das Letras', '2Âª', NULL, '1', NULL, '0'),
+('3471', 'A guerra do fim do mundo', NULL, '8428', NULL, NULL, NULL, '0', '6', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3472', 'Noites do sertÃ£o', NULL, '5814', NULL, NULL, NULL, '0', '6', '1', NULL, 'Frente Editora', '1Âª', NULL, '1', NULL, '0'),
+('3473', 'Cidadania no Brasil: o longo caminho', NULL, '10.141', NULL, NULL, NULL, '0', '12', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '15Âª', NULL, '3', NULL, '0'),
+('3474', 'O ato de amor do povo', NULL, '11.108', NULL, NULL, NULL, '0', '6', '1', NULL, 'Record', '1Âª', NULL, '1', NULL, '0'),
+('3475', 'Cem anos de solidÃ£o', NULL, '5452', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '65Âª', NULL, '1', NULL, '0'),
+('3476', 'O fiel e a pedra', NULL, '5942', NULL, NULL, NULL, '0', '8', '1', NULL, 'Claro Enigma', '1Âª', NULL, '1', NULL, '0'),
+('3477', 'A RepÃºblica dos sonhos', NULL, '757', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '', NULL, '1', NULL, '0'),
+('3478', 'A terceira margem', NULL, '10.200', NULL, NULL, NULL, '0', '12', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '2', NULL, '0'),
+('3479', 'Cidade de Deus', NULL, '4853', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3480', 'O Guarani - volume II', NULL, '2639', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3481', 'LucÃ­ola', NULL, '2625', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '4', NULL, '0'),
+('3482', 'LucÃ­ola', NULL, '11.768', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3483', 'LucÃ­ola', NULL, '2626', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '4', NULL, '0'),
+('3484', 'EncarnaÃ§Ã£o', NULL, '2627', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3485', 'O Garimpeiro ', NULL, '2677', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3486', 'Espumas flutuantes', NULL, '2713', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª ', NULL, '1', NULL, '0'),
+('3487', 'InocÃªncia', NULL, '692', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3488', 'A Moreninha', NULL, '2709', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3489', 'Lira dos vinte anos', NULL, '2691', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3490', 'A Luneta MÃ¡gica', NULL, '2710', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3491', 'Amor de salvaÃ§Ã£o', NULL, '2644', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3492', 'A bagaceira', NULL, '', NULL, NULL, NULL, '0', '3', '1', NULL, 'JosÃ© Olympio', '45Âª', NULL, '1', NULL, '0'),
+('3493', 'InocÃªncia', NULL, '2436', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '', NULL, '1', NULL, '0'),
+('3494', 'A Moreninha', NULL, '7157', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '34Âª', NULL, '1', NULL, '0'),
+('3495', 'DEMON SLAYER 19', NULL, 'MG 50', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI', '1Âª', NULL, '1', NULL, '0'),
+('3496', 'EstaÃ§Ã£o Carandiru', NULL, '5660', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3497', 'Noite na taverna', NULL, '10.948', NULL, NULL, NULL, '0', '3', '1', NULL, 'Brink Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3498', 'ColeÃ§Ã£o Melhores crÃ´nicas - JosÃ© de Alencar', NULL, '3100', NULL, NULL, NULL, '0', '10', '1', NULL, 'Global', '1Âª', NULL, '1', NULL, '0'),
+('3499', 'Melhores crÃ´nicas ', NULL, '3098', NULL, NULL, NULL, '0', '3', '1', NULL, 'Global', '1Âª', NULL, '1', NULL, '0'),
+('3500', 'InocÃªncia', NULL, '2437', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ãtica', '29Âª', NULL, '1', NULL, '0'),
+('3501', 'EntÃ£o vocÃª quer ser escritor', NULL, '9509', NULL, NULL, NULL, '0', '4', '1', NULL, 'Verus', '1Âª', NULL, '1', NULL, '0'),
+('3502', 'TURMA DA MÃ”NICA JOVEM 54 - MECANISMO OCULTO', NULL, 'FL 158', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3503', 'Pensando para viver', NULL, '5611', NULL, NULL, NULL, '0', '12', '1', NULL, 'Sophos', '5Âª', NULL, '1', NULL, '0'),
+('3504', 'ONE PIECE 03', NULL, 'MG 123', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3505', 'Como se tornar um cristÃ£o inÃºtil', NULL, '11.908', NULL, NULL, NULL, '0', '1', '1', NULL, 'Thomas Nelson Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3506', 'Amor por engano', NULL, '11.885', NULL, NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '1', NULL, '0'),
+('3507', 'Senhora ', NULL, '800', NULL, NULL, NULL, '0', '3', '1', NULL, 'FTD', '2Âª', NULL, '1', NULL, '0'),
+('3508', 'Senhora', NULL, '8066', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '2Âª', NULL, '1', NULL, '0'),
+('3509', 'MemÃ³rias de um sargento de milÃ­cias', NULL, '8025', NULL, NULL, NULL, '0', '3', '1', NULL, 'Germape', '1Âª', NULL, '1', NULL, '0'),
+('3510', 'O Guarani', NULL, '3936', NULL, NULL, NULL, '0', '3', '1', NULL, 'Paulus', '1Âª', NULL, '1', NULL, '0'),
+('3511', 'MemÃ³rias de um sargento de milÃ­cias', NULL, '8017', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1Âª', NULL, '1', NULL, '0'),
+('3512', 'MemÃ³rias de um sargento de milÃ­cias', NULL, '3939', NULL, NULL, NULL, '0', '3', '1', NULL, 'Paulus', '1Âª', NULL, '1', NULL, '0'),
+('3513', 'Noite na Taverna', NULL, '7135', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ediouro', '1Âª', NULL, '1', NULL, '0'),
+('3514', 'Lira dos vinte anos', NULL, '3938', NULL, NULL, NULL, '0', '7', '1', NULL, 'Paulus', '1Âª', NULL, '1', NULL, '0'),
+('3515', 'Ubirajara', NULL, 'LC 241', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martins Fontes', '1Âª', NULL, '2', NULL, '0'),
+('3516', 'Ubirajara', NULL, 'LC 243', NULL, NULL, NULL, '0', '3', '1', NULL, 'Martins Fontes', '1Âª', NULL, '2', NULL, '0'),
+('3517', 'Iracema', NULL, '4764', NULL, NULL, NULL, '0', '3', '1', NULL, 'Escala', '1Âª', NULL, '1', NULL, '0'),
+('3518', 'MemÃ³rias de um sargento de milÃ­cias', NULL, '8038', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1Âª', NULL, '1', NULL, '0'),
+('3519', 'MemÃ³rias de um sargento de milÃ­cias', NULL, '8028', NULL, NULL, NULL, '0', '3', '1', NULL, 'GERMAPE', '1Âª', NULL, '2', NULL, '0'),
+('3520', 'MemÃ³rias de um sargento de milÃ­cias', NULL, '8039', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1Âª', NULL, '3', NULL, '0'),
+('3521', 'MemÃ³rias de um sargento de MilÃ­cias', NULL, '8037', NULL, NULL, NULL, '0', '3', '1', NULL, 'Ciranda Cultural', '1Âª', NULL, '3', NULL, '0'),
+('3522', 'ColeÃ§Ã£o Melhores CrÃ´nicas', NULL, '3101', NULL, NULL, NULL, '0', '3', '1', NULL, 'Global', '1Âª', NULL, '1', NULL, '0'),
+('3523', 'MemÃ³rias de um sargento de milÃ­cias', NULL, '660', NULL, NULL, NULL, '0', '3', '1', NULL, 'FTD', '1 Âª', NULL, '1', NULL, '0'),
+('3524', 'Ubirajara', NULL, '2632', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC', '1Âª', NULL, '2', NULL, '0'),
+('3525', 'Harry Potter e o prisioneiro de Azkaban', NULL, '10.294', NULL, NULL, NULL, '0', '5', '1', NULL, 'Rocco', '1Âª', NULL, '2', NULL, '0'),
+('3526', '365 ensinamentos da filosofia estoica', NULL, '11.909', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1Âª ', NULL, '1', NULL, '0'),
+('3527', 'O segredo da empregada', NULL, '11.910', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3528', 'Noites brancas', NULL, '11.911', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1', NULL, '1', NULL, '0'),
+('3529', 'A Moreninha', NULL, '11.912', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '3Âª', NULL, '1', NULL, '0'),
+('3530', 'A escrava Isaura', NULL, '11.913', NULL, NULL, NULL, '0', '3', '1', NULL, 'AutÃªntica', '1Âª', NULL, '1', NULL, '0'),
+('3531', 'Gabriel GarcÃ­a Marquez: viagem Ã  semente', NULL, '5259', NULL, NULL, NULL, '0', '2', '1', NULL, 'Record', '1Âª', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('3532', 'O mulo ', NULL, '5864', NULL, NULL, NULL, '0', '8', '1', NULL, 'Leitura', '1Âª', NULL, '1', NULL, '0'),
+('3533', 'Quarup: romance', NULL, '5792', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3534', 'O mulo', NULL, '2330', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '5Âª', NULL, '1', NULL, '0'),
+('3535', 'NÃ£o verÃ¡s paÃ­s nenhum', NULL, '4951', NULL, NULL, NULL, '0', '8', '1', NULL, 'Global', '25Âª', NULL, '1', NULL, '0'),
+('3536', 'Quarup', NULL, '2357', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '12Âª', NULL, '1', NULL, '0'),
+('3537', 'Os tambores de SÃ£o LuÃ­s', NULL, '2358', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '5Âª', NULL, '1', NULL, '0'),
+('3538', 'Os parceiros do Rio Bonito', NULL, '2344', NULL, NULL, NULL, '0', '9', '1', NULL, 'Editora 34', '10Âª', NULL, '1', NULL, '0'),
+('3539', 'IlusÃµes perdidas', NULL, '5976', NULL, NULL, NULL, '0', '8', '1', NULL, 'EstaÃ§Ã£o Liberdade', '1Âª', NULL, '1', NULL, '0'),
+('3540', 'InfÃ¢mia', NULL, '9422', NULL, NULL, NULL, '0', '8', '1', NULL, 'Fontanar', '1Âª', NULL, '1', NULL, '0'),
+('3541', 'Feliz ano velho', NULL, '4260', NULL, NULL, NULL, '0', '8', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3542', 'Um besouro contra a vidraÃ§a', NULL, '794', NULL, NULL, NULL, '0', '8', '1', NULL, 'Vecchi', '8Âª', NULL, '1', NULL, '0'),
+('3543', 'RelembranÃ§as', NULL, '755', NULL, NULL, NULL, '0', '4', '1', NULL, 'UFC', '2Âª', NULL, '1', NULL, '0'),
+('3544', 'O prÃ­ncipe maldito', NULL, '5863', NULL, NULL, NULL, '0', '9', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3545', 'A espada e o novelo', NULL, '9418', NULL, NULL, NULL, '0', '6', '1', NULL, '', '1Âª', NULL, '1', NULL, '0'),
+('3546', 'As palavras andantes', NULL, '4099', NULL, NULL, NULL, '0', '6', '1', NULL, 'L&PM', '1Âª', NULL, '1', NULL, '0'),
+('3547', 'Sargento GetÃºlio', NULL, '5445', NULL, NULL, NULL, '0', '8', '1', NULL, 'Objetiva', '4Âª', NULL, '1', NULL, '0'),
+('3548', 'Equador', NULL, '5749', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3549', 'Tia JÃºlia e o escrevinhador', NULL, '5689', NULL, NULL, NULL, '0', '7', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3551', 'A cidade transparente', NULL, '9540', NULL, NULL, NULL, '0', '6', '1', NULL, 'Pulo do gato', '1Âª', NULL, '1', NULL, '0'),
+('3552', 'Terra Vermelha', NULL, '5980', NULL, NULL, NULL, '0', '8', '1', NULL, 'GeraÃ§Ã£o Editorial', '3Âª', NULL, '1', NULL, '0'),
+('3553', 'Era no tempo do Rei', NULL, '5441', NULL, NULL, NULL, '0', '8', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3554', 'A gente mira no amor e acerta na solidÃ£o', NULL, '11.895', NULL, NULL, NULL, '0', '1', '1', NULL, 'Planeta do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3555', 'Coraline', NULL, '11.915', NULL, NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '1', NULL, '0'),
+('3556', 'O Sonhar - VOL 01 - Caminhos e EmanaÃ§Ãµes', NULL, 'HQ 207', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3557', 'O Sonhar - Vol 02 - Cascas vazias', NULL, 'HQ 208', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3558', 'O Sonhar - Vol 03 - Um passe de mÃ¡gica', NULL, 'HQ 209', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3559', 'A casa dos sussurros', NULL, 'HQ 204', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3560', 'A casa dos sussurros - Vol 02 - AnansÃª', NULL, 'HQ  205', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3561', 'A casa dos sussurros - Vol 03 - Vigiando os vigias', NULL, 'HQ 206', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3562', 'Os Livros da Magia - Vol 01 - Tipos MÃ³veis', NULL, 'HQ 210', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3563', 'Os Livros da Magia - Vol 02 - Hora das HistÃ³rias', NULL, 'HQ 211', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª ', NULL, '1', NULL, '0'),
+('3564', 'Os donos do inverno', NULL, '11.284', NULL, NULL, NULL, '0', '8', '1', NULL, 'Vienense', '1Âª', NULL, '1', NULL, '0'),
+('3565', 'Os Livros da Magia - Vol 03 - MÃ¡s influÃªncias', NULL, 'HQ 212', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3566', 'O Sonhar - Vol 01 - As horas de VigÃ­lia', NULL, 'HQ 213', NULL, NULL, NULL, '0', '11', '1', NULL, 'Panini Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3568', 'MY HERO ACADEMIA 4', NULL, 'MG 136', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3569', 'MY HERO ACADEMIA 9', NULL, 'MG 141', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3570', 'MY HERO ACADEMIA 10', NULL, 'MG 142', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3572', 'MY HERO ACADEMIA 10', NULL, 'MG 142', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3573', 'MY HERO ACADEMIA 11', NULL, 'MG 143', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3574', 'MY HERO ACADEMIA 12', NULL, 'MG 144', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3575', 'MY HERO ACADEMIA 13', NULL, 'MG 145', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3576', 'MY HERO ACADEMIA 14', NULL, 'MG 146', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3577', 'MY HERO ACADEMIA 16', NULL, 'MG 148', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3578', 'MY HERO ACADEMIA 17', NULL, 'MG 149', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3579', 'MY HERO ACADEMIA 19', NULL, 'MG 151', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3580', 'MY HERO ACADEMIA 20', NULL, 'MG 152', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3581', 'MY HERO ACADEMIA  21', NULL, 'MG 153', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3582', 'DRAGON BALL SUPER 9', NULL, 'FL 90', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3583', 'A fÃ³rmula preferida do professor', NULL, '10.704', NULL, NULL, NULL, '0', '8', '1', NULL, 'EstaÃ§Ã£o Liberdade', '1Âª', NULL, '1', NULL, '0'),
+('3584', 'MY HERO ACADEMIA', NULL, 'MG 154', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3585', 'MY HERO ACADEMIA 23', NULL, 'MG 155', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3586', 'MY HERO ACADEMIA 24', NULL, 'MG 156', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3587', 'MY HERO ACADEMIA  26', NULL, 'MG 158', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3588', 'MY HERO ACADEMIA 32', NULL, 'MG 164', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3589', 'MY HERO ACADEMIA 35', NULL, 'MG 167', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3590', 'MY HERO ACADEMIA 36', NULL, 'MG 168', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3591', 'MY HERO ACADEMIA 37', NULL, 'MG 169', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3592', 'Como sobreviver Ã  realeza', NULL, '11.916', NULL, NULL, NULL, '0', '8', '1', NULL, 'ALT', '1Âª', NULL, '1', NULL, '0'),
+('3593', 'Todo esse tempo', NULL, '11.917', NULL, NULL, NULL, '0', '8', '1', NULL, 'ALT', '1Âª', NULL, '1', NULL, '0'),
+('3594', 'CÃ¢ndido, ou, O otimismo', NULL, '11.920', NULL, NULL, NULL, '0', '3', '1', NULL, 'Lafonte', '1Âª', NULL, '1', NULL, '0'),
+('3595', 'MY HERO ACADEMIA 1', NULL, 'MG 133', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3596', 'MY HERO ACADEMIA 2', NULL, 'MG 134', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3597', 'MY HERO ACADEMIA 3', NULL, 'MG 135', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3598', 'MY HERO ACADEMIA 25', NULL, 'MG 157', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3599', 'MY HERO ACADEMIA 27', NULL, 'MG 159', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3600', 'Os filhos da Candinha', NULL, '5747', NULL, NULL, NULL, '0', '10', '1', NULL, 'Agir', '1Âª', NULL, '1', NULL, '0'),
+('3601', 'A Madona de cedro ', NULL, '770', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '2', NULL, '0'),
+('3602', 'A Madona de cedro', NULL, '2327', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '2', NULL, '0'),
+('3603', 'O ArquipÃ©lago 1', NULL, '779', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '2oÂª', NULL, '1', NULL, '0'),
+('3604', 'O ArquipÃ©lago 3', NULL, '781', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '20Âª', NULL, '1', NULL, '0'),
+('3605', 'O ArquipÃ©lago - Volume 1', NULL, '2271', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '2Âª', NULL, '1', NULL, '0'),
+('3606', 'Se ele estivesse comigo', NULL, '11.918', NULL, NULL, NULL, '0', '8', '1', NULL, 'Harper Collins', '1Âª', NULL, '1', NULL, '0'),
+('3607', 'Pegasus e o fogo do Olimpo', NULL, '11.924', NULL, NULL, NULL, '0', '6', '1', NULL, 'Leya', '1Âª', NULL, '1', NULL, '0'),
+('3608', 'Pegasus e a batalha pelo Olimpo', NULL, '11.925', NULL, NULL, NULL, '0', '6', '1', NULL, 'Leya', '1Âª', NULL, '1', NULL, '0'),
+('3609', 'Vinte mil lÃ©guas submarinas', NULL, '11.923', NULL, NULL, NULL, '0', '6', '1', NULL, 'Principis', '1Âª', NULL, '1', NULL, '0'),
+('3610', 'A vida feliz', NULL, '11.921', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1Âª', NULL, '1', NULL, '0'),
+('3611', 'Os miserÃ¡veis', NULL, '11.922', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1Âª', NULL, '1', NULL, '0'),
+('3612', 'Cidades de papel', NULL, '11.926', NULL, NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '2', NULL, '0'),
+('3613', 'O mistÃ©rio do 5 estrelas', NULL, '4159', NULL, NULL, NULL, '0', '6', '1', NULL, 'Global ', '21Âª', NULL, '1', NULL, '0'),
+('3614', 'ARSENE LUPIN - O LADRÃƒO DE CASACA ', NULL, '11.928', NULL, NULL, NULL, '0', '6', '1', NULL, 'PRINCIPIS', '1Âª', NULL, '1', NULL, '0'),
+('3615', 'ARSENE LUPIN CONTRA HERLOCK SHOLMES', NULL, '11.929', NULL, NULL, NULL, '0', '6', '1', NULL, 'PRINCIPIS', '1Âª', NULL, '1', NULL, '0'),
+('3616', 'ARSENE LUPIN E A AGULHA OCA', NULL, '11.930', NULL, NULL, NULL, '0', '6', '1', NULL, 'PRINCIPIS', '1Âª', NULL, '1', NULL, '0'),
+('3617', 'ARSENE LUPIN E A ROLHA DE CRISTAL', NULL, '11.931', NULL, NULL, NULL, '0', '6', '1', NULL, 'PRINCIPIS', '1Âª', NULL, '1', NULL, '0'),
+('3618', 'AS CONFISSÃ•ES DE ARSENE LUPIN', NULL, '11.932', NULL, NULL, NULL, '0', '6', '1', NULL, 'PRINCIPIS', '1Âª', NULL, '1', NULL, '0'),
+('3619', 'ARSENE LUPIN E O ESTILHAÃ‡O DE OBUS', NULL, '11.933', NULL, NULL, NULL, '0', '6', '1', NULL, 'PRINCIPIS', '1Âª', NULL, '1', NULL, '0'),
+('3620', 'ARSENE LUPIN E O TRIÃ‚NGULO DE OURO', NULL, '11.934', NULL, NULL, NULL, '0', '6', '1', NULL, 'PRINCIPIS', '1Âª', NULL, '1', NULL, '0'),
+('3621', 'JOGOS INOCENTES JOGOS', NULL, '', NULL, NULL, NULL, '0', '1', '1', NULL, '', '2Âª', NULL, '0', NULL, '0'),
+('3622', 'JOGOS INOCENTES JOGOS', NULL, '11.935', NULL, NULL, NULL, '0', '8', '1', NULL, 'FTD', '2Âª', NULL, '1', NULL, '0'),
+('3623', 'Nunca minta', NULL, 'FL 174', NULL, NULL, NULL, '0', '6', '1', NULL, 'Record', '10Âª', NULL, '1', NULL, '0'),
+('3624', 'Um perfeito encanto ', NULL, '11.937', NULL, NULL, NULL, '0', '6', '1', NULL, 'Novo SÃ©culo Editora', '1Âª', NULL, '1', NULL, '0'),
+('3625', 'O amor nÃ£o Ã© Ã³bvio', NULL, '11.938', NULL, NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '1Âª', NULL, '1', NULL, '0'),
+('3626', 'Clube das apaixonadas fracassadas', NULL, '11.939', NULL, NULL, NULL, '0', '8', '1', NULL, 'Novo SÃ©culo Editora', '1Âª', NULL, '1', NULL, '0'),
+('3627', 'ONE PIECE 20', NULL, 'MG 131', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3628', 'O cortiÃ§o', NULL, '11.927', NULL, NULL, NULL, '0', '3', '1', NULL, 'Lafonte', '1Âª', NULL, '1', NULL, '0'),
+('3629', 'Will & Will - Um nome, um destino', NULL, '11.944', NULL, NULL, NULL, '0', '6', '1', NULL, 'Galera Record', '18Âª', NULL, '1', NULL, '0'),
+('3630', 'Sussurro', NULL, '11.942', NULL, NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '1', NULL, '0'),
+('3631', 'Crescendo', NULL, '11.941', NULL, NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '1', NULL, '0'),
+('3632', 'SilÃªncio', NULL, '11.940', NULL, NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '1Âª ', NULL, '1', NULL, '0'),
+('3633', 'LAÃ‡OS DE SANGUE', NULL, '11.945', NULL, NULL, NULL, '0', '6', '1', NULL, 'Novo SÃ©culo Editora', '1Âª', NULL, '1', NULL, '0'),
+('3634', 'Fallen', NULL, '11.947', NULL, NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '32Âª', NULL, '3', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('3635', 'Tormenta', NULL, '11.948', NULL, NULL, NULL, '0', '8', '1', NULL, 'Galera Record', '46Âª', NULL, '2', NULL, '0'),
+('3636', 'Filhos do Ã‰den', NULL, '11.949', NULL, NULL, NULL, '0', '6', '1', NULL, 'Verus', '5Âª', NULL, '1', NULL, '0'),
+('3637', 'Inferno', NULL, '11.951', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '2', NULL, '0'),
+('3638', 'TUMA DA MÃ”NICA JOVEM 55 - PLANO INFALÃVEL', NULL, 'FL 159', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3639', 'As crÃ´nicas de Bane', NULL, '11.953', NULL, NULL, NULL, '0', '6', '1', NULL, 'Galera Record', '1Âª', NULL, '1', NULL, '0'),
+('3640', 'NÃ³s, os deuses', NULL, '11.954', NULL, NULL, NULL, '0', '6', '1', NULL, 'Bertrand Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3641', 'NÃ£o se humilha, nÃ£o', NULL, '11.952', NULL, NULL, NULL, '0', '1', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '1', NULL, '0'),
+('3642', 'O livro dos sonetos', NULL, '11.955', NULL, NULL, NULL, '0', '7', '1', NULL, 'GERMAPE', '1Âª', NULL, '1', NULL, '0'),
+('3643', 'Lendas negras', NULL, '5273', NULL, NULL, NULL, '0', '9', '1', NULL, 'FTD', '1Âª', NULL, '1', NULL, '0'),
+('3644', 'Turma da MÃ´nica Jovem 92 - A torre inversa parte 3', NULL, 'HQ 73', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3645', 'Poesia que transforma', NULL, '11.959', NULL, NULL, NULL, '0', '7', '1', NULL, 'Sextante', '1Âª', NULL, '1', NULL, '0'),
+('3646', 'PoÃ©tica e tÃ³picos', NULL, '11.958', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hunter Books', '1Âª', NULL, '1', NULL, '0'),
+('3647', 'A teoria das ideias', NULL, '11.956', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hunter Books', '1Âª', NULL, '1', NULL, '0'),
+('3648', 'Apologia de SÃ³crates', NULL, '11.957', NULL, NULL, NULL, '0', '3', '1', NULL, 'Hunter Books', '1Âª', NULL, '1', NULL, '0'),
+('3649', 'InvenÃ§Ãµes da Idade MÃ©dia', NULL, '5460', NULL, NULL, NULL, '0', '12', '1', NULL, 'Jorge Zahar', '1Âª', NULL, '1', NULL, '0'),
+('3650', 'HistÃ³rias que eu vivi e gosto de contar ', NULL, '5904', NULL, NULL, NULL, '0', '4', '1', NULL, 'Callis', '1', NULL, '1', NULL, '0'),
+('3651', 'Cenas brasileiras', NULL, '599', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '4Âª', NULL, '1', NULL, '0'),
+('3652', 'A cadeira do dentista e outras crÃ´nicas', NULL, '738', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '1Âª', NULL, '2', NULL, '0'),
+('3653', 'Na morada das palavras', NULL, '5566', NULL, NULL, NULL, '0', '10', '1', NULL, 'Papirus', '2Âª', NULL, '1', NULL, '0'),
+('3654', 'Retalhos de uma vida', NULL, '10.310', NULL, NULL, NULL, '0', '10', '1', NULL, 'GrÃ¡fica CanindÃ©', '1Âª', NULL, '3', NULL, '0'),
+('3655', 'Conversas sobre polÃ­tica', NULL, '10.869', NULL, NULL, NULL, '0', '10', '1', NULL, 'Companhia Editora Nacional', '', NULL, '3', NULL, '0'),
+('3656', 'Pequenas epifanias', NULL, '9473', NULL, NULL, NULL, '0', '10', '1', NULL, 'Edigraf', '2Âª', NULL, '1', NULL, '0'),
+('3657', 'As duas vidas de AdÃ´nis', NULL, '383', NULL, NULL, NULL, '0', '13', '1', NULL, 'FTD', '4Âª', NULL, '1', NULL, '0'),
+('3658', 'O pescador de latinhas', NULL, '5826', NULL, NULL, NULL, '0', '10', '1', NULL, 'Best Seller', '2Âª', NULL, '1', NULL, '0'),
+('3659', 'A mÃºsica da natureza ', NULL, '5578', NULL, NULL, NULL, '0', '10', '1', NULL, 'Papirus', '2Âª', NULL, '1', NULL, '0'),
+('3660', 'A marca de uma lÃ¡grima', NULL, '10.576', NULL, NULL, NULL, '0', '8', '1', NULL, 'Moderna', '4Âª', NULL, '3', NULL, '0'),
+('3661', '11 HistÃ³ras de futebol', NULL, '5501', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova Alexandria', '1Âª', NULL, '1', NULL, '0'),
+('3662', 'Detetive Ã  deriva', NULL, '10.646', NULL, NULL, NULL, '0', '10', '1', NULL, 'ArquipÃ©lago Editorial', '1Âª', NULL, '2', NULL, '0'),
+('3663', 'Dois amigos e um chato', NULL, '5853', NULL, NULL, NULL, '0', '10', '1', NULL, 'Moderna', '2Âª', NULL, '3', NULL, '0'),
+('3664', 'Cisne de feltro', NULL, '4885', NULL, NULL, NULL, '0', '10', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '2Âª', NULL, '2', NULL, '0'),
+('3665', 'Quase memÃ³ria: quase-romance', NULL, '2318', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '2', NULL, '0'),
+('3666', 'Quatro histÃ³rias de ladrÃ£o e outras crÃ´nicas', NULL, '4203', NULL, NULL, NULL, '0', '10', '1', NULL, 'Agir', '1Âª ', NULL, '1', NULL, '0'),
+('3667', 'A cadeira do dentista', NULL, '7163', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '8Âª', NULL, '3', NULL, '0'),
+('3668', 'Tela plana: crÃ´nica de um paÃ­s telemanÃ­aco', NULL, '4225', NULL, NULL, NULL, '0', '10', '1', NULL, 'Planeta do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3669', 'A fonte onde se bebe', NULL, '596', NULL, NULL, NULL, '0', '10', '1', NULL, 'Topbooks', '3Âª', NULL, '1', NULL, '0'),
+('3670', 'Primeiras leituras', NULL, '9390', NULL, NULL, NULL, '0', '10', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3671', 'O homem que sÃ³ tinha certezas ', NULL, '4224', NULL, NULL, NULL, '0', '10', '1', NULL, 'Planeta do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3672', 'Um hÃ³spede na sacada', NULL, '464', NULL, NULL, NULL, '0', '4', '1', NULL, 'Sulina', '2Âª', NULL, '1', NULL, '0'),
+('3673', 'Dos valores do inimigo', NULL, '4319', NULL, NULL, NULL, '0', '10', '1', NULL, 'Editora UFC', '1Âª', NULL, '1', NULL, '0'),
+('3674', 'FEBEAPÃ 1', NULL, '598', NULL, NULL, NULL, '0', '9', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '13Âª', NULL, '1', NULL, '0'),
+('3675', 'Antologia de CrÃ´nicas', NULL, '4230', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ediouro', '1Âª', NULL, '1', NULL, '0'),
+('3676', 'Acontece...', NULL, '1470', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ecoarte', '1Âª', NULL, '63', NULL, '0'),
+('3677', 'Acontece...', NULL, '1455', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ecoarte', '1Âª', NULL, '63', NULL, '0'),
+('3678', 'MY HERO ACADEMIA 7', NULL, 'MG 139', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3679', 'MY HERO ACADEMIA 6', NULL, 'MG 138', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3680', 'MY HERO ACADEMIA 8 ', NULL, 'MG', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3681', 'MY HERO ACADEMIA 15', NULL, 'MG 147', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3682', 'MY HERO ACADEMIA 18', NULL, 'MG 150', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3683', 'MY HERO ACADEMIA 28', NULL, 'MG 160', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3684', 'MY HERO ACADEMIA 29', NULL, 'MG 161', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3685', 'MY HERO ACADEMIA 37', NULL, 'MG 169', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3686', 'MY HERO ACADEMIA 38', NULL, 'MG 170', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3687', 'MY HERO ACADEMIA 30', NULL, 'MG 162', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3688', 'MY HERO ACADEMIA 31', NULL, 'MG 163', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3689', 'MY HERO ACADEMIA 34', NULL, 'MG 166', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3690', 'MY HERO ACADEMIA 33', NULL, 'MG 165', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3691', 'MY HERO ACADEMIA 5', NULL, 'MG 137', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '2', NULL, '0'),
+('3692', 'TURMA DA MÃ”NICA JOVEM 56 - A REBELIÃƒO', NULL, 'FL 160', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3693', 'A casa das palavras', NULL, '11.962', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ãtica', '2Âª', NULL, '1', NULL, '0'),
+('3694', 'ColeÃ§Ã£o Melhores CrÃ´nicas - Affonso Romano', NULL, '7240', NULL, NULL, NULL, '0', '10', '1', NULL, 'Global', '1Âª', NULL, '1', NULL, '0'),
+('3695', 'Entre a boca da noite e a madrugada', NULL, '7002', NULL, NULL, NULL, '0', '10', '1', NULL, 'UFC', '1Âª', NULL, '1', NULL, '0'),
+('3696', 'As melhores crÃ´nicas de Fernando Sabino', NULL, '5165', NULL, NULL, NULL, '0', '10', '1', NULL, 'Record', '11Âª', NULL, '1', NULL, '0'),
+('3697', 'TubarÃ£o com a faca nas costas', NULL, '6096', NULL, NULL, NULL, '0', '10', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '5', NULL, '0'),
+('3698', 'TubarÃ£o com a faca nas costas', NULL, '6095', NULL, NULL, NULL, '0', '10', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '5', NULL, '0'),
+('3699', 'TubarÃ£o com a faca nas costas', NULL, '6091', NULL, NULL, NULL, '0', '10', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '5', NULL, '0'),
+('3700', 'TubarÃ£o com a faca nas costas', NULL, '6094', NULL, NULL, NULL, '0', '10', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '5', NULL, '0'),
+('3701', 'TubarÃ£o com a faca nas costas', NULL, '6092', NULL, NULL, NULL, '0', '10', '1', NULL, 'MinistÃ©rio da EducaÃ§Ã£o', '1Âª', NULL, '5', NULL, '0'),
+('3702', 'ComÃ©dias para se ler na escola', NULL, '7023', NULL, NULL, NULL, '0', '10', '1', NULL, 'Objetiva', '1Âª', NULL, '2', NULL, '0'),
+('3703', 'A ostra e o bode', NULL, '9525', NULL, NULL, NULL, '0', '10', '1', NULL, 'Cameron Editora', '1Âª', NULL, '1', NULL, '0'),
+('3704', 'Acontece...', NULL, '1484', NULL, NULL, NULL, '0', '10', '1', NULL, 'Ecoarte', '13Âª', NULL, '65', NULL, '0'),
+('3705', 'As crÃ´nicas de NÃ¡rnia - O LeÃ£o, a Feiticeira', NULL, '11.890', NULL, NULL, NULL, '0', '10', '1', NULL, 'Harper Collins', '13Âª', NULL, '1', NULL, '0'),
+('3706', 'Cem melhores crÃ´nicas - Mario Prata', NULL, '5638', NULL, NULL, NULL, '0', '10', '1', NULL, 'Planeta do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3707', 'Casa aberta', NULL, '9394', NULL, NULL, NULL, '0', '10', '1', NULL, 'Dubolsinho', '1Âª', NULL, '1', NULL, '0'),
+('3708', 'O espalhador de passarinhos & outras crÃ´nicas', NULL, '8427', NULL, NULL, NULL, '0', '10', '1', NULL, 'Dubolsinho', '1Âª', NULL, '1', NULL, '0'),
+('3709', 'CrÃ´nicas de SÃ£o Paulo ', NULL, '4169', NULL, NULL, NULL, '0', '10', '1', NULL, 'Callis', '1Âª', NULL, '1', NULL, '0'),
+('3710', 'Estante de cedro', NULL, '936', NULL, NULL, NULL, '0', '10', '1', NULL, 'ABC', '1Âª', NULL, '1', NULL, '0'),
+('3711', 'O melhor das comÃ©dias da vida privada', NULL, '4979', NULL, NULL, NULL, '0', '10', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3712', 'CrÃ´nicas para ler na escola', NULL, '8300', NULL, NULL, NULL, '0', '10', '1', NULL, 'Fontanar', '1Âª', NULL, '1', NULL, '0'),
+('3713', 'O melhor das comÃ©dias da vida privada', NULL, '4947', NULL, NULL, NULL, '0', '10', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3714', 'Contos e crÃ´nicas - Moacyr Scliar', NULL, '9395', NULL, NULL, NULL, '0', '10', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3715', 'Leituras de escritor', NULL, '8724', NULL, NULL, NULL, '0', '4', '1', NULL, 'Comboio de corda', '2Âª', NULL, '1', NULL, '0'),
+('3716', 'Leituras de escritor ', NULL, '8406', NULL, NULL, NULL, '0', '4', '1', NULL, 'Comboio de corda', '2Âª', NULL, '3', NULL, '0'),
+('3717', '200 crÃ´nicas escolhidas - Rubem Braga', NULL, '4560', NULL, NULL, NULL, '0', '10', '1', NULL, 'Record', '28Âª', NULL, '5', NULL, '0'),
+('3718', '200 crÃ´nicas escolhidas - Rubem Braga', NULL, '4561', NULL, NULL, NULL, '0', '10', '1', NULL, 'Record', '28Âª', NULL, '5', NULL, '0'),
+('3719', '200 crÃ´nicas escolhidas - Rubem Braga', NULL, '7303', NULL, NULL, NULL, '0', '10', '1', NULL, 'Record', '31Âª', NULL, '5', NULL, '0'),
+('3720', '200 crÃ´nicas escolhidas - Rubem Braga', NULL, '5234', NULL, NULL, NULL, '0', '10', '1', NULL, 'Record', '27Âª', NULL, '5', NULL, '0'),
+('3721', '200 crÃ´nicas escolhidas - Rubem Braga', NULL, '2624', NULL, NULL, NULL, '0', '10', '1', NULL, 'Record', '22Âª', NULL, '5', NULL, '0'),
+('3722', 'Mitos indÃ­genas', NULL, '7017', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ãtica', '1Âª', NULL, '1', NULL, '0'),
+('3723', 'Contos e lendas do Peru', NULL, '10.269', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins Fontes', '2Âª', NULL, '1', NULL, '0'),
+('3724', 'Contos e lendas da AmazÃ´nia ', NULL, '10.093', NULL, NULL, NULL, '0', '4', '1', NULL, 'A PÃ¡gina', '1Âª', NULL, '1', NULL, '0'),
+('3725', 'Contos HÃºngaros', NULL, '9543', NULL, NULL, NULL, '0', '4', '1', NULL, 'Hedra EducaÃ§Ã£o', '1Âª', NULL, '1', NULL, '0'),
+('3726', 'HistÃ³rias  dos Maori : um povo da Oceania', NULL, '5905', NULL, NULL, NULL, '0', '4', '1', NULL, 'Comboio de Corda', '', NULL, '1', NULL, '0'),
+('3727', 'O dragÃ£o de Wawel e outras lendas', NULL, '4137', NULL, NULL, NULL, '0', '4', '1', NULL, 'Record', '2Âª', NULL, '1', NULL, '0'),
+('3728', 'HistÃ³ria dos nossos gestos', NULL, '5403', NULL, NULL, NULL, '0', '9', '1', NULL, 'Global', '1Âª', NULL, '1', NULL, '0'),
+('3729', 'HistÃ³rias de imigrantes', NULL, '5447', NULL, NULL, NULL, '0', '4', '1', NULL, 'Scipione', '1Âª', NULL, '1', NULL, '0'),
+('3730', 'Um estranho sonho de futuro', NULL, '4125', NULL, NULL, NULL, '0', '4', '1', NULL, 'FTD', '1Âª', NULL, '1', NULL, '0'),
+('3731', 'O pÃ¡ssaro de fogo: contos populares da RÃºssia', NULL, '10.107', NULL, NULL, NULL, '0', '4', '1', NULL, 'Berlendis & Vertecchia', '1Âª', NULL, '1', NULL, '0'),
+('3732', 'HistÃ³rias para ler sem pressa', NULL, '8416', NULL, NULL, NULL, '0', '4', '1', NULL, 'Globo', '1Âª', NULL, '1', NULL, '0'),
+('3733', 'Anjos da Umbria', NULL, '9531', NULL, NULL, NULL, '0', '4', '1', NULL, 'Noovha AmÃ©rica', '1Âª', NULL, '1', NULL, '0'),
+('3734', 'Os incrÃ­veis seres fantÃ¡sticos', NULL, '481', NULL, NULL, NULL, '0', '4', '1', NULL, 'FTD', '2Âª', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('3735', 'O casamento entre o cÃ©u e a terra', NULL, '7109', NULL, NULL, NULL, '0', '4', '1', NULL, 'Salamandra', '1Âª', NULL, '1', NULL, '0'),
+('3736', 'Irakisu: o menino criador', NULL, '4115', NULL, NULL, NULL, '0', '4', '1', NULL, 'PeirÃ³polis', '1Âª', NULL, '1', NULL, '0'),
+('3737', 'Meus contos africanos', NULL, '8449', NULL, NULL, NULL, '0', '4', '1', NULL, 'Martins Fontes', '2Âª', NULL, '1', NULL, '0'),
+('3738', 'Contos Ã¡rabes para jovens de todos os lugares', NULL, '5778', NULL, NULL, NULL, '0', '4', '1', NULL, 'Alis Editora', '1Âª', NULL, '1', NULL, '0'),
+('3739', 'Contos da AmÃ©rica do Sul', NULL, '623', NULL, NULL, NULL, '0', '4', '1', NULL, 'Paulus', '1Âª', NULL, '1', NULL, '0'),
+('3740', 'SehaypÃ³ri: o livro sagrado do povo SaterÃª-mawÃ©', NULL, '5672', NULL, NULL, NULL, '0', '4', '1', NULL, 'PeirÃ³polis', '1Âª', NULL, '1', NULL, '0'),
+('3741', 'HistÃ³ria e causos', NULL, '5949', NULL, NULL, NULL, '0', '4', '1', NULL, 'FTD', '1Âª', NULL, '1', NULL, '0'),
+('3742', 'HistÃ³rias para aprender a sonhar', NULL, '5405', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das Letrinhas', '1Âª', NULL, '1', NULL, '0'),
+('3743', 'Nyangara Chena: a cobra curandeira ', NULL, '8677', NULL, NULL, NULL, '0', '4', '1', NULL, 'Scipione', '1Âª', NULL, '1', NULL, '0'),
+('3744', 'Sete contos russos', NULL, '3746', NULL, NULL, NULL, '0', '4', '1', NULL, 'Companhia das Letrinhas', '1Âª', NULL, '1', NULL, '0'),
+('3745', 'Tempo de HistÃ³rias', NULL, '4723', NULL, NULL, NULL, '0', '4', '1', NULL, 'Salamandra', '1Âª', NULL, '2', NULL, '0'),
+('3746', 'Tempo de histÃ³rias', NULL, '11.386', NULL, NULL, NULL, '0', '4', '1', NULL, 'Richmond EducaÃ§Ã£o', '1Âª', NULL, '1', NULL, '0'),
+('3747', 'Lendas e tradiÃ§Ãµes das AmÃ©ricas', NULL, '208', NULL, NULL, NULL, '0', '4', '1', NULL, 'Hemus', '2Âª', NULL, '1', NULL, '0'),
+('3748', 'A lenda do cavaleiro sem cabeÃ§a  e Rip Van Winkle', NULL, '11.964', NULL, NULL, NULL, '0', '4', '1', NULL, 'Iluminuras', '1Âª', NULL, '1', NULL, '0'),
+('3749', 'FÃ¡bulas de Esopo', NULL, '11.964', NULL, NULL, NULL, '0', '4', '1', NULL, 'Principis', '1Âª', NULL, '1', NULL, '0'),
+('3750', 'Para uma menina com uma flor', NULL, '8440', NULL, NULL, NULL, '0', '7', '1', NULL, 'Claroenigma', '1Âª', NULL, '1', NULL, '0'),
+('3751', 'Para viver um grande amor', NULL, '5099', NULL, NULL, NULL, '0', '7', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3752', 'TURMA DA MÃ”NICA JOVEM  57 - COPA DO LIMOEIRO', NULL, 'FL 161', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3753', 'O Continente 1', NULL, '775', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '35Âª', NULL, '1', NULL, '0'),
+('3754', 'O Continente 2', NULL, '776', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '30Âª', NULL, '1', NULL, '0'),
+('3755', 'O Retrato 1', NULL, '777', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '25Âª', NULL, '1', NULL, '0'),
+('3756', 'O Retrato 2', NULL, '778', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '24Âª', NULL, '1', NULL, '0'),
+('3757', 'O ArquipÃ©lago 2', NULL, '780', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '19Âª', NULL, '1', NULL, '0'),
+('3758', 'O Retrato - Vol. 2', NULL, '9715', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '1', NULL, '0'),
+('3759', 'Caminhos Cruzados ', NULL, '5174', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3760', 'Incidente em Antares ', NULL, '4858', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia de Bolso', '1Âª', NULL, '1', NULL, '0'),
+('3761', 'O ArquipÃ©lago - Volume 2', NULL, '2272', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '2Âª', NULL, '1', NULL, '0'),
+('3762', 'O ArquipÃ©lago - VOLUME 3', NULL, '2273', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '2Âª', NULL, '1', NULL, '0'),
+('3763', 'O Continente - Volume 1', NULL, '2267', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '', NULL, '1', NULL, '0'),
+('3764', 'O Continente - Volume 2', NULL, '2268', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '2Âª', NULL, '1', NULL, '0'),
+('3765', 'O Retrato', NULL, '2269', NULL, NULL, NULL, '0', '3', '1', NULL, 'Globo', '2Âª', NULL, '1', NULL, '0'),
+('3766', 'Triste fim de Policarpo Quaresma', NULL, '6006', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '', NULL, '8', NULL, '0'),
+('3767', 'Triste fim de Policarpo Quaresma', NULL, '6002', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '1Âª', NULL, '8', NULL, '0'),
+('3768', 'Triste fim de Policarpo Quaresma', NULL, '6004', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '1Âª', NULL, '8', NULL, '0'),
+('3769', 'Triste fim de Policarpo Quaresma', NULL, '6003', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '1Âª', NULL, '8', NULL, '0'),
+('3770', 'Triste fim de Policarpo Quaresma', NULL, '6005', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '1Âª', NULL, '8', NULL, '0'),
+('3771', 'Triste fim de Policarpo Quaresma', NULL, '6008', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '1Âª', NULL, '8', NULL, '0'),
+('3772', 'Triste fim de Policarpo Quaresma', NULL, '6009', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '1Âª', NULL, '8', NULL, '0'),
+('3773', 'Triste fim de Policarpo Quaresma', NULL, '6010', NULL, NULL, NULL, '0', '3', '1', NULL, 'L&PM', '1Âª', NULL, '8', NULL, '0'),
+('3774', 'Magma', NULL, '9419', NULL, NULL, NULL, '0', '3', '1', NULL, 'Singular Editora', '4Âª', NULL, '1', NULL, '0'),
+('3775', 'Um certo capitÃ£o Rodrigo', NULL, '5680', NULL, NULL, NULL, '0', '3', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '1', NULL, '0'),
+('3776', 'Vila dos Confins', NULL, '5847', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '10Âª', NULL, '2', NULL, '0'),
+('3777', 'Vila dos Confins', NULL, '2359', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '25Âª', NULL, '2', NULL, '0'),
+('3778', 'Prosa', NULL, '2314', NULL, NULL, NULL, '0', '3', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3779', 'Sagarana', NULL, '4839', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova Fronteira', '68Âª', NULL, '3', NULL, '0'),
+('3780', 'Sagarana', NULL, '4824', NULL, NULL, NULL, '0', '4', '1', NULL, 'JosÃ© Olympio', '68Âª', NULL, '3', NULL, '0'),
+('3781', 'Sagarana', NULL, '2302', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova Fronteira', '55Âª', NULL, '3', NULL, '0'),
+('3782', 'Grande SertÃ£o: Veredas', NULL, '5437', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '19Âª', NULL, '1', NULL, '0'),
+('3783', 'Estas estÃ³rias', NULL, '8376', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ediouro', '6Âª', NULL, '1', NULL, '0'),
+('3784', 'ManuelzÃ£o e Miguilim', NULL, '2304', NULL, NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '11Âª', NULL, '3', NULL, '0'),
+('3785', 'ManuelzÃ£o e Miguilim', NULL, '4559', NULL, NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '11Âª', NULL, '3', NULL, '0'),
+('3786', 'ManuelzÃ£o e Miguilim', NULL, '4558', NULL, NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '11Âª', NULL, '3', NULL, '0'),
+('3787', 'No UrubuquaquÃ¡, no PinhÃ©m', NULL, '2305', NULL, NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '9Âª', NULL, '1', NULL, '0'),
+('3788', 'No UrubuquaquÃ¡, no PinhÃ©m', NULL, '764', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova Fronteira', '7Âª', NULL, '1', NULL, '0'),
+('3789', 'Noites do sertÃ£o', NULL, '2303', NULL, NULL, NULL, '0', '6', '1', NULL, 'Nova Fronteira', '9Âª', NULL, '2', NULL, '0'),
+('3790', 'Memorial de Maria Moura', NULL, '789', NULL, NULL, NULL, '0', '8', '1', NULL, 'Siciliano', '9Âª', NULL, '1', NULL, '0'),
+('3791', 'Ave, palavra', NULL, '8600', NULL, NULL, NULL, '0', '9', '1', NULL, 'Ediouro', '6Âª', NULL, '1', NULL, '0'),
+('3792', 'O burrinho pedrÃªs', NULL, '10.110', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ediouro', '3Âª', NULL, '1', NULL, '0'),
+('3793', 'A bagaceira', NULL, '4039', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '42Âª', NULL, '4', NULL, '0'),
+('3794', 'A bagaceira', NULL, '4041', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '42Âª', NULL, '4', NULL, '0'),
+('3795', 'A bagaceira', NULL, '4040', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '42Âª', NULL, '4', NULL, '0'),
+('3796', 'A bagaceira', NULL, '', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '32Âª', NULL, '4', NULL, '0'),
+('3797', 'Sagarana', NULL, '765', NULL, NULL, NULL, '0', '4', '1', NULL, 'Nova Fronteira', '31Âª', NULL, '1', NULL, '0'),
+('3798', 'Grande sertÃ£o: veredas', NULL, '766', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3799', 'Noites do sertÃ£o', NULL, '763', NULL, NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '8Âª', NULL, '1', NULL, '0'),
+('3800', 'Perto do coraÃ§Ã£o selvagem', NULL, '651', NULL, NULL, NULL, '0', '8', '1', NULL, 'Rocco', '1Âª', NULL, '1', NULL, '0'),
+('3801', 'Primeiras estÃ³rias', NULL, '5789', NULL, NULL, NULL, '0', '4', '1', NULL, 'Lacerda', '1Âª', NULL, '1', NULL, '0'),
+('3802', 'No UrubuquaquÃ¡, no PinhÃ©m', NULL, '9438', NULL, NULL, NULL, '0', '9', '1', NULL, 'Ediouro', '11Âª', NULL, '3', NULL, '0'),
+('3803', 'Tutameia', NULL, '8412', NULL, NULL, NULL, '0', '4', '1', NULL, 'Ediouro', '9Âª', NULL, '1', NULL, '0'),
+('3804', 'Grande sertÃ£o: veredas', NULL, '2301', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '20Âª', NULL, '1', NULL, '0'),
+('3805', 'A bagaceira', NULL, '4042', NULL, NULL, NULL, '0', '8', '1', NULL, 'JosÃ© Olympio', '42Âª', NULL, '4', NULL, '0'),
+('3806', 'Viva o povo brasileiro', NULL, '2365', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '2', NULL, '0'),
+('3807', 'JoÃ£o Ubaldo Ribeiro', NULL, '762', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '2', NULL, '0'),
+('3808', 'Melhores poemas - JoÃ£o Cabral de Melo Neto', NULL, '3103', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '9Âª', NULL, '3', NULL, '0'),
+('3809', 'Melhores poemas - JoÃ£o Cabral de Melo Neto', NULL, '3102', NULL, NULL, NULL, '0', '7', '1', NULL, '', '', NULL, '3', NULL, '0'),
+('3810', 'Melhores poemas - JoÃ£o Cabral de Melo Neto', NULL, '3104', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '9Âª', NULL, '3', NULL, '0'),
+('3811', 'Melhores poemas - Ferreira Gullar', NULL, '3095', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '7Âª', NULL, '6', NULL, '0'),
+('3812', 'Melhores poemas - Ferreira Gullar', NULL, '3094', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '7Âª', NULL, '6', NULL, '0'),
+('3813', 'Melhores poemas - Ferreira Gullar', NULL, '4974', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '7Âª', NULL, '6', NULL, '0'),
+('3814', 'Melhores poemas - Ferreira Gullar', NULL, '3097', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '7Âª', NULL, '6', NULL, '0'),
+('3815', 'Melhores poemas - Ferreira Gullar', NULL, '7260', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '7Âª', NULL, '6', NULL, '0'),
+('3816', 'Melhores poemas - Ferreira Gullar', NULL, '4945', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '7Âª', NULL, '6', NULL, '0'),
+('3817', 'Poesias completas', NULL, '8413', NULL, NULL, NULL, '0', '7', '1', NULL, 'Vida melhor', '1Âª', NULL, '1', NULL, '0'),
+('3818', 'Ana Terra', NULL, '4277', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3819', 'Ana Terra', NULL, '4323', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3820', 'Ana Terra', NULL, '9716', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3821', 'Ana Terra', NULL, '9717', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3822', 'Ana Terra', NULL, '9718', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3823', 'Ana Terra', NULL, '9719', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3824', 'Ana Terra', NULL, '9720', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3825', 'Ana Terra', NULL, '9721', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3826', 'Ana Terra', NULL, '9722', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3827', 'Ana Terra', NULL, '9723', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3828', 'Ana Terra', NULL, '9724', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3829', 'Ana Terra', NULL, '9725', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3830', 'Ana Terra', NULL, '9726', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3831', 'Ana Terra', NULL, '9727', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3832', 'Ana Terra', NULL, '9728', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3833', 'Ana Terra', NULL, '9729', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3834', 'Ana Terra', NULL, '9730', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('3835', 'Ana Terra', NULL, '9731', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3836', 'Ana Terra', NULL, '9732', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3837', 'Ana Terra', NULL, '9733', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3838', 'Ana Terra', NULL, '9734', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3839', 'Ana Terra', NULL, '9735', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3840', 'Ana Terra', NULL, '9737', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3841', 'Ana Terra', NULL, '9738', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3842', 'Ana Terra', NULL, '9739', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3843', 'Ana Terra', NULL, '9740', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3844', 'Ana Terra', NULL, '9741', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3845', 'Ana Terra', NULL, '9742', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3[', NULL, '40', NULL, '0'),
+('3846', 'Ana Terra', NULL, '9743', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3847', 'Ana Terra', NULL, '9744', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3848', 'Ana Terra', NULL, '9745', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3849', 'Ana Terra', NULL, '9746', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3850', 'Ana Terra', NULL, '9747', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3851', 'Ana Terra', NULL, '9748', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3852', 'Ana Terra', NULL, '9749', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3853', 'Ana Terra', NULL, '9750', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3854', 'Ana Terra', NULL, '9751', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3855', 'Ana Terra', NULL, '9752', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3856', 'Ana Terra', NULL, '9752', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3857', 'Ana Terra', NULL, '9754', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3858', 'Ana Terra', NULL, '4324', NULL, NULL, NULL, '0', '8', '1', NULL, 'Companhia das Letras', '3Âª', NULL, '40', NULL, '0'),
+('3859', 'O CARA QUE ESTOU A FIM NÃƒO Ã‰ UM CARA? - 1', NULL, 'FL 179', NULL, NULL, NULL, '0', '11', '1', NULL, 'New Pop', '1Âª', NULL, '1', NULL, '0'),
+('3860', 'Amor de perdiÃ§Ã£o', NULL, '11.966', NULL, NULL, NULL, '0', '3', '1', NULL, 'VerÃ­ssimo', '2Âª', NULL, '1', NULL, '0'),
+('3861', 'NÃ£o Ã© como nos filmes', NULL, '11.968', NULL, NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '1', NULL, '0'),
+('3862', 'As estrelas sempre brilham acima das nuvens escura', NULL, '11.967', NULL, NULL, NULL, '0', '6', '1', NULL, 'Mundo CristÃ£o', '1Âª', NULL, '1', NULL, '0'),
+('3863', 'A cabeÃ§a do Santo', NULL, '11.970', NULL, NULL, NULL, '0', '6', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3864', 'Odeio te amar', NULL, '11.972', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3865', 'Mil vezes amor ', NULL, '11.974', NULL, NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '1', NULL, '0'),
+('3866', 'ConfissÃµes de Santo Agostinho', NULL, '11.974', NULL, NULL, NULL, '0', '3', '1', NULL, 'Garnier', '1Âª', NULL, '1', NULL, '0'),
+('3867', 'O Namorado', NULL, '11.969', NULL, NULL, NULL, '0', '6', '1', NULL, 'Record', '1Âª', NULL, '1', NULL, '0'),
+('3868', 'A CirurgiÃ£', NULL, '11.973', NULL, NULL, NULL, '0', '6', '1', NULL, 'Faro Editorial', '1Âª', NULL, '1', NULL, '0'),
+('3869', 'A MansÃ£o Hollow', NULL, '11.987', NULL, NULL, NULL, '0', '6', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3870', 'Os elefantes nÃ£o esquecem', NULL, '11.986', NULL, NULL, NULL, '0', '6', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3871', 'Um Porto Seguro', NULL, '11.985', NULL, NULL, NULL, '0', '6', '1', NULL, 'Novo Conceito', '1Âª', NULL, '1', NULL, '0'),
+('3872', 'O melhor de mim', NULL, '11.984', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro ', '1Âª', NULL, '1', NULL, '0'),
+('3873', 'Querido John', NULL, '11.983', NULL, NULL, NULL, '0', '6', '1', NULL, 'Novo Conceito', '1Âª', NULL, '1', NULL, '0'),
+('3874', 'Ã€ primeira vista', NULL, '11.981', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3875', 'Uma curva na estrada', NULL, '11.980', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3876', 'O casamento', NULL, '11.979', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3877', 'A Escolha ', NULL, '11.978', NULL, NULL, NULL, '0', '6', '1', NULL, 'Novo Conceito', '1Âª', NULL, '1', NULL, '0'),
+('3878', 'A Ãºltima mÃºsica', NULL, '11.977', NULL, NULL, NULL, '0', '6', '1', NULL, 'Novo Conceito', '1Âª', NULL, '1', NULL, '0'),
+('3879', 'DiÃ¡rio de uma paixÃ£o', NULL, '11.976', NULL, NULL, NULL, '0', '6', '1', NULL, 'Novo Conceito', '1Âª', NULL, '1', NULL, '0'),
+('3880', 'O GuardiÃ£o', NULL, '11.975', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3881', 'No seu olhar', NULL, '11.991', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3882', 'A coragem de ser imperfeito', NULL, '11.988', NULL, NULL, NULL, '0', '1', '1', NULL, 'Sextante', '1Âª', NULL, '2', NULL, '0'),
+('3883', 'O CARA QUE ESTOU A FIM NAO Ã‰ UM CARA? - 2', NULL, 'FL 180', NULL, NULL, NULL, '0', '11', '1', NULL, 'NEW POP', '1', NULL, '1', NULL, '0'),
+('3884', 'O ESPETACULAR HOMEM ARANHA 3 (2025) - RELATIVIDADE', NULL, 'HQ 215', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3885', 'O ESPETACULAR HOMEM ARANHA 2 (2025) - PEDALADAS', NULL, 'HQ 214', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3886', 'O ESPETACULAR HOMEM ARANHA 4 (2025) - VELHOS...', NULL, 'FL 216', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1', NULL, '1', NULL, '0'),
+('3887', 'OraÃ§Ã£o para desaparecer', NULL, '11.996', NULL, NULL, NULL, '0', '6', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3888', 'AdultÃ©rio', NULL, '11.995', NULL, NULL, NULL, '0', '6', '1', NULL, 'Sextante', '1Âª', NULL, '1', NULL, '0'),
+('3889', 'Onze minutos', NULL, '11.993', NULL, NULL, NULL, '0', '8', '1', NULL, 'Sextante', '1Âª', NULL, '1', NULL, '0'),
+('3890', 'O Alquimista', NULL, '11.998', NULL, NULL, NULL, '0', '6', '1', NULL, 'Sextante', '1Âª', NULL, '1', NULL, '0'),
+('3891', 'ExtraordinÃ¡rio', NULL, '12.000', NULL, NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '2', NULL, '0'),
+('3892', 'Will & Will - Um nome, um destino', NULL, '12.001', NULL, NULL, NULL, '0', '6', '1', NULL, 'Galera Record', '21Âª', NULL, '2', NULL, '0'),
+('3893', 'Sussurro', NULL, '11.994', NULL, NULL, NULL, '0', '6', '1', NULL, 'IntrÃ­nseca', '1Âª', NULL, '2', NULL, '0'),
+('3894', 'O menino do pijama listrado', NULL, '11.992', NULL, NULL, NULL, '0', '6', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3895', 'FALLEN', NULL, '12.003', NULL, NULL, NULL, '0', '8', '1', NULL, 'GALERA RECORD', '26Âª', NULL, '4', NULL, '0'),
+('3896', 'TORMENTA', NULL, '12.003', NULL, NULL, NULL, '0', '8', '1', NULL, 'GALERA RECORD', '18Âª', NULL, '3', NULL, '0'),
+('3897', 'PAIXÃƒO', NULL, '12.004', NULL, NULL, NULL, '0', '8', '1', NULL, 'GALERA RECORD', '20Âª', NULL, '3', NULL, '0'),
+('3898', 'O MistÃ©rio dos sete relÃ³gios', NULL, '12.005', NULL, NULL, NULL, '0', '8', '1', NULL, 'Nova Fronteira', '12Âª', NULL, '1', NULL, '0'),
+('3899', 'O ESPETACULAR HOMEM ARANHA 5 (2026) - SACRIFÃCIO!', NULL, 'HQ 217', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI COMICS', '1Âª', NULL, '1', NULL, '0'),
+('3900', 'Se eu ficar', NULL, '12.006', NULL, NULL, NULL, '0', '6', '1', NULL, 'Novo Conceito', '1Âª', NULL, '1', NULL, '0'),
+('3901', 'JUJUTSU KAISEN 0', NULL, 'MG 177', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '2', NULL, '0'),
+('3902', 'JUJUTSU KAISEN 1', NULL, 'MG 172', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '2', NULL, '0'),
+('3903', 'JUJUTSU KAISEN 2', NULL, 'MG 173', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '2', NULL, '0'),
+('3904', 'JUJUTSU KAISEN 4', NULL, 'MG 175', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '2', NULL, '0'),
+('3905', 'JUJUTSU KAISEN 5', NULL, 'MG 176', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '2', NULL, '0'),
+('3906', 'A Inquilina', NULL, '11.971', NULL, NULL, NULL, '0', '6', '1', NULL, 'Record', '1Âª', NULL, '1', NULL, '0'),
+('3907', 'ONE PIECE 6', NULL, 'MG 126', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3908', 'ONE PIECE 25', NULL, 'MG 129', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASI', '1Âª', NULL, '1', NULL, '0'),
+('3909', 'Armadilhas do amor', NULL, 'FL 177', NULL, NULL, NULL, '0', '6', '1', NULL, 'Faro Editorial', '1Âª', NULL, '1', NULL, '0'),
+('3910', 'A Contadora', NULL, 'FL175', NULL, NULL, NULL, '0', '6', '1', NULL, 'Record', '7Âª', NULL, '1', NULL, '0'),
+('3911', 'Amor, teoricamente', NULL, 'FL 176', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3912', 'DRAGON BALL SUPER 2', NULL, 'FL 85', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3913', 'MY HERO ACADEMIA 39', NULL, 'MG 171', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3914', 'O CARA QUE ESTOU A FIM NÃƒO Ã‰ UM CARA?! 3', NULL, 'FL 181', NULL, NULL, NULL, '0', '11', '1', NULL, 'NEW POP ', '1Âª', NULL, '1', NULL, '0'),
+('3915', 'ONE PIECE 5', NULL, 'MG 125', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3916', 'O despertar', NULL, '12.008', NULL, NULL, NULL, '0', '6', '1', NULL, 'Planeta do Brasil', '1Âª', NULL, '1', NULL, '0'),
+('3917', 'ATAQUE DOS TITÃƒS 15', NULL, 'FL 66', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3918', 'HUNTER X HUNTER 26', NULL, 'FL 201', NULL, NULL, NULL, '0', '11', '1', NULL, 'JBC', '1Âª', NULL, '1', NULL, '0'),
+('3919', 'VIDAS SECRETAS', NULL, '11.990', NULL, NULL, NULL, '0', '6', '1', NULL, 'NOVO SÃ‰CULO', '1Âª', NULL, '1', NULL, '0'),
+('3920', 'ALMAS DIVIDIDAS', NULL, '12.009', NULL, NULL, NULL, '0', '6', '1', NULL, 'NOVO SÃ‰CULO', '1Âª', NULL, '1', NULL, '0'),
+('3921', 'RE:ZERO 3 - VOL 11 ', NULL, 'MG 178', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('3922', 'Arnaldo Antunes - As coisas', NULL, '4264', NULL, NULL, NULL, '0', '7', '1', NULL, 'Iluminuras', '9Âª', NULL, '1', NULL, '0'),
+('3923', 'O mistÃ©rio da imortalidade', NULL, '10.090', NULL, NULL, NULL, '0', '5', '1', NULL, 'Base Editorial', '1Âª', NULL, '1', NULL, '0'),
+('3924', 'Expulsando os nazistas', NULL, '12.011', NULL, NULL, NULL, '0', '12', '1', NULL, 'PÃ© da Letra', '1Âª', NULL, '1', NULL, '0'),
+('3925', 'Cidade dos Ossos', NULL, 'FL 210', NULL, NULL, NULL, '0', '6', '1', NULL, 'Galera', '1Âª', NULL, '1', NULL, '0'),
+('3926', 'Cidade de Vidro', NULL, 'FL 211', NULL, NULL, NULL, '0', '6', '1', NULL, 'Galera', '1Âª', NULL, '1', NULL, '0'),
+('3927', 'Cidade das almas perdidas', NULL, 'FL 213', NULL, NULL, NULL, '0', '6', '1', NULL, 'Galera', '1Âª', NULL, '1', NULL, '0'),
+('3928', 'Cidade dos anjos caÃ­dos', NULL, 'FL 212', NULL, NULL, NULL, '0', '6', '1', NULL, 'Galera', '1Âª', NULL, '1', NULL, '0'),
+('3929', 'ConfissÃµes de uma garota excluÃ­da, mal-amada ', NULL, '12.012', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('3930', 'ÃŠXTASE', NULL, '12.013', NULL, NULL, NULL, '0', '8', '1', NULL, 'GALERA', '1Âª', NULL, '2', NULL, '0'),
+('3931', 'ONE PIECE 26', NULL, 'MG 130', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', 'MG 130', NULL, '1', NULL, '0'),
+('3932', 'Melhor do que nos filmes ', NULL, 'FL 215', NULL, NULL, NULL, '0', '8', '1', NULL, 'IntrÃ­nseca', '2023', NULL, '2', NULL, '0'),
+('3933', 'Para sempre', NULL, 'FL 214', NULL, NULL, NULL, '0', '6', '1', NULL, 'Faro Editorial', '1', NULL, '1', NULL, '0'),
+('3934', 'A professora', NULL, 'FL 173', NULL, NULL, NULL, '0', '8', '1', NULL, 'Record', '1Âª', NULL, '1', NULL, '0');
+INSERT INTO `livro` (`idLivro`, `NomeLivro`, `IBSMLivro`, `Tombo`, `LocalLivro`, `PrateleiraLivro`, `ColunaLivro`, `autor_idAutor`, `Genero_idGenero`, `Idioma_idIdioma`, `FotoLivro`, `EditoraLivro`, `EdicaoLivro`, `CaminhoFotoLivro`, `Quantidadelivros`, `DidaticoLivro`, `autor_idAutor1`) VALUES
+('3935', 'Viagem pela histÃ³ria de CanindÃ© ', NULL, '12.014', NULL, NULL, NULL, '0', '12', '1', NULL, 'ACLAME', '1Âª', NULL, '1', NULL, '0'),
+('3936', 'DicionÃ¡rio IndÃ­gena', NULL, '12.015', NULL, NULL, NULL, '0', '12', '1', NULL, 'GRÃFICA CANINDÃ‰', '1Âª', NULL, '2', NULL, '0'),
+('3937', 'O Jardim Secreto', NULL, '12.017', NULL, NULL, NULL, '0', '6', '1', NULL, 'Camelot', '1Âª', NULL, '1', NULL, '0'),
+('3938', 'O Sopro dos Deuses', NULL, '12.016', NULL, NULL, NULL, '0', '6', '1', NULL, 'Bertrand ', '1Âª', NULL, '1', NULL, '0'),
+('3939', 'Robin Hood', NULL, '8651', NULL, NULL, NULL, '0', '11', '1', NULL, 'EdiÃ§Ãµes SM', '1Âª', NULL, '1', NULL, '0'),
+('3940', 'Mar Absoluto', NULL, '5848', NULL, NULL, NULL, '0', '7', '1', NULL, 'Frente Editora', '1Âª', NULL, '1', NULL, '0'),
+('3941', 'CecÃ­lia Meireles - Antologia poÃ©tica ', NULL, '4833', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '3Âª', NULL, '2', NULL, '0'),
+('3942', 'CecÃ­lia Meireles - Melhores poemas', NULL, '7248', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '14', NULL, '1', NULL, '0'),
+('3943', 'Poesia completa - CecÃ­lia Meireles - VOL 2', NULL, '2275', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3944', 'Poemas Rupestres', NULL, '4187', NULL, NULL, NULL, '0', '7', '1', NULL, 'Best Seller', '2Âª', NULL, '1', NULL, '0'),
+('3945', 'O Livro das IgnorÃ£Ã§as', NULL, '5463', NULL, NULL, NULL, '0', '7', '1', NULL, 'Best Seller', '13Âª', NULL, '1', NULL, '0'),
+('3946', 'Tratado geral das grandezas do Ã­nfimo', NULL, '5681', NULL, NULL, NULL, '0', '7', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '4Âª', NULL, '1', NULL, '0'),
+('3947', 'Meu quintal Ã© maior do que o mundo', NULL, '10.827', NULL, NULL, NULL, '0', '7', '1', NULL, 'Reviravolta', '1Âª', NULL, '1', NULL, '0'),
+('3948', 'A duraÃ§Ã£o do dia', NULL, '9375', NULL, NULL, NULL, '0', '7', '1', NULL, 'Distr. Record', '1Âª', NULL, '1', NULL, '0'),
+('3949', 'Cora Coralina - Melhores poemas', NULL, '5687', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '3Âª', NULL, '1', NULL, '0'),
+('3950', 'POEMAS, SONETOS E BALADAS', NULL, '7022', NULL, NULL, NULL, '0', '7', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3951', 'POEMAS, SONETOS E BALADAS', NULL, '9406', NULL, NULL, NULL, '0', '7', '1', NULL, 'Claroenigma', '1Âª', NULL, '2', NULL, '0'),
+('3952', 'A  Arca de NoÃ©', NULL, '', NULL, NULL, NULL, '0', '1', '1', NULL, '', '2Âº', NULL, '0', NULL, '0'),
+('3953', 'A Arca de NoÃ©', NULL, '2346', NULL, NULL, NULL, '0', '7', '1', NULL, 'Companhia das Letras', '2Âª', NULL, '1', NULL, '0'),
+('3954', 'Nova Antologia PoÃ©tica - VinÃ­cius de Moraes', NULL, '4855', NULL, NULL, NULL, '0', '7', '1', NULL, 'Companhia das Letras', '1Âª', NULL, '1', NULL, '0'),
+('3955', 'CecÃ­lia Meireles - CÃ¢nticos', NULL, '4215', NULL, NULL, NULL, '0', '7', '1', NULL, 'Moderna', '3Âª', NULL, '1', NULL, '0'),
+('3956', 'Romanceiro da InconfidÃªncia', NULL, '5862', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '3Âª', NULL, '1', NULL, '0'),
+('3957', 'Antologia PoÃ©tica - CecÃ­lia Meireles', NULL, '4200', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '3Âª', NULL, '1', NULL, '0'),
+('3958', 'Poesia Completa - CecÃ­lia Meireles  - VOL 3', NULL, '2276', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3959', 'Poesia Completa - CecÃ­lia Meireles - VOL. 1', NULL, '2274', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3960', 'MÃ¡rio Quintana - 80 anos de poesia', NULL, '9547', NULL, NULL, NULL, '0', '7', '1', NULL, 'Objetiva', '1Âª', NULL, '1', NULL, '0'),
+('3961', 'AdÃ©lia Prado - Poesia Reunida', NULL, '753', NULL, NULL, NULL, '0', '7', '1', NULL, 'Siciliano', '1Âª', NULL, '1', NULL, '0'),
+('3962', 'CecÃ­lia Meireles - Solombra', NULL, '5961', NULL, NULL, NULL, '0', '7', '1', NULL, 'Vida Melhor', '1Âª', NULL, '1', NULL, '0'),
+('3963', 'CecÃ­lia Meireles - CÃ¢nticos', NULL, '5228', NULL, NULL, NULL, '0', '7', '1', NULL, 'Moderna', '3Âª', NULL, '1', NULL, '0'),
+('3964', 'CecÃ­lia Meireles - Poesia Completa - Vol. 1', NULL, '2274', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '1Âª', NULL, '1', NULL, '0'),
+('3965', 'Melhores Poemas - MÃ¡rio Quintana', NULL, '9436', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '17Âª', NULL, '1', NULL, '0'),
+('3966', 'Bertolt Brecht - Poemas', NULL, '5451', NULL, NULL, NULL, '0', '7', '1', NULL, 'Editora 34', '5Âª', NULL, '1', NULL, '0'),
+('3967', 'Carlos Drummond de Andrade - Antologia PoÃ©tica', NULL, '2338', NULL, NULL, NULL, '0', '7', '1', NULL, 'Record', '53Âª', NULL, '1', NULL, '0'),
+('3968', 'BOITEMPO II', NULL, '851', NULL, NULL, NULL, '0', '7', '1', NULL, 'Record', '5Âª', NULL, '1', NULL, '0'),
+('3969', 'BOITEMPO I', NULL, '849', NULL, NULL, NULL, '0', '7', '1', NULL, '', '6Âª', NULL, '1', NULL, '0'),
+('3970', 'BOITEMPO I', NULL, '848', NULL, NULL, NULL, '0', '7', '1', NULL, 'Record', '6Âª', NULL, '1', NULL, '0'),
+('3971', 'Poemas Escolhidos - Ferreira Gullar', NULL, '9387', NULL, NULL, NULL, '0', '7', '1', NULL, 'Ediouro', '4Âª', NULL, '1', NULL, '0'),
+('3972', 'Meus poemas preferidos - Manuel Bandeira', NULL, '7097', NULL, NULL, NULL, '0', '7', '1', NULL, 'Ediouro', '1Âª', NULL, '1', NULL, '0'),
+('3973', 'Vou-me embora pra PasÃ¡rgada', NULL, '5815', NULL, NULL, NULL, '0', '7', '1', NULL, 'JosÃ© Olympio', '2Âª', NULL, '1', NULL, '0'),
+('3974', 'Meus poemas preferidos - Manuel Bandeira', NULL, '4263', NULL, NULL, NULL, '0', '7', '1', NULL, 'Ediouro', '1Âª', NULL, '1', NULL, '0'),
+('3975', 'Manuel Bandeira - Melhores poemas', NULL, '5785', NULL, NULL, NULL, '0', '7', '1', NULL, 'Gaia', '17Âª', NULL, '1', NULL, '0'),
+('3976', 'Manuel Bandeira - Antologia PoÃ©tica', NULL, '12.018', NULL, NULL, NULL, '0', '7', '1', NULL, 'A PÃ¡gina', '7Âª', NULL, '1', NULL, '0'),
+('3977', 'CecÃ­lia Meireles - Poesia completa -  Vol. 4', NULL, '801', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Completa', '1Âª', NULL, '1', NULL, '0'),
+('3978', 'Melhores poemas - MÃ¡rio Quintana', NULL, '7054', NULL, NULL, NULL, '0', '7', '1', NULL, 'Global', '17Âª', NULL, '1', NULL, '0'),
+('3979', 'OrÃ¡culos de maio ', NULL, '8711', NULL, NULL, NULL, '0', '7', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '2Âª', NULL, '1', NULL, '0'),
+('3980', 'Bagagem', NULL, '4197', NULL, NULL, NULL, '0', '7', '1', NULL, 'CivilizaÃ§Ã£o Brasileira', '22Âª', NULL, '2', NULL, '0'),
+('3981', 'Estrela da Vida Inteira', NULL, '4571', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '20Âª', NULL, '4', NULL, '0'),
+('3982', 'Estrela da Vida Inteira', NULL, '4572', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '20Âª', NULL, '4', NULL, '0'),
+('3983', 'Estrela da Vida Inteira', NULL, '750', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '20Âª', NULL, '4', NULL, '0'),
+('3984', 'Estrela da Vida Inteira', NULL, '2286', NULL, NULL, NULL, '0', '7', '1', NULL, 'Nova Fronteira', '20Âª', NULL, '4', NULL, '0'),
+('3985', 'Seleta de Prosa', NULL, '749', NULL, NULL, NULL, '0', '9', '1', NULL, 'Nova Fronteira', '20Âª', NULL, '1', NULL, '0'),
+('3986', 'Corpo e amor', NULL, '10.641', NULL, NULL, NULL, '0', '7', '1', NULL, 'Gradiva', '1Âª', NULL, '1', NULL, '0'),
+('3987', 'Minhas rimas de cordel', NULL, '5928', NULL, NULL, NULL, '0', '7', '1', NULL, 'Uno EducaÃ§Ã£o', '1Âª', NULL, '1', NULL, '0'),
+('3988', 'Antologia poÃ©tica - MÃ¡rio Quintana', NULL, '2320', NULL, NULL, NULL, '0', '7', '1', NULL, 'Ediouro', '8Âª', NULL, '1', NULL, '0'),
+('3989', 'Palavrear', NULL, '10.679', NULL, NULL, NULL, '0', '7', '1', NULL, 'Todavia', '1Âª', NULL, '2', NULL, '0'),
+('3990', 'Eu destilo melanina e mel', NULL, '11.716', NULL, NULL, NULL, '0', '7', '1', NULL, 'Pingo de ouro', '2Âª', NULL, '1', NULL, '0'),
+('3991', 'Poesia viva', NULL, '6139', NULL, NULL, NULL, '0', '7', '1', NULL, 'IntegraÃ§Ã£o PromoÃ§Ãµes Culturais', '1Âª', NULL, '1', NULL, '0'),
+('3992', 'Poesia Ã© nÃ£o', NULL, '9431', NULL, NULL, NULL, '0', '7', '1', NULL, 'Iluminuras', '1Âª', NULL, '1', NULL, '0'),
+('3993', 'NotÃ­cias de Bordo', NULL, '7307', NULL, NULL, NULL, '0', '7', '1', NULL, 'UFC', '1Âª', NULL, '1', NULL, '0'),
+('3994', 'N.D.A.', NULL, '9549', NULL, NULL, NULL, '0', '7', '1', NULL, 'Iluminuras', '1Âª', NULL, '1', NULL, '0'),
+('3995', 'Luz da Lua - Henriqueta Lisboa', NULL, '8667', NULL, NULL, NULL, '0', '7', '1', NULL, 'Uno EducaÃ§Ã£o', '1Âª', NULL, '1', NULL, '0'),
+('3996', 'Para querer bem', NULL, '4165', NULL, NULL, NULL, '0', '7', '1', NULL, 'MODERNA', '1Âª', NULL, '1', NULL, '0'),
+('3997', 'Desorientais', NULL, '4307', NULL, NULL, NULL, '0', '7', '1', NULL, 'Iluminuras', '5Âª', NULL, '1', NULL, '0'),
+('3998', 'Poemas de ouvido', NULL, '9421', NULL, NULL, NULL, '0', '7', '1', NULL, 'Ponteio', '1Âª', NULL, '1', NULL, '0'),
+('3999', 'GramÃ¡tica: Teoria e ExercÃ­cios', NULL, '12.022', NULL, NULL, NULL, '0', '12', '1', NULL, 'FTD', '2Âª', NULL, '1', NULL, '0'),
+('4000', 'O mundo da Caatinga', NULL, '12.022', NULL, NULL, NULL, '0', '12', '1', NULL, 'AssarÃ©', '1Âª', NULL, '1', NULL, '0'),
+('4001', 'ElaboraÃ§Ã£o e ResoluÃ§Ã£o de problemas  e a BNCC de B', NULL, '12.021', NULL, NULL, NULL, '0', '12', '1', NULL, 'Arco 43', '1Âª', NULL, '1', NULL, '0'),
+('4002', 'Do pÃ³ Ã  transcendÃªncia ', NULL, '12.020', NULL, NULL, NULL, '0', '7', '1', NULL, 'Premius', '1Âª', NULL, '1', NULL, '0'),
+('4003', 'A mente de Adolf Hitler', NULL, '12.019', NULL, NULL, NULL, '0', '12', '1', NULL, 'LeYa', '1Âª', NULL, '1', NULL, '0'),
+('4004', 'TURMA DA MÃ”NICA JOVEM VOL 61 - BESTGAME', NULL, 'FL 165', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('4005', 'HOMEM ARANHA - MILES MORALES - GUERRA DOS DEUSES', NULL, 'HQ 218', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('4006', 'SAKAMOTO DAYS', NULL, 'MG 179', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0'),
+('4007', 'A empregada estÃ¡ de olho', NULL, '12.024', NULL, NULL, NULL, '0', '6', '1', NULL, 'Arqueiro', '1Âª', NULL, '1', NULL, '0'),
+('4008', 'Um casal perfeito', NULL, '12.025', NULL, NULL, NULL, '0', '6', '1', NULL, 'Faro Editorial', '1Âª', NULL, '1', NULL, '0'),
+('4009', 'MemÃ³rias do Subsolo', NULL, '12.026', NULL, NULL, NULL, '0', '3', '1', NULL, 'Principis', '1Âª', NULL, '1', NULL, '0'),
+('4010', 'O mulato', NULL, '2676', NULL, NULL, NULL, '0', '3', '1', NULL, 'ABC Editora', '1Âª', NULL, '1', NULL, '0'),
+('4011', 'O Aleph', NULL, '11.999', NULL, NULL, NULL, '0', '6', '1', NULL, 'Gold', '1Âª', NULL, '1', NULL, '0'),
+('4012', 'Ghotica', NULL, '5634', NULL, NULL, NULL, '0', '4', '1', NULL, 'Berlendis & Vertecchia', '1Âª ', NULL, '2', NULL, '0'),
+('4013', 'Um casal perfeito', NULL, '12.025', NULL, NULL, NULL, '0', '6', '1', NULL, 'Faro Editorial', '1Âª', NULL, '1', NULL, '0'),
+('4014', 'TURMA DA MÃ”NICA JOVEM 62 - IMPOSSÃVEL', NULL, 'FL 166', NULL, NULL, NULL, '0', '11', '1', NULL, 'PANINI BRASIL', '1Âª', NULL, '1', NULL, '0');
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `prof`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `prof`;
+CREATE TABLE `prof` (
+  `idProf` int(11) NOT NULL AUTO_INCREMENT,
+  `NomeProf` varchar(100) NOT NULL,
+  `EmailProf` varchar(100) NOT NULL,
+  `MateriaProf` varchar(50) DEFAULT NULL,
+  `ObsProf` varchar(250) DEFAULT NULL,
+  PRIMARY KEY (`idProf`)
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `prof` (`idProf`, `NomeProf`, `EmailProf`, `MateriaProf`, `ObsProf`) VALUES
+('12', 'Maria Neara Saraiva Sousa', '', 'QUÃMICA', NULL),
+('14', 'JosÃ© Elder da Silva Oliveira', '', 'Filosofia', NULL),
+('16', 'Edilane Silva Moreira', '', 'Biologia', NULL),
+('17', 'Antonio Leandro Ribeiro de Sousa', '', 'Geografia', NULL),
+('18', 'Aryadne de Lorena Gomes Montezuma', '', 'Sociologia', NULL),
+('19', 'Francisca Katiane AnastÃ¡cio Sousa', '', 'Geografia', NULL),
+('20', 'Francica Marcele Alves Lima', '', 'LÃ­ngua Portuguesa', NULL),
+('21', 'Socorro Bernardino', '', 'PortuguÃªs', NULL),
+('22', 'Ednaldo Sabino', '', 'Geografia', NULL),
+('23', 'Thiago', '', 'FÃ­sica', NULL),
+('24', 'Tiago ', '', 'FÃ­sica', NULL),
+('25', 'Walber Prudente', '', 'PortuguÃªs', NULL),
+('26', 'EstÃ©fane', '', 'Cuidadora', NULL);
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `recomendacao`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `recomendacao`;
+CREATE TABLE `recomendacao` (
+  `idRec` int(11) NOT NULL AUTO_INCREMENT,
+  `LivroRec` varchar(150) NOT NULL,
+  `AutorRec` varchar(150) NOT NULL,
+  `CatRec` varchar(150) NOT NULL,
+  `ImgRec` blob NOT NULL,
+  `CamRec` varchar(200) NOT NULL,
+  PRIMARY KEY (`idRec`)
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `recomendacao` (`idRec`, `LivroRec`, `AutorRec`, `CatRec`, `ImgRec`, `CamRec`) VALUES
+('1', 'Grande SertÃ£o Veredas', 'JoÃ£o GuimarÃ£es Rosa', 'Romance', 'ÿØÿà\0JFIF\0\0\0\0\0\0ÿÛ\0C\0		\n\r\Z\Z $.\' \",#(7),01444\'9=82<.342ÿÛ\0C			\r\r2!!22222222222222222222222222222222222222222222222222ÿÂ\00…\"\0ÿÄ\0\0\0\0\0\0\0\0\0\0\0\0\0\0ÿÄ\0\Z\0\0\0\0\0\0\0\0\0\0ÿÚ\0\0\0\0»ÖŽ>™A&šOr2Ñæ[¯DÁöÊéºg(F¼F†´1´³–~¦¯3Zj®á`óÉP½Ïèõß3|‚<þ¤½4»J—éª\nüé•)í¿°‰fÇ?¥†ÒK‹ÆgS›²íYÒ^ôe‹&ãÄ5!—GÖTÛYöÕÐªÑÜ”29»¤,ØáR+Zi)®mi_Y—4y÷f´Þ÷‚{ÐmªgN×;×žªèT8±NrÛn’N\\gq]e\\Ù3vÜÕ©}¡¡Œ™ã­ÏhÔ¹-Ú/ñÑ®—1r\ZR¦‰±Ã¤ZªA<Ð—ÖKÄ3Ã¼]£^[+‡1P–	àìkæn¹©ÍÝUZ‰qÚÜ¤É¾«Qñ¢æ$é¾Œ;¡Ÿ\nh´•\"âå´Õ«Se‰ÛÎs°æ­;Ál2r·ÝE\Z<Þ¦$&,ævÅ|óÜÔyt=b›—×Å¼ö­%hAäRn»½G	O›J7>ÆA¯¶´Zi9Ëß‰öžö2Ì3{žÒd™N‘]9°¡¶*+´\ZskÌÜŒÎkî6MbÎn9Ûä:œ>^Ë6ê­³¦ë–TEãSÛ‹ífÕ«uðƒGóíñ&_Q™m¡»£|ÞŠÜ#§´Ž_XðN¥Å=;¿LŠ\r»[]Û£ „5õ Ð¤xcÚ&ƒmýYó*·Bn\rßŸÛ†:D¯²[Žv÷Junû—©u>Ë‹¸é~ååºOpÈ\ZcsÚÉ¤—Ÿ]ªÝÌÍ’ù|¥2¦•êÛé™fq‹\'ªŒ½»´^é‹,ôìæ3¬ék9}’ˆ±ç¹êÕPFÀÑg¤K—i•¢¯af-Õˆtº”ìL”öå•å–‰®”ŸaÝÖŒôåV¨wos„VWñÚL–š74áË>ÕµÚÏ¾A Œc\ZW÷8ê[ù¹[—Í+y+¬³Wûhmr¼õ,×õÏ|ujøÔEf„õ%Ø¯fålúÿ\0SÜ†ÏÌ³Þ¾Ééªæ\\¶mæé^&uò	ôCZ 9U4A¸²ä¼\'Ž=óË\\î‡ŸÜ´.tËKØý~*g\n­—ÌìA¡Ï(ÓsÆgC‚7¸™z5éÓ´†ë}æ]åfJWml‘ÅšÕgAœ©–ÇœÃ¬—Q½&ÍÖÌÃ›ÏQ÷mF6×YJ•¤\'ÐÏN\ZÆÙt«¬‹N›Ì™sóï¡ÕJz:ù#­©ê©FªZ{›p.wN®MRªÒs‹.4IKëï¸Œ›Kr’æ/T­wIÄè8«Ãlã†dæÕ$ÑÜ™«8T\Zº¥%ßtuœî•Ê^kNFr¨|jŸ¤–f«£—‰ëAÕ¥#Ñ…V3ûý+WxƒÝ&†#¯ÎšnêYÅË¶¦óS+v0–y!Ð ÓŠ([[*ˆÝàµ¢§ô²¬È´}å{Ë7ÃâDÅJØçÙrªF\Z,´…µšS“–¡ÎÉ7I%èmeÅüî†UôœÌ!‘Ý{0ûeõéòZ\ZHê—‹«¶_¢«óÔ¦\'pä±¯—iuøhC+Ð¯Ž¬ú¢µD¯69Ø³\r¶¯%$¹Š4Åh(ÞÊ\Z÷ù—3¢E¢Ô_œ}›Ój;Äÿ\0;ëÍôvö¾|\ZÑ\Z–¥\\Vî_Ÿû‹¼³ó¯O¡#Ìóeï)\Zij¥!½¬èj{ÉõÅy\ræQ¥ç<\rô¸/aÜ™ÿ\0jÛLÿ\0´êÆpÄ˜.³t^ç|Ôßb`àÞ(Îy¤Ï•£—/ÁôSç†o y~\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0Åg J\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\01Ÿ†Ý¼pÔXõÎâ×>x‚uÍžùçú\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0;šõžáÂÇë/¼Û\\³4‡=|ªñÍjšŠùéA~ÍU¯­§bZšlÎ;\0c°\r.jØÜÕô|ïŸÝÐ´ÏLe]äºÇÎîÜ×ç§ÏMuhÍ›ÅšÎ^]#„ùío¤f¦Õ›åZå‡ó®|ßL\0\0\0ŠâçIÞv-ðÓóòŸõž%yg1rÍ*×\rBb¥­RÝ]7¡Êc°;\Z|ÅÍòÕÒw7«ä«¸ü×žÐ¹¬,gôt•êËÎü¹­Š˜­v¹ÛŒ1øí¶ZÊž_œy,^Ð\0\0\0\0\0\0\0\0\01]sXâ¸úøâmÕI©a÷¢õN8¹Lx\0\0usHÏ¿ƒÖ…ê`¸ÛU¬´[ù®>q;Í4éó›Ï\\aVý\'Ž´fßs¾?65Ùž>Úàc°\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\Z-*W^ÏŒ©²ÖZÅzL©Knu­5Ï»ù÷ÐyzóŽ«w®7ÕÛUdé6M@‹‹y>zçÉõ€\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0x~‡˜íãX}6¹d #šÏsôjúçó»\ZWó9çsV2P}*­Ÿ?ž}îzüçþdQ\'Ð)ë–÷Ï?Ñ\0\0\0\0\0an‡½<×ŠÑ\\Þ)z\\(Æ¬}Š¢0X[eKµ öj¨ý\0Ì]«ö|zÊdŽ ~–çDµŠ­òÖoI6¶µÊÓK4²T¹]v¬íŽ;T°g¶wËçÉƒï\0\0\0\0\0IÜ“óOä!1N@\'sVo\"	¼ˆ\0%\0:š¹džÄEŽa,±bÍÕq,sXƒÂYyà%ê¬EÀ\0J\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\04Uèòzu¤—23g“Q\\Ï—.RsSRšõžŽVš<ñÉ`ªãvY¹bÌ–RÉ.xÑ­¥±Ae˜Œq<¨ÒRSER/™ï\"A¿v%J¨hPk¸ž^~Å.¦X™¢ØæÖ_½¯¹\\%u•\"(-UõNµKŽ¡¿•ŒÙë¨çRòQ(hÕ+­W™nniÒ­5™¦—ÑÑÑãk‚Ö‹N*SÑaEžRsENîjZ•¶9}ËÇ²ŽhÃæÃgÌñšü«+é…Tg2˜½Ùõ;c.@Ð¢Ü÷IÆ~-t£GKßbŸÂN«ÝÜ³W[;éèSÜ®µ/×çtÆ_KædÒ¨ñª.)+»©­­„4rE\Z”ÑÓ¶ùýd\"¼¹è‚âýÉ\\„\Z•l9_YRËªœçâÍ¢‰n²m-Raml7È:k.)»ÌÆ§w—ÏTüÕÇ\n8eäz²«\n½N¦†1Ï9Q¦Ê¥Žù\\;7)ºÌþ­…«v›ã¢¶œ¹,ô5ÎzÇI»q‹ùÍvvž÷6{.‡aa%eôÒOl–æ[V*™´a¶²‹’–£’÷ŠZäá=™µ‘ë×YœµÍÕyfIöôt‰¥7q˜îÊMŽrÅüÜÓ¨Í‹Å–ù¥´]®\rÊ‚ÂÈ\'¬îç\'¯¸Jó/ø2G¤¶¹õ:»#Ñç™GT‘ëE+À8CãhÏúÁFÚ(iÞÊ·ä•y±¹é%yå(\"Ž‚’]MHô\'óÌ¨aq4Më\Z‹•Ÿ½óiÕù½Íz3µÕØwk2hµMðßAÆ×…qÕ…ÞËyœÈ0Ó%¤À»ŒÞW–¼šXªÂ·uIªŽi¢«×²Wf*õ[D¡”\\ó)2±TÞõ“+¹C,î®·;EY•sÎ,×4\n[gqQkai¨‹ÏtkO”v(ÆgÛñ£_éqc¡*Ñ²´µeo”«YÓÍR›W“ë_ö<œV_ÜµzÐ¢³±w£RâÆ\n\ZV]^Y®ðÂ²ji]í¸¨ì3ý#ªÍVå\'<n=Tý;{-³SSWq–4ÊÔ¸¦\nlEªÝÎfÒ»“s=¢@Û#Ü#ª²hHåMZôÃ©»ŽªE)Í†f˜@Ï#LnÑ˜ÑãšÐ½r´]¥Î»‹ÉjÛ‰ cŸ­o=g±RêQjzDìYŒû–6i/M¢¶ü_Š÷V½Ë)Ö‚*^Áf‚:ç3Ùeßk%¨æ–^Šž†\\‘Û-¼Ð-åSg´é:ËòùÞm—ž¨ç]Õ¹K*yc^’$Õ¨S—ôVfèó7\\BG{(Õ©C-eŽÞ³.$piJÃ5£¤.³ð?W[¨Î(­j‹v‰£j\n^Eô®J÷)¤°c´‘ê^¨ØÕ«¨ÿ\0ÄqÊÂ¬w¬ºª¥åj‹–âXªù¹££:ü´V?‰é/1Ïœ?ª¶8²¯OUhÃR›È‹U	ªtfå¯[sd–F<êÕÛ½ï5´Þea~ï¾ÒºÊ¯³jªá•xb¨Ó‰ÜwÐ¡_¸Õ+x-’z<‹Æò«ï16ã¬R`£iÅ17šT&ö9ÍéTk=‹¦]Xö†-Ø*sVzöŠ=ZÓZW±së¯Ü^Æ¿ziÐ6Èa¸³ÅŽ„\ZBË‹ºTæèGYôbÇIÿÄ\00\0\0\0\0\0\0!\"$#1 2345A0@%PpBÿÚ\0\0÷­ç`zÇÌä_ùøúd×˜%-¯=\"Î/Lù’Ó†¼:ÄØ`0ÃÀä‰koÊfvÓ~‡‰Ž\nÿ\0x\08¾;Í²¿·Ä„ «gÊ{Â&S\\µjÖ´t6Tè’¼\\ô|ùuså÷ñ]¦q¥beAÇxôœ.ÀÏšŽsØzmí9—Ø69Éã“ý F·ô\ng—Îçë\nµ‰·#É}Mb*+LS	\n!Æ«õ›ZFÕ‰ŠAP‚¡§ëQ–^Z’3¿	œ_òœøœõ\0è¶qÜ4Ÿ(Îq‰à:àŽ«‘®1¦¥ÉAÖ\'š¥mÇÓ9øm~ú”)ñØ1·”LšÓ;6çðõÕá=€ÉrÞ&B€®%õ”ò·íðœKlÆj-šä“^=}u|)è\ZW`½¦ìÏ¼÷ä44–Š›[„œ“ã¥êQ*Eø—ó\\Ž\"\ZJŒa\neˆ‰JAl­ø£¬TE­¶-*Y@ç,6ËV…ÕP= =ÊãU#ª\\„òÏß±dÖ^µÚ‡aš¶Ÿ\ZÕyØXšëŽ«›ØØl/â’?j‘h˜ÂÏˆµqøÌŠåÌïšÌC\0×ó8É9~ì«Ô uhDú—	®ZsÕèØ†ÐM¯9Î8¥­f³\"kÏ?Yè\n\0ëvcª¢õž0Ñcì^ìéYxYRŒ4}Xjö3QûZe½õ¦ŠVNòügn8VÔ+\Zºþ«å›H…Ö,ê¤_fH½:c×m-\0XÁ!¿£­ŸÄ¹\"™RŒlëéÖŽ®Ÿ¥pŽùE‚9Ød¬p·Âs_<±$OÀ\n²|°|þZØ³Ufµ{cû|¨Ø‹\"eï>)rF±K/1CÐ˜Éº×¯1Yâ2näëW›}‹‡_^Cã„ÔOp…T×J¶)&3Çc5ØÚ‹k‰ì¢6\0’Û5ë”lm‹Yý›0£”Ô¾uÅªþÙ§&¶Y{ŽÛå%/¥¶œÌ<Ù(³žÂéÌÕV#kJõé×RÔ[àý}b\".µšZ£ÂUÈñ‚,‡¿€Co[Z¸U‘XÁ{a6&W˜®Ð¶æu£kÚ±ªíîf,ÁšíC3[ÅêíäçböUP“¸?ëâíÖ¦Ð\'Uë¾Ç_öÙ…ÖˆHe“CZ>¸ØLêì(y{û\"Zÿ\0+¥et5µˆP_ ]hùFÚâ‡ ®×)yõ*õöŠß(È‰/}í-k²Ù«‰‡iZxñ›+ó^„\r…[ˆ  à\n©úÏãÉK97…Aé\nùgï–/œT#×ól% ÃªÏŽµˆÃç¸+Yæ2éŠÇqjª+\n[ìaZ³ÖÜ9ßk$³U¾ûKD„«4gãð•¬Unk3á^D²U´+ÆMcÂÐ&-FeÕF,vlyÂ®#åõ\"™Y[¯|­aÅ³ôu¬vª3ci¶RàDÄã‡ÓÚîªI·3æ7kbkm…<ÓQêÑ]Âæ_‹ÌOí¯´{Lm:L»ãbïÇ*]r\' ¶¬Ãc±žÐM#Ée´­±·áÞºÐ]„ÑG!¬ÚWšQ!Eö\nÚõURÜÊs;	úD6Ël*í¬\\9*!Q¹XUÚÜr7—&EëlflÛ‘Ã^‘jÅÌ”ü†˜PLDkØg¼®V*ÎÒéÔ¬xØ›WÙò46Ðf› [\0˜l^1•ev©ü³9­‰ò Çm‰f“³~gÒ_ú<g]|ö_ub8†6¬­ÈmŸöïÒ}oR€ÓÙ;ÅÜ‰ˆÈ½fo1ÖGè£ÍÒy¦èy¤ó]¼±¯ìšj§Å!ê¾´¥†µd=V¦€Põ8Â”dO_ÂM/BA@ÞúëŽjñA5égàYàzºð³*²¯¯/²¼U4^ŠŽ¥¬å˜p§©Ýç©—86blíÈ¢bÕ¶¯‹‡_AÑ[nDlÏÊëÃ$©à©úLºåènxÅùaÉõÚÁ!Ãë„ÁZ¥h\ZWÆŒ1Uéè$ì»SùO¸ßF|½É•$cnh:QpÎÜQqÞ¤§8Œx=YóÛ³¨\rTÖºÇ²ûr*Â]èèm7ª|Ùsk²0ÈB5/•Õ¯ÅQm­zÒ¶Ù+\\	ÀÆl¸òŽ8“†³ô˜úÎÞ>)á;“×\\Ç³‚EKeNq´Ñz–ãkc_Â`Q’ˆ¶i\rý„q›ESñº»>)$.¥Þ´‡a\r¯à´ËN1ù\'¹õ-fT‚®ÞZ/TV½çë³¥</kÀ±­‹k…$w1™ut	1Åö<aiBm”%¨Ê1kÉíiº\nj-³Ö™q›¦®—ÕLÊâãæÄ±lèÈflØÔÖ-VÐ²KßÉï¾í+ìÁßÕxéókUOÓ·ò›½ë­®¨å¿Ô<LáBÖ5kÄÅb°×²šÅª%\0»qð«@¾s¬C[Ñ`†x•\ZÐSJÈßð°Z06	iž\\í£\Z©C°@ç_ô›­hˆv?éÿ\0ämX¶ÞJÉÇ&\0CP™Ø€ð›ØÒD zÞ±GI‹×#ëð§‰¶Ù¯[À\"Ñh’ž”­+ðŸ¦,h6ÓVÊÊõv„Æ9®Äöì½}½WgN]ï’³+gÌf“¯x°[ÛT½¦ëÒÁ¢¡¥Eø»r–[ù°°	Œÿ\0Zß¨¤”¤Ç“ŠòG¾(ýÇ°Ç|¨9ˆçheèÄN°XºpÞû£T­Õ€¨˜§®ð\"NìGÅûÍíèÙñ‹/pßàõn.µ–,¨Ž«ðç(Z°Å,ÉL*–é/y¶ºiÓK`£&•›ÑAk²³¢ëUø—ÿ\0Î·ûv€\"Ö½ÐÅf|5õò†‚@äm(±c¥K2K[Ù«Œûß]÷®2+Sl)°‹CSaku@bAòqÅÙÖ÷Ú‹ú@§’ºÁ{ôÌ\ZQªd©rNÀp&Ì0gaQb¯Tòzv‡\\O%öƒR±fI·7Õ˜òÚ³~v³‡/HAi(\r¯	s¥ÀO¾h‰³äØJ†Ž-|ð­¥¢úèá7ms¶ºÃ^…Ÿë­â£\rÏðõœ·”VÄ×ÇµØ¥ná5qøÅ%N»lHºõXMša±.Ù°Özgy`æ\rJ»(áß“RõµW¥b•úN0)H•¼ZÏ\nÜÓ[ìÿ\0|§!Ù®½îÅ!ßTmU]|®Ì/yØl‰zJCBÕñ\\´DÖÑ›zÚCé\0ƒÕÚÜlI#UZu®ú²Z¦[ø*%Gê|©|…Q\'[ŸËs[Á%)Wb¡\r‚»«\nÅð«2“$ëI*TJ{œ××¶JèÀq”d‰¥p1ÞþÚÖ¨P^”«5ä\Z›ò³:þË¬—­)2Cšþ7ÜlHqÊÈŽsë.=fé’Ãkä:©âZf>‘?´Åž>²÷£6d3pxÚÞ“•„ÕõFßÞßÅÎ,ä|ŸeÓPµ]t(ówõÌ{²ùƒ\"æ«zÞyÔ9¯fŒÄ+¯X] ;\0‚ß^\"dv,žº³EŠ*š#rOšÚ‰ý2ÍÄ&	XW½Š·i¦ØÍ‹AeÅ¹¬Ôé…˜õØW#cã”yrá5\\‘u¨½F§‹óu‰Üú—g}€…xÚ¯9¬\'œÐ›\ZVŽy„â.ÆnxÆoÙ5Ÿ=­Ú\r12û\rÇÒÁ^™3lu¿\\X„¸[a¯Ú²ýhØÐ}…»,Ó¢õ‡ïTÍ\'X¬†j&“¸ö•â6ðÞÊ,4i5San÷\03  íN1EÉm…Ø¯¬GN¬D¹ãd‚XõC+±\râ«ZH\n@Åiâ¯5°ë|º`ðÖq\n£\"è‚m€fT_ÄÔãw´‰8ÉVB«Ê5ó· ZºàÒç¿PSúI§UiÆ^ÑQ¥æR=V¼…‰ac§Õ›`«•ðzziêÇÈ¸Ë\n—ÏLŽ\n¤-iãHZ€¨Úp„çˆØ$R^ks²šÂŠÇŠ¼øn$•¤Ã4|.–/­^Ù(yz?zˆp`¸ä.…‰rzT¼WY|ù\rSRu´ðP›(‹×jÇ	â˜§ÓFwYfªÕ6ó“´5+;3Dõ8¶$àT¸…^bÙu\\%ªÐÔÕ:ï‹ì¯à¨?L´Z3ž!Kw9ŽÁÁŸ³c1ƒ58ÂðÅb¼cÁ?³\ZóÄ™×¿$0õÁ\'`.HÂ^ñ|6Fê€\nëX\rlçñ\\–H} cå‚‚BŠ$\\=t¶l¹õkü¤µ+µÕÖ`täÛF>Ýµ¢½z›d~Kô\0¡ûëé¯h²}‡ê“Î‚Ž(XX–ØýW®>ÁÐ†Të—¼Þä½u¦¥:{lêöÈý¢xÏ;g³ÎÙçló¶O×?ÔLÆyLç•³ÎÙçl™™Éžs™É™œæg&fs™ÎfsÊÙålò™Ï+gïžVÎg?yò¶DÌg3ûç3‘3Ìó?\\‰˜Ï;g3Ï¾SÌóçló¶y[áåoþ=QùÅ£Æßú´i[·\n÷l,tEgF¨ÃDÜ[–ª¨ÖD»¡ÿ\0Ôë£óU´|È‚¸ÈhêL!z¯xÁöb·~²’<Ÿßÿ\0MUzÍf³WñÈØ3QÚbÅ)])Šn…˜n¢aÃ1ž«11#\"&ÖõXÏùú¬–1²È3X˜âj›¯¢ÎDÒ–%½p‹”05Êh\"ÆF±YXÐOEœºÆ~óè³ž‹9ûOñ 3F|ö;Dï]Ïñâÿ\0Oð¢\'€_R»oëA%h5<6n‘µ´ˆç³ ¾{Faé6¾ ‘²¥áƒÏˆéFÀIØE¿ÚË#†*˜ZºrÔÚµ•<“Ôÿ\0@âƒWUÍþRf+Z…«ÊÔFËlW­­õ¿ñ¤h7DÕaÂÈ”ë—uå¯©¬\'øVmâ‹Uì)ØãmˆL=_ÌeËæC6Ù°à†ÓTãhÚ¬•Š&r@k^boñÔLfÊ¶²Š2ˆ©+A+ý¤ª9aƒÕpêkúG\rÈRÓÌZŸèØµ©¢±oòŒmªë]„ÇFYÕ«?ïþ\n””Œ­íIµ¦Óå>3kL`\"Çbuã’f¾_4¹—Á£Ø&EQÑeîpž·\\ó{[øV<®ag¯¦l­ê¯öÞ;VÅÜ²U¦ÞÂÀ<Z&¬û;ÍBT”7ùL!†(e¿eŒêú¿ó£ýíÑìv	CíÛ›YµþíU\\«0¨¡{¿/ÚÓƒÿ\0bfev­–\\Ô¯¬ÄÇªÆ@\riõXË„£ŠäŸUŒ¸\n8 ‰Z6Š`ÂRå”b‘ÿ\0IRTLû5®ÄÆ­]±‘gn’\ZBl2nùY†(tÿ\0‹X*Õr° cŽ\0ªú$qq]+Ô†)†\nÇ­:‘žaÂÖ™ŠÁ+Ø$Vï7ÛJÐ”&lU­‡\05£þþ½Ú\n•0‰/©K€_Ñ¹V­Ð˜’°½Y¥k¦ƒ3Oä<·-ÅZ‘1DëÖ}o*ë+hüBàØ„kÚy·ýíxujvTk‹ú6\0¯*V*wË`Š&-VEÒz\"ôü§\Zõj±ý€2_Uá’…¯Ò#`ímUÐ·Òÿ\0÷:“<g‰ç:M“®x1žŒæÓld„Ó‘BÛ:Ï<äLçQ§<\n<±/lc­ûË_±gÎÏ5÷ì‚a†35ƒ0Í¯_„¸¼N·û(‰aa±P†}é˜ˆf‹kR–÷¨éî­“ûÿ\0À\0ˆ•õWÏU|õWÏU|õWÏU|õWÏUlõWÏU|õWÏU|õWÏU|8D:®þJ°>vLß­mOöåêàý>î,¥VÍkZå½NuÚí¿¨>z‡H»ƒ¹Wÿ\0K\Zn\n\"AÔ«hšÛþ\n}«Å “\nó~šõJñRúñåÓ^.Sî·Gé}rJEÞ¨Ç%¨iqÀyE¯ðjoÁxŽv—ñWSýfƒ€Ag<˜;þ®JKÚuÑÀ8ŽXdkÓ[ÍèÛ®½Áõ‡}„$¼I	QRöó\'ü¼×;¯Ì\Zñ–È-ã ·Œí·[Ìw_ÇºùkM³Ø\'—m¢ÐKW ·ŒµæßÃ[Z“ì,Kß*KÒ=ƒd”“>Á²¤½2L[G°lö\rRW;ÍŸ¾A	Xµí|‚’±Ü^}ƒe¯kÿ\0ô«+ý¢ÞÏ;cX>=jËw×\0t`­ÕÌe ‘2äjÅÁ5ÜèAñ$5È	^–­ŠŠ”%â´ç?KiÖ\n ²´bê”¥i0® ë|†Md@È¥†e†	RIXJÚþÁÂ”»vQJ]µ†¸™J²úñN=–ë˜Õ×ƒk¦µQA²:©[¹EÕ¹M¯%,Âb\\\0×Ôº•*zÑí;¯±JŠW¥ÍxõâœÙGá®ÀÆ’íQš*K±n•½aµp{Q[\'¬âeë#êH6½ZØžÞ\0×W…8Î#-zÒ´0˜¥ÀdÈPôžZØü&3Y*a4ü pFI®  ~&Ç³+É_–—æ«.ˆù ÜËœc¨ýqÅjûè”×Ÿmß¦8:è›¹M˜Îb+Mïï³ZÄFÊ\'Ò×†³Zö5‘Â:ºLZÜp°ëFX@htëå¨»Ô]!­m•üV¿bé.x8ªx¹ö<—§•´r*\'TGÖ·™v\'~¾Üó]góü\rùMæÄQîçH\"‹ý^ké›Zó	·j“œ7.;XŽ\Z\0qpÊkk)0×±l«µ>5Ü“³`Gï¨ODËM6™\"Ô^Ž-íA€‰0XìÜ¯ß]qâ¹Í4‹Aµ7mK92FÔšˆ´{ö{ŒBab	ZÚ‹;\"M~Ð\ZÚüa‹?•Ž*x²MÖÑj’ÑJ![MàmœZ…1¾`ÃÆð\nÁ€‰”,C^MFÑŒËféBð	W2åQ¨fß°…fÆ\Z“ÍuÂŒ¸âøä¹zê>í‰Þ\nöšÐ´&´Sh‡–Ï˜Ú7€YçTlÖu¬FP0ÁÊÝÙu[uij\"Ý®³sy¥á7V½YÙg9;ÔkmµíZTÛ!f½¢œÙzT”ï¯.Äœ€SX£¼ÔYöÃUÂ½—¬Ì:ÃWcž(Hý¢ÿ\0žÅ¹fËÞÊ¹<V­ŽÄøÛ\nÕ°fl&öô],ÒAý@{^	ä)/²+f\rÕ<6#…[Mµügkk`	þ(eÙ$2ô±§_šÈ£•]ë^Ž)O_=#^B°ÁVè%,\'ÀF–|k*—µiÆSŠ¡°žºømskÖ•ÄÝîrH*ÊšÈÚÂTu\\¨K k¯fý÷6$ñ\r§ÖK¦Ò²D’¨Éê®­‹žõ…l%Ë®\"ÝÐ\\àˆâ©Ò,û·¬+zZË(B¬—§i­pêÔÐ«^vÎ0?M³–ö\nrúÿ\0®ÊMÈÅs³EëãWQ›^Üú.}·«R6­gšã\0«]¡hHiÚhÀÇH˜œ(hZ®™Ufä¨è¥}ƒÝ†Ù:ÚåÏ*É°•^-JÐC¤{îÔZ#‹UäÀZ›	¦\r+J×\n»AÍ”ÎÝH¦¶Ùh²n´¯t,äq´*Í•N«Wmiíö›¨õ—ì\'nÙ²Ev‘qZ ­E¯/$“ÐvnÉÍ¤.½š:ÂÐ#PÃ¨(ÞÂ¯Ì§V	Ï•=&í­”ÙÐéìÅÇZÅ\n6d%³›M]qŽ5ëÜ \ZÅ“óZ÷ª¸n!›6çšTš©¨5§“.3A™2&TN‡±Ú-ÈˆŒ˜úQWV\"ë—Í‰bÇ^Œm|\",c\n	œùIk*-ëˆKHÙ2ã<N ^TÕ\n²Ùa`]2 ˜\"×ŸºƒÖ¥µl½oyQ…ë+®­I;\"Ît´(·‚}1ñÁÚõ#Ò@³XÏ9£ß´MwiãVnï „…,R^*JÊnv+Y€\rÇ<iäŠ\0;\ne\Z³/e¨bQ‘Ï´uðg£™&ÀpNbH‡zZHˆ	oJôÎ_¦|ÃÃ(Ð	ü4ü†50ÿ\0]	Æz5Pð°nr;~¥5ÂðUÔá˜2,õŒ²ãSôªì½X2§h3lY˜`nÅ$õ\"(yyª¦±Ç°·œÅz€\n0Á‡±b¹G\0LŽ\'µXÏ\nø¤\ZÃm› ó×”†R\\À*¾{-af®Ê<’H_Mlyc-jŽðAç²µä‰€¹UÜ{ö†Ø\rŽh5ƒë‚û…?7Ê¥–“ì+¯µ¯åZÆÎuð£C=ò›‹ôÚ¯¬\'ËÕŠ{.µ—Í pªÐµ\"jHy`‹Hývq¤Î&(VÃH;e)C\rÐKcÃ±¬PPÁ1:Z}dµõ¿©WHÙJZ}²‡	H:å›.½”ü]Y-uÍˆæÐBÁo LÄGÚJ²˜®=m\n{ñŒ2.ñ|°5õÔÖÓìÙyÁ‚Šö‡óF`!›¾½hVj£6òØlAkåvEá«î½°µ‹qX”š¼\"ûx%®R…-@1ìW$øŒ˜ùzœ&ÊX¨‡à½80îz`öµã‰Ë®2g{LMèµjÅãÕL›5í5\\êàž¥ä´í\nõ”ÑÖÅ¯XQYüK[æ,êmh³Åšˆ€ˆÇ #ÐT“òÅ³cö©sU%hØ€-uÎäy;þ¨è\nO—ª\\¼ÀÆ•dÅñÆÖ;,°_]d#+†HjÂh=ZÖËÛ¯§ò=[˜ÀæÅbé™Ôýª\'¯õÉŽÖ’²aç^ÊÇD¹¨!?÷øÒòÊÔdzõÊ¹6sÎeª\ry?ë\rŠõ6¤QÀ3ZV+]¯>¬Ág^›”^ºªLÜSß±æ\"úÅ\Zµ¿®‰Èp±gÛÑ/Û*özÖû·n‹À¬2Ó]Ì\'³\'é„p!Y–—26*ß,9‡\rMNÛ+z!$±)2™ŠÔ,	ˆå¾ºÄ?Ì:ò…¡#xÌ¼v(aá	{×`¼¬P`ßâÜÄÃêœ°–Í„§ ‹ÔêùÐÐ3Üšå-[ÔšàŒðªI¥kÚ´­hå7ïú.+6Â2È\Z¥‡°/í	þ©ø0úÑ”•ŠŠ„òm•JÜ›óê@Ù×Ç³dCÒ ×®aÄxTÝ²9ª¾L,Ù¨ÖZ•¼_\\?8«Êìb0Ã«B¼a Ö±Y½\"!I€2Ú“‹×Ê‚zi‘11³\\·`9ÊýïJØm£UËÞ	¬LJ—ª÷Ý¼ñ—¬Z°D¢k]…¼æñzÆ(Ö‹íØÄw©-zLë7aÝ…ÿ\0IpT!¬ü½·MCc|-¬H}JùG7¥I_FÁ4ÏÖÖ|&kË+U®€—¡íB¸ÓÍÝqY¹íd@j2´§ô£vâbc`™\nÉ©hQb¯P¥\nÚÿ\0-+0¹ŽuÃÊ\\·™~Ô^¾º°G[•/› ©Ã«¥îl<Ã\'kƒaü¶\\±+3—µB%«gY‹W6\0ö‚ !póß²ž+–€ž\0˜Am„ö˜¥}y|Ô)“c¿Z«Ó­}ëÒ“¶ã,+:Ê±ææÖ±)×aˆ7…caTÄ7»¯q•,à£ã%`òúÒu—®Q¢¨¹ˆìÄÅ£÷3[hºÞÉËº“UØ`‚’LÍmÏhhK«²n2ŸUH’<NÒŒp:m¸š/X[bÁ:®ÛDá§±cÐƒm&±ãZøTÊÉØŒo’1<ø°Ø›ªåìáºLøÇc®Î»ÍoÕ.\"\nY½„V¬ÌDÆ²ß§Œ25è-šäÈ­yÛñŒZ”íSÖaYÂ—žyÎ#àÇå¹ãu»¾³Ø1ÔTcò›mÑƒ(¢lÞ\n-¯\rçH8¯ª¼âÈÈ±4Þå¹^J»âôš,´*4¹ ¥ÕO^fÊÁê<[ƒllÀ¨L‹VØÝ¼ÝÊmÍ\Z	#&±8²Þ¼º\ZßµußZ^ñJ®)bÕ8‘ÚÚó²­\Z¨5Á‹X¸µ·›.e„x6¬e\\&ÆfšÎl>bq„ÉS­Z–Í› \0%JÔj@˜~lB±=J,¹¸¶×˜¡ªP£^Û´Áñ‚eÓ!e—‹Ô¢?Dö¤*8ÄaË¶–ªì&&2WehÕGè-äm–P£*ÔUvÁé˜ysºÔ7Ÿylga$ªó%G<Kƒ´ù¯-®ªpšÞù!EáqLÄA\\›ØHWŸŒqAY	®¶×­9ð¼û[ÇRl™	T\'ô×á—˜rô¾06EVx[^¨ú—Æ$]½qly!#éV˜9EI¹YÇ/ì3ÍB/˜2h£ÒëŠWWW>w6Ê¡5{-‹¨1EéâË¶¢Ò,%ƒisXºÐß×Äšö*tM,¬¬,0°Z3óAM¾d·³¬ç®Ë6 ê:å8cdø¢D¾ÄÕ­Æ\'åÂô¬ ` f‹³‘­§–Àý@T\0ÙÖˆÂ¬Ø³›IŸ2s®+BqŠ\rú»8Î3Æ9eª,=a¢ÆÙM½zýAÅ~k°žÖŽ(žÊ)-ò²¹/]‰qÊ5i{e$³\nZÚô‹Ð°u¦·\ZÌÿ\0¦Ks‘p@#¤ç®(È¥cã9	ÜK°7dÝ.š@.Çä=´%ëJjÅÔ¡‹Ž\rµã†I,\n˜ê¾ÍjÙk©3@¶9‹à=ê³u7À¦ k‰›Ry\\ôdDÕøÊjzÑ²$Z¢¤D×ö1ÿÄ\03\0\0\0\0\0\0\0\0R!1@A PQ\"#a02B‚±C`bÁÿÚ\0?õªúO¦ž¢?¹´ó¹içrÓÎå§ËO;–žw-<îZyÜ´ó¹içrÓÎå§ËO;–žw-<îZyÜ´ó¹içrÓÎå§ËO;–žw-?ü–žw,Ý×ÔV<Ïs^ê{*ËKO5‡Ä¯½Wô¼Zñéë\Z\\P–J‹‡4×\0Û€æh®ùšÞå5àÈ®y6¨çq\"îê)‰ª‡YËùÓý|àÆÜVrCÅ£‚~,†\0†5à‹ÂŸèßkPÅ8Ãt1‡Ã»ºv1âœ9¨±w\\q’»CÈæ‡6Ò„$^y/\0Ö•áZ¯ùª0ø·µTLŽ¢Ò£Ô)¬Œ8Ÿ²Š£éƒÄ(â-%Ç¿ÂvÆZˆæ²Å#^#êŸ3oäòLlM?MÍNŽŒ÷Oáj`tÒßDÛR¿QV\"yà}—†²ÚQ\0CþJÿ\0Å$kßÉ&,ßkBv*F¶¤,Ô–—¬ëù¥Å¹§€àŸŠu¢¡Aˆ„»²Ï?°à¢™¯mÝ Çy§4ë¼1T°Ñ¬Ë\0c-N.t\rû&5Ä¹Óg,ŒÇDÖ5‘Ö^èrüx±EÎ-!Y ºÔÌSŸúVtíNÆ| €³N¶¥©¸î?0Sâ|2(1!Ì/pä³ow&ùuI¹~õûÐzwr£·.;“kwæøÍôæ(6˜r~ê?”.°Ó’x6ÑTxfŸd\\^Ö°ë¼P0¡!·5ê´?M^[B´+B´+ì­\nÐ­Ðy«E(­o²´{+ì­o²\0JZ u¹Ø–v%‰gbYØ–r%‰gbYØ–vœ‰gbYØ–v%‰gbYØ–v%‰gbYØ–v%‰gbYÈ½t´ôaÕ´ôc ´<•ê¿ÿÄ\0-\0\0\0\0\0\0!1AQ\"a2Bq@ Rb#0ÿÚ\0?µØ[\ZHÝÑínˆÑX/±cOÊXÇ’EÖÂ“³ƒSÆFÙÏi«à_¡#ñ,¼\n6-™¤xB®LnjbVì{‰Y.ÂÂÈ²ìXÉkqíåTFš4æ}?$»#ÜpGáœ‰¡‰a’T,#Q²±+3lR4äû™ú+bqå§5äš±<®ât‹Á«¸òhD»	¡—í¬—x$$ÙM³ÝØ§v6‘$…³)	Ò5am“±¾±«‚[•bY)1Áì\'¥‹™x±HRE{•ØÙ£ƒJD¾ÚÈÔÉ:-·‘+eVÄv+äÈ²Æ«aeœdì‰Ey[#[¶9pH{\räÔ]\Z±ä¶Ï“‘žûDèM¼‰XÊº$¹ò¶`ýFæ	!îJ45lqrU+®\rÞE$]XâÑuƒl\ZYxW•¦‡šD£HÔÍE*ÉY¡?qù¯ËXÝ¢8X!Ý–UdÊ+n¬µ¸•`{[òVË\\6GŽ›%w4²©ù7ÁIŸŠàªÂX³ƒb±BMJÆ±ä©+Gâ4je¡µ#d{‹ä»3x–Æ[Á–òe‰d¼ØÝŸ£/·-’ìGkòêc©ø:¿ƒ«]Ž¡v:}J\\gÀ¾«àê—c©ÆÂúŸ}Upu_úŸƒªø:¿ƒªWtuU…õUÀ¾¥\'tuR»GÇóëøðI¥eêNÉGÚ~ZkÄJÝ1àk4Uá±¯m’´·%š%øjèš¯$­ÑèÇ‘xY¦z+ƒÃð”•³ÒZèôVª‚‰xU”?+wþ)Ó³ZàÖ¿³Y¯Väœ¹%«‘¹U²_íD¥j—”JÍ)»\"Ö¬:FÜ˜¥–…ÈêÒ;ãÿ\0Œw5.;˜VìãÜIÆšÿ\0øX¶/\n-áž”n¬ôWr>{‹ÂVOÃÊ£Ñ]ÉAÅ×ð|=T*Õƒ:‘‹<-ÝŠ”]¬1Âå¨rn^ßàKÃ¥hô³V?	.OEwƒœž’½Çàv!áêÜ—‡N‘é%Ïù*ìGôF;ìCÛo8{ _þ„ÇV/¹™ÔU7!V›dÕÓFëÝþV[,¶[-–_–[-–ËeùYÍé¼Aý<ÑÓÌô&tþ!èL_O6tþ ¾žlé¼CÐ™Óx‡¡1}<ÙÓøƒúy£§™ÓÌéæz:y<ÎžgO3Ñ¿e6ò]ÈqWFÖ*{”ø.¿gâSp]XÕy½Èå÷Z\"¬NÇÜK”h¼R2°ŒîÐìR>æ?’K·’—äÈ“ì}ÇâUdÁRYÅQ!ãt°S%¨S,àxFö—ev5²ßPðn¬Ø¶ÆÜ°7XEÞEœ³+\"w–E‰[³Tˆ¡ü”¸3ÊÆWrœHË6É5F¬‹JäÅd}…¥àØmÝ#Ü*‘\'k‘…‚m2]Šù.·5\"[Ò2¶0SŽEµ™¼\Z»˜4ö4ä­[Žå$,È¿uÖâX,ÂÈ©î-ìƒ)v)˜e4FTp<[Cåí4à¿i‘´ðŒÞ¡}ÄQ)^Þ–4¸/&ñE™îJ…¹lß,®Â~ì•x-£xC’{Ü‹[ô,–E¤G2²¨ÂÊ#–J]‰v;\ZØ£.Ùž»Ãr28ÉªÙ-ŠhU¸•“jËcj¬xTj[cOcî7í`T¥î#F.Ð…\'DW&½¬o&ÈKI»û2ÿ\0\"5vÇ™êPÓlÛ${‰é.Ùe#OcÝvU#dP¯aá³Ûc¦Çi	p;)žæÈŒ¸0äG.ÏÙGvhcnE¥°“o#tði-¼H¸Ù%ƒ“þ™ÎHµÈÍÐè‚äjˆ®Xÿ\0ØÁ´E8ÑÿÄ\0@\0\0\0\0\0!1\"AQ2aq#3BR‘ br’¡$0@C±Pc‚SpÁ4sÑáðÿÚ\0\0?ÂÛ1—;+	žÌØgÇ²O„Ì·XÎ-<é1æ pâÓÞ¬ñÿ\0Q(«^˜Í¥ÚÁD?‡L#æhÊMÚÑnt†–Ì¸ß¼¶€¾Be´ÞÝ\'Øj1±Š‹ÓòS ·»œíùq;\0\'e§ÿ\0™žßhcä²Ø/æLÇFà®qOŠ¡Çs=µw#Ê5*¬·â*yG£cQúyASilmÛ œŠ¦åª¹%Cf3så-N›¹—]œaìaÿ\09¶a½Û°‡Éƒ\\ò—(¦Ý¦ -Ðˆh\"ãs”½BIì%…%žûM aµŒÀÓÙK*Ò³8IËNüÆaQ–ú/¡Å™Æ¨œŽÓ{×¾KÊäÆÇ)Å¯îº,á®GA½ñih¯ncÖb} eÐÌLÀ	q¤¯P]?%*CVifPÇ¹•@ôÞ‚×™)-ôJŸ¶$¡„\\bŒ\0ÎÐâÎUb>/É´µþ)‰ÚÒ×+ëÁ¹ó˜œØKcÖS¦¤a+s)Pé©–à¬/³1G×(i¸³®±Ï[eÝ¿\'ýº~)iˆr¿q0­lrõVÇþa[ø¢ŽÂ2«Z’u†	ÐÊtòjÖ„¯ º™Ã¢Ä*õ„85¼\n	ØÊÐg-2ýç2°ï/MžÑë*·²ÁRƒ¶1®zÊlëfUÎ<§ŸI®æ=„ÅÕ˜Ì(ø¼¨ñpûÁSIY³yþ$# Œ”éŒÇA*cË[J`ö–u\'»þå.8-*µ´ßÇ mPtï)ÓeÃfæ¼åa¼ÛÆt—ofÛ¸NM˜×»ËNü´ùŒéwÊâ˜[^‡´¹ÍÏYN‚è&ÜM	ûOy\ru[S»ü¹nÚ(!»ö•Ù|7‹³S<ï;	œ/„b:˜”W2ZpÁ*-l öµ>ó:ØÓ±~Ñl\'9m-‹#¥ c×š3ßÄÓ™ú‰u¦ ÇÊS°éù6†Öí3q÷ßZ£ÜÝ²—Wuô3”Š¨;ë;0ÔBß=üãëlí#3ÖWªt½„á›å¬¿g+ûN3øß=Ü2ÊÞRømé2ÉTCS«›îº5Ë_!™1öŠ‹™ðún9¡–äYŽ½¬4±ë»5šjO¤uC…¬r0èL»Ö±\\µi×±3e´×¬áQªÎ%JŒÌF%H†ÿ\0öT]‡yŠ^ñ˜ŒÆ¢V¨™Æz…¯~ð*è%R®.°\\ß{ÅjD©cÍn±~fÌÀ1#B\"Ú¾!ØÀjÓå=mfì&;sá«Xbfæ7Q×®%%ÙyXë)ìëlL`)`ÚÎRV øã#›²u‹³SÓW˜?xcC,×Xs.Ê·îÆb@2‹S¸ü¾Ñ?hµ* T:	Q×Ãl¥zdøZ\ZŽ‹á².qý\"žùÇª«Y‡ÂÝ¥_H¡FfÃ)l…ÎMæÙØ	c˜kËìõ¿ñ3:\0ýfÔÅyH25Šê\'‹îÉQOÖlÉ•±KË5Ó÷	DbºK[rlàØÔ0SauÓ·)6Ò¦äµ‡”z¬<×r²a¢Tçœæs1¶†ñÔ?ÖîdSô™(•+jY£!\Z‰…\ZÃ°2»–¸¼¦Ë—6{ø¬180Ù[¼\"÷&WoÕ\0f6Å²ÔÏå=e^*”e1´Opmçé‚¯”©ŸH€v˜n=&YJÌ sk)ƒ–[ßF¡‹Mì4”Å4Áˆö´¥ÁÉÉ™œF’îöˆºX}¡eìw;°ÊžCò\"ø›˜Å\rÅ.®äÙ×ãÖ\nEÔÒdaeñh\"¯û¬[Žkiç)Ø /¢‰jÔlæWø£ùg1T9®Sñ‰@9(ŠÊ©pß´[KÃO“…ûSÒPÀ±6uÌ¶²’9\Z(ò˜Ðà©Þ*T\"­àér.\'[A[,:Ú£Ž’•µÇ8Œ¸˜÷”ÞˆæC œ] xtm¦’ñ’‘¾Ð®¸jïs9éÇR¡ÅœÃ^‰{Ðœå ÁAO\"ø·a¬F}\'ø0ùCÇkÿ\0ñ*m*ÎaÍó=£!g¬à€o”=©ô‚«›¢Ëáå§0(°ñv{Žâ\0÷Sç\rLaÅôÝO+·Ök|Rª×Ï<”-nYRÝ¢znÇ„bï)Óµñ>ìš§aÓ^øº/h«¡.-<Å¢•”Hë‘›2“ô™&DBL-ó1ÜÕ=›JuZ¢˜/)Ð72™ÎÂ×‚•[J‚¹ÂGœ­XgME¯\rSâ¨o¹k²b§ñÀiÚÇ´9ærPôÞõíÏmcTm\\ßy!zË©K:©h[fªWÈÌ;U3añµEc¹½%û™ï-Q{LW.|ãŽðS«Ëm&FfâPá°ÈÜîjô€©ë¨Š•)à&S°Ï¶âÔk¤â3—o8·è“¸=Ä«Rýãgr®bzNK¯™Òte0TPEºnzÏb©’ÌUáá ‰|?5ºÄÙiåŒÚÚ`m{e2³)˜©·±=&bôèÿ\0Ìé­ê6·âÎz™øjàâèbÑSÌæè¢[ZúÀênêÊ§ÙˆÇ…aá\0_±†tÂÿ\0+N.ÊöýSÚÓ8U\ZìÝ¢§”J”oÆ~“eW¨”¡3Jx­ÛXÖuòÅ»7ÖD°´ÄÆÂx¯è%Ðƒ6qú÷XÔQõÜ{ÞÐ1Ðßá®£â=&5¬È|§áªœYdÑš5BÛ9Æ.QÀ¾Q*q°Üiš pzB÷åEÜÞyAQkGUœR:EË3™õ‰VÜ¶˜¸±«àQa(ÃXøsï‡1c™@û½Tî!noÔÊRý·-OŒ¡*1=´˜¶š½í¤J¡™ºˆY€œJN„ãÕa‹°›:“¦{¸eF(û0÷k§”¯Q³7´£³|\'6P\0µà\0zM@ëyøzG\\ÉŒÄ±#¬k±9ÚUôA¥4Ô‰Å£Qñ®w¼ —æcÍ4–Œ¨¸Ðç¤;EoxÚyJ4ñ6qW‚’’NQÚ.·Jbæ5Myi•AóLU7”(øŽì.·ö\'ÊXMœK5@Ë}ùT_¾åjup‘Ó¤^3ÝhAb„èD+Œ:A”Éí\n±Ä:ÌTˆ·–ëv\\·\ZÂÖ=z—Äý­Óž%{øE­bFÓ–<’U±:Â¬L×A6ƒk\r%U¬¤b9Vždå)+ÂÞ\0Ì:^j7Ôªt¥˜o9•A.%\ZXE€üŽÙÚÜ»ž•^±xŒ¬wP\0tÖ*#YœÚðSHµÚñ±[òî¿}\'øj˜—åi†½C9jˆR¾\n”»ËŒCÐÎa|¦LF§nJ™ÛFÐÚ.S4kK.½·1&üÆf\0ûC“§/äÚ<Þs >¢]QAô…€ÉW81­í9MEúÂâ£Ÿ\"c7aµ5\ráj¨\rAÞ7ð_Â\"S§Q™HÌJ•N‰Ê¿‘6tk×ÒRRrÁa2•¬K›ï§´ê£)N£|9Çf$Ô\"Ö\"ÒT81ZçuÑPÐø€¼JO«é.i‹ÏaU“ÖÄSÄŸ0™8±Ü	ãHXô„Š¥ó‰Fš^ùMQ0±ê7f-v3Ú\r:Ì+³-fÐtÄÑVfg0Â¢B÷¶WŒ”ZÀó8-´qâ‰jìÄÊîo¬kì÷^âYùf$kˆ´“ÅPÚpþZˆ‘Ô±X>ZT«S:!q“x*#qÎÇ8\Z®ÏËÞq´ëÑS2úzLkâLÄ¯]ÅiŽ%AÐL0¿héÜLÝ“#\n’•;dºîÏš“Feð²Jm73ëaœ°ž\'ôÏeS\ZöiÍ³=ü¦%)õƒÂ£)•Aõ¬	\ZS;rÄÎñv`pŽ³\nÇÊc«(›ò¬]žŽ—¹¼M’™oøŒ¸.§H›N‡÷?Ta¤šB{±…˜ØK¢à¥Õ»Ì	¥½Ø²úÁTíEo¡daP)·œá¸ÁS´M™Mº´4¯o9—>–œ$LÛ,å\rão¶‚Z~\"ðük1.„J žkÊXðëº¢^ÊâñëW^¼·‡Ž»€~¡|WÃ\rfðË9\r‰3:„ùD^Ãw3.¦ûß+Å|6¸ÖT§¨VÊ5µl¢(*S÷‰¤¢Ù†FÕùDZ.:Íï.#í29,Òxí‰LyLhoo†*ð.£´ÆÙe8„›ÕxÖíh—Ö×2¦Ñ†Ê¢ÊeM¡µs”áº>iÈÀ‰|#)R¦ES”ƒ¥à¨³ÒÇ¡œJ\'†þP»6&=eR|\"ŽÃ8¸\n°Tj†¡×w6Ñ‡ÐA‡i¿¨—«M];¬ÀÇ^Œ& ¿Þú·©b4\Z®¶†—bÒ>Å\\“Ÿ)¼á­aÃ–ÕŽ¦lôï—‹òlÈ{ßzlÀ>(Ï`Ã¼Uzis¤Zuhº1ÊSÙG^c\0¡H2ËV¥ç1¤Mœj‡úŠ¬—Ib†š/8bäøb§a85W^ã(‹\ZgôÇãTÆF†‹\\ÞiŽ™ÇK´$euû·?®5n‡Yf9ë+í‘Ño8bXŸ´G ÷£Ô_uè f˜6…({ÌW{Ëè{‰ŠƒcTÁÅ¢Ë,ïR©`e”gÔÂËe©óE²ó§Ç§q¹²E´(×¸òšŸ´¬ÇâiV£ä”Å³œµýwmM¯ŠÛ©³g¤&¸ÒH¶„¥Cè”ÈJµ<«å*5:¸ä!\"¢·”T*òžÌ\ZÖæmØkÿ\0û–£‰¨ß;Ê{7ÌoµÐA[‹oÓa¡E°âhxc9íT©—Æ#-Ov‰Yjw6Ê;œÛ.^Ñ_¼ækCNµ1«Z2e;v³Û0/}Ù­¼Äö²ìóÚlø‡u–{¡?4)Æ@‡<š*{\rÏ[«´æ‡Ù(Ë´9|G9YžØKçxè!¸a ^ôÈÊò©ú†b¥Paí/T®]f3ÌýåZ¤xšiŒàdÄ¶óŒý„7Z¥óØêw=#í-‹!é1R{(\Z\reöš¤¿iìÔå.¾\ZS¿:tœ+¡ÅêcU:³næP}gº_´§³SË©zi‚ 1Œª¶ªf“‰O›Êp*&Qƒu”Ç”ÓÄ²ìÀBi¸koç@Þ³$±î%è×kö3ý`A –/Idlûåm)‡ÅßXµ6k#v „u€‘bs‚‘u]HœÊÂ3)é”\\Bþ’Üõ˜–âÚÞRÙú³g\0k’t_ðæÇ¼Z‹¡‚˜½ÜÚÆ¢Þs\"ç¦/\r´Q‘ÌùÇjŠÙÌ\"á¼úÂÇ”Q do¾µ~ž¸54ƒÅé­¯¯žîSy¤\n×°7ÝNµ,@´Ç^¯þ\"5´aUsvk“µ6…ÛA _¾û\r_(¡G;u›9KçèXÚ-Dreh­^Ÿ!ë)¢ßÚZ\nj+aYkG6žö–V^;>Š>ñÚÖÙGl9 ´¥ÃÒÖ•‘IÂS´éÌ©N°Èæ/1Q¨ÈmÞ\ZqÛ¬¥³ßÄn} @ã8õ™l4YFŽ…æhPèeU¢Ø•5¼Z–µâlÔ3k0®Ðmé/N¦?\"\'µÙ›é,,¤ôÓvSÄ~óÄßyâo¼ñ7ÞxÞgœ·I‘\"j~óÄ~óÄßyâ?y™™ÍLÌ™™335š™â?yâ?y™3Ä~û¼Gï52óÄ~ó#i‘;µ3){™žs\"Dñ7Þ^æxßv§ï/|çˆýçˆýçˆý÷xßÿ\0g¼H<‰–Ëéÿ\0LEaq*S¨IÃ1©´Zô=ÛE©Z˜loa\n ÈÚÂ(¨œJ¦3Ð\\§ý)>³i_›HQ”Þ-7ñ¤¡J¥aNÙÍš½î½çT#YR³d–ÿ\0¤bZLD³8‹Ã\n¶Éˆœp#ãÚˆ#ç‚«Ób5eÁr‹…Zxpé}`HÔN™N°”Orÿ\0ib,`?‡¬Rõ–>ÓÜ¿Ú`Âqvžåþß›‘	åøc,u…#c=É–t+ë¨¹3Ü™zˆTzhXLU)&*hXALÓ8Ž‚{“.ô˜	iîL÷\'üAœ+G \r€X\Z¥Z«ñaÊl¿ÿ\0t•t¥û¦È½[ú›U_”áYOöÍŽÍâ–ý`Ì4‹ZÚZR6ç#9²ìý\nçÿ\0Ü‡€y>’¸r8Ç¼$µÇ•¿/7s2ùËPCQYx‹ç¬¥ûŒÂÖòˆ9¶‘ËœÝ\Z™ëC™³þÓº0aå)ÕA`Í˜ÜT“qå	óÿ\0 3xNFqvr,súNÔÇU¼R¦F$ÔN‘Î’—î›#\rEŒT@Fw7”¼ÂÔ•ë6zƒF´T¿³ÊòîUìe\0Å~)A¾kBÔÏ/îŽ¢Øçœg®öK|ÑˆÒÿ\0’¨ë”8z˜‚5Kf/¸K”¿`‚¹¾1Ÿ¤wîeR\0Cs;‹GýÑiX\\Ca®³gý¦Uý¦;0!N—‰ÿ\0Ü]Ä\Z‚ãËü«+°GuÕˆô—bIó˜nmÚX“mÈ†£zö˜8Œ˜’ßp£iÂÆâN}\'\Zµ`»ÅeÚ¸¦ýôœFÚ3¶±ÓˆÞ·ÖfÄúŸÊf:‰t`eòƒHÜ|FRý¢\Zdò²ÇNº‰LuµæU\"ÐÍ¡îJºŒàpr\"lÿ\0´î»¸0øå»À¿hþ§ý/XjqW[Û¬ÑVÒ¦.ö•ƒxF‘)m¹:ˆ6ŠJu¼ ´–æøŒGù—óòÞþS:uLÄÔ˜Ô‰•\'ûOrÿ\0h@¦Äg¹´»ÓeõÈ¥½\'¹´»Óep±bó7—]•ÐÉ&û¹š\\Òoôhí †ºøoýN5ç1Õ¬àP[S‹Œ¾+gg KæLQ³Ô` tÊRž*ëùøŸAÄk^TD{±ò‰ûD(õ,Âm.¦ê[)Š¡°ÔÊ¸Ž+–åÙÃsñÄ¹6—¸´çð®³ Q97¡†²‹0×Î\\Rr=?è*¦Ã¡–WV>F5@\0uË¬OÚ!ÔñyÍ¤¯‡VX‘òF€Feðè ô•ËœzikžñAÖÓi_×yË¥ó—g*_å2š÷Qm!>ëÁjjMÎ¢])¨>B2_…­ö‰‰©©>“i\n,1øˆêO9~†:} ô›Kþ«E8q\\ÁRÖò‹Sáu³LHÁ„í84Íþc)»)¹áë}Óÿ\0b,fIWìa°«—¬÷Oü`ˆ/¦³ÃWû—ÃP}µÉž\Z¿c3§PýåW>“ÁSìfwúÌ‰™Ó©ö3_;Zs;S2¦çé<5~Çýu6î°›êïÞ¤½F~óeá¸k?MÇ†á­²‹0a=Ö5–â7ï2×ÌË0Ï£E¤Ý9s*/éŒì/†bsežùÊ%Ý—Ño=õOá=õOá=õOá=õOá=õOá=õOá=õOá=õOá=õOá=õOá=õOá=õOá=õOá=õOáGv7ê¶ü¸~S6säeFì±ÿ\0t\\ýSeá`ñg‡sÄ–‰JüÌÃþwðoô‡÷™FÚØÅÅâ¶r«|«\nÓÖãuDí2t7ó–ÂèD*uä³,>3e°å)ór·ˆö®s\"’lÝm\0=A3¯»Çûë6d qž^q^ùž] ·ßYƒAp29¿©ŽìHÕ;@W0zþWNâòöÎaùŒÝ\0¨¡­6^\Z»î8ÙM¥\ZÃæ\nwi-Ìp?õ½³—cŸAÞU¬Ú»EäÅŠ-K[«Ä@APD¸¤·»›»›ÿ\0’@Ðê½úßH3ÒÑN™Až†ðg °–ËÃ‡N‘>-`Ð[Hs>“WÖö€‹eåŽ™ÍzZgnùËu$)ï_ùNgfõ2Êì¾†{×þPQ´Î{×þS•ØzcQÏÖ{×þSÞ¿òœµzï_ùLå•Ø#9˜ŸS,€õ—â=ýg½å9˜ŸSÿ\0¹KBç\r¯xÔ—;)³\'à¢„‘ñÐ»U`¸¨Öœ•/ë=º=»¬Ê»ØÏxÑTêOHÎ‰qÝf6föÊ\Zn¦×èads9‰i–Q–Pû\Z¹LÖ°™ƒM<õ—5¨æ\0ÈU:™‹bè;Àj°‡†Ì_ 2=Kë*$í\rZŠWæ•±ÈÙ@ë1Õ%o …M‰Eñ€í7h¬ŒÌÌl5Ž†%Lm˜‹F‘\'«Ò\"ÓÄÌÝúLÝ¯/M¯äa$º°6\"=-…50Óâ¸aß)ÉÎ¿Üâ{öŠÎÌ	‹MËpÛFóžñçùÚÓ‰FÀõÎqkxºXè#WmjFÏIM˜å†NšÞUf·öYP*àd6Ê[*¨%ª†[UhÜ*ØTô‹Mœù”°‹…ë»·¶yï»xlhgˆDÄ†Û¥ÿ\0?’¿ÍŠbu¹€†8>Sý¦#â<Æ|µ?¸­|h†âpE3 ¹°Q\rf¾:™ç\r#tqÑºï.`bŽïS˜å¶ ¶Ó¬©AÛ\Z¦ztó>»Šõˆ/âÿ\0Õ´&â°íÔ½7ìgb¹’:Ë\r#Úsf”ÆBSª?¸¶:ÞWcó[u]’°>ÄàÕÂää²ÛE,¾a×ÿ\0ˆJ“Ÿy‡æ6‹Á\\Ôi¨JÙ¬¥BöÄsœmžö%=b¸Ð‰VªúÚc:¿1ŽðR^Ýb¨]Viy_‹õ¦­•<Ûuƒ	h)í\Z1ÈÎ.‹¼½ý?îZSÃïqdgákøÆ@÷ÝÂí3iakkQ?iR­Kqf\"ÅâÕ¤øj\'yÃlªî7%|âa¶m¸Òk¶’û+åÙ¦\r¢™¦{ô…qt˜R`¸ÅEÐJ˜ºµâÑgá§C8´«’Ã¼m¢¦vÈKyÄÙ›ùzE§´¦=zJÖÚâÝPSç¾«Ú#†âÄw‰V–x:N¤CŒ¦­¨žÎ>3Ÿ¤¶‘©Õ£•ïˆAF3ç\0ŸˆQìŸÅ±é«¸n!Q“kF¸[„9ÊIH0Lá®nù@¢q©U(ñjí(Í†6Ôë„|\"ëÒcl³3³g÷„ÚÄj%=”9ÄVFÁóv‹Kg7Å©ZàŠÌUT*Òm\r{ÚasŸ”ÌÅLšmúeZ«ç=µY`âþ{¹Æ}ÃN¿\'œ½\'áövm`âÊLËâbÅ„§„˜iVäª?¸æ²“Ù­1¨Ñw^Âó\nó¿a*T{ñoúLLl&\ZkÄhÁ©¨Ô\rÅXd`£S:lyOh)\\ÚaB¼¹Xt€Q^d‘\nÔ[•ÈùÆ¬¢ÙC¶;rü\"0‹Úp«ò¿s3„ÊoeOû•jÔ«‚ÔE¤¬^AÖhûK%…	¸œmŸ?Óh¬E‰\Z@æf\Zµ2=o‚Ò¥J‚Õª„j•}ãbzD¦Ê¢ì#c¡z}Bø0‹Àµ†m:xUê\'lç:qP|CX·7Ë»³‚Ã¬KQÂÖ-RÌ:“ÚRuÔþÖpßÌÌ+AOœ°¦‰æLö»I·é–QõŸ‰£•¼KÞte:‰Q‘BòÀyázäa:.â)¦Òn£ÂcUÙjacÒŽ\'í	kÏHþã8JØm¥§²Ø{ÌÀ`zˆY¬~0®nÙ>òÈ-M³‰VãŒ„À\ZÌæÓ-QaÚñ‘TçyMš÷·YˆŸHÕvŒÙ´ üE_19\\@ì·#I;À&ÑS¨6ŽOk@Íâ¶‘¶š•9Î`Ò–.Ó˜1S8jCF®US_=õ±‘r2‹³R·ê=¥4¦:ÛvC¶ˆ‡ÄæÒï©ÐBÅÍéœ4kåPpåj5?©Ð©œNß¦S\\k~ÚÁ}wao¤46—³\r¼ÄŒyC˜\'Êb/w|ÌÊa`äkÐ0³ÛK_^Xé@Ø\'iÁ®¸§žç«S*tºžòÙi‡‰ì¯¤\nº\\ûªzyÁˆÚg¤+É‹Ë(M*¡Ó hiB9]L8@€?Cy&Ç¤MŸ\r—©z(ŽÚŠiiÁ&èú\ZƒFœ*œµF£p{á~óæšÒ½†·ŠC-Aå¬­U¼FðÓŸû12eûËãQsS×ÒóðÕ†Á§	iø‰˜j®\\ ÙÒ¦\Z™jÔñ¦˜„Æ‡)UÛÀ™CE	3Ö|Cë2wp¶å	ªœAÝfd©ìÓ¸¢\r¯\0Q”z”×¶y	MŠÛ±šý2ž×ã7†­7È70‹Q—	=\"ì´¼m¬	Ðu€²†‰L_9^í­­0¶©”«O\0ÂeÀÀÝÖrºÔŒ+T\Zl;ÌæCspícÑµ>k í/D{0mr5´}AÐŒWç’ ;®ã1ÖrV\rîzÊµoã–u¼ÉÜK±/û¦\Z`l”V¡ö„Þý £µ}*C€çlŒ\"®ux ÃQŠœ¬bÓð‹Kju2¦Ð|lÒ ØqÌºí‡ê‚–Ò˜	ÐîJ4€ÇÖpmaÙêxéî¨@§†ø­2>ÊŸ÷Ù¹OA0ÿ\0·}o<”GÚÜfÙi·Q-³×äœ¾%ÎïÒöŽj[9Zq\Zé¾w‰Ãodän*p½µò…¶z¥c˜€mòùÖ{6w4¤5=àQ¥å\ZT›Ú>³…ˆQœÅ‚ÇË(8;EEõÎf)Ôþ§¶¢éç9jùKkNž‡ÏqGL¯Vn¢bCZ‚åtƒi­ÿ\0ŠÇ6éÚØ³—½˜i.Ù…Î×¼¡Él:î«´0±caÚ	jGF´NÏïû—Ñº¬5,ïâ—T6ò™T»g”MM‹™…z£TG¯žq§©ÔAjƒë2‹Œœ¦2í+°[\0l#7^‘*ˆTñCS ˜êžž“?fýÖ]q\'Î³5ãÃ´Ô½ÀÊT®Fnfy·Ë®‡v\"™à\0÷ðëžZ½[|CH0Ôô)ûÇÈ@½zúÃgåÔ¨0SÖCpeAEðaÏ.ð¢·“P\"Œ^&\Z@£AÑ«‡¸Ž*ŒAM®\'\Z’­¦â|„EA‰Ì²ê3†;¯AÚ-jg\rKÛ.³5ØŽbfL€Óf1P•v†ï…w\Z´.qü°¡AÍœ£Mè]›´\'g¨È|ô—©O?™&N/ÛuÃqŠæ\ZdeÇS<ò\"~ÅÊbcÌÙç\nm‹aÑ€Ê\nÛ;`=-¡6ªzŸÒF°n²ÔÓÐZTzüÕH¿¤é*Søp: ¶±”Ï)ÐˆÌ‘YÆªyS%¾çCQtÒñhQò¬z¤fíîËJÝ&2ÍPælÔÁ·>æ¤á…ºÍ üUCÊ \';Jï¡¼JÔÇ2ê\"\nô0)ë»ÁK_9N‚é«J•hrÓ^ÿ\0§R¥/r:‹EîÙ˜]ôÇoYr¥\'\"ö´àÒB²Š…¦\nŠPëˆÍF§Ÿn³Þ›~©‘¼Weæ]\"lé«ÅÁF‚p(.#}`ã0åë0%z˜jlçˆ‡à’§cGQ= Ís•+0ñ´>FS6·,+r)SþåZdä4†¢ïS!/H1èM¦0ºö3ÁýÌ\"ù\\¯a`;ÎDÂOFœz6Ðô›2o}ÆžÐ^öŠÊ2ý0·hûK®máÝ„Sa7ÎÙK¿Î#	/†¥A„^pFlÑWV\\å³{e\0”©á8/Ìe-TÇ[F¥I‰_8-`Ã¬Æö$xw9a ˜nT¶w˜ËO8µ6jÆÇ<-\r:ëÃaßHÀ‘¡˜\\zGJˆ-ó	J•í¡!)ñr[ÎaŸC=›qS±…*r÷\r,ºL‡Å,¹>ÊàÜç*ÕÃkéóµ1†^=;ÞâÑÞvVC˜˜ª[^’•0|Æ!>é9£×oÚ‘8¾;EÈò¤æÌöij–›ùÄ¸‹Hg0 è#\Z´±§u—Cô”öqáÍ»}h(×\"¢ü-Úc¯S=¡I|\n/hOiìÚñj‘ÌºJŽçS• ãÒjf]XØ1Zp®WÒ-.5c”Uí ñSC/³Uÿ\0Á §´!¦ÿ\0Ô¸‰€‰íÜÛ°2…!–êqHhg2çÜCÁ«ˆ|­-µQÂ/‘Ö]MÄÇkyxyXXES™„¶BH=¡­O¼òQ»Žz‡úœ\"lY\nšfžewVÚ.uÂ/Ú_•¼æ1ËÞXd¢=D´Å˜©¶1ò´ÃY\r3ç¤ã£…N¢U¯ÕšÃÓw.TÎWBç®p(ÐJÏo\0Â&7½¼¢½5j\nÇ^ðQvâƒ¡¬Àç1Óf¦L\'ÕºÁÆ¤ôÏ¤j;¬â]‹ñ«ÕÚ*™^•­ÔN+µÍNi¹˜¶ZïËð´Ãµ.Ðô™‰ˆ´*³…í)ì´owÊóŠ*ã^¢-KZãIcì­küIƒhCIŽŒ¡C[µÎâ¸3izu\r<\r•¢»ø¥=˜jç?Ij*„WÚ,N†=VÆr‹I|U\r¢ì4|#S™Ífe©ŸdšùÁLxª@ƒë\n>tŸ;ö‹F‰Zpü°Êkåyk‹Ì,.\"¾ÎÖæÂcÕ?î5æ‹ö˜]iˆfÝÌTF\"Ã8)lù›g”º£\\N5!ÌVâð;[õL{-b·Ï\\§i\\=Ÿ¡—ñ]÷1–ž¸aJ´®Ò­JŒ_!\nT³\0zÌ{%L¾C˜3Šµp×êŽ4‡c©‰V‰ö‹\r6£®QUÏ„gÒ\"=œ;>Ñï\0×¼*~†=J‡/.ì	]©ºrÂ¨ecœ4¥[ò§(˜Ö|ac’¬üI6EÉD©‰ÍÛ¸Ê!¥Íž°.XºžóºÒ<¦…á*3=å\nÕ®g^åEó‹J£cFÓsyåFV¥EÐˆ´ö‹†o»ª¸ð©°›E\\õ°„‘¡”é½3ƒ\0ÌJÔÐÙ\\å‚®\"£3¦ûÌtIjCZp:œŽëð×í0§Lí\rÓæ‚^`µ‡PgjÈüý¸Ìnp \Z^ZÀ:®SHXÌGW8¥’‰xNÐx&ÙFÆØ©Œ\";u´ÅS—«J]i®gÎUª¹.€DÙTØ±æWA) ¶\"Ó†¯ueÓ´gì\'äÎo)\\û;ØÎ%G¶F2¸æL¯ÞU’g¤²éØò®ê4z_œ¢a`¸e.\"«(:s€u9Å¼\\ñÃ=blõ)s«x­+â[á9^lï†æó9Q-`®m»Ÿ¤l$ô3ýà¤.·ï£^¯üÅ†vÎòû3ã§ò1˜*ƒMûÉø|ð&m,%@€8SÐEâ{ÁðÀ¨,?ÛLÚ\nvóÒê¢ÞPÛ £(vŠ¦ìñ“½ÊµýgÜ6Yee§›6±J&;k\r<V3=£“Î5ÍÉÌÊÛAâkØFG$9þjËå¼µb	èFêõ>^Q8là6ã„ƒiBòñØj£S3–¢ïs{–2–\rg.eGÔ3åüUQvÓ­OyÅ¦ÌZ‹è{AŠÿ\0H±r#/q\n|ÒÕþpð_ˆ¿,Ã\\pÜt1\ne­ñ#ÖsÌædgâ6UœW£†ªÂÃÅÒï†¥MIœÀ99’D5Ø‡¤¥³ÜÇÃ•–-}ùº†ë.ôN¬\'x|åM¤‹9F§N‰ís7ˆ\'BÔÁÎý£žùJBÖÊT|\n{M‘Ó\'c¹œô˜›W8¥ÜgÞ{\Z·^Íº–ÎU¨Ã%å¸ì£Lâ¸§Ãô‡…´7£g9©Š‹ÝeªrzÏx!U›ÎÑ¾‚p(µÝÍ ^Âp×•WS*ìÇ™WF=&7t61ªQcfÎÐ![_¬Ã×©—3‡²Œoß ˜ëûG=à –Äù<´ÒB£!þ¦\n€bèÐbÖ(µéÒëç*Šå=vÁÚúAs|¥JÇàÉcÓî\"ÒæJ~]#lÁ<gï8z\\Z\"ùn5vcbu^ó›Æu”(ôf™G¦Û;, ˜páòÜ›*çÚÓ°QÐ£È;ÆÁaRÙŽÐ+Ä¬ÖÈ´je]ff7é;	v× ‡‰zT»K\n@úÌEQ~“†‡ú—[Ó>Q3=/ ®¶…©=•üRÝz™YéÒ.„ç0²°—¹ûL4i³´S´)õA0ª€<·;‘•,„5•Ê:ˆ«.*4§Q^ê¦1ë €uÔÀ¦ª‡+àÅQØìfñ>BÐ/^°­t˜*®\Zƒ¦êIo¬l&Ç±ªSªÜoYNŽÐƒ?‹u%Á™ß{LM¯A*_hÙÇµþ‘ž‘ði‡9S>‘|ó†Ç;g>…6D¿ê3‰UJÎç¢G(A‰†½g‘¹õ…{‰øcRÔûÊF,-fóÜvj:üMÚ5iî×í2ò2Ò©g&ø¡V‡[AI)óx`Sl]mˆÑ9š*‚0>FxÉšT¡[6\\Áî\'•5þ÷qvfÂ~^ñZ¨±9n<Ë¤áíKlµœmŽ®¿âm\r{il§â©±5Ðõ–nZTî»µ ¨ëj+áó‚½íWûž}D¾ÏS”,Í‰ÛX´7c¤T\Z*;æ“ÿÄ\0+\0\0\0\0\0!1AQaq‘¡±Áðñ Ñ0@áPpÿÚ\0\0?!Î8~Õ2\ZnaQœ]\0(T-€ÁcÜ¦MW²{j	”®›–’Þâº[u\\«ÂV#ž:˜•nµY o¸g‰\\;|	Á#©™³•øŒV‰-÷õ¹­Gè‚‰º•*1Y+-AáÐLïÄ„PßÈFå£ÝÜY¯YæâiØÎÁ,1›Ì²ßMYÕ3³¦½á@ô)io°‡WÜûg2zD&¸$ækæTAzÜI@\ZÌf;;.72.§+Zs˜¾îKcc†‡pâÛbaÇä¹FjÜ@ <F—‰Ã\nž—òÚù\"^hsÄ+_ÉÜÅÄrJnjŠ_˜FçÆg]¾€Æ[fŠ¯«JB\r.ü1\"lx¡ÛÄsî§8ómÍ\nµb-B˜žÖ\rõ¢Æ(pŸ“-ÊbÅbNÛ6ÄüOª(x™!\"Ìesœõî(ô¥ÁDÈh› Bëvi3\0rð·dÂ%“\"$Ýe%ÖXÉáÕš\Z$a³#Z}ÌèI—ÖPæó’æ ,>\'?Êf:ÁíÆÂãp%ý*aæËl¢åßžš5xº”\r\nT`”@yŒž\"~½ø–Îz©v›Ü7Ç^%Î?_+7jHjX‡m˜À×ð-„h]8ŽCîêž©4t-˜Y\\J»«v¶9—«*ynh¼ÄÇ÷ctÈDk³Hg|Å2Bqg	æØ:•È\'ŒÙtÁ\n`‚ðÂ3o)â´$è¾”»mÛu	«úÐìJÎCº$Ûx@\'¸Q¦d4¤U#YaOšÍ@ˆ!ºåMJ\r	š6ðJn¶öÆ$~Z¹ˆŽ¥o¿dÆ:Tgnlj[5qª™Î6À©°P×DËÈ%œ+ˆ«KÑU\\¥@+²= w¬”/$ ½¥ÿ\0´Ãg¥õênÞwîbùjš«h6Û%OÔdžC€JeéúÂ°âXÊ&°/xJÀ^˜ÂMTWUÑ5Äi¬!ê×Ä¹‡‹Ù\n=}\r’˜ãmt¦fÅ+Þ£ÛNâR^«×¨gpŒc÷¯¨Ö‚-“ø3>¼\0/llS˜–=ám\"p(ÀÛ+z¹0²ôs\r_² ù|¼ˆ­&Mã/´ÛqøAù*¬#ßqW6(_©·œË=ÁÄ[UÊp‰‘Tæ,°2YqÄ°ÄTJn1+|+’ê,x|¤Òÿ\0E·1hQðÅP±ûá™EÍw€ .•÷6>˜Üç’\\VÈÌ…ãdºÄ\r|°~‡ên:èà*rà\'hOÔ< *í^Bõ–ÛR*œ‘·¾Ä¤‡·*/°ˆ”$ò@pKÈ5êVX.®¦18†fÆ)˜C^¦„É\Z)žƒÌòó:—„¦‹ê›^¦\nK*ù„†çñûBÏÛ‚ôÉ-â\"PÙ7Ú^À¶\\ÌwÀù„bÓ †#nP}Ð FC+N=C\\þ³¢2Ë#0™`¼L“¸Áç‘#ÍŠ@”A©S>\"n¡ÏQ‹MPÁÏrŠ%O	{ Ê‹* Ž¹ðºÊG«Ñâ -\\€å@Üa@º8™{u¾‰ˆ•Y–p\Z\"PÂj1ò%\ns~–Ý,LF®Ç[ykR‘Uk˜D¿1\rþê\'VÞoRö,;shøàÙJüÊ2¢ù*»‹^a¢\n\ZsÉù²¾:g›æiÃÄX|¹}u7ºV­Y‡>å%à–òÀ$¨(t»\'¢Äb…ÇÁ-šH~vPº82ê{O3¯%	~„›?}6ñXê`“i»ÕXó0’„1ãþfÿ\0ãn¡T—8Z=ñ\nlÔåê?lqÜÉ iÃ*>ƒ/;O¼ÚºWíÉÉê²É)ÎÐã¦5¨2©oZÙõ¸ÕÒÚ&}°Æty€dÐåŒªÂ2¡\0-Ä­z…-o‚àTyÈ;Ô`læù/¹ŠêÄ1Ö‚á’¹&ñˆåáÂæbž*\rŽPÂ¡ŸdcZ¶ÙÎòLSr…ÛmD¡üÅ˜>Dbk$`´ÁõºÊòŽä>òÞ-bTi—™‚cŽ+ap`Í4„Á5§$¶ÊOÉ…Ê	Yiš]„UÙþÚÊEm¢Vˆ)\"Ä3£CuJÐ‹1-‹½ìT~´u+ÜKGSD¶¬Var€¯˜ÀP:Ú³·\"çœƒ\"¶©¤¿RÝX˜—!µ“«t¢Y»`ÌÙË©‰jØ¡úJ¦:“ZŸ1ÜZ2œ°Æå7µ1†õ/ézƒµ\r¼r@•ƒºŠ†y±Õ\ZðÌl¡ê”€Ž”¹n·Ì´ØÙ´ñ§Q	¼´qÛAÄQæ`îupCPßÄj]ÎV„>‡Q¸ñ*ÎDÍÄËí\rpgXÛÈeÁ£VJHaå#ófVR˜ÏB®¨È?<3¾#DY¥[\0âõ(;¨tX°UkŽ9a“Â¢b/B1°&ŒÛ¦SY¾^™üE¨´\r’–YÜn£Uƒ>!‘¬ÅŠi)D¬~g8.nÖ0ˆ¹½C…$†%µí¨G!< èÒ‰ F2Xër,i”Øâ gf= <0–ØòéÜÎ!¶8ÄR\0åˆU×²	h8¬’ân\0‹ÓºLÚóª°_Qˆ¦Êhb¥A\00@«Õ)âPp,ŽaUÞ(ùŽ’YG›Á•I	žE®Z~S5`i‡–.X—þñû—ùœ‚Ü<±AcoÚ6Ó@ôw€˜ÌŽXãcÕÌ¡â&.Ù\rkf&¾–\0n™™òZ/Ÿ1Q…Á®np\'«ev×/FæÁö\Z T¨\0ÂÞÛ‡T\r%:•€0ãpÌÙkŠŸû<uXŽ†½‘’ Ã0°x™‹ËiLIUñ®ÞýB–Õ¸³˜[Ìe~:\n“	a`ªÄsx¤°A}ˆ±¦Qâ±ÇÖ‚cÁÚVNç¿©£þ‡)d]J¥}Ü|š	š(n›ˆHü1½ØJ›AÄ¸•Þ#Ó°¤”ƒ›hÊ!_BK×1ë­Ëµø„k¹øVÁ¥ÄÐ‡\0,ŸŠ%ˆ€iÆcFÁ”Ãˆ2O‚¢EÔÃŠžI„F—•’ùLu]_]0Ê.ÑÌ#Ø¶œ@·ÞHäù™\nŒj¾P.kOñšßén$±q\ZŽ	š\0dÕÅwÓ`Äg¥—PIH%÷ÀTÒ³Šw$éP¤…e°^\'sb¾ÄÕ~	Ïª\rÆÙœv—±?	Z¥ÒÅ‰´,Š\0©‹ŒI|RQvCaoS?%¬Z1×\\ÄTsikî|•L‹¦ÛŽ<±u5Àc!ÄË¨Ar†\"J•c’~©dòKˆ£ŒWZÓ¹N³·‹ËåiKÈ§…„œCàå2ìÕÁû­–Ÿ!`ó³™gÝœ@ÇrØŒÜ2òÇQðwAýGŽnæZµ<Ê%˜Æ\'#ÅÈæÕÉ‰XÖp®fI|0£’˜FJÚMM*‹\\Ì13Þêl<ÌŒLÔ½Ü y˜]†5Hl\ZÆqó0AŽk¸™ÒàŽO¡ÚŸµ©fÍs0â³+¢—ŽKÄnVAlÆ‚á/2½Èäeñ8ac dk\0í& ÅjÚñ\0nS|,ÅQå\")ÎD®Ýï	YŸaŒÉ¿2Éøºc™Û\Zpšk»išW12™-Ò¿5)6Ä»ZÐqX‹ô0hßÒ×I…vƒ¹™`\'3Kœ%•­Ðõ¨Öç›†;Áqšñ„ü %š`tË˜G¢ž`Z}¼³6Õ&å{„XÜÛC™¾­œ0M±ñå±î<éQ¾\0ÓœKÊ€Ü%™Cf[okÊt¢¢1Ø¡Ú_H›ó_‘Ñ¬ Sqa·SÏ\ZB@\\.ñŠì±}NY·nÈm¸QÝç»Élpñ*“è§™•†\0kÌhà—1¹xD@€(.íáÔ\\;³U8ëé÷0ÑÉ(†L9‘z»I„ze—™áaù–™Hn`[56Fàì„ç¼AÆƒnfÖÏrìBÏ˜-²A@Cîƒª5Pœ\\G.ÑXþ“‹[FKÉt~˜w¶+ý%ì	÷8âR·xžC Ä³.éFŽj`0½èi[Zï’e\nfàj‹Ž÷7…ÃÉÁ•˜l®%ØUÇ¨³.7˜S©Ów2ÏhŽ\'¼´ +&©… eMáå>\" VÕ%<æ°a*lø\"â¥z\nSÏ‰YíÄØS`åÙ‹à†öbn$ÑECâ\'Ke¤çIDÇÑHO-Ô„ÐÓ–í«‚Í½¾%l¼Ç¬ êÖJ•©qp4Ôi\0ðÅ„ÔW©¯Âk|ä÷h.à¯!¥b7DOú\"Ñ¶ò}À®ÇñœNfÏõ‰÷/\"÷%?l¼D¡d¥‹îZ+a¬¥¥[²ÑŠÄÊ\0ÓÔ÷<ŒNž/,TÂ6ëžU·£b=\r>&2ßXD\"íæ¥pÜö@\09;{ŽÊ]õ=¹N QT­åÇXKùÛQo{à\"–%Ð7Èæ4vVõ²ðˆÛ±0JÅÈ­b#w„XÉÓp×cÚ6\ZÂ<Ë8¬Ç <Vž¡\nmpâÃfŸ„Ú4â!Ë‰Jã±?†ÎÄ,s**#Ò\"U*œ(yiùK°¤ÇqKÜ‡2`Y/Eíº²E³€«yÌe9²Ü!âRÅoKÝÕîœ$IÀ¡®rÁ*¾ªû„ëÁ7Øå¾¸‡cö#u…IIvi÷J¥,ÉÁpTX8#ÔT²9 ¿K‰ã”¶>ÒßbÙÁ7§£x­¥½Šñ\"ô+´eòÔr(Ë‹¹¥ApEJfÈ”ÊyS†–R¶?)w<T¾e™?õÝŽGû‡q^ï0nêœÊõ\nû:â&óî\0á¸\r t!ÃnnYÅÔÅ§<Ã¾°6\0ð$Ü\"x1;š¥U=¬<¦¾ˆJ ÇHc’†ábZ¥6&;QJ=âO´+XBŒ`¹E&­Tµ–\0:÷è˜É’—Â§ÔD\r‰½§\'¸MjÓk.Á×1 ¦E¥‡R¹‹,É»b76fiË—Ç\Z¤@ÿ\0heÛm‹ªc&ä©£¿ë<íífâ‡áwYA€~ƒ¶_ˆvF!4BrÀaß<ÈúÌ[I§é}½Gh9•\00@(+Pò‹Ê_2­ÓÐ÷©¸D¹]w5øÛD7[JñÄ{dLú±¬·Â˜Ån6ÈbR°Õ0B‘ºÌå\nâ0Â¡Ü#s)æ$Ë{‚Ä@âÁ«Ú¥öÚâtK_3$îœ4Ä\nd­Lã¶*1¸Üûö£½Xt”Jn“C„ŠQEÄ2:»•9ïi–¾ˆZiŒ~*™kMÔ6§Ù¸â4<Dñ¥eÈ”}¨#!Y\"lOMOíÓûdþÙ?¶OíÑ;ŸlËv>AkÐ5RÇ˜ Oiý²n›AöÜM‹î.ŠÉ¦æÙ{bjQÒÀ)Ës ÚÍgQ`¨š¶rŸÞ£´½³û”r·/l\0 O\n¢ôÅl*öÏìSbz5\reéŠ«U|Ïï¦Àž™ÜÜNçÛ0jÃSûdï.în–ç;ß˜\n‚<G ò¼ÏíÓûtþåï>åZû¯ÿ\0{FqMe£Rv³ÿ\0˜Þì}B7f½¨¸”Ÿ×qñõ!džjh¼ÊZËqÔÞo:ßÿ\0)”~ÐiiOØÊz/[õ1¹|é›‚J“.X©ë—p¤ˆt4@Ž•mç˜­=·ÿ\0Çó¥kq»`¨ÄÌ®ÒXŽqH\\A„Ì\Z cˆJë&MxZWë2áev¿KªPlJ˜¥ÙÂrš9}.5Oz©™Qþ\\øÀûËbþ†#\rŒTB±³3ûÓýËR!m`ŸÞŸîHPµ”4¢LÈ:¶£\0†¬MÁÐ;°Ìþôÿ\0sÏ€«  6àŸÞŸîz¸ŠÌÀPYÜî\'Q­#m˜ÁOsñü§êOäye°ÂÔg-ÏòÉü0€Ñü?,ºâ“åg	4¸²ãicTÆ?3ÁC^–â•+?º?‘ÜÊJ›Íû``öôE`‹èúÜï¬§„¼:ŸÆu„ÑŒCzÁrÝçûëýÃ4%ÙÙˆŸåøœ\npôñ:	<Ñ?ó\Z^§˜Â¥@”\r\rý,c)Î0-)>ÿ\0ð8”u/ŽÞq\nZ–º#©&Ä´ÌJ{ÿ\0Éü,mð´ÁFÁàh~e\"YM×0$½?û*“+¸tà6G.p»’Q:kìÆ¼0­f§BüáÍà¶ù€Å$ž¿ÃæGë)êÐQ.žÂQZöó?œêFq7¡Û)^ëûr‡£g“¸nÿ\0ÖZ5ï‚6€µÓ–!ægWò%^áÛGßèéImÇoðøJEVÖÙ`_j§“®Z^Ø€\ZÑx·É&”gõ†S&	¾ªP„·ùgIp(©ÉAÎþòœÍ\0ËËr¼lygó¨Žn ª;Èÿ\0‰åÁØC°äø•šwºŠl\Zuè‹—ú ˜ixV!+>bc ª²¶2^åˆ#<%ÅChûÍeˆrÙ,î vÊ˜BåÎw,î*Úït˜¯Þÿ\0¡ùÏÑ‰\\•gZ¨ã’ƒÚqÇq¼ýÏŽX5î‘¹¡Âíz¾ó\0VÙýÿ\0˜P.< ˜O\"Æ[]€@…c¯£Î~h¾ž¤¸6\\eý=’ÉV#Áï˜úêl\rüæe|à~óþ“3çþ‹NÞ<Kß<n™1or³Ì£éEçí¸YÅ·W8§±½ÊJHÕÇÞÈá\\£?æn¥®z:ž XY\\‚ÝÏä:‚`¦TÕñÙ\Zº¸Ž”[ð‘‘Y8ÞÝ@i–nÑ8æ?0mxƒÁ¼ƒœöõ<4ôåªÞHa²ëÂpÈ1)§÷ð7ÇéœéÊ²f€ÓÌþ¨qÇen&¢¼J‡Z Å…búÅ€Nê~\Zt]ÿ\0\0˜°u–&¢`}ÁåéðK˜AIÔA6ŠüFžŸµ+N*‡û€v”ÿ\0ßÜÙVN3Ñ)ÑPéæ!ÔzŸµ€ú5¨5\nru…û\"ñ£öq?\r*¯°~	BU-N`ÔmqëV±ê	PêxB3¬tëÔX®phGýßíQ[ƒ„¦\r@<@PB©­%Ûû¨°\0ÒýOëc7Ë0sYÚU€´<´*Â1‚Î£Úv8PxŽñ÷*Øs² |Œ·Øà÷ŽÑ÷<Ïÿ\0OÛéä\rü€EC’M}È×á€ëÁ~ŒÈJKŽÔpÍ@»ŠÇÔÙv2ÀåžuUî JØ¸¥µ—»6{ÿ\0…™ÃAÿ\0<Þ÷½ïgÞ×½íÑŠWøËeÏÏáåfvÊW¹ü¿’cÞ£è÷âqÜ\"Í¤t@ÄçÍåD_Ð½“Öß•@^ƒî„(…¦ZÓpÈ½Öe¯	\'ªpÃ ¼(Ü^¸µI6°Sÿ\0\rì—J¹—}`”k?˜!Ã€Û¯ÒPQš«\Z¯™QåžÜvì„¤Ã(*ÚØ#›ª›€­r~%(Xšg\"å\"Šà´þU\r6–äHÂ–â5¨é¢ô®åQae­ùÜlåäÇ?©%Ô\\G‡ÇøøŒÜPQM5©QÈO¶góü€ŠËŽ\ne®g\'JŸLAþÃFªKX\0(‹„¦µ£¸þy‘¥m5U„×St»Óú@å%Óâ·Ýÿ\0tÆgQ}=D‘Ô+Ôð2¼ÍÁ†v/,$˜µ…ÐîÀè|%ˆD8uúLdà/hXÆ¿IH4\rˆ¦LâÔÔ(µQæ\Z1ÞAXµŠ`õ‚íAoøùOJ§öéWˆÕÌ¯1Í!?·EÅ+KÄþÝ,3;Ár ÍÒÙýºn‡ kyIwûÑUi^Ùã)(±zÉp2UF%]çöè•¿ìÿ\0ô¬™wcp—¸]¦ÕœDegÄw\ZZµ\n¾‹K*¼Å\ZÒ]:HË}º‹kT‹ÍØ\Z¦Sqg3œŠT-Ç\"w)•–\ZÆÉë=æÃÒ?ò`g=ä@úáQ`½@@Žh©ëUDvÖ\Z²€‡÷M‡¡\0f˜\rxõjQÉ)+\0¿S(ì)\\3ó2Öú#^I/15QsHÑQmÈT°LïH¯}eEÖ{&šò´+ËrË¶9+:0#Þˆ«pfÝ¡X•xëàÏà‘¿s©ÔNñff=0×˜·ÐGÉaÑb–>B>e•¡Â^	]K¬Ë9ù©ŠšŽG8²YXòÄGë(¹·”å4”6Òak[eg‚21mYZŠìŠ²=\'>  —Ë_C}÷7«‚üJ	†fÜ—¦Šr‘¨y}JÉIw„~ðƒw©ÃÔh¹ˆ?‰Q¬[Ãˆj¡Z¾FÓãSÜÝ’…1\r‚¥jlõX³¸+Œ_Q<qU>V{#+–ÐÈãèi@° Pð_«„jˆ\'p¢-0h€]–KæáI¿šTÜE®Dr„¶$©:Óµ]#˜sÔVZÛ\0Ç]R´^9›{×C/¸1÷*º.Ê6rôDæK-·H~Ë¥¢ãBÙòÚ&ä¸(×oÑÄv¡Ží•‰\\OÊÌb’ÛIŽ5•A‘“´Ã\Z<@\0O½2ïå)\0P~Q™CLJÊSy–°Ä°Yû†ààË\nqÓHªïOeÄã ÙÄ1°£%ÞU,¦Ù]|ÐçF6™ãWjíee\0\nª»†öEö~†\"¨.úûŽð¾êQPé”¿ÉÉ¯Ê§yÂüJÖ*(Ì1ip™“Â!\\£-ï ·G]æí©³±QåOpˆÐ,oŒLY€¨ªß†2v%Çp‹\rÔC›æ6}›@€p3F¢¸\0ýbß,ðC8š±Âð3 „ø)í÷gŽ–ŽøbÇ_I// ñ±\n®½¦gO€As•ÓlÆ7S]~ªÜbÆñÏp+…Sà.¥`šò\\À®¬¨ûCË+ÚaZ°Ähpã	DÃ)Ø\ZvKœ\08îvÐ]ÏÑ\"2¼„ð)i¼t1¿d²Þ¶~ˆ°¡‚P(ùK}¼A4‡ˆ¤gµeUÜeb\nf·ÐÞ%Hý>ñÑ8. ×Ù	«#½9ìJbmóhô…Y\rÁ(EÊÊIQÕoí&e@â%WÌöêf×ÕŽ:\'H†ƒ—vSÁéV^¥…é²<;…ñ\ZeA1;›!%Ä–”Æ	˜$	h+WêTVýÿ\0uGg0@°nç·•¡ éMe6„.ÛúF´¹®å\\)–!€`ëy€ÉÔu·\\ª@8[B-¹¸·ïüÄKÛ`©†5ÚÛ™,¸E¸À$^}‹Ç‚óÆØ‰£Õ“è\"lÃÔ`AñøœÅÓ5¶ò›áì]ÔÙøˆY2~ÁÏºÈ>ò²š¬²xÂ#.ïÊî#Z¬š!¨ä*!ÖƒêY9à_,xÄ¾3¢ìù‰é<;`#R=eæ&\rïN!ç¥G5Qê7PTV«CêráF6±ÀccÉâ#d–0C“\\°ëµÅ­JÅõ4bZßº}0€9>Ï3ÝÀ‡-ìý`Ù]ÁD·*—(Ñë#Àm‡q9 Ç1Ç¬ÊdîøSÃOcæZ§8x]€C 2”ßÊé”E¶hÏ!ÑJÒfsä‡ô€Z²\'ÊÂê\0 _ÁBè—Vi~\'C*¨ª0Í\r4&!YF«&ÜÍ©©Œ©@Û(ö”,K:žÑëˆr»_ÓÉçu‰ö,¹»\"Úå—¥@*Wk\'@PÄð!T²\\©m»SûôŽÇE9ú)l™H“Iµ”2Yqi–ç²íc!ŸÚ	ƒ÷5)\nx–‡z‹‡j¸6r5~±á\Z·,mŽÌ¨‘l¸ç«‚ë¸åº±Y-Aý£×“ÄæU+¸Ø„h¾˜š·°„ª–.`ú	Š–¾ö…aZ*6²ÂÅ&Ì×ž/Ó£ioÌáÊçÌÃ¦ d­äŠQþ„rŠö^N&¤‰Ë1R•¬Q5·t±B¥T—`<M(z—3²+•¬‘U@ËùJ\0-.ÆÏ’ý …¬ž/0F8`Ô[Q)é™õ–ÕG!mƒ¨¼XUòL¡½³Nï(\0™B5Îd0¯\rà´.å†ÆyÅ°Ð¹2èYå›\ZÇ£¨G~lÑ\0þ%MoØäYT˜‰y<AŽzáç¹|f,òOˆ,>ó5­²»Eëûa-³Ým‰}nçSœ”§¯¤¸Ë1ÃÄ0J\\°gusU‹Ý–º—N}«›—:y[ènÙª9Q Â˜\\²ýKÔ¨T‰F0Ñ%@\0	ƒ“	‘Ysy3@:Àx+ÍeP¹¦FA§‹‡Ñ—‰j“é,Â¥™Ís¥Òr0ˆÙçà%m!gŒ„Pýlài|g‡LÆ#½è›!š‰|hë¯5aDÓîµ‡>ˆšç÷1S|â‘r½EÅîúàx,á•£öŽâ¢¨=*ñƒàúšpwG1ÅÍjÚ…š£%k\\-Üia&4ó\0¸KÀ\"á_Qø”‹^ŸÖ	\0g¥SùJ™ž‚·)Ö¿í/^0sK>—6N)™„cIT¼b§lgäÃ+¡Jæ\ZÛ9ŠM69ü Å”ç	°Á1°Oœ©‹˜d™xPà´âˆUØn%»àê-YŽ.¸CÜ!›\'©Ž]Ñêcœ¢wÛ.YÙôÙ\rg×Úc¡²¼‡ JÄ§áWcÜ®·!GS·\n‰ð®§T‡7°Ê\rp\ZÖÇDÊcÄ°ÂY¾)Z©Ûp\'`ŠF»‰ºeÜRiÔá)\Z÷Ï®yÐõáCÜg°á÷Œ»j[—¦Ö—ò0à¦ã2ËRó¾›”A`¯VñY€ŠVJŒ¶üKÊ\n/|(-ŠêiÑˆã¯Ç ]90VçŸ&H½¥z—À4ç,Aƒ…ßíÔ@³ø0WtÔíŸÀ÷<4æSÜþJ,U*gÙÔ@áKšyjsÂ‹¸TE%Ö\ZS¡5m cèŠ#âGb–ùõ)£22‰”Š\\&zDÌæC\rƒ³µ6u,Q˜‹¨@ÊÇf%4$½zœà\ní-Ž»5êB+&¯„ii”­G1øaMYÍí(ŒD$UDZ:Çk*5DÚší	nY}ãQÀÙl1£pëA+§”xSÍ›c÷ÜHV#K0ìåbà’?{a…\rÇbÀjŒ^À€Õm^!‘)±Ä¼ÖÈýa\0ì˜}¦—2¶Ëó\0B¾</2Û#öQ„ 7éœ‚#’8\"(G’\rØ´Öc„À†q+švJÊ·eAŠÎ0 ` —`•—\nF{JT`³‚z€«:¾ctÀnnÌZ¹â.ÄÅq–S±\\\ZìðøŒN—Œ÷>ô.a,Éà›×‡t©Ahz„ª7^ Ü@ãÄÔýVÁ\0\ZÇ7âmlˆ2Ô•wþñZwµ–	È0Q)€[8*¥äŠ”¡ñPÀQÞ¥1éeKõ0¤+0§˜{ª„dÆ„?ijêÂÅî O¤\0r¼Nf=Å¼»Ò(Lzæf$,€5ÛÄÆðxúeœ`RRà2\'$4¼Ø!â-‘f<±ŠÊÊag’bd^=²ÄmTâSX#ÆX–O\nežd =&ˆø&¶SÅ†È.‰Y+ËâP™sÚGi¾Džn_ã”=>˜÷`w9vÌb¢2Õ\";\Za–…¿\"Z\Z1Bxÿ\0BPù‰Gqk@`Öp†–p`	‹Br€w¨7ÇèÎ,EÕoGÌzXáÎP4&PòE5SNqâÀÚ¸%#–ÑPŽz%í}ÏIRé%ÿ\0JÝ©[Š	ÏÉ\Zü+Á)XšeÁž‹dk!B®\ZžL€XÕG‡\r\\ƒEhJÄTi[]F&‡;¾Ö44Š±ÍH~¼fkq—lQJèÈI\"ÏD²/æžOne7ø—˜ä	±‹›„©vVÌß—ì#¯òŒGZÝ[JrÎÊa(ÂþŒe€Ä°F¢jT!70t2¥}Ð,àÛ´Á\0T$SDºpÖ5µÖ¹ŠòÃìà!¤sRT5.ˆîW´ÿ\0\\ALp®%Ì*Úõ9d@ .Çî„\'hì]_C s~_s‚	o4}ÍV´\\¹%8+4W¹L,ÙmJäË&d5	ÌµÄZ«,ˆ-ì.RÄ	”öÊVÛ©uw,_É•z‰PZª¸=q¶Çq¯b® Ù·æW*!ðyÞ¢iBÉ¬pFÔlSÑ´õ#R=K¼BÄìÕÌÒFÊ-ÌL‡¶§ktx—ø;>„ã$rCæ_¥Lž.\"ÂâŽzó+­\Z:¢rJƒ2\'§˜.å6¥÷z£ç/D\ZU[âUÅ|Ánâ†W¡L=Ì>NopŠÞ+ö@wX~@\Z uAÄ_±\r\n³l(w˜Ž¡Eëª5ÌNQà8™\r•›]OzFâ›†‡AÅZ¾`¢3µø2+6V.Î¯ Ð[¨CFtÇl¨tY{”êWM¡Ì¦Z¶‘\\™$óMë5:Ìè&`”\'§Ñl&°Í8s*g:‹í3žxC²ì Þƒ`Œ@_Ó”,;ê…A1\'LmL¢*Á-Wy1û~f’ÈëvÉ?Ý¨”‰¡à—Åns‰D<cAÉ954¹3‡d½µZ\r£²ä7ˆìÍr\r†£@øvÔ©eìE!3ÅX%xîoH¦11ÀÑêGvK#¼\\56óe€÷ÈGdÊÅQ9 ¶%\ZnöÈPÐH™$Œ!Zc€Èº¸§hBá€À7²TÏNDd©v32Qó	V#z)\r²³\0`}F,_äóÛÔ©ùŠzô=°6?L¯§dÖÆÈJDÆòÃÃ\\ ‰zEÃŽ+ê¾ÅáQðÂÛ¨qøT·lÃ^Ø¸ñ\nŸ0o,êk€ÙËsJ˜½Í\"a\Z×o˜‡UÃ•±Ëœö4ýøkØºŠ‘:Õ ölcW§LÂ„-×	TðÈ24#Ž^CY‚Éq¬Ñ(óbr¨âÕAÈ—kÄG	L,Œ-ßZ8‚Í/$m– Ø»ºHuMçŠ_œUí-äžïƒÔIøsý“ÂÖ6ZeÒý«~ÇZó3k:?x(«Ü/»\",:°½rª£ï™n¬²‡\"$ê´^v\\5â«€¨hÁ/xt\\ã¹ƒ¨©§HŠ-pÞ	OoÈe]†‹Ê„UcàÖ®#68&eÓk§sµe²µrÀ÷!ÙžØ,¦“ÅZ\"Ñ_²Å·–!¯\'‚!Ø(,E½¶º¯÷†ÖkÜÓŸóY‡Î–Tþ3b˜*rÃÓŸP˜—bfè­ó/H/ÑGö††nm.@A=ÈÁ»b;|¯q\\êð–ÌP¾‰	ÞMÚÊG,a1ƒMj7*,ø-ÛS]U]&f\rŽ$¹/?EbQR\n”•ã_u*E­Ç”3w®¦¡jÞ1(eœÜ10ÊNXÕ)ûorqùf;ŽWàÌ²ƒœa.DoIê%jM‡7(”\'2°Üó¨ï°«±³±5FÃÜÆ Ée^X¥­ó¬¿ÖhW£ê,HÚm”ˆY—|`¥f\'cçCd{?h]ÞÇúŠ½¦N±Á¾tØÒ$Çý\'WïKËUY²ÃîbUÃ‘‹µø‰[f­\\ÜtUîZøîõG>”ìg`œzuðêº±OÃÔDe®í-,q17xq\r\r\"%I£~\'ÿÚ\0\0\0\0\0\0]ƒß¶!víìŒCY\'ÐÔ0ÆEó¤èÐ\'{™ph+|×UÓìÊ­×½`tÞüò‡Kç4ÑaGã\n™a}ÑÞ\"Ü0“¾ªè½~oe­ñ¢!mW	–HŸâ‡RY®\0¼ÂieùWúœ:~äó&Gqßé.?f¶®–ˆ/\05,F&{éB»Áñ¸ë½?ñ#r\0·?×y¯¨ìH$²e/O”;`Ù¼›=ª?ÐpL.\'€Àä\r	k^ÞÜ~@—VMý‰¦`µ¯ º®¢Q³8¼umrÀÝ¬µ,0|AAAAAAAAAAAAA‚M`AAAAA~}ÂÇ2CÌXxï©è A”øN¡9Îª”£r= A;Y2A»ƒ´î½‰AAAkð¦Qì¬¨AAA|9l.«xz0AË4[Í@A¥öÝcL:èP€\01ÁáÃCNAAAAAAM0£0±ÁcÂ(Â\0ã‚Âƒùæfb«­<_Âù•‹Ë‘,W4QI}‰ÁëáwýÕF¼±‡)}»Ú¿Ô²õXüÿ\0öJî”Å}…\\Õî1t¥)Yäw¾4ª÷Aój›cE1jXºí¸‹2ÜŸÃüƒ×ºÛÄOÖàå²ƒ ù&­÷‡pR\'›¼û4Nò{ $³ù­3¤\Zƒ%ü÷˜%%%(ýPÜG™šPòD§dò¯ßÁ)É?—Ð½Ž…uD}>5‹íœ&S·Æ­*Ýþç§cJŒ|±6°ÿ\0ÿÄ\0)\0\0\0\0\0\0\0!1AaQq‘áð¡ @±ÁÑ0ñÿÚ\0?$x,r2lŽ£¡h®ôdNF‘Ü„@ eO#fúnL$›—¤\rÀ°Lj]¤1dîdtM‰%ŒÜ“rˆy Ë‚`¦2Y&ßJzA:5¤bàv@²F’!Î‹H²™H˜ZÑ’5,hÜìo¦ä\Z7F	Ô½\Z\"àhlIërKØD!ÁÜy\'G‚™„TÑÕ‰½\\ŒÀÅ‚ô|i\Z¥cR5‰HEõ±	È©&IFÄL†·2I†<é\Z\'#H‚\\“CÁ„C!‰XùBŒ‚lÞV®vê;À¬d¢gDH„I2,:dä¦Q%™7ÒbPe”A+%,•R&ˆ¡(ÕcD=>…ìú³ì^Ï±{>…ìú³è^Ï±{>Åìû³è^Ï¡{½=Ÿbö}Ùö/gØ½”Gðö}Ùö/cw§³è^Éÿ\0ãÙô/gØ½þý:·`>ùÉ3m²NæW_‚’ÛØ¸â6Ûa¨Džóˆ;þÍ8‚K¡Úïè…‘å¡®Ò˜7Âª8|Äÿ\0c¸¢¦Óìã°­EˆÚ:ŒÝ­›YÄ´<Í(XMÏÈ™¶nçùÑ£\'º.üÒs\r2 a÷ÇR \'\\ŒPqÀËAA¯Vé);õk¯ëÏboáÿ\0£6“¡ëHk\n·ÒX–˜4EÈ4ÛÝå°‰:rÊþ‡2i9™´ÖTŠ(Ñ¬eõEÁ¡µ6›þŒæ¼‡·ò8”Ü0¡V™Ðÿ\0Ui§5^Fåºž7Hid¼\nÅ.ü`zc‡ù¯ò˜ð~‹ûc£ÁgÁ£ø\ZQÿ\0Á‰¬Ãþ¥TC{1µÖfRÞtbQMÎÍãú•7,Êž¿¡W–Õ1Ûm\\ñþŠ°$”fî?±)$cäJw’i¹7âûªØHÑòyî9%>_É³Ýÿ\0bä&¥ñ#¾Þ\\~?^S8ÊÝ›Žâ+¯Ár-(|)!\r–9NÑ³Páª;„ÞPŸà…ŠÈÊëw{!BÚX’îiìÈÞ$D|Š…+ª¢œ©r~®J¾X±úQ”d§6ðÞ?áq2ë…÷a–”¼!%\r^:µÓƒœC{mK—ð¾ì\"\"nïµvêÞ(æTü	¸—1M°ùKlŸètî™ïCzÙ»Ëç’ÖÊ~eŠöhKÂ±:”Õ­å1A“Ÿ½	Bsú[Ü´G²8Ñ|ÁÀé¤S$¹YJ&l”%a<	j lCÁµS”¬mÊBzR_½å~Ýßƒ•ø9_ƒ•ø9ß§wàç~Wàæ~wàç~Wàå~Wàå~Wàå~Wàå~Wàå~Wàå~wãIID¸:V	ê5&úIƒÈ••ˆØ˜ÙpNÂbÉL²QCFØO®ê0nf‡Ð¬	r!]‹’…ÜÉ‚™wÑ\Z+1¤AHWlˆDPÆ7±;Ì‰iØ§‘ª„)Ü†XæhC•fHQ%VD±\ZÈº’d-#èTY$ŠŠx%³ŠLy,·C•ƒôÁ)k%1lnI>iI´J,JP˜Õ\n…lm’SÁ#TNä\"ÖLÐ‡\'A¦ÇJ	ÑàA	ÙmŽã]â„ÇdBL}àC‘-ÌÙ·$l\"L§ePä¸7\Z\ZLb”dHVÉ“}ƒÚ2(HÈÇdF’É)¢lË$q’e\"àR…Nâ]’Ñ‘­Ä¡#Få3¡$ˆ$ˆe1¾†ÒpmC]`R7£à]n4ÏÿÄ\0)\0\0\0\0\0\0!1AQaq¡‘±Á @0áðÑñÿÚ\0?\Zd+ˆ½Ù\0‚r‘†>`Ö2¦±’l\' ¡è¼·QÔ*rQ¥ËQU\nœQ§)Ò.´gí©e=Ê—pU!ÜžfÐ@¸$5\Z¥ˆ¨‹†ˆ»‘‘*v˜»LÜZ\0,ˆJu,Ž”Y!àˆ%£R‘Œ\0Ìl’’ËSö†ö C,2Üæb‡0õs\Z©Ô9W1¯ÚR•¨\r3E¸,9a,žLlÄ}\0Š€\Zš×™k‡qÌ¡|Çy„Üž+ˆ#ƒ‹˜½M°Ç@%µ/“í4xŠ‰[”FèžÄp€œúgUE·Ì(ULim`ãI¤HB!ÂpK©\ZÜÈ¨óN s ±3CÚ!ULV˜!bãrò•·˜™MB‚<Çi`ª!T–iÌJWP\0‹eÔ]…\'¼D×IC7a†Rž¥ª¤K;!oÑ+¾`A‹‚ƒ˜º0ÄFð²•WÄ@=£j»‰›7P9o2f*UDpŠ\nI@;›õWæÝ-ÅPLyz½Ò£nñq1lDm;‚Rs*Õ˜yƒUÔCY—í.–¸\0Å1#Òvüz\0·hÁrÍÍ–¾ƒ¸,<ÐÑ¸Fa˜·,!\\£Ë«4@Ý¦}4,Á–R‰–ALÝcµ²l·Ò2WP-Œz\"² Ž4Íú1G|ÈÕTD.xˆ›• â\0•K•0šeUÜmœÆÁˆ‹NYIì†^Ñ=L…¶Q‡<Mb\r‹vó*J”aƒl˜‹ˆU{€3(Šå”ÄÉÒæÄF2\"®­1Z1z\'U¾PeEi‡I] T³,ÊiP ¢4\\æ„ÃÁÛå	Ê?œN”å	?´J¯/0Zéæ&ÔùG¤8œ¯ÿ\0S›ò…a´¤>RÜÂÿ\0ï)ýò‚ÿ\0®%Ûõ,T} aÕ¹»ãŸê9e&Í‘íUÞ(›—÷ÒP‚é‚,q\0ªî™B,ƒˆ?_G!)ÂÌ;¤To™a\"Œ@pbV×Å–NŽÿ\0ƒâ$5«WZTqhà>Ðv2Z•šbâBœ]ûG ÆÍB4•>`\0kÐÉG›‘(âK¾N~ñþ÷\0ûˆK8†ÓçõK2ÈwþE{‰çÜ”«kŠ.ÅÖ;ŠªøþÜ¨À†\0…ðem’\\S¯hÁr†·)ÌÑÝTÉ„°×üA¶·\Z¾Ð©¢°‡þÁ+J0Gç1K¸rO2™¡)hÁ”¬Úª(¶ã½_å€)sf:Å1i`—¥>`‡ê(:ýFÄè…«¢±ù˜7¾#[<JC˜Ä¿˜jÊ«Çñ¦y%»žIæ€i–î[Wê#LµÜòO$óO$S¶[©nâ¿ÝGÌÛ1\Z²	. T\ZÃæ¥kÌ\ZÀûÏÌK¹Aió1]M}âMT\ZÓæ#Ä±¸+U.¾f¯˜ŸM|ÁZ©ã–l¸Â«†ã’1Q\nŒÀ÷e€Ó¶lñ™Ë\ZiÜ±F‰„Ž\"\r\"3—¹J\"ú˜+—rØ.gDÖALCš:œÊ™“d¶ôÍââ<Â \ZãÑQ™ÜÂZê!K\\n,ÔBágdÅ+U*žIUîšÌI£ó=æXUfróPsÓ+N²¢ø‚˜%›1Ï;•…&e±2öP8¦#£ŠË0âT¬—}Ì¢j%ÀûÁU’­›êi2éÁƒÍÕøeÑ»Ã8K2@Z¸¶\rK¶™…šDE%â(mYèK:Ü¡áRÅdtu1è&*s¨›‘v—©*%£ŒÔ³\\ÊŠÜÂŒ§!BbÉ¸Á‘³ILòÑfÚåK»\\F)V„ÅCmÜI^¥ð5X®ÙM˜00~Ð­m(#¢o9bÜ%€š…µ_ivÌË•õ°$L/ÖðÃÄf5µæ\\Ë™C0‰ÙÚb+ÚåŠ¥À #+“W¨ÛorÔyÛäbô‘ÐYq˜áF;ƒÛ¹xb›nÎIE†¥ˆIÙŠèq:{Á¢ÝG3‰‘Æ-*\\« ÊYH@µ\n÷ÜubS–¸!»øÂfó\rÄêe–ü@®~“\rx—7A¸Ž	¨ÉB˜«Mþâ,Þ£Cê€6Ü½Nó<Ù– cRåá\0ËÉõ‰©žâävK^%€M)ÜDÆkX˜éå”-!Wñ4¹™*úMÂ\0©‚ø£T[x˜†ˆš™Ë¤|ª¬ÔRÜyD™m(Xf)o˜\rÜ²µâl½@V¹bÐÔ@–JÔÜ}åÜÆ»DœK\Z3\nœÀªb(ë‰jSÄ¤å…yÔ»ª\nXBh(‡d÷(\nlle¶*%É<p€rú9…5àÉ¸_uE+¼ÞÂCˆ¯û˜S,èˆPEŽâÒwŸÿÄ\0+\0\0\0\0!1AQaq‘¡±ÁÑðáñ 0@PpÿÚ\0\0?ÍÈÖùÉT«KPúîŸQ540Ào/¨$p\0Ä ÝHU‰H,HÐþ	‹òT %Âò:‹[E%Ëõ\n–8Hp1a=øˆD!J€†\n.¢—°å•z”‹dZãLQ¼UmkŠ>:÷¨‹È y0Ì\r~O»¬0£!ûq˜Þ-Umrû`ß2Ø¨“ÎH¬\\ßçÔÌèl£ÿ\0Úæ—û•§*\r÷úO`C½ÿ\0h.Ôú&¥ŽTcS<ô©Z\0=OS6žP/]{J.å\0w¸Õä@	‹ïœËL˜Ue¯H%:×~Õí¤¸QM2Á¸D\'‡eÐ¡W¡ƒ[¿5’eb,ö¬\nË`þ½åo\"Ý«=B+¶t¶ÁLº°Œ67Z7T÷Ä°jËŠÇÌ¢Û½Cš‚Ü|¥úNóNÊðõ¢31’ú®ØõÞçË\ZÒ2@qôá[ŽÑA;·§©ßÄ(Jc¢:õÈº!¹t\0ôÂÓ½j0«bº¬\r×<C´ÌÖQAfâÙ¾8‡ºbá–ÒÔÌV”«Ä¾µ[Ûýë N\"bêÆÁjðTe`\n¸¥˜8­õœP	€ƒ1Z\\Nœ²TSTTpGj…‘ j½¥øÈfnÀ+ˆÃHé„Ø¥K¿Ì™tU\0tã÷.Ì¶r¯B¨—tÛâ\"QU%ïµSTX¹dÐØ%¡”.•½úŒ	”ºüLÃAß*¹æŽ_)¨û‚£\naÐ].ÿ\0#v2][¨6à?q3€W¿Ün:){ð9óJ°º÷\níCäq1ŽAêàïD®K¨å^Ç0	e@¶—u.So\rÂ¤R)°çèûŠÑËKòÁT›-§GÅ°}.¸f;²jÚÁ†tRÉjÌDun¦|´¸t»ôù•†Á0»^Õ¿3ES“ªfèI[¨´óñ»9 èÂ•ú„v‰BÎê¯ÁLƒ[+†_òÈ\03Wëî ¸BŠéQ«ÐYY]ükÔÃ’!¥a{ç‰’ˆPáÔMx–÷ph©ºtË{Aœ_ðFøòüŸï1™}‡·™¡UvÉäÙ\ZbtÙ‘«ËXæM»³xîô‰åý@ÏmÀÁ8µ–ÝÉ:ï?¸m¼y„\'UŽ=Ô½h”Ä!oeÑ(\\gFg;sÁ4Ö;Fëa|\r×i\\ÌZrn3ì\rì×ÙFq‰,º´8`CºW“¦õ\rÑ^/S¤Ðµ^:F]®’WÜÉH›sxâ >5˜¿F2U¢@‚Ã<y¯˜Ðj´kOn`\nÁ@hB±YÔ•EÁc:½WílrÚ¨>. Uk””Úážn\\\0ƒ{kD¯† ›™U_éLô\ns[ÄÇ™µ)l¬5 -êxí]d(½2“QFhWO÷™JÉ\Zù/Ö¯Úg©§fËø• ºXV?,D¡Þœù!H µ™ª ªdõõ1K—tµõPv?­Â€@^´n.‡e@\0ƒCprVå‚Z%‰£˜	jÝ§…g:{¶Ñi6lòm,—`Nß0Ðñ¶.µŽ™”`¥Î1|D:‡^ù™Ä”K‹ûÍ•Û hÕa˜ìIÛ¨æ@]º¬Êi*9[”-ñ@~!6iÔ*X¨¦`È»+o¥ôš1=ØNÍý³Â\\i…Y{¹®ÐPhV®q‰u[nU›ÏH£^ŠyqIR`)æqÃÆ¡¨ Nóà»dzŒ¬ŸÖ/\"å`–ìÎœ‰°<î10-V‚Ezmµ¼F÷É_T8‰ÒóàÁ	ÜbèÄ@”œB~6’ºH*¤eƒ¬™)Ä °Ô52Mz™Éñ³óU²Åñ¥ãZY’Ø»`-_Á qJJu3¬TN±÷u–ŽnúGÐ ¦)5¢’÷5fuÓ›rmô¸Xˆò<àhÊÀ£6—‰íQüÝ©½l;Ê´ªt^ ªj\0f4êÉäXíŒÓBÁWu…½3Ü½Ê)ÆÕ(\"B[à&¨©Xïl‹ˆizœÆÜ%F_7g¸CÛüEÖ…GœŠ£œKfÈ.[UÖhˆÊ°’%½\n¹Œ(“\\GŠ¼K˜Œ•Ð.üoâP¬h–vœ¯€¾j+¨,Ï qât‡?ê©v€0sãò@5Ë28Šh\rZbP°ÂJ?#x—³l‰Œ!~¤)gp‚ B«%’ˆnï»¢`Šh”pv†­v0Ã­µÃ2ø€e±²ørÇ­4S#\nòõ…<Ží´©“Ì\n÷ãjY$&Ñ7Ã®¡c•Ë]:ÂÔSsä‰heZÜc®ö¾RÛ-_oÔjkOQ«ú–K(ËÕá]ò@F¨&j J‹Ð¼ô³”¾`h`»”µ¿?‰[ôQ-hõˆ®¿¡Šú_ˆ@‚¹®;ê\"Ah|XZ´1lVáÛOš€¸ÀJ†Ä\0PDT9^¿¾&BÑt æµ˜U+\"‡J2¹^ð`Ž‚ªruh?ÜULl9W«‚a,\"ˆN—æ\ri#@ïÄÆ}$*§.`\0JÏÀtºüD¾Õ¨ù’ÀgÜ-Ú(fm¦ÅKÇ¢º]B(æÀ#%©ªZkŒJ©‚ð†˜/¬Daªâ-Ö;wˆƒ>fz18`RúWü\nþãìËPÞgŠ¬þžþf9h	tÂ¥$úA\\\'t(câX\nýµ|¡v§9\"º­ŒMpÚ¢û%#\n°\0ìK•[ÁOn±í +`\r™jQ EfïâzŠ³¹8†,\nHÓ#É– ek-mÄ}kÃK÷~eÝK¡ðÀð&aÑ—yG¥Ìu ®Ýn\".ëˆÛè6¿¸@Áˆê¡†YbCQ„ê¯Câ¡ò\n¶+áï	¨5r{¢@¥ÿ\0>¦]V/¤§¤±•#yae»EL¡Zö£ÜH?7ûÜ+0Í^x0vpC¨0Öfßš=JØÕò[]êà³jo£øMtÚœò’Ú¤	Mþ>å«¬Ô%±}¥Å:Å+?SH¼‰îv‹QÀ4HClâ0º·d³í¹Nù•\n(µû¨Å\"­í¥_– `o¢Ë²Tå¢`‘[RÆ®¿$ »VsQš¹nY6%ìõú…„Ç¹h´\\—t¬õr¯¸t‹n±:’¨îëR¨»uWaš¨cÙÅF8Š³èj‰¢]6_¶ÊT^~õº`qnó(u¡Ç†ù–‰gDåàù—C\'5uŠ7±Äî3N¥®ÿ\0)v¶oâ\0áµB<þ=Â ¢5@®»^õ\\Ó=0Ø<¨Ö!t[ûÖdú(\n=ž§h£Øµãæa„£šÎæ\\a-gßâé”P\róâ_ðÚ¸>U`U=ÀÊ°|KÕÞÃ_&à”Nh„trå¼œ×ÄJ\0R“´¶JØ+“æ®» /¬ºé\0â87«Ç‚%Ë‰AWâÊƒð\"°Ð÷í‹Ã=©q³%W8 Õ°âTPé}!\"`ßæ4\0ˆRC¶úE…,à:/ÇI‘›M­õâR-­¹kNÐÊ\n¦ y\\±VNúfÏš„%%¨,“9(0ä\"“€.Y°fš\"{Ž¸§OU®îS`^¯IæT‚ê\'IYx2ÓN] ˜ÑÚÙ^˜t/]Ù\\éUŒ—¾ðp2 »°¯‰‰$>F«îV‘\0ì\"	µD¡\0‚lsTÚÅú¸@-Ve~á0W\Z)¾Ë\\`ã¤·á¥f}Ü-ø¦[ÑØZ¾à¶M—¿çÉÍDP÷ó?p Å”§~ òGÂñ\\@ ÁBŠÆôÊ&ô0WjE	Y®–v–eÅú÷ïd2¾¶KÓ3M³?fc\Z¡}…Ð–:<â •„÷rŸ«31×W›2ÓÈÐFu*1@úË¬Ž¤ç6b\04&M§0ihRÀ?ÝÊñ ð\rcP¶g ëÇY5©Å½ó(˜Bžsû–ÉÀUw¬ýKªáš¨x×\"ýi€µ@ušÌƒÃx~?3r%‡?ƒpE§{—ÛUÁ9÷á•x4[l^óJÂ^ÁP¦m\"òåí1+l	O	. ²ÞÕ`vœî8ïUõª`æ«Ž íÉ5fÄ¬^Yhì_>g\"Ôz³}¡è¬Â1µˆIàò¨nèƒ†ÜBà4Øµ)>á€¹¥«>þá e_u¥Gp ¸Í,Z-Ó³óŠ:¼·×Üº¼DùTì[—íš-Ç¼5iÍþ )¾´«MÔnAùs“õsX›Î\ZÂfaF;@ðµø]Ï‡Î\Z[&—µ(#UÍ	•½[#¹h:bà\rULÈÚÌ_‰g K@Lô™ÃóuhÔ°¡Ùyˆ€ÙÆJÞ¥«CÅºQ§$JëN¯h£&9@á®±ƒñ™@Ç›°Š\\	½¹¾Ñ^8š\ZUÐl+ŒNxtIÓœËx®yf×\'Ü`LŒ´ÛìÎa0”pÂaËÉÇâ	lŒ-þc!Nœ4P|À@>­Èßâ#¿ph»Z…Í­·©¸cÅÛßïœšL»ú›Hk½ï²éãfh—àP?žòŽÑÖBî—oÝ¥µ×oá,j¢Ž›Ù+ý`A=`¯úw+bÓ¢^Kè D,µ}€ŠÄ6R•¼Ë¶¹P¹J¼LK)Ü¦¾kê€z#³5PË;WvZL]£¥wwê*tÛGý¦cšRšÏjf˜š98Á*e¿p$@O;ÏÑ´{¦ýKÁÒÉoÑc­%]•2K‡hí…‹&‹•^&üvˆùqUãõ0e˜g”Œ5¸ä•HÃqÇJ›øhD²…uï:‚9Ô1€w•GF;ˆ¸6üW¹vÚ`Ø!˜ËF¹u0=x‹M“¯Wr•)\Z¾ f ²¬ã}ˆh£É¾!ß¹wJôÔÂÔÞëGœÀS]¥BEÖ\Z%„`ë-0Ä°ƒcÄ­Sw]}ËB³†\Z†-‹\nÜÐu™áx6ÍÝËÈÚ¦ÔxW=e7!-ÓŒKtºu›¹ß™G ¢ :ký7}S\\çXX!³ªa•ç÷/ZKÿ\0jT4g6FDÕÝq’­·ýL¥!NWMö¶^òÌ»2ôtÞoEWNbzµ4ì˜\Z`Wxk°WŒ²{\'Qê­¹^ë*>Hç\nÏÜ@Åñâß“1ž¨\0Âñ¢!GE*ÒëÔY(:DCP!´§Üv;‚3a¶û~àåM6<Åiè2ÄÞ‘Œ@\r(9¾Õp.#†	½j!º\rDè\0µéü…Zß©žŽç´ó»O·°°fXv‹=‚Óy_Çî9Š²S¡Ï%I&¥t/=}´\rú¸RcëÕßÞŒAÊö\\+ÃÒKÂGaË*¦![€­Umˆ.«Á¿7SP@h¸´ÑÕ]±©™8Wâ?Q/rÐ°=W¹\ro\"\rÇÞ©ŠBËNõ§ºåñ)k¨jd¥\\¤Pö(~%w… =6œc¶Ån¸¼yÏâS	…Sæ(¢°¢ê&e]_¸\rš‡RÈ‚C1SÅ0Yì/ƒÇ,q%Ö	f|¾òÁ÷7¬Ö«ê¸‡â!¶›v\"•Ï/ÞeÃE£hŽ_ÌeîšÒ¨ÓÔC€EÀ†„Ï¼ßVV,â;GGL•(s‰ùÚSgÃ1ö:	eéê-Û¨bÑìj=ÂÙì¶¿u\r“­M‚à€ìÚbúæPŒ8:ßYFQT¨ñR×åkñ¨æ.Ñ‡·XëˆpÜ¨›Ùmîž#DL^E£<Ÿ˜×÷Ô¬ï»m`\\{bÝ\0òóDf\Z.å˜QðXjþšðÒê»Ä¦WŽª‡Ó¬h4ö¹‚ÂL”XZÞXf“½/„	(V5q ÇKÀ÷ýJ<b\Zª½}N4P×ß¸*®å²2áw;Q€8ewñ\ZÇs£Ò)`lß%ñ\Z1°àÅSRÆ@1‡“P[lñ*µ0+ïH{eˆ‰VS¿BLRŠÏó*\0{>eZ@Í8}Ç4žæïÜ3DÕmYõ~ ¤®~“•ÆM\\EóÔsœ°Oþ!¹¦©tðüÆä5­K!aÚÜàzJlYWà!ôB¡ÔÐ˜hÕ×S´7@áŠ1®8\rœÝ·ê Õ-,íÒ^_âb†ÙTËÈ­7Oïx4mFÊÄ.‹%Öçg£jâÉkAÊâ\Z$P÷~bŽAÀ(z2â’CÆfAéjÔ0¬˜”o]pAB6­¯UƒðN(™Š9püÜ¹/;*V+*lk¥LÃ!U¨gþ× 5LWj\Z4¶;o˜…ìu-‘ÆiÛ,Âæ^så\\½ˆ%[L¼à£/â%ÕVŽXßAnšoÛ‰m®ØÐãXï7‰„ä°¿ÌrÔ ¸›«üK8ž!IÜÄ š~ Û-¬¸]k®eô§PªÕ0Àem¿?¯\r\0`%Ð`d%-W‚rt\"pÏCÔ,Ã ^½ÅË³X§> ­+:Œ\ra\r£^w-€0üJ\\æ@} %ãÍj÷XŽòS´`*SF3_0ÛL.§¹LBÍÏŽ¬a^šTÅ\"–Ý`š\0RØÊ¥ÄŸ›7X2›áR›éùÎW9ë}¾¢\n”ZÌvAí?Ô€´ç0rôþó. lƒÍoÌn ¼%-©–ß%ÊÁÈE… Úv  ÍPkæ ·\0 õ%–aÏZ~™L¹GEK_¸0è~S–å	.”¨ëGæÔ(ÈÖ¼Þ#z’äÍ\nöÊW†‘@0‡Šˆ¹Ïy¸L~Ú¼÷”–MŽ;®×ø€¨ÁÌgS¬þ‡¥‰¾µ|:EX6kïæ=°W°®:Ìõgb_oæd¾íÅ1\\±\nìÞ;frµ*¥ákOæ_qÕWÖ¤¦ƒ|‹”i«“\Zú`­Ë=ä^1©Æ{&¹V[¬¿¬Ý;ù—‹u–ç¥r{‚ïQt½’†\"’3­J04ÙADíª’¬Ñ!ÐØÊé¹{4ŠpêåR\n5bt{ÝüÁ7,,o¥IõxwàÏH9$·LJ‰P9JP4Óuâ–S¦Ÿ¨Hà…=×«ËôW–P@ %c¾¥˜=êþê¸g(ZÕghØdqýí)ñö»ÃŠñY‹k×cµz²à›%W€VÊL(Nñá¨†ÚÈo¨@èµeüâ_vÁ;¶_¶!j0eyLfÝ«½_â4!¦«	w˜òÈ•±Ãé8è@µÔxcð-à<â;DRÌ§‘&k°0jQÂ_:äà-Ðï)dšìõ7\ZÝuÑó©qºöëd2`Jìb¦,3Ö5Éê¹\'W´;¤ÓÏñ•!¸\'’úM&°òxbx)Gxrgñ3ré|Ðñ.„mWwæ/Ê³5gXÙ1¥Õ™Çh½\0ÈªqOÎñ3ë¶MMž+íƒIU!+:­¥†sþ—Á¨=<ÄƒÂ.1bœ†‚£\'øÕ—¦,–Q©…\n0Œº@hþ¾\"r4JMTHÕýÃÜC­À²ÿ\0º™…mz¼Ó*XQHY0¢bÏ€ÈÀ(>\".ÁU÷?Þð-Mv:îåÎæËÀ‡æ#DL¢œ‘\\‚Ã¡H_÷r˜€ž;i“ñk´µ¨-ä>ñóo\'RÛŽ^¦·iUê¨Q(±­qr&CÑÔkFUˆ÷VÇæYk-_Ä\na£•õuÝAŽ¬E°ÊËïQYúÌ7÷¢(·6®i–ÒžŒ2-ê¨{ ¾Ý8ÿ\0ß1ÆCgýD-)Ô^`â¥›R½“>—É%´ï[œ|LÀ|Ì­€–Ô\"‰)¦u¸Ònˆ„ÑX¶–¸%<*×=Ñg¡ˆa¸\nÌØH¦‡ÜuF7¢Ù†¥f9´AaÆ÷¸c,­Áí™~OXZ¬¯†`u0UêrÀ<ˆùŒ0*ªÓ ‚ž5¸\'4q)\\Iç¥ÌÚvJÝå¬âWr€ÕŽ3ÄÌ@ˆÞ!;@¦Vo´¥å®ÁrŠ•:{®Ä¶ýîœøüÅ–IAÔ®¾!—FÔUÁ²\ru(\nò¾g6M­«Ç|þ\"Ì¶nôtFÆqAÅiàT)àAaÄe|,ý±sIY¬ÉM>ešïk“T PM×Ì±Ç€¨ÙJÚ§À®cñð‹¤ÏžLhvŽ˜@TV¯d0Ÿ#\rÁqmDê²ØûEÅÀÉ…ÐÐ¯ÔbJdA/µé‚TÛK¸CR)jƒ,TOZ˜Úkì@–a!ê×X”=<±S\n~dé„èà×i\nX¥£Ì9]ö\r‘ëÚNÊïÄZ­”3H7ÇùŒ-vZpüKÂÖì¿â?•S°J¬¤W¿O²\rÊîV¥ÞƒQ$Èš¼u ó²;µüüC®@oâU²;ãüB­®7È=Æ~X5eÊ?\ri\0¬æ[0—‹¸+’ƒ½çÖiýë2”T9ƒ’ž/˜íg­-¯¬„Nn÷õ	M°Ë	„±Œ0ÅÌªê\nøúgª€áï”šRp kÕ\"Î¥¬F¸« ÒË\\ÈÛº®]x^>åº@\Z#{\".>½°ÀpRÀÊêØ>\"ÓŒZ¯Ð‘¶óå¦qòF\"æaA	YÁÒPÂÂ\n¶øŠrø˜þ\0lsæ\\ÖËbÅë)0¹òÀ\nyÜWÆŒæ8¯eU‘­N¢?3ZáŒ XÞ¶{ú—6zËÁ_™rjUS\r_@ÄÂJî…/®¦«ÜÞ¡ð*YQ×\Z‘j+•¸í|¡zvþ#±¤Ö–wÜ…*¹Tõï™jÂg0–ÕŒC&ú´JæÈ¬)ûÏ¢;ulÒ­b<´Âùè	Ã¯0q¸‚ êòL\"õ-\r±.d5Xc™M‹&{2Û’ÓºZãç£`ÊÅýKè	Ð‘`áÇ\râsÈO†1ä¼³ÝíÌ¾²C;¼æ;Œ#ómœ?èŠÞÊ¯à€V¦É“ò·á?£~çô/Üþ…ûŸÐ¿sú7î,.\Z]¾çOoÓRˆËºqõ\Z.lD}\\€\0>çô/ÜþûãeÔù‰.¬µó6”©áâ\n\0—µó;èbŸ\r¡óBìZü:MÐÀªxé?¿~çöïÜ Á¶ZÓî~ýÆ«©¼Ì ÷V–ÕKaÁ\"§¸±J\Z?0D)ØÁø† +m¥¾¡Á­)SÛ1V—¨Š®ía~\"¡1ÅüÅƒKÃævS>¥ŸÒû aÛîFýÊkëýºû‡4 sójûnFýÏèß¸¾ßûu‰w›®P\0èïÿ\0ãÎ.Ô§KÁí\"âS³²aÿ\0ó?ÕØÒH¨«ZwV¢3*¶\r*ü¥à¨Ý%ä0•ÃNA(4oŒ,\"hFG»‚Š¯E;—°å©LDHc4Òs¿ÿ\0)8«€±Ÿ˜D®ùæýC%hwÃÕp®NòWÑù€éh«/¥`)2Ò\0…a”‡N¾åXÊ\ZÅ²_o¼Ê-ÿ\0ñÉ$\ZƒµïÔ`?J#ÓË#»3OYš+!«r½VýÌåÑ“Œpê LE€wÅpõÜÍˆˆÕ­rõˆT9j³PµrÐ ÅaÞey,›º\\¹â&/ØÒ)d=Æ ¸@Tæ†îå%Î²›Áæ¾E	%)²¢‚€eUÿ\0l‹êÓåQ ›øÒH÷!{ÑéG/ü&Ñ ˜üÊ«[‹çþ]ø\0­«¬,«P€¦®²z0,‹xÂÄF@`ÖS©Ñ—`7ÍÂd¤ÛÄyKhÚ€r¸?å2c‘GDÃÿ\0€k}z¥\0ö´ø‰Ü\0µá½hâU\'®kjEpá/OüÀGè&lV1“$¯e{ŽÂÔ2×àŽŸ¹‚t\Z	»>¿D¦\nðwîb`Öá{xæ8£…¼U|*BT¥.C\náJôÅ3„ÑšÎ—¸`Ew«®¤EÊæŒ«þ¹\Z¤y×±¿D_mŠÐ_‚2žTn=L.aFÐíg8É?¹è‡Ž®ÖX_\\BRðã]ÜÁÖåÎHZ=®;ÀÓôÏévÊù-=‚ôÔµo7\0KÒ›ŽÐ2°£Y†Ñ9TH/>Ïø)U˜Å3éQ…\'þðnˆÕ>%£Æ€y6\"e¤„4`P_uFŒË– Ë•l…ŽÜ$tõ2ÝX_ mÕŸE4Ê”;—–çÙu §¯â1Æ×Æÿ\0W\r¥1†ú5Xa™”÷\"þ¦:Fn’-ï¿¨µVUšb¯Ü6ô€.c}eK»±ËGâ 0§AFZ)[cÎ·éBÃv;` ~ežôJŸ_ô±‚ß˜NÖÔÝãšiõ.q{Ë»J)œ(^²ÙwúPÀ_5×1‡Ò¶ÜÁ~{~ÔR÷¹²Ev¿˜M|‘e\n>i)ËÃ…žsõŽV\0·¾	ý/H(‚©€eÊ*”!h>BP\'™gêã¨÷hë„Ôb¦”Ÿ?ø±tâ!UµœX5iø‹Ü6ÕòÅÁ¥‰Ññ©µîëà8ÿ\0‡º	Å½ºÆž›	mi2†•@¶¾¿UÚR´PZv·>±7±S\rm«9\Zf\'“(•F^°ŠQ\nZRM‚ëŽQ›j¡˜‚	\"ÓÞ\ZàO·þªÂŒê¿~ù%Åƒmvˆ—f&¶u@äç;anÈò	¬¥Ëú— ç{ÇñîT8Z—jÿ\0dµÖ[xÇj…ZHaÉr‚\nÂÐ˜#Ó¨ò`÷*°MG\r£Ú;O™Ñ­¾\r³	ðZ-v&\r>b4FÔÊü@\0@h-ÿ\0Ã‹;6;\rÆ·Þg¸¬«O=EQNÚ¢ê´×@(xü¥-*Ý8ÓXHö8ÙÙ«ºá`èfí9OˆÜ\rø÷C Ux¬À\Zû`Ü«`ì0¤(TŽ¦kËçTœ««§¤ÿ\0sÀÉ˜(Äƒ¬ÿ\0s„ë•¸[Ä@›iEÚ°†˜ÕnµtV^e½_1J!‡öÄZQÊ…~L°Õ¿2Þ¯Ÿþd¡‰KF1M™Ì~¢‚Q6Ñèî)_@Q‡{F>¦·-Vè7W•rÇ ññÍc¬º	uvÕåo+6˜lµºv<–3ð¤^‡þöŠ¼®A@|,ê=ç+z Q$¬º\'iMèJÛ%íVY£¼3VyÆ\\i-ðv‹YÕ¨üC(µ2iz¦f{CI{9Ui…kítìjÓò‚£¨¬î*>ø€;(\'Ð@A*EO55›]uînú@vð:D@@Ò;þõlU‹ËÐÎo¼Å¸Â*ëQ½›	FÊo\Zg÷¶YRŒbìé\n¤•²Wh\rÌ\rÒr=fúæË;	‰¼*Ïí:ð/ä~X¢ƒ–ŠYy§‰G-2Ù@ºƒ0\0ùa*&[º¹®ƒL©õÈÈLÖéõ+.¶_”|ÖÖ¨¸ªEôUýÿ\0÷·~	U3UøU].É]´%+¡S¡Àš-ƒ«îÅiÐLU‰UÙ©€ÂÃâ=·/?LzŠ¿­‚^{s°¯äŠø#ƒïOi²ÂÖê#ÉI¶Û;–AÀ[w]“cÙ™\r.\0ó[K7C‹Îvö¨ÜGÃ3‚\n”2ú\ný¸·ñ\rRàò3“•G>¥hP†ªºz4‘b¥v«Q¦H}>¿áöõk4Ýcf’3Miæ`	Á·>ÈÍ<¤a6c™ICmÅú–Ïä\nzu/ÎgÁ+ð:±_$¶{EQå¢v“‚}°“N–a0»nîóý›Ä³Õ±výŒªŒ;å(q\ZñÁøÁõRÃ,\n·p)wn¼°ü3ˆ“°›k½Ëq\nBÜk=ÿ\0á}aJÄi ^‰QI¬thøÀ¨¦~3ÉÚkI¤ÌøCîuQMe]•ƒ°³ì‰1ÃYš”ì«Û àŠ”ØáD.i_ŸüqOè	[^þÕüOö¯âµý«øŸí_Äÿ\0jþ\'ûwñ3~Çñ?Ú¿‰þÝüKôþßÄÿ\0jþ\'ûWñ?Ú¿‰tp)‚œß]Öðµ¢ÃòÌ…Ÿí35X;Š>ÒbUWØ×\\uTª£°î•(þ­éD(\0<Á^\"6ûq9y>ywÍÊá×ðK(>ÄÁ\\Üç|ÿ\0jþá¡·{Gàe}ú®Cà¥ËüÊ¬tÁÒ™D@¨¾©‡G\ZÙÙ‚-,»?ø‹}¹5V4©WÚX5\ZËVGK+™m@ª}S­Ý<ö‹ÝVVkÙYex!È\'²V;¬æ‘4rÇ4N\0£È\ZÅÆZËµQ¦›ËÌ ºëe*ì›â#xUƒúÝ•ã¬aª¤lq€N¦Æ<ô7*‚Â«l^nF”A]˜pîÁ¨\"—KÄÞTÄ –ø4 ï³öt”~ØÎ³g/úÚN\rwTýB-²Í·O“j™ÔÉø?ájù¾\Z«•bÛ¾TvñU²Ú›_õ(æ]ªüŸð”ÐáÊ¶»”8hp{¹ø<E®Vn•ÁÞlšÕâ†ŽÖ§¨‘Å€h¦rw™ŸmÊªýE9„©æ&Gp Õrö:¬©aÒËûÿ\0ÅÌ,©«N°Œ£(Á•Ž‡IO;*I¥-Ë3;»r†Î3œæ	†H\n[z’ÆÂä5ÅõÏÌ\ZQÆÝ:ÊÕ`E^•ÙÚ¥	f$Û°¥æÞyc 3è ­¨ªk¤¶h ­­høˆ‘\"\r³\\Qñ8¶v&«/xwjÒ9ˆU8”²Wµek6çqmESUµ¶¿?õÀ«ê¼“úîj)|[*¬5záŸÓÿ\0rå}EpÏéÿ\0¸ÛGs{)ÌÈ(Ë¼3úîOýÇ+\0®ÖÄH¨ðÿ\0<z×´µöÃdY†8•Á5<\\ÓÝ†\n¬VêïSúî\ZÒÔùÿ\0úPÒÔÅqÆñ›fASEæ¥I½9ž7,Z\"ø¨fmÑXíŠ¹ \Zdh£§RÙÅy\"ãKGÉ¹!öK1{áüGó4ÂƒÇX­ÐØ£Á[”–£©ÄŒ¬y%Djâë€VcÁ¬ÕœÑs`‰¿wˆ˜ê.ƒ]î\0ë†&}À6)Kð¡UîTê¦,0 OÅÄÂ[bÅ/·RÙà9Y¢‚á‹ð“p;ƒ\'!Ë]#MÎ=3Ï¡ÖðÜ.·cxÄ¾+i~jív„¬x_Ÿ¨O£bPáµï¤±s†š+úÀŒšç\\B…Ë€¾ˆÚ$C%‚bÉâCÍY8qè¬ìn-ÖbÒ¢¶‡©§;5¥üE¶dAÀœÌd˜©ux²5\0.ª £Uþ AÒæ&(³2Œ­i{Ç¹\\øn5¨7ÚX-£#r•wƒÿ\0OâÄõÔþ!°»jHÒ\Z¸{mîèô¨1îúƒýÊÚòËMìkyù€UL¶£¡Ë-KeR·öf\rÃÁ±ËÍâc·g£Ð¤»!©‰XáèŽa@W\"+e¥Ô§ž&õlæÜÃ`›Iäk‰^ÃE|ËÒãe‰óQbD›66m˜u.K*jÉÅ¶˜%›‚%óÔbå¤¡yfzÊ2,k£ª/+ì÷ˆ ‚%âhPÅ2xj^›4y»¸DxñpBÔP£a}\'d)6°TRÛŽÛWÚ‚²:GH^öÅ>ç‰t…\n‚]ÙYcYŠ«M#ÙÂ««¡¹HZœõ*ªÌÜI€5kPò@€@:¸…\'ë4;7óòÑ|/ï¹¯H)°G*~\"Ð^ªG´¾‹Èšù!a­}_¹ðò·©¯ÜJ>ÉóüÊFaw4\\=Å\r@J(9Å‘‘Z*œœòüB±—Ž`âŸ§´\\\rØ¬¨þ\"\n7´Z¿,¸9VºÙˆÄ[EïzcÚÂ¶k\'ÖVê\0÷¦)µ®¾î;A\\§B8¨•\näg’K€ñ˜c˜ùQÚÍY!a(WW’ 6L¦\r\'Z¦[—­Öuo·ÕÂvÄG8M0£¤L±|òqåÏ›iÆñž‘ÐW3—|ã™Ñƒ	âT%B=9Ï{†bç¨¹›V`Âª_øÁns•°Êã¥ºad˜QHsÚU®™G~«§ê	ƒ<EÂéKÒßS9yø±º]kLhs\raƒ|š¯¨Q¯_j4Ùéc\'ÍÎ»˜oE°‰Ù©žûxè-GNÒù…•Ú¼ñª€ØtßÙ9ºû!ƒ,¸ˆ`ûñ¦‰¬éu˜¬QEÙ(o€V˜ˆ‚²_T±@:…qˆIï/¶æpÆ–8Ð$U‹jóÆZ®Ó9Rjz¯+™uÒdÓ –6])ƒ”ôÆç4§˜µ¹–ú¸–ÀJÔà÷¼Vèy¢â¤‡¯­ô‚±\n[‹x9„`‚ãx¬u‡ìÖn’)ü™j;¸8â•pUGwÙmgZ\"˜–Ž§¡–i°Àv*pñàkå„Ôàâ¥öŽ^(2ê[óë©Q:u™»â7Ûq\'ã`K{WYÖ¦œ°]ŠuSk(šµR<xŽÛXXšDÆóŽÎôØ»+˜A¡Z9V£K•[–õ~¥6P…‡)þ\'lŸãø(\Zà}/¨öƒB5b¹wŽcpW‘àåñ0ýM³óÚ¥sÕ÷”.…4‹Sl¤mZö‰×¥Îü¨¯¬·	ïÒ	€1ÎœDZ]ÖÈN–ÿ\0˜ööQ~Pø0¿Ë€È#¤ƒptÁñ°§Q¥Û;bgðjUò}±ðª†vöº¨«˜ˆ\r˜Ö3((4®Éc·f´zbØ¯Ã-†¶á	ó)ÊûYÌ±¾–tß\'‰ÖY¢åE¾ãgjh÷¨®Ž»HèìÜâ@,Y£î½ÌÏìð=yÄÁ–Ù7ÝÃan3ÇY’fâ«€H†4§.’Ú9„C{NJ	‚²ÍÛÖ`²©G-JŽ®ûùf€Øº‚¢µÓ5\r×»Jt“”¦F€b^PÀlM ~×ô@¼>àš¡¼FVêÒ©„5xÎ¥^@ævMÈg¬\\¹‘˜ÝN“IŠÍý3júB\r@µGyaQYÖMcsÓ³š*2à(ŠMc‚ÕøŒyj««Õ/ê;j¤wŽ±‡îÜ:‘Ýù[PêJ“Ÿ¹Œž+(tH8€È­öÆ…ÅáûE(—IâV,Ü½4€¥luFÚ#7t¹§à‚ëé^1!VºÆ%)UmC¬œ—Ä°\0‡jRÉk@©n›j>KE˜zƒÀ³åâ09õ„°\"Ý´†M\0}&i:ŒÅreï˜­µÛyyé\0•ÛyéŽ& µé6¾f¾¡nŽýng¶”Uùsç¬vQÈ,]Lnå²Æ© ùƒØf9¯pÍdV	\r\'$y³‰mÇÄ¾ç¢³ÐfgÃa½Üeç½Ëš…B…ÛPõ™ÞÛ³<î¼ÄdónÁ@q\\ËE0äNc4Æ§‚+1¦æ”A5@méŽH€×ËrÉÎ|D§ ƒM×æ®òùéNv–=0±e&¡›Ö˜yT«ŸR³…8kEPxM¾ñ)Ì°[P ©cûä°x¿©T0¬ÕðÖƒZ‰b&S‡â	8¨;=39¸•Ñ®%2VM&%÷”µÆèË-Šß5øŠÕVN‡+Û§‚  \n7ËNªÇHèÄ^œ¡6kŒîí*ÍµƒÂ^Lô+ò³,Ù\ro»ãd]\"âOðæ=œªû„p¹ÛN±ô ;8C¼zD,°y˜ºä\rñ2æ^ß™£ÍAZ4ý\":\ZÖ¸é*è\0\Z6[Ü<ÒAvÛLÇ†\\rãy#ó«	†zR¶uInGÄ`hKËœJ7M¡`ÈŽŸ©{(ìÀšm—ÔM-³bvzÄä:(Õ÷„åH¶è:²Û—¦¬ßïâSu-kýÄ‚y¯w8CÈÜF#ÑÆÿ\0LºSÎÁÅÕ }n$JõfÖ\rˆ©m8{fZ Šš>!ªUÔ›uŽbŸ`+Ð\'`ª¸ÃÍ^cž?Ž†\0ë„|GÚÙ81<óÌƒé&DFÁ±Áâ‡¦bÊ¿8\"4¦\rUœÕ>êXlÄ¶šxÄ\'Èè°ûV4K\\‡)çŸÞñERŒÓ\\K‡ˆ(NÛ+†ÙV2”Ìã\\îø—Û‚x@):‘ÂQ\n‘Xãœ|ÌÎ–žWŸu2ºô¢\"a€\rf+ª¿Wˆw›=%y~!´Öí_\\ÂýJ\0PzênÂ©ªõsˆ>àuJ¸r‰JöëŠ¬ÂÎ{_˜-:EG€¸\"Þz\'ÜÜ³¢ñ;{¬¯9\\‹T©d.–nžÚ*unAŒwêt‰+vñx|0ý*ñû{B³‡D·*\"³CÒ£X³…Šù(£âÓ-ô¹QBÓÜ[ÎàPYwgilw’4Á¢B\"Åñ-F•ó¨–*î„­Ð¨Å¹@¸©•À¸ÍfYaZAÔž16žƒüJûQª]_$Æ\nX¥w…—Sôˆa¶9Š_MBâîð> ¡\Z\r-‡‘*/\ræ_\\ ãÀî Q¿.å7Ê\'ll–q \\ÑpªµÎ³\n Aù=¯\\ÅÖ™”­öK½ç¬q§SËë¨P‡•Ú|Ê<›fT´ýz”1b¦êbÞrÁPÑêß©ÒeÕ,±@\0x,–.¢åÈÄº©»kŽÝéMöSœÌS“øI{ÅF’œ »ˆdy<¼qRÁ`»÷üCH^\0*ºT%åJ¥ÐJÚ÷ðs:¯¨ÎoiÍAê é•19mÂvaýG\ZÃƒ¼IÙh¹1o›¢·^X‘%’æÿ\0™Š}\"\'³ÅJ*ê˜Y*kÅ™Oì¸ÌOíù±Úúˆ¬æ^Þ¦–+AüÄ¶e¶wkÕy†xEEƒ=üD–½]×÷p@•øAè‚·š€”±OÂ	hÒ¾äõf\'áˆLN`æQVÔtœZqáßp´1’CøG©Ñ‰V€,äÊ\'^ ;(†¹BA®Ð^\nÓ™e\09°êëñÎ˜/÷ˆº¿â£æ>–Yª\rè8……­«-Ë¶«3l|ÊuNøãâdÄ×Aa)Ñ\0¶¦£Rc”T1ÅAkžýLn¹½¨ÇHZˆôÏ1Ið9/y^‚ÃiÏÝL·Án5)2jó¿QÄ.÷}×ˆi Û\'LÀï¯(O¨¡±ƒQ~±Í:Àºt©R–õ¶½‘Xá£©Ï­ËL\ro”ßÌd\nsÒ$8…ß1Í\njÆ*Í/Ã‰®?g?ÒmxBž°\ZBúÕ¼ÅÄB^ž­~%¤¶·Ný‰L…~ÌNYn¦¾¥Õd©J0¯ÒQE±Üžxfâc?¨p2±>†9!ü­²´î¨Œ±É¾€ºÎŒ\06	Êc2ÇŽ>eòx\'¢ðwc­`¼ïR¨ÉE€\'6‰KN¯Ä,øûýL;î‹]~ jìÜfRëË¸6¯ZÌ¾U<â;P¬<rTs^6TrG²WïVê³¡Ú¾ãQb4\'f€Ôõ~P”!Î2±xiÎ†ü\\«B_¦h6ÿ\0+Î¢7üTÞÍ›€º\0³8¼o3zÂ³È*¤.@:Ëgš‡¥KÓè«•Ejº\rÛî/\ZHÿ\0ó­pç·P¤v!E÷¸æS“COÅ×x¸ö¯‡Æf=r²YüDµH‡r €Ù¥ë´;¿˜o²^2“éØØQbŽÔ1 -2¶súí	2JiÀÖYwº”3)p€÷3‚/Üâ…Yƒ8ŒVÎ9}@[.éMz\'™ˆÎQò.(\r¥€¡lmÝñùg\\R\r¹\\å¯Ã”Š]ò¢%êhR«·ãeJX9½)xþe(dAÀ<ùÏÌWC„°øa—šy«/ÍGÚÅhlNTÝÊÁGZOuÖÄ²ÅÜ­oÃUó\ZIkÝ…èRÆ>6U£€\0¼ý\r{@^¦Öª=€<¹UÞå« #‚ž\næÊöIB•a—0#tå/ƒõ•f \ZÁ˜ÍÅ›œ&üÁ²—\r•®øÆå–\riÈ«Ú¶­yë	(:}þ!D`*º8—`2hÒøï(NVªàïZ•ÓQ€ÎY¡˜Ði6qÓ_j¼D=ºËæ&·Êbf^n¼Ç Ð¯~rÅ[C­˜u…zq‰^ŠIÀ‚ï>×GÅ,^ÅŒ\rÒY–œÇ•åù‚udØIÏC¼Gf.Ë®oå©“3÷_+Ÿà¥\'rWõŠéÖ{=fZÛg°ë+”+8¹–BÁƒ¬Ö8¦‘àÊ¥Rk];ÄÚ¥ø\ZŽ˜iò?¢Îc›kT9ŠG;¦‚Y;Eäà/8Œ:tâà€\ZleñÄfÊÛüÔ8aËfÏ˜Â©IGŽ:¼PúîV‰¨Q1æ™jÉi£)rçyQ’Y ´;]ÿ\0cRÕÊ•“Š÷9S®€Äd7g²vF%¤¼Ì—Á~¥7ÂÅ\'¡èÅeå«wù‡hÐÌv^ÙkØ¦0WŒN+FÇqsˆ‚6ÖS©Ò>6X)‘ãÐuËJÝ®â­\0íÕI-GD¢j,í‹š?µVµ¬ÝÙPí¨Å·–ð‰R…§‚7Ê)ËŒÖf”bœÖaiìíwg”3®žŽ Á[¦Œ«à u]À\'B7ih¾ÏKïU\n…˜5•7÷P(XmÄÚÌ2Ÿ(ŽDîÄ§D^õŸiÅ\0äîÇ½v\nÄ@æ=Écø\'x¼Á˜6¼ž¡‰V:ÎqŒM°8zöŒ¤gC[¬|FeQðƒ~úDL¼ÙÅ=N`)ãn{1Ä¤õU‹ùÂJEàRXToR§Wcd\01ÃÖ¿R—F-·&k}a¿O•í%]O\nÙ†=ˆŽ³Ã\ne\"»ÝâBÒ¬cÉ{EÓ$¨qÅ´Ûász¥Ä\"ð]Ç‡QÖÛ¤}(Ú¸K%3r¼7Ï¸…—Rtµâ7Ü%‹Áÿ\00!ý‰qŒ0JjyC˜*\0ˆØ­|îP-®s“|ô–¶¸E\0!X­-ÖºÙçãVw–0!‹£÷NjØ4v„Š-å›Œc™Hh…)T‰í\0ÛÀJ.p‡k€±<PÑÅËËh4p²ˆÅGàÇ—?Ö$b‹ëþeîÚ)Rãp‚\'Ãº®a_a rcßâ%pØdn™ðD µÑ}(Ô®˜Ë KqŸËLÏ‰)b¬Ì°Ù|Ž¤£Iêý’²Ó1ŠFÈ‘¥÷€ÅCEÙüU*€ºËyÌÂ÷\"˜sÔ‹pÇ|´sPñUVö¯ÌÉ•]SÒ«â \0°ÑÆûC­êÕ{uxˆ.µ`œK)q½ÛÈL½°K:¡OÙ2l!™«ø””àÕ÷ç´¡Ž¤½Ó³¹LMÜÂíuú×ö}BœVS­O—BÞÏPq ê¾ÛŒ“\059©¬Gˆ¨Uš[ñºhÅõPÜPä—ûÒ\ra«ïñ`)Kþ2ë1Z˜3×fáA\"›Kâ­©¥¤âÝFÈî7W]öeLïs-~sêî%¡e°ª)ä[}Çð?Q7¬i<@åk\Z?˜Ÿ7syN_«‡BµT¥È¿™ZC,«µÐìc6/z3Ùc0gÛøX?Ÿ©lD]KOÆ\ZÔ~¡…ÈU!\\D¶(Qvãñ\r	ÝÁ¾*1»q&Ë!³É]JçÔiT·w¨*× €­ºibúÖðÃ”-¹GÂ=£¾Ê~¡Z„ìT‡«€5KC€vWiyF-´¤òóñ,™õÄ%›ÔTQ~,Gˆ³Z\r\nš§ÅÕ£LMcç0Ý–)×p	·Ç\\¿SH<Š®¸gê!¡òbûÌÈÕ,Õ„€DûpøÄ .ª_´¡g.ÀEHuÀ\nÓËÚ2({ÑËÇY·úüÁ$ƒ\'\'PŽ” 	°™Û\n´jMG¶þþ`AñvÒ7Ýƒ5Dt#wÉu+˜ŠOgêp¤Ûê$– §”²´wÃqâ*í±éÐG;ƒ¯j¸¡ä\Z48Þø‡]™¸Ý~<óøt{E:Æ³„¼ÀØíûšàÆ\"Ìc0âbâ¹\\ô…Bã*`6Šn½‘¢œƒ|\\·YD®†£d«ŸYñŠÌMG2ÌÈ8Ðž‡‡¬ÍùI]1®v±Yn¥0»f‰µá€Õ=!Q­çUju€;Yûþ\rÍJü#ÑaêZÃN%ŒBj<NÅwÅ7~#%ºEgr”Õ(¦Op>E«à|ËM\0Ðëù÷\Z.µp=Ê™:¡Bcé|ËžÆ¨Ã»éQYŽÊÁ\nÒk¥EVöñ/~6ìÍïšÁàYSÆ®’\0+h\0°¿àf.ÊûÝÃe uxû‰=+öœD¨ž‹\rüY9Cú»‡½Žÿ\0¨1‹Á„ð t¨sZÚ=åÚ¡Kg¯â`‡#é}¶à®ðJ	Ut_4ÖkWËQ\r\0·~¥NEÎ¡EK]‘s0@zŽ¶T æ\\ñ@`8~ê$!\\Û¥^yÄE%—‡˜îh\Zp”£Ék\0F‘äb/Ek{7.U•³ÛÓ–¶õ†%‘cŒón jJðJ5÷ÉŠV¸o¤ôÛ\nºðÁî¬!ÑGZ\\Ùa\0#É[Å´U±‹q¹Â¾æÀh˜AÅbÞŠ7æ3\ZŒ›©ÜÜ.•*õF»oôûV¼)Óß´T¡´ãtsˆê£à]ðùj\0‰÷wü@‘¬§Ä\'ëp|ÊhvEÛn¿ÌmÚ‚/ýüMz´‰œ<@½pÐ»/	,‡pþ+¤V.ÖN9†S»ÉaÕÌ>_M?I/\\ífûŠb‡X#4sÞ%š‚!ÎéÙñ,VÞ¢Ëb‹-†,Y|õ=æ‰×»ˆŠ–¹EóÞ°´R/¦!	¦XQiKÔ€²´}ÀiWŸÅžâ*–Ö‰MãgC ˆ_<tÇV[B†õ•aŠu7í]:y=Ç6]}9#°5)§;Ë­ùj¬naÏg`ËyÎÇ‰’À¼Oß©L´Œ»Ì° sš¿˜±_jPNÓáÕ¾Áz»_c/É±miÃæf®jb^¡Ý-î–aÆ0MÎo@EpOZýJÛBQÁß˜ÄF‡‚Åó3Òwëøæ ´£NÒ¼õ•QIÈ£´Pvéñ,3ˆT	M|Ã%)±È*,°(`gW¬FÇ]’ëO¢àèm—7ïpvÎ°>x÷!ëw[¬ž”®ášƒËÁó)Xà_yw:‹ƒ‹ëî*+ÖwEq¸ƒ%Rð¸#¯/uÉšüîP\Z™ªUM‚øÄ#;šÃpmG¿ñÀK7åäøÕ±=.\"TÖn.éEéÖ£A©òqæ	ù!¢nà¯Ö4£j	±8;+æ‚[Ãh]G2Áîñ«õøÌeô¼SÄeØwÌàò\'e©A=Õ º«m6üÏ¸	‘¢&%“`]0ªqó-Ô2^ÇZ‰På\"›û…\0\"×­f2 %râwÏâ@¦G\\w‹Kp—²\"¢4\'\r³FD·\ZOÛæ]Î ìÉ÷SvR:Ëâ\"Ý‹0UµÁ£q£o%ùùŒõö\r«ŸÜB€öc˜Mh«8¹IB/Eù\r„†ÁXÅoÕÁgªƒ\Z0CTTouÛ‰j5qJüÁË>Å¼Qù•ejGÄ‰¢Š†Í™ñ,A\"¦žÝáÖ‹jÕY®àZíÎ<RÜ±|Á¿ÀÑ<›¦#Ë”n³÷3½(Wô	pM¡oW¸úÈf×÷¯PM=‹A7S Ô˜ŸNRü’¡Vt¾fFœ\"8O†i££›„ïÐ,üÛÈ[9q.¤À¤ÃÒŒÊSPf¤ATX7¨º©1ç0w	tÝy„\Z\'«ŸÌR¤É©´º1óW`eKœpÓzuF/³PÉA½Í²ßM¡‡Qæ4Q‘\ZÒŠýŽÝÕî¥•(ªÉËˆžÙ­8OyÐ¤E@gƒ<\n¿¹f±ê5@i]@¨ÙdªéÆË3ÀËÕ1ú€.è•ÉB{—Š¬¸+›Ý/%]÷†K#ÊÏ®³	%=‹ïqôûµå2Ê/h7V)ˆ¤m uqõ*,8}TºJ6´-×Yƒ˜v(õª˜˜ûý¼yƒTé$/\"–ùÿ\0|ÙˆeZô½<AµÚ-ƒœqTT‚q¢l¶Ï¿]cqDŠ¶zpæëÄ*—¤ÌIÝ/C¤ÕÖ\\Ë³áA_q©«l+BŠ*på•}\"¿5[×lb]TîÉ†±Ò5ÁbÓ…³7’–ºY{ö¢\0ÕÚREÊ[:[w}›–…LÆ\0tû†\0ôe˜µå¸”4˜.“³ÅýN.&{NŽ—áŽõš‹p¯¥Ä«÷…£ã\rÊ£Ê\n‡6˜eÎ‚ÃËOmÉ”ÖàZÔi2.å¦1Îf,’IPÈg;ç¤2TÛCš½Î#ÒM[—Á£mÞ¾Üc?CiÇèëþ¢9dË¼ÈÛÈ¤o§¸ ¸é«§?1´¡©“xY…rëPD3ž	¬˜ãSÿÙ', '../img/rec/a.jpg'),
+('2', 'Ã‰ assim que acaba', 'Colleen Hoover', 'Romance', 'ÿØÿà\0JFIF\0\0`\0`\0\0ÿþ\0;CREATOR: gd-jpeg v1.0 (using IJG JPEG v62), quality = 82\nÿÛ\0C\0				\r\r\n\Z!\'\"#%%%),($+!$%$ÿÛ\0C				$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ÿÂ\0\0.\"\0ÿÄ\0\0\0\0\0\0\0\0\0\0\0\0\0\0ÿÄ\0\Z\0\0\0\0\0\0\0\0\0\0\0\0ÿÚ\0\0\0\0îÕólÇ!ô«­¡,Ÿ^Å Y‚uÚ·M=f»˜rZ8Æ«LÚZ’ž–À	jÚÓVSJ½„=ƒR,9¹•\rVÄ0rZ\00M²ÔäKf¹nÉ(Öi”Hk²&®AŽ‘K—$,8šSRÍDí˜˜‘!Œæà¡2˜Æ’3’ì\Z™R¹‰NIfÁœ Y‚yA90¶,A9VRá¹*îàÀÃ30,0–ÐY@ÉÊhª5,NÈT©õì§5mÓdäÄ±™5ƒa‹bíÖ²*¸RœY«i¦-Is\"œµk„K!b¬Ì–€ÀÂD D\r„ƒ%­ªp’Õ8#zš¦’£bšÐ%ÉNX·ªK(|¶CÒmT²‰•µª™4,SP†­£Á0rHÖÄ“ŽCF+rö¬îp\rc†	#$H3€D$Ì!‘\0Ì&õ5-	®e’ÉC“²²\r À×.BT¢»’’Œs82<(Á*AŠ¤HZ%K°À:I5±B éX±€@f`òg@„\re\0ÁCˆ&”-õÓ9\0”)‘¥Á•¬(1 aU‹jo\n”Ù«e3©n³\'%ÁL2RÑA‰‹b½Ä«f`åÊ6Ÿ— IÃRÁ0f(SVÄfd€02	b8˜\ZÈš_ZÈ-¨sB\0ÌÉ\nª}x§5Lj+½C–¥é\0L\r¯b[D†åê[LMfÕhÀšÆ­€†%éà4.Kš ‘¤,&¼ÂdƒD\rA¬‚dLQˆ)YÈ“KÌ”Ú‡×j‚jC!2°—´a9S*`Œ\\›`\"ÂSy	4%,œÀQA*‰‚j¸”Kyƒ*PcŠŠ&\Z	‘O2$\"rC2D0$PØ~µ5¬Ör`PBÀNH¦/¯hL®ÚÖ‘UÊjo[¥6+ZLé\\¢ÆDŒ¶ƒA¡B«kp9MºW @›\n%«IE˜°\ZÖD‹@Õ1<É€,EIDÍ&Ê$¹lPZ‘^ÅlíÍCè¹B5Üš„ +5e¼\n.kÛ«i0jšÕP‰šƒ‰\08Ø³KV¹h–äL †ÑA,!Š4clX\Z“Ã€±f(!c\n»”!Q„\\°%àw Y8€zZÌ1–MÍƒ-DàŒˆ–pCÉˆ	D·\ZÎ	\nlˆ&°g\"ÀN`@È\"rƒ9Œ š§´ºÖP›c$0„Ú\\FKUªöÁF$Öºå;“UÚVÁ©C’ÔÛVÍ69g	á\nkÙBv@Á¥ÚCÀä¡†Æ•,‰™˜ÐHÌHZ0!BÊ0`Õ55šØ¦-\'æªÕmWÊÜÅ:©éz\nëº³æ¬ÍÂlÕ´5´\rªpy9\"‹`J¤ìAÅKkZH‹3,SE&%D­ª04af4	z&¤ ™$2Ô0H%LX1m8e)œ†¦b@s0‘‚2iY-¹™Js$1M\0	É,Ô‚RÚbt•‚iÈ\ZØÉ0†Sà&Æ„´KrBFpo(\Z™EŠ©˜¶D\rikbS›4î1d¶¾Ý[PÕ ah\rzJ^«Ê•Úl˜8NF$E]«—dºPÕ42»‡Ko‘*™0ŒÀ†)À%%–`æDÁ(bJ1P°	@Æ¢½„Ëy¬êj%ËÎÝ€Ê%O®(j˜žÈW±^ÂnÁÊšöê[ØÕX‘Šj\\¦		\'‹±UÁ–¬¢Å&¬LÀ%épKFjr	CÂFdlà²„22bÚÐ	-çhÛ“s‘ `b‹<¥3˜$HÌ·ÆM)\05°@&$r‹\nB—&fR²U+b…„™„À†BMS˜¢1	[T0h4f\Zšïª›Él`œà–¶k·RÛÅ°)¾»å¥‘!`\rU+³ZÂm¥n“¢@ŒJ,-Ê¤.­lLXc\0ÆÂƒ©ŒÉƒ9!Äå‰h§\"8‘TÆMfF0\r¬ST‡ØÕEÅËVÆ1/A*±^Ê¥ÄˆV°†Ë|æ\\×³ZÒ``ÚUTÕÅ5l)‰r¦Õ²†›b¥ªÍ:b@¦0%£‰\0Ð,`-€ƒ,É˜0c³ë=vq9R¹N@\0œ!¥Jf	ªù“Ù‚¥\"@#‰\0%¢„±LLÈYJ» Ñ<d%¢˜ãEqŒ†5# §%\0ÅXLÀ±¡M„&FÉ&²½„&»´®!M[\Z£a6eÖbØ7‰eJ^ÊsRÝfL dM8„[KQK,V²€)£a¬ÜäÌRÊöt#Ûsœ·³NÁ<®m]¦ÿ\0Ë2WºÇzW$n#3h´¸(—€`2Ì–`\nMm\nPÅÅc«ØM…Ò«e2 hj_-Ñ‘p§×r£ :U„Ó4å±hŒU±YÄX®åR2	@Ìã“`	L À‘$\0yÁÂÀÃÔÅª]ªö€pÖÖ`\n\0¡;9Hã1¤2h¦æ\0á’¤aŒŽDÝ^ÂfK*B`AP3\0r\0r& ’\0…¹	®ÅkcÌh«ÙBbÈ œ(Ò8¹NÒå2•UmEW1 |LT×µVÚ2½„·€`€(Äæ2AèrZHh˜‚œ¶²–F@j|–þ«Ò×33jÇ£½…Âo÷ŽÊtZŸ·ì{/%õž(tNeƒJl[™NLÀ%áQ-\\PZ®ð5œ5]ËbcŒP!€rß™—5¬%É²D©W[«Í9lR¦€2½„Ób°Y	–§ Ù‰r‘–+ZfFcK(”H0€n•µ¡!À)ÌiK`Ku­°åcR³, “fHÒ<ÁiLS¦¤¢\\È2VÀ@”ð\Z¤\"Å{(Â¡y0‰‰X	32`!€Bf20q<S	³Rây‘4¡/Jdj`BD\0Ô¦6ªÙ‘:)Û§r]lÌEˆ ©]ŠÖBÕ†,Á1	lœÊ\Z·) r,I‚QBÉMM†§Tç?¾á58LË–õóÒ<ÞfY·Øôˆâ8ò»Êú/ïkõ¯%ïäîò3ƒK’›Å!«5…Ð¹,Ep5M\rª¶€–ÅT­¨|Ð!‰joˆšHz\Z‡ÀÅ(¬ôM9LR#€hzAÉmp°ÅÀ›t…/HâÂ,AcK‘”Ù18‚0&d´C\"	Œ˜k¹VÓ0ªS\"aŠ1L\Z¶¥#9A‰¬@Ô¹2ÌÊY+j‘$82S’\n´‡ HÅæJ0¦F@NHˆ²a˜À\0Á–¦ƒhÒÅ\Z“a©À¶)Á¬ Õ[H¥JÝ[“TØ³C†2¥6êÛ@)€Ü¤×,‚D‚LpššM„Z—‹bé,ÀÓtÔÏžz\'³óû”ïz;ljôÜfS³ï¹+Ù®cY™Óy™ŒÎç†ôLmž~¦	lR¦,Ö\r˜––Äµ5\"ÂeÅšÏQUZ—¦¼™1-M„CR–×³,¦\nÕtµ1NY€	-‰ÐàÖÄ5b\n\Z58X™&F2ÔŠf@\n0L,‰jB`pÉu­Ò¶$4 òAb`œ1,I CCÕ\ne-HN¡ÉM“^ÍdeŠÖ$$ÐæH`\ZnA\rfÌ˜‘DæÁ¶.X±.šhÜâ„0Ä€\\©`)¡/—4S‚•ŠöUUh‰‰V+ØbóP£	©\0ÈâDÐbé&Åg „Á‹b˜‰b˜ÑêvógƒgGÎz»zdñÞ‹ÅñÏjñËu.\'¸Ú¸šû­.„ûéœpÉ‰åÎå\"\"aTŽH23\ZSRÅD	º–@‡¥ù¨Œ€CäÛ“5¬×|³É@†®(–ÀDÌË%P5gŒjš\rVB bÁg‰‹KÂLHI†1™Ö-‰D´uì¡ÀK iÙ˜$˜â¥°)Â5L,ÄÆk`ˆMfÌE„¦D&VÝ4MšöF£‚hd1Bxkb–t°£\0g$2\"C+¾ºªlÕÉ¹±)²r$,¢ÂSIs`Ú§b½‰h $äÇ\ZÇ×{K„×)š˜i	ƒVCI/©v\\	…%šØ‚%±£ e*>Gít6¯Ž—˜î×c¿ã°:®`	ƒ³ÜúV\n8s)Â©ª„ÀÄQÅ–JiÉÄ\"Õ[)˜”Ò£n¥©a€†-éµf)r-ÙIhz“(Ló\0F—$lj\\Ì†›‘\Zš”VÀh3p$rQ2É,™‰jäKc\0Ú¯b»Ç€pˆ† €“[TÄR<œi.K“1Èj\n$!mZrC UmUD¾½€ˆœØ$Ü%«L—\"J1¬Ác2rB2D»/7	–!‹L`I¬Ø)jÓÇ¥¢ƒev¡’Òä=<‰Æ¤Ôæ—‘	„A\')r“¢’mÕµ&fe$LÔ5FÓÈ\nçÀWÞ½*š##UK Ñlîo)^Îm³36ã¯ØˆŒ 	a˜$šØ³D’ØÁQ	ªÍg¦yJ›ëÛ‘92Ý[­K8É¹«b­¨g”’²ÅR¦B\r,5šÀœ–1‚Ji³#	[0ÖÄ0 Åæb2@‹1¬À!âæ	5ZÕ;‰†R•5(hÄŒ^À‡3q2Õw-Òó3)	Œ„©©Aâµ”€ÙK˜Å˜˜b˜\0‚š³53\0hÃY°¢0B†©V1f‹	j)1O®†A@I	0\"\nX˜5 hHVr‰50¶\0aªÆšç%9CÀ$gÂŠ))á)œÌRLyn5š¦M¯9H—vŠ»sX‹\0“f¬ö(Ê]ß‘ž£å~§œ‘áZkjš	b˜œ0e©SŒ\\ÊjjØ6J±ZÊp³\0¯e‘‘!jµºö%–dÒ®1BYœ_aäÝ\Zí×©Í÷Y¥Âzo@äúî,™å‚X€hL2VåäÆ!ƒ+bš±–ddÅÍ{*jq‚”¹fD5\rÄã™!ªl²œšK! Å:º|ÔÜëM¢ôŽ&ßas‚§+Ò´Zý(vN{@D?¯É)<UM+Ò”æÃÕÌsbõ%è9$z¢tü‹^_–B}…Ÿ9ôxO›Óè½ž§“OÒÓÌóŒô§y†Áôg’êìùçA£ÝXóMøt“æ]j{›ÞW×†ú|û£Jžï—=_`^z	@ó&¨&cø ¨’M“9Ii°‰mÌm‹$de-`„,Å9%´!‹`„\0¶,Æ–# ˜œ°x‡Wuw ”ÈØ®ñÎH¹KTäË0Ú®$µG“ˆÑù·WÊzF;Üí5¾‹’ÜY­kÎâ™[ZÌhH´pKAH” –å\0AâpÐ:G‘--õÞœ†`\'\"BÅ¸CŒ#j½„ºIÈšbBkØBg9\"§ÄwÚ/–ÎÒž¦•=¦\Z½Os®£µ£{)à\"zNŠÒÑïôP/˜ôm•ô]ö™”ëöz6héwÚæ½KºÉqÖz~{@5=Ç:ŠT{º,äó­&^áûzøšwE¡Ã>þé¾5*’áº+›Öù;Z.Ü8wï¶qSÔ”›85r§!ê(€± –hf	RŠöP™D!Ésfää\"q©‰\0Œ˜Nf Åk\ZÊ\"Ä˜9\"–&¸	¶¬izž”,Ô5Ù®ÔÜ5ìW|Ó22¥@Ä¦s‡æºãS°–dÎ‹¼CüîX°‹9À–KA2Æ$Ôh˜ÈäC\"&%’Xdƒ\0„Á,…¨r&2K5¦c+jÚ É	´‡!ÉäÆ\n\rf–€ä„„hÍVÊ‘Œåiõ$­f6˜õÉŠf{I¥±–p£hÀÒ„Ü©mYf’µj¶Š¬)«’yº}$h÷rÆÍ{*U†¡šÚ°ññ£Ýl_1Í&±©‰Â]; `(Ú\ZKr\\‚ÌŠF‡×Lò!bM2&idNdà`1hÁÉÌH¦VÖ˜s’…˜\Zsd\ZÁizbŒ„šÀh¬!ˆ$=[TÔÛ55^§K2YÚ\ZöëKÎs£óýoœœG®z½¦rçqMW(Ú«drbU a ¶.G2\"ÆÈSƒ( ÉÅÒl¦·!âŒbã%<Y\nBt K\0ˆ	ªîK“œÉ01.HÈ£\0@6ÌcžU~{µÛóÛ#gS ó9]Ám5ªâ«êý˜êù.i.s æ·¾‡CÑjÙ†ËKÊ¸Íç;ÑõV›¤×0žk ª› ô.·Á7‰í¸…,mt­sµwéîyoCâ![ëøNÃ2“¶3‘¯f´g!ªìLQ[†Û^öÇ!Ø)‘–c,YXb`S‘HÒÅ¦8$‚`KA®r&Y™¦SE‰Ó]ª¹R±€m€fi!$æ&\Z,+{jö+æÚÀu,¯f¢%iå{(bÚ†Ã°9(p1Q”MÄU·Jhé[%ZñØC–«\"Ò”¢ÅgÄ%¤(ðdÉ‰•´&Y3‚,Ón8ý/bþ_qÑ{iäw*ÍŠ[ô\\Òóæµ\"öÚ7q¢­«0.x0CÈJ”DŠÖÊUÚ§\'`b0	˜!¬S2‚kž£ÖŽŽ7ÙÏô‘%j·ÜîŒ-·cSåû(§¬«»4{5åqýÇSç6[Œ¥Èl÷KO”êš¤N§pÔ¹Ý¨‰ûƒ_Ù(Zº\Z6ªÛÌ\nöDÖÒÌ\r>wïµÝ;ÖêjÚË %ž)¢À¥¶\"Ä+2UŒµŽ¬òK2hŒÌÕmŸ·Þ·¥Ú·\"dÄÔÀÌ\0L‚q q+\r\"ca½l+ÙG*cTÖev¨érp‡\0%‚i¼$)r¼_cÄwö»ö8W‹qXfØ\\	êÀJÈ.\ni\"[~\'ûïIóOLâà\\’ùùÈÀÄÈ%Ò<ä{-%ß%q9Ù½ÖÖï7>¾Óy¨[F?j‚bP´·*º3[93Å\"ÌLÔˆŒ˜$Õg©É„Ä„“P§*\\±fÅÄâfBMÜ€3Œ\ncK_¶»«±O8^×”ê­ë6\\å±æÛ’ê‡WaÏt33ªÛsLn÷U³‘1­ëKµÒI·=%ðNÎ±0™FÜ f¨íïRØÃ9S\0ae--ˆ‘%f	1K”›E€ÐfD»CIm	œ&@ÉpÒ‡À5€u\'‰ÌY‚xY1˜BT°g*`\'9’VÆ…™¹¡µ¡	r1«&—4(z†K‘jX§)²Ú¶OÄöÜWvLOGtAÀ„ ˜ %\"(!/&	™1§yéžgéœ>v%áÍË&É\0pµ™\"å±,™¤—]Éjæí[—J!kU,ÓÙKÙÏ<®E©·3*p0ò¥]Êjc™!†ÌS!šÍ‹­\r!–²µŠãnN—]»nÚÆ²à%«ß6°T×onŽîµ¼çGÐjöHg9ÑêYÐè÷n¹øÝfƒùî†¦i,›€Œ×ì™Næ­m,éw:Œ³ß\"Â3œrÁS”;*jD%˜¥èMËj…)h\'l-\"Âeœ\ZA0`5ìV–ø‰Ì)‰†°J`™d€IÁ\nHe™\0\"ž£n Ì\"Â\"‰ÉsUêi+XAŠm-S¥ÙCSÉñ·èwÎfo×‚b²È!3S\0`&	ƒ×\n$y™mß§y—¦pùø$¾nV$q™Ô‹5Ì³œ§TíÄ¶LG\'Öh-ÄëvšÑ¹;8}nÆjÉf”Õ=¢$q¬êRPRâ@˜R\0[TƒbÉ‚|Á5œ¡œ¡l	[³2 5±H5‚ÂiÙtkÛ…\'sT¢&¬Á.¤X$™V°€—U[-×°°}gÑC¬&À²‹Ù#/f²v\0€X‰Ú‹Ij˜‡DMHÈáOZk j‚t§&\ZÌÉ‰g$),Ê\"& bžLHFA£#1•Öà‡\rKÙ€Ô±OKe’XSRém[WSÇñÇèw–foÙ@²ÍÖ›¡Ï.™»&ùÜZunÔ\ZñÝiŸ³&µƒ¼\n5Û	È’KP“ðXÁ 0œ˜jt;¾3[©Ûò›ë­©‰såœßEªf„¬î¬ÝÎžQmõ;0s16ê\\FFeLØkcJ )xKc2D…	rSa©Iëv×rt¥©E‚MV),¾†æVªþ¹·×l4R•ºÖµ;]&Öõ[m§®ÝK¹»©¾#pš¡®¼êýa5.JÞ×+mO_±ˆÖl4ûÆßÏô<ò/;XtöZ½†¤7ú›Únž²Æ!NL7€„LS¶À44 ©.`À …oÓéwˆ#3%¬œ€É–BBÉ`›Y9‘‘@Á\ns“\0%˜€1& ^(ìU{M¯f˜e„°p,@rÞ—¦§‘â;Ž¿´¦3£ºD…g=Ðçx`^W¥énÚZ§2B@èœ©bÓ5±`EÌ%°\"fZåy?T§¾´6‡fÙQŠK$œçI‰ó»d\02,]º¶À1¥À6”@i‰\rp¹‹kB‡¦[e­n™zkéoÉ­uMÚei_¶ÇZk¶X–ŽÆÒ\Z}ÌI¦½°Š4¶JAÏt0ž–æÎ«4—ìØ?¸¸T¹»ÛOLý¸Eoe£=ÊÇ§¼ûIsÛvB\'W¶Pi™·e½\Z·á.¶»¡I#0¡+Ë°\rHK³˜6°dQd€ªC&1˜\Z¤@ÜK1Læ5+ FNHò0A†j ¡‘’(5¦P@%\0)¥Y¬äRÍfK udòs°—ª§áûŽ#¿°£\'£Ðˆ!3Ž‹žè1çïŠ\'Ìá•5¼ŠRÄ¼Q5+™Á€!²ÌbÌ\nb\\À€T·£Tîv¥nÎŽ‡¯çú1Ä9YAFJeŒP˜ ,!Ì9k\0€\ZBm&´ó×tuÉŽÞ¾›ªóþŸ›Ÿx–£›&ÌcÁ$A4jÇjÍ2‰1„Ž†V€Ä9hUŠöF-Q¹\\f&à5µ†¦Œ@ÔŒzZ˜šš&&DÅšÇj½Šäà±J‰¬Œ™b‚‡ÊÙHDÒ‹$J3 \0 †±8B­‹\ZÉÈhFq<œ‘b˜iµ‘0ÈÌ„`§ P\0&2d´Ø¯h1HPÔ1\rKa92í%Ë¹ã¸~ë…ïî8ÌßºD„Î:.w¢Ç›½jlùœC^Íp²—¤!«cO(Ê˜ˆ‘âäPgÁjÍ¬œ‘`à2	=]-ùPXB­ÉAÌÀÊr¼‰N]¢™!£Ä%«†¸ºÕ¶}½Zshiuzžx’ô0Ño¸9›™“ @h9Ì¥\nh&,Œ	<™‡8³Rg c™ŒkX‚Y\0EŠvÓ)\0L&à!ioE€ZØ´E„µ#…>ª)êët\Zl–ÁçÉõÞ–°MsEVÍdìäãJ$É‹sB‡€eš¯h€Á¨ 4Õ±-Ìh÷~s¶¹Vm·¡³oÉÌLB*`&C\"	©ƒC’ÂÂš«b³ªt¸MŠá\"BÅÈÔò7sÂúÇ1›öH“;·ËŸÑŸÌ7Ïãè‘£PuÏÀt\ræwIl³0Î`k0b Ôæ\0Ú,É©<Á‘‘µ\"p \n©ˆÉÌÌâ‰²ÖAC1m\0=fÇA£Ó“ìôkJ®Â…RA±v]·ºÃ.ƒÎ\\Vy€sÔ¥€œ0$ ~	¹=I¬’ÔÚ0L‘(©«=NDÌJrqSVbä“-‰A9M\0,ªÚWn†áÄ9,Y0—©T×·Y;ÒˆX˜¹j ÒÂz\\\"‚”ÁÁ„a\'3Ô”HÚTºóùÜQëêÙu\\§WËÌl[c<ÈÌ\0ÖådZ:ø4/Q‰ªjX¶×µ-km`(˜NÚÚ<\rÜð¾‡qdÆý²$$æDÎ\0`Å[3\r\'Ñ|çÑ¹ñé\reÇÅ@0–¥¬	™‚ÌSAhÅ«–™\"ˆ˜NH3#\0s0púö…\"Ô‰ˆTç­Té×ŽÒ¦¤Ëb¶Sª°Úl«mÆö<˜Då\' B•4$³DDg‘\Z™\\2LSƒ¬€	F—V´Ìbšåkj•4d\Z“[à@½FÂST›–MKÙKÐÔ)¡,’ä&üŒifœY«fF‘Œ²(°Ô	B	MPäÐäŠ&Z,Ìd-¢šJQ4°¤NH„Bd¶,MäUœ™¡™ ! e{U¬£*Ù@à\rRîäMOÃw</qÄçO|DâÈf\npY©À1nf%ÖzG›z76)¬øøñlHa§ŽSmc ±Êà”jm--0ÇkUréNÂ•.ýÓ9±‡$PV+Ù¤\"B,×ì47ZæCz.¥ª¶ŠuMÖ½\rªÍz×[~Ãì¹ñØÎ.rC @B%0q“™$`±˜N\n DYe(ÊkZôZjœJÔÀš`Èµ&¶¡krÁvPð…5l”Ø¯,]ìTÎ	érZ5qF‹D¨‚B,Õ³Dbñ¬j,‹%Ê¦a1„VÁ²K*b&E1`È2bi`¢3$ S1bšjÍ(E½fÐu„Æ\\4\Z—%¤Ø®åR‡!·×NÑjxÎ¸á»ûJr:;¤g	ŒÍæ|Úô–a™¨HyyzSŠòÏIvÇ<mæO>9l\0ÉDÈ0$ÆZÆ°Fq+mt·[%Ô½¨¸´¡H9×Ø—]åÍï	0Í1êm,Y,Tt}/!­9q\Z¶†É¨Õ8)iVÁ`ëìS»Ûv^iÛa—FP\\X–a\n€zX3	MÄ©LMTìS¤{SÌ«R$Å½sÙa,a\ZÉÕ×ßN™œ¾ÞVÁ©n2+d\0˜˜J›]\r®ô§.S˜\'%ÕÚ…9QlS FuìÆÉ0³–Y[ŒÁÊdJ	È<Ä?3-Df D8`2ri„ÄÂ&bÍbmÕÙ/C“@ÌËSë¸\Z—­•l×°ž)¨	KÑ-îKêxÎ¹á½â˜ºò&GGÎtXñwl	ó8Ù‚`»	sI%±6_S‘’ÅLJ\n2CœØé­õiÒÏ	\n\'_°†j¶Kw\n¨ÞbjDVÍbš¾¦¯Ç%”¦0C9®—™³Q	«×¶îi.%ÅN\ZK\ZeJÀÕVë4ýž3¼‘žLŒ†E\"Xœ†Œ„Ôi#S¡i4[µZ[@\ZJ)m©Yl­W¿„–´Tu·ƒ£j›[\'sí˜è[Ìl3[wRµŒ,W’úÉµ«6–b@êïSYZÅi§©ÉLÍmj±¦áÉÚ&•¨·!VÀÙc[° a‘‚9Œ”ìÄeÌDÂ!J¢h0LŒšB$ÉÌ@à0r±0[VRëÃ4»5m\0¢¦¥ªÖ&¡NC1-ÏKªxÎ¹á½ÒÉÍ»\"bjÇ¡çº,8{ÙyœbÕÈ\rŠ¶Z¬Ô½f³Ø@CHaŠC Mœ·T{:;C¹9 D&Õ³ÔYc*•·Ú¤¤=ôì\nœ_9©#˜Æ‹3\0`ˆ5lc@,RdY’f)«@1,Nr%…\"B,ˆeW©“F—%¢	æª®T®]VçY\\¬•Úî×ÄMÍnÔej­¬èöüÎõ±©µÕ[»§ÛëScÂê¥”M^âÖ¦¼GbxMV\nv\' BÅ0§%¨C«E½f\"“b„²]{u¥:»âŠÖÁCEúŽ“a™È­ ˆ•±7ŽeLŒˆ*Aòð†XF0Ñc0 ¤-ËÀ%èbhˆÉ¡z3•4lW±4uš,”X­-Ï­j—Â÷|\'adNý™95 ô\\çEvå——Å$¹z$9NÚ­bá‹‘[E< kl€‡,Â„„Å‘8ÅÁB!f´Øå1¡’Î™ÔÁ@³#‰jRå ¢`dC-H!\rQª(i¸&)‚ £&˜²ªÖ·˜±S³m¦à¬mô×ó‹+\rŽs\\íÆg=·°¡åšU¬Øi®†¬ªÅ½K’êºA³¢Ú,K†­Š7˜æt¬hb]~ÔìW÷R¹Õ5)ek5¢šµWeÕPKl*]-Ëö–U2@Ä’†6]±È‚2!0`˜3Z”„˜àÁ59˜3\0˜Ì!šZ–˜%	¤€å¤„6+ÚLò2â¥Ší‹!555¬ÕTëUlµÇð}ß	ßÖY¿dNej=;ÑáÁÞ™Ç8‰zÒ¦£¤sÐ­€™ššÖà	)Ê(7#9	LÁA˜›KŒ‘ÄL!ÓHfD2cMfÖ-€™DàI5B	5”Ñ&“S9ŒDHK~—sFÚîaA¯;kU}„¶)©bõ×t¨&%mÊª\ZÕ]l5›\n/3šé‘³’Á¨9³ÑÒÙj{w¿ˆmr€³{YeG@±LŽ­”Í\ZË0œÈF—}NÝm†¹û¢m~ÊµŒ\'z·¢ß\"	(ƒÆ,¤„XPÖLàAFd`DŽ\"`nQ,M‰€®Õ2i2$	³VÊg4«6YA…!¬ôKkêÙgÃ÷\\7¡Û““·NDån==ºÇƒÑWžo&Ë5Ø:7µ}ÚWÉšG³rºWÈš¥ºFZ9ˆ bØ-IA„	ˆ’`j•(ifRNIÈ­}9ž8²½›<Ã¯yïç!æS˜Ô©ÕÐpU‡OcNå·ÄŒÊjVÅ‰²&Ñfc»–ØÈ\001ÁV·_w§@ÚÐ&—³R[e9*H\Z°eK*U~U×µRÐõ»J;\0³hK—%h¶ú­¬«­a¢±¬©‘âÒÛÛæîg¥‰óÄFd¡ÌÁµ­R6uötn§g.È˜¬êòžŠµÑíµvuèêAÐsó1lÂmNWCw¢œ²ìÖx¢\n$ˆœ@V´ÆÂ\Z¡0YË®bÅU-¤ÐÉ©¬Àb©˜!*»•5–«Zká{®Ðí‰ß|ÉÊè!ŽLÌ™NcÑl3@oMï§y¦ñó,J9yš80a@Ø%AŒ„ˆH\'›âb¤f	ßë”¾{wqw{æèöz¬­=¿›t=”ÆW)%éA-¢‚A1˜ÊÌ[&°&²f%¡­eæFB0\Z˜j7öÕRi³¯}»P¨Ëu_[¼‰¥hT\rW\0}[AT¬kÛÂÅ»³¸©°Ã%AP‰¬º·:¶£°§l5k·eÕj»Lõì&Î†÷›guŽw†\'—2EŠé²5Ú[Ó±*öS­Ú¤Ip17NeÈ¨Æ_;O}¤×eu<ŸPVÇ#š& 9Jð]KÂc¨z‰Mëš`˜èìsÕ3Ž¹š]ÆPJb’`¡s4˜”Òòq<ššä¦*#i)jbŽÕ[Mr7qÃz=â`[k™8÷ˆ˜žhÃ)˜“E˜˜ÎIB`eo=;Ì=;˜@‡›œ˜¦Ö`ÔÊå6ƒ\ZQ.aMXáML²bÜ9‡\"Sˆœkvr×.Ž¶>_´#]ý½6ær50	‘1	ÈÀ)ˆesMHÈe‡™\rB™q\"C­ÁO[{UÑA@nïµËú£ŒòÛÒ•Šô6@D©HbÅvÝQÌ\n]¢÷YssŽšæ·]*\\Vk¬Ú¥\"z.ë…°ÔÝ¯Nêª±&N‡e«ØLÖ†Ó+£\'\'‡ñ½¾‹M-o¸þÀ™Ig£CÍl¹\01O4{ºç:-&âöÝæbç>çCWªË!ÓÐÖÕr…]×¹4º½Æ$-Ð}Êz<ä…ŠÃ€-‹4ëšN+ Á¦KUL2iåSYL\\\\Ú©l\\—	Ýðž—p1g¶¹1|ŒÉçŒÌ3Â-L\"\n$¡1’·¾Ÿåþ¡ÇÈ¡)æç!‰‰ÆF†ëÙ´ž¾¶+0‰\01—,	\r! $Ç2òÌ©ÌM|÷Nº5®~Ó{•93$%¬u²-~Å©’À)¬,L˜–‹0Y*™B&4ªJÓôé°!\r;T®]ì¬½2O3˜Qd­à\"*2S\0O$^Êl5G”j(\Zºw·XÕTÕ±´o -UrÅkuB£.%µZEõ/61Ïäs\"‘hs]Z,h,ÖÙ”MpÁÊmHƒV…0ªŽn	ø¤Žg¡çuÕAtµÖ»	‰1#l{âè.í¢Ã,`”Î)ªC# @ÔéãUP@ÇM#‹±ŽV–*j\\—‹)ì‘¡©¾7“§&Pì¹¨ëÖµ–˜\Zùµ)×Ë Ò­Ã«&Q$‘,ÂÑfoæ¶4ý};ÿ\0Eòÿ\0FÃ0A†Jˆ™mÁ6X0‚„XŒÊ‘Ù,N›|LÅµbÎC°C¾Cµäºm*ÜHå’²b[ä³%…#-ÍaÈÐ¥¦¨ê{jö‰äKAuY–l€9\'å[…:ûV’Z»Ðª>Ãæú6ª%‘J•ºéØ×ÛD’vÔ‘	.$#„*\"©N ûÈ<±]è.dÚnB9’>Dô•µMN«DÐÓ¹%9…;cíé4­¿;ÔijjM ÓUZ{Ä•°‹Ùe Õg0Ì€55 ÌÈ9E-a\"¨Ôå!ÌEŠš³4ü8¤ºö«ËÆ(ÇeL\nšö+Ú—“J¼C‰ÌàDä\npmŸƒ”³“,Ñò½Æ£¯^iº~ÚÛµvç&-‹B¡‹š~a9Á0(‘äHƒ¦%ÈdŠs9)k‹Fd@äà„9˜ÅÄdÓÀhæ0GZÇ;MÙ®wFÓ^àK~¿ss9ÕjzízšjuNšÆ¡ŽÚCU-‹µ¢‘Þ£¿Âkl\nŒç|5IºÚèZ4†VeÓ\\µ¤±jœÁbÌIUmÐ»\rE¥ifz÷©ü™F‰´vÚwº]¤\'3\\`Ë”5lN£(+KÞ’Šsz\\\0³$¯–2ˆÌp:]æ–® 36ÜqÄ*²Ë¢Ø³#›YÀIf0VÅ!‘\"§5bÅµCya9©Œ\\Õ´˜ÒÊí\\°jXµ5wì!ÓG9”•Zå)e3	áÍmf@œ¦ƒNÈŠS3\0²Af@\"¶Ü*u—ž\nˆÄš€0¦\nhç&” ÆG `˜š‰”äPBÃS‰²FE™ÅÁDÑ­ªi“\ZÑìùmeË×atíÆh°·¤¬CkZ*Ztì³ÓTê9‹Ñ,4i¡¶“µ›I‘¼½LÆî½e^–R¦¨XK¬50*wñ6§-´.nã:¶¤pÅ|õ•ïÑ±Eyf¦ª_Yòºqóµª7)©cJëu‰TÊû(bœ¯\"ÃY\rñ‘Q:}Î¥Õ$¤º:ŒÑÑÙãŽAq0@™,±R0NƒuëMmöè1Ë”ƒ@l51¥-‰—lbZ°P†ª¸¦.æ½šÖe–¾Í…/0^Ýª>\\ú³<¢GêåQê+%óbõÎ1ÙRÁÈ@f@Ø&µ84¡<·¿W¥ë|ê7ìí«òQO­»ÂâËÓöÞ6È^Ð¾´æä³Œ\nn˜–„\nEx¬ùÿ\0K¶Ûê|71}›«à³nžÄ9½{[Þ{Š}Seã7qäõáåúžnTòýª36‘®úÍ¥eÒÛíyhŒúvyšzÛ|ƒûxþ7éú-OYkë±wKÝi¬#{É}9ÞèyN…õ›ŽSmz–ðñUÙçº\rÍþx£+‰ÓÕWÑ»KÐL\rÚ}FyËÃ…Î{m=}“¸€ÓNòxA3îs†ÀîCŽëfvûM6×‹–ÃS\Z9×l7Ût\'ø°ÆjY#,X±iÄÄ…d°7¦j5ú»×{	¸é7ã{–0Ð,³Á˜‰ÀœÈ`Ö–zAö´íìF3KT‡µL¡)b¥Ù˜*H ™jb˜•œTÖ²‡¦\\¯SÂo¯$‡¡‚P¹‹ \0£	õKZ÷—Èf9âÈ©<–ÎsVËždš~—­‘9®Ñ“IŒÅžLLç™Zãëâ^—Ðø·£qy½Lsr;3*F3$,žCM+r5ãÑõs\"o«3!)ÌÁæd7\"Q8ÏKÍtyã½¤KŽ&¬Œ›¦Æ³q¡ÊxÙìôs3+YŒÊÛqÛòÞ‡Áãèiuó—7(}\':ôónã‡o¡è4U[©¯LdÁœõ|§Wj¿w©áò¹Zg_uDòý°ý8yNŸÏ±äÞ¥ãºõÄÆv÷LL™‘8ÎL	ÝÇé¼ÜÙw‹‘ügQÈtk{i¨ét.DO& 7&3ŒÅ±Iá5JœÕèÛa®k]V¶b6Ñ•±ÊÔ©¡‚b$,(˜%Ó/[C¤E\Z_Š»@YŒâœ”ØÕ=¥!‚©†ST§!¨Á‰ÚS“p‹Ú©Þié>A×ÕXH{:³33‚Cˆ!YÚù¯¥ðc“9Ïƒ§&ç# cÐq=½³ž®NB‰ÈÇS™Š#3\',˜ÊÞs0Œra/[¿æÞ“æù\r˜˜ÀWœVçÊû}?_=–ªõzY™˜”dãy9‘9OQËW\\]ÄòýDra5ñ¢74÷ÙDó]G3“óìÌô=)Œ—¤dåíÔzžúãÉáÈÏOÌÞ¾q0^—­1“}Q‘‹9Ì…³Ö~ÏMÙå|ÿ\05£{úúèè{4VƒØø÷£åÏcÌ{n+^È‘-ú2&\"P³Æ/§œtÞ§Ëôœ|­SÍ‚*«¢³œèé^²ó4MKjJ2\0±5`êukUvoÐ÷Ó$žôl¦©±M»=ž‚ž®î|ˆ¶N\0d¹[ <Á­m\\¹K2rÒ•b²mrŽ’J2ZHX•ž\\ÓjÛ5SÉ½Ï»ûàHw¬ÉÂ\"DƒÀv½[È½C“‰Ærr›Ö„HB&u¼î¤g«êdä_\\äb™¶^±/1°ß«ÎæùŸH\"ü^:ÞOÐõs2)Îfzß‘wÜÜ}„ŠxüÎPWº·9´„3ô^n÷ä\'3§Õí¿Dæàæ­îO›ƒã=Š¶›øÌluýž†dMh Üyn}É=‹ƒQµ,ååžc¥æïo=ÌÏGÒœÈzLdÖ½?¡ùï ùþD5\rÃ’9Þ‹œÓ_6˜/GÕÌœ¾¡É‚f2Tff\ZznQÞy¾2WvTùÅî´3£vIé\'>œÚjûý<˜›x%dL,ìvÏCŸ)ÝÕ¶\'«7½åç©yNË+Q0ÐÁê*ßJÝõeªuZßZÒí2Êyí¿9®–e9¦¯j\ZÅ’‰E½xã_±*­†ðK—•‰`JÈ˜\00b1lX¤½Räeh\'%¬=i°Öm,„‚Uc3*PQ\n¸®Sk©õ=L\Zœ˜’\"bB@Àgßp=F9wªr|þ7˜R²XO%Öp›mÊæg¡èæL_\\Æa×mÏtg‰‰jrËjñÿ\0hòÞ¾Ý&duú™ŒÎ£—Ýåªhw<·›úÇtíyVõò¯óf­¿>—W±ëÈ<¿LI(‘&qÞë~IÙéLLt÷Nfz—ú\'7DjošÏKÌk·™—¦Q˜TÄåïÔzßùÞ<É†™Ït|æšy¡mlwz:)ÈÛ¿21)ÈÅ™t{ýî—OÏæì=‰ì0å.k¨Òá\ZúúêêÑO_|LHò3X²Üß!Ë™¸›f÷K´Ï-•º·yy\'èóì_g^[ªTÞê†öZ;±‘ÒUØuV\rÊ#SVm“+mrcO~6r›9˜åBˆœ€\"Å€6½¨HÅ˜¢—\0-õÓn4¼É–‚NÌÌ\\‚›¯+Ì‘™ë{s˜ÙÁ3˜ÞF`‹kª)=•_—Âã[\Z!ÌbüûÐx·æ3\'¿Ð‰È¾©ÌÅ>•Òp]çâbÎ2Éd3-Þié~iÓÓÎdOw§™˜ê7:mÖxz/;Òs^Rm-};î‹±šÝ²4·{¡Ó«Ñ³]°âóñ‚J@‚B§Ž{uú1“}ó™ƒÎÿ\0€ô~“K»>?KC¦æµßÏÅ‹ô=	Ì’ã3/£¨ô>ô7ÆpãÈ\Z¾¸©Þhl5Èq¾«æþ­IËzôÔŽ‘˜òó½Jyçê¹AÇ\rµnÓ—‘‰utrü·GÉwz3\'£²\'0q„.¥ŠÅ–ûNœžk¥åþµÉ’Ìã—•w9ŒÆËQ´×të­G@¸$Õ\"ØS½ËÌmÂ¹Õ›H/R‘ç+‰û~q3cjÏ‹fgD32(STÑ¤SÅ”&.M€„>¸šjhVné±gfDîÎtœ.›rÙ™éú™*#¢ç{\\y8¼µRî@Â†		^¯sC½òøMªj‚/‘ì5~c‘žŸ«™“}9‘\"»ë¾+×òðw™‘ÅæŒd¦Þ7±‹¯8ÏD=6ó‚ô2gœl;X•<ßO£Œ5ÄöuÉ”Ùž@Ëª¥Ã+Xî{ßõN~ÁDóqˆš¿=ôR½¼ä}%zkçeèØkÔî³<äÁ™e<¯UËk¯Ÿ¯Ñõ#fN^Ý? ùïeçy;\r_ß3Ï-Ô÷±¤±ÓÍÅ_G&L»Ž—U¡ÃÌUmýìM{ç½zÃµ²£Ã<¡}ó½ÿ\0™ìïŒÌéïÂ{[j±y$ÆD¨µë~GëÜ|RG/&–ŸWGP1Ù±°ôi!ÀÂ¯=­‘ÏÈ»¢©{kkoª6\ZÝŽ©}½gk\\q˜˜Ë2(œÀÉÌ`Ä„µ9.BÀ¤k[W.X²W±Y„ä°K,Äë0\r3rÙIcé¾AÓÑÝèÌH©Aóÿ\0Råâá´Ý_)¥Hëe…uÝ·šzw–9Ff\0	¨~YG¾à}C3\'§ÐÌ‰K30]ÏcâÝgŸÝÄ¡¥±LDÁzý…]-{¾ý…F£].êºzÓ¨É{\"Â1/YÛxÇ¢ñy]sr-“\0K5ƒ\"32Ë0Ù<·SËk¯ž‰¡éÎF:Ì+UÑ¸Õïhùþn‡dë:Ž«lŽŒ5{]û²wÅc™…­P_§Ør·‡Ùú¶%Vë‹«oi:|ßÁcÏ»¾»ÐÉ‰ßº:{¹Ï›A¥ßho£2Eå9•Ÿ\\ò?^ãã4Y­ÍÊÚO*®§‹èéß¢e¡µ¦\ZÓpE·Œil9O±×Ú¯9¹e geÙ@d¨ˆ œÂÌÀdÅºÚÆb‰bäØ\nùœŒ‚Õ0\Z›5Ø-E€\\H¦¢NlV²ÖŸË}Î»ºç#:»$dDï[óoKóø9ŽÑüã[ÈœéÛ&0mö/õŽ^]œáró®QŠjÆ^gé”uÓÊbÍSÛ‰È+2`™Ì„·~‡äOÃÙsE½áóVÅœÌæCD“ek)¥¯Ûjvë<¯Ùù\rúùM·5ßômÃV»GNÉÌÊ¸(‚»®ÇÅw|¾w§Å[\\^tÁ@Šs\"c/	Œå:Ž_]x\0!ô}L!ÜÌï.:ç?ŸIÝëó\\®ËWÕq>v¶kz6¥z‰wëf¬æ½Y\"Céµ›üàóøíŸO­Öù\\Èéêô~‹ˆï|ß1²Ï†çíTô½<ÉÍz£Ó¼ÇÙ9¼ÿ\09Ðï´]Ñ™S™Òô^êü¼z=¾.2¼¦ÑÃ6.Cªù«7¹òú«<?N-ÓÈÆ¯èú{×›î<¯uÖ7”ê£=œ ñÈ³1\ZÇÚ„äâZ˜È(&jµ×õºt#o¯¸=¶da„<	¤N\nq™ˆSÔì!Éiv*ÛLb³Å²\\¹\rkŠãwZoOÒ‚×L=osÍu^oŸ¨òß[ò­¶®@}z	D—…çÝŽ8÷,	áâÅ4GbÑ™’=o˜û6Ÿ««ËqÉïõc39¢30EÙqsì®ó_Fóü–d8›0… \"À’Ê{\'×ÝÇÄç_«™˜ÖfCs™‰Xôo1<8ý y~£‡Íf-“š„†jL	“Êõ\\¶šùôLz^¬ìuØ§icEãé›ïõŽ;sQzÈ¬ëôÚoçf3ézy´5OÍz_ðy:­~gw«‘˜ã¡ôï\Zö>/9\Zý‡Ï™žŸ£™™]ö\'õ®+Ë´ûÇOo/CÔx…Žš&4è±ëžIêÜ¼Îç™«Xluëµ¦»õR¿=“\Zþ{¸ª>U©¯¦»í¿1ÓÌVÐuT«°¯Xl:M«è¯Ó¹ËË‹RÒ§p Q$$\nÔ_æ/kû½vå%	føœ”åªÈœB^›jÚ¨Òì\"ÒeZÕ&€Àâ¤Â¿2\\g«êÄÁ3À3õ=µ[^W›WÍ½+…×~\\ÔÞýD„Êö†ÄžÂk?7Î˜‘‰Zf\'\0ã©Óy¯²Pß¯Çss§ïõs\"B\'1gô-Ö’\'?f±åþ›Áåfdc“2a¢ˆÁdÆŒÀq<O¶ó]=ÞkŽOo¥#1Zâ™sð¥iÂ¬÷\\§Y<åR¼°êK™ÝaòÆcËu\\®»yîdú>´LJŒÌËèÚX²ÿ\07ÍV÷ÏýŸú]ö§ª|ï2{ýXœÇ´1mSìÜw_­ó|O)Î=þ¶Š&(/fñVçågé\\<Ü¬Äö÷æNVýW¢r]g›ãp;uë:vÙiÛËX¨—ßm®ûˆéyy§ÞiœÑëhlè‡¥³ƒ«fau6uÂŠì‡sú·o<nûCc¹ÒnñÃJÚ—9é@¤7§¢z=s³Ëh²23PÚ×dÉÊ•%ˆ,¤‘ˆš‚Y!&/Mµ-Õh-V´œÕ·U¥áÓ9ž—‰ßNV3=N‰j¶Ó>šB>W˜<ŸW¥»óV-žŸLÉ¦N	^µ²åº¿7Î!˜Å°,ÈcX–¹˜dq=Ì^¾\'‘çý¾¥xÉ×hœÁÄÆ\nzÞK\"=¬yÞ‹ÍñÛqIäÆLÃQ“	ÔóOWN»x»:¾[·Ô}I^p0#W÷ÜS§5³½]d¢«·ûn?iŽ[þO­äåpÛ”l#²Ž‡½àû\\dÇOOÝp}§äM\r‡5vÿ\0EÈ‡1>—³™îHL^ž{ey^™ÛÓÒô}|Ì‹yÝðLgÛy¯¡ù^\\ËÈžŽ©Ì¶oéÛJÖ|¯Ïôw4^—ªA1w›}@åŽòÚÜ“²èu—¶É²fKn1D¹2Äp!s‚ž—²¶Ç£®×mCm<Nº¹¹µ6n-5ó»>—bÎ±ºÖ^ ™Ù+˜fToÐE;Õv®¢\'&b»Ò‹Y1Ep(‡˜55.CªØªÖZ©q<«e-\0ª/8ô$éèLÄ÷÷‰	)Î§–î°Ë§0/?Î\n7`¯lg«×îD„}w yw§ñq\Zæ0Æsd¶-j™HÖb)É€^Ò]xýbò~ïV¶fmÓ‘8ç\"p­‡¬ø¯¤òðtã1Éçd§“\"É†@æ&J5‰~CÒòÜÁÌ} ÔÙØj¬o—¤ÐMƒ’¶Eº×^Ä¾ƒY!–\\•gmË¯›ý>™Î¯HïiÕrÝ—ŸZ•ÍfxíyŒOGG91=¾†feiŒY¥í±~_…Àh;?Ñö²&)NãNâýÍ{¾1-wÍÎŸ¥/¸½¢o‘Ähw:žßhc%«]w\rÞãÁ«>£[–UoM­½%…žÓ5i™Ý\0±÷LçwaÁéïÔÏ­ludrÌa´µ Ûg˜*ñÕ·¾ÊM!²C{\r…{<Øà¨KbUD\0×z“·5³2.„PiØ­n³•Û¥u<KÖ%èN—÷<7wnfgOT¢Â\0Wæ„ÎVË_+<‘š ¢JÈ˜*ï¯x·¯òán	|¼¥ÍUôãÍC®¬¹Y¥Õg/¶Ke1‘œdàF«e…xÚ».7Òö\"s4¬ÌÃHè4\rœ½¨g<Ï†š´êg•š®¬ylP<ÇEgSµáäQhkÒ¯D\nªll4ÛFÃÐ<ëcÕ—aMÃžd+´Rš4–Ûj#›§¤çv;²ÛóÛt^ZîãÊ½ÍVûY–	å{ŽÞ²F}O^bqí„$²ô[è³ÅãÐóo`ò»G#5èœÌ­wüûW<ÂBA=Ÿ!è¶GEyü–ªí.¿\\2`#i«ÉÃÔù]•LxŸAÕ^šäôû\\—E©Þ)m„º“ê»ùç_jÚ¶6¨™1š}âí4†ßV³m†Êèx¡¢`Ú•,·N2Œ%‘LrÕ¯ktæ(dAhf-Vœ‰¨†-8™oM„Ú­v£¥±SL©j¢®+—Ùk½>üÌÍ6Ì‚æd¬Ã&fc30©È’§Ò<ã±Ê{ f¯‡Ï±ãþµæ½}ºì˜éìœ‰zgsÃwYcÚfgŸãfDÅüÛ<“¯»[™ž„fIY™‚ö[5mù~-ç>ç¾®fgGfDÃ©õ¯$õÎO:×Õj¸x4ú>Ó‘]Zµt<Êc®Ú&‰îëôMf·c™brÌÖRêyü§ƒ®ÜzÙØÒÉÞý»;Kæâ³_¹Oagx§’¹îÇI1=þ¾fcÛ\reé{\nÖ8<Z¾qèü.ýzh(ß«2r¶ŒÌœ …Šoz%ÕãÌu\\Q‡	­Ýéº}@‰Y#+6í´¥šÁQ#ºêøÞÓ—Î¡Ëö¼ÂÚ-èÒëQ*‘,c«-,†Ö¢ªÝÝ:Ò·cRìÉ\nÈP«fÆ$×,ñÎ®¯ ’‡&ÄÚL”ÕÒV@Å-£V@¢êªšöbkúí:•½)^n¸ŸWÒÈœu‚ˆÒÎóè‡~²4Ù»Ò·™U>§£«k›ŽÞ¢ò”Óxã­G/è4o^\"wú-ûÇ¸áú˜ŸF;ÅÌŠCk¹ÎŽÛ<¯Ôünºy‘Ûèæa:Ã˜öKg™ârÞué¾eÙêDætöæd:ŸXòEæáêááò5Úþ„[å5ýøÉu^Ÿæ]=bc=]¹ièyÞŸ;¿åúß$ó¹÷:>~åtÌÙŒªmhÙ­·Ý!±y2æ—§ó±æ;?<ôÝ³ÍFÇM¾œ,Ä÷{19•¼1g9zØJ8<&r}»M¸8Ìêôç\"kQœÉÇ$MGs¾òþÿ\0—òÍSŽsQ±Öuz£™ÌÌQƒ+æSe;×}®Òkqù6Ò/™á#°à;;ºKîÞÓN›H\r?G`47ï‚IËD§]q°:Û*Öæ\'¸®®¸ƒ†^\rµT3Œêî¨h’³r­¤åg«AUf‰\rpkE€’¥VÕkRÅ.S—é¸]/•ÉÏK¾D ¸(´Qeª¾_–Ù•ZVÕYåþ›ÂtmÎÈ—¡Ô&H±YÜ~sæ‰·j¾,$\ZÑ£[´¢ë’«Úëwìî¬ùO¤òò[ä:ÞE@uœ~ïJŸ0µW£ÐÌÌ×£2$3kªîsÇµÉ7ÅÔù?³øÿ\0g§\'¿¹­rô½€è«i¯£Ûµü—sçù\ZÚ¯©K­æXß=Ìo4}Žf\']™Šç»á½_›“cÃw%ÃçxÝ_oå4ß}FöuK®Ï›i³äìÞÛm¦‡açss>ÅçÛþˆÛj«3m¸bêôs3/¦\'2cÐv¾kèœ5\Z–õºW «uz3‘/XÈ#85ìã6óÞ¿ æâ~Çˆ±3[Wf§o©™˜g™§¾Û–9®™]QÎ»zõeË±*wáUòŸEó>žë+Õo¾ÖýkòXPšh@LãÅ]¦„Î„­­3ÆWz Ç<œlË£_°j™q)i›‚Œ@­€›ã	¤80d¶—úW‘tí“ÛÖQ˜k›Ýež]Í;Ô¼Ï4Ø:mKO%ÕhvÓ‚‘?O¬L^™°ã{^/0YTÖ–E‘0KU…S,.«ˆÔz?›õz{~§ÏžOqÀìuŒ˜ÉÓ§318œÆ;Öùã‡ÌlaÄ T½¼ëk¡ëúº¨WÙðBÛió7ô1ÉÇ]^ë€êù¼Í˜Ä¬Ó¦¸u§Í&þ†d1Öÿ\0Ñ(Ýó|wË,\'–éù}uóØ˜ô½¦ˆdsNDßVÃÔ¸?Fó¼Š:•x³QÕh÷éâJ3£¾br·‚‚KyÖ.ÏgŸÞÖ\'ÍÕ¶Õuúy™Ñ°ŽƒŸíòæÜ&Õ>N]\r Þp”6š¯CÑÌ˜Yff	þ£å¶\\­f±rºŽChé…õÔg9¾ÖÕtp›¾—–·±m£icZÕ¹£Û¾ÔË›P{(¬Ê‰Ã\"dZ24ÂH‚3l4oFÛ5Ð¦ÌêZ;«0ÁŒFK45`øÂiy’›D±­˜zŸööNfto9™ZÇ ù÷©srn¨_£ÁÆö†5Yè|ÕJ;uäSëvbœ$—«ø¯_ÏåwL‹î’l	#b“N]DU[w¸ÀëO1‰Îßc\"pœÌ‚§3›¡ôÜ8å\\>kD…ÌHš9.;×xÞ®Î6¬o¯“˜™ˆÂ#§Øp÷2ó6;õ4uÓ›zYè;ž>£v§\'ošßq>š…\n=·Íäç¯íFdN315¿Sè~yè^“[êéç…=OEÄï¾‹2{}\\ÌÇ¬0	G¡ØYñø´¬s}½_é^m¿LfNýñ1“„zW›n9xý,ø^§›’Ëµ;\0ó­>óEé{Q™&9™…3¢çz¼ó^“©æˆÝƒ§Ã;š+º‘z9R_/&¿„Ü/³¶’•_¯»s{šè£+ëìråÔQÞsò¶—x½ŒÎîæ×]Q.E€´I±8¨MFôµ]­®‘,u#Î‡Ÿêd\0Ìç‘ˆ„ä3É4³ÅƒŠ	¯=äýF¯O_œç¢Åž{ž“•¯›{/?ÓsòåKU9òq„²»BeÕ»Fò<ž—¥‡G›Ç¤¿4¡ë«8|óÓ9gÝ+“a†$mˆêªÍÒÛk-•æUnÒîö31ÀœÞo\"8®Ë¨¿ÍÄ¶¬¹ù£pTá-ˆ³Kç~¾;ôø”zVƒ§¿”ÍŽ¿Mã0j‹2ÜªqÔo²ãâ}r|ÜŠr™ÏÏ•ì 9>{Ô4Êxê»Z—Zé5½¾–²^`±/èš¯?Õ¥çš½ˆk·™Oj{vpùÝ.ôâO²dÎÚÝ7Ÿ¼ÓÅ·W<ëÐõZW–»nîz\n30`0ç›´\':ôÝ·œz‰Çæš>ß_¿¡Ëæê¼=n4)ŽïY³×6s]Fu{í]Î|G«ÆQnb8­}ÎÖºnÆŸ£ß›j›Y„²Í‰Æ“mšf›­nSÈoùÛ÷¡6ì”YRÛ5‘1±\np\rMÚÁf²°ZzD=Ùœøª\nf1L¸Ña¤­;YÒ®-‰‘%8ÁŽjÛ©i8­b»ÀAdIZåK‰¤Ä˜`JlÖ³J§è(¥ÂvçAmÊÐx’¥,7H½O{\0.äÊ©`M3(’Â‰Œ‘nf¡›B@Š\']Od­nÐ!m\"-h3ZY‘(œ‰bZ§ÖAXK™­°ñ\rV¿¥@¼Ã[Ýð“®ë¯g>©¶ã{-uÕ¯m Öí$Ñ®‹ÙXs¥­ØÐÓEìôUjú~gd\"NÊ±>9¦›.rBzA<òIˆ;?Tó^¥Áó;ž{({F0ÛwÌîù­`ïiö>«ê/«¤Ç’Ä¿™Ã-Øðút$€Çœ×KÇÍsº­Í>þâÙ*æ¬šÇFRêÏH	„‹Z-Ë£>O¤±¡\r¤Û—s] û\\û›¸šŽoz™„_åÁ‘0ˆ™¤If§!\r!sI„ÜQ4“˜Æc{ëš¶ê[B«[®2‘”.FSEºÏLHÓÅƒ\\‡ZfA9âg ã›ë§Wg¢²®Ç^š_›¬Óì‰g%\0£M‰rZ`È §!€q)Ö\r†R	‚DfH“ÏôQU!S‘8Œ 00	Ž°v/xwa]ƒ[29ÍÊk@C $¶³‚ôîP^k²«g¯ú·úeÞ×C¿¯®š+z­§F»DØ>ljBçZF¯oSM)¾€UÚÓ³_®õ+Ûz«*èãT×z¿+¬&<ó¸ì¸î¾yuú\rÇ=xµªíE¢ç7ÚN½)ÕÞìvª{ÍCµ:Ž_iÈóãSm¬¿ÓÕÙm¹.¿‡†þLãÏ£Ñw:ëÓŽµ°­ÙÑbÆ*Á¥XI­­é°ŠïjÒ¤í­<ó¥g|õ:EÙ¼ÍV¿uQ»;´»°£&Il(ò&&$¹(+5¬´•9IÙÈ*IŒ™hjØœµl¹¯n­”æ¥Ê‚™ÕS«Ýç1…tÅ Ø¥vg\"Im[Õ5¦ÎELðÝ×4gUo}\ZÍž×\"-DÆxCŒ˜È\05\Z¶\nD Äƒ0 0œÌ(ÀÈ((Ã\0…`i(y¡Óê¾kRÊèˆÚ–—[°óÛ½\'­Úà;®=Ù“œ@¡š½­@óMyÃFw7¼åÌç×&Îtjßc¥º½ÙZUï4\ZUš¥µª–Ÿ¡½yj{ý$*ˆ«Ì×Î*TèÃJðÈÊ€§cvÜï@¹i#£ÒóÅtì]Òk¨nyÎ6¨Ž«2©c[½«ÚÖãå·UûmkK½¡Òe–ãI†”ðºþžŽÄ¸ž¢é×*Þ3°¡É„Å´·RÃ5ÌØP«ôVÆhVS²o?aWAíç‰D…“Œ˜äÖŠ%mâÂÐd­;\'SX…’ëJ§±as\Zî?žéëè´JŽ¾¼ÌÂF\nó&ÆëžU¿ä76]ã©ÜæÁ’%S-Àj/XÄqZ‚çûý€¹Ü×«¡ÎvGÑtÞoÛc‡``\\cD†–dhùÎ»=.‡9ìÛ~‹9Ø­:-ÿ\0Ÿõ¹súÈðyG1r\\õîC»×èsžÍ6ègÀègGuaM¾>[M£7;{:Òú+|uÊ[¬çöUÕÕõÞè|\"Y™a•­$5§r	q7õ·±Ë²íüÕ¯FÂcf:ÛUïdÚÕl4k[ß›õúÚºiÒk¬%N“]ÓÅïË«o®Ž…‹g™ l®FúÇŽìN^¶8ÏM9¸;]Ï’sÞÚ–ëUµ×‰>ŽŠVWv¦Å=öëŸšÇ9Ój³Ï^;mŸ<k÷ô6ú*ÞCéü¿oO,Ûèíí~ßI·KwW°çâ<%Ä¼RÙHëeg@úkª¾¦,G(ì7¼ßGŽ0`Ìb&%%\0 `M,Ä‘€PIpá.H¬ÌK‚ÄTj‰R¼Øµž‡|HÎúÈÌ:ÂQ@LÎB‰(L˜#M¯§xÖû=C¸ø²F@f$<ÓèyïCÒ,ÌÛ»303µâ»ŒpëgæøÎ\ZYCåøNï‘ìôz=\'aMaçs°×õúù×r†xwâaæøŒÆy÷!×ñþ·9™¦ñ“î;Ÿ6ôÎo\Z^ŽsŽ§£eéÀnz`N¥ðÈÆ•ÆùNûG¼Ì  Ë¤á×l~C¨ë99Ëoè^[ÑAè’Åtj:½Ž›}6ƒQŽµì‚õ—Æ«ÄƒŠ±pþ^,;­<ëÅbÛŸM|q¶žŸe­Û· ­¬r£O{‰á\\Ñåž½¬ú1ßK”„rã¬Ý;X¦Ö²†ëK´Žz¶Ûôº{‡f»AÕQé×Mgaš[6Z»¹å{\'\'J\'à)K–É\n°†kÜ;¤ÛuÚN×]²‰ØæG>E1\022…fJ H–\Z¶õ…ÒX$Š|Så»t+\"}Df%)Çq0èÁA¾BN0JØ¦6câQ*}©òZããnAaÌ„eÏtÿ\0£êLNk×8<íø~ß;Èó¼wcHçöœöÚß³¯^¯j,LEª—`9Ë\ZoN¬J9¹Î\'çÜ‡]Èz>ÔæF½3õ-ô½>û“È¨VF0«3UÓ”à`cÆ®seÎ\\œ ù±Á1’»Ð¤ø¾_­ç&5[ª›8§[Ínºu:¶£GÕ|%Åï/ë^—híÅ­dZ—¥vá¹ÜRzc1çúÝ¾\"ÆŸiŸ\\ô¶öZÃ2Ë,3KGÍ»«QzŠ›„HýSÂ§¾·çö`Ý¹ÛÇ9Ëô\Z\rö®eb÷7¥7’¶t-jlÏ:IºUUÞ–¡ŒRy “ÀnL˜D1jt:×Û7·¶‘g.$ 10œ-©L&CCë¼b›äe‰`L¾O…ßóþ‡vNOGX”b‰‰Ù±î~g’ÚÏNq_…ôÓO\r–·Ñé9É®€(‘g¥ù·kŒö†¦ðù`K4y§=Ðsþ—©“™¯^fc¼íø~ç^¾r<ß!Ù˜ÖƒC~ÿ\0Fº]6×‰Öú=v¾t§n48ëc¿äºÙéô1óü¢œÆ¼ûì9KÜÌ‰ÓiîuÝ?`ÁœüG‰[	P6´.¬ÐäÕU\' ³¿¿ÏˆNYæ‘z–ÑTÊ¬»M»ëÛ[¤é©Z\ZÎÛC`?æ5—yÍÊ,¥µîÂAn›*xó`´ÎwßUYN¯q£Üégf­…žk+éy¥}®l%WmyÑ¾³‚^·dÄlùÚC5×YzŠd·¦Ôîùtb›c ³¡Þë.]uIŽSµum$êö@P†IªÂ\"ÅAJêÐÔ«_­]½–©®eXi:ÜXK¹p…6¨3äñ,×Ä1v«5]èmÌr¹Uå:ûU}Nø(›éÌJ{ŽÐññ-¾w™(jDDOŽâ»¾ÑèdŒïÛLôÜÏAé,YùÞ:Ø&a è9ÿ\0KÕÉ‰Ó¦2qéÏÛãÉÙŒ›ä»2ZÖm+Ø[Î}Î{½L‰Íú²3/\\ëùÃo@Œ7Ä,‚gŸr!èûqÑê»•œ‘·9UU·œ¯2j®«ÒØë¶#Qí§ùíûíÊÃˆY‰!Àûf‰žy°Ðu‘ mÓzW±Y›épê¶fYVÌÍµ¬Ô—èz¼£ìgiw¯›*ÓJì°Ô²ŽÇDÖõèóÕt|¾ªi£\nœ²]*÷iNh“2²©3§E¼i5n	ˆÖWÜs•v],ÎµÛCÓ¸ä	°þ3¤è×a­-]5ÔX%¸·N±H;²£…%˜‚M`\"}VØtrWjÊö9yåd Ä°#+T@KAA@ÖÀb$HÃ[š¬Å’<Š­º¾§|LMtæf\n}Ï}Ý¹Mó¼¸K2(”rü}Àz²s:;bbTçA ÞÍúY‰y¾8°ežgÏôÿ\0¥ëÆdé¼Lc¹î8~ã^ÀL<Ï%óI/SQËùÏ¢yß§™‘Ñ×™1[O_Çöòú\'WçxÛ™™\'Ï¹¿ô=«]#¼^fáT¦*.V¾Èa/5oy–|ßGœ±fŠ\'s,(­šðÕê´»=Fšìb•ítªÉ\Z·2J!!±ÉÎƒX¶Õ7‹4dâÅ°F*-Æºñmym¼ù¹õé¹e›üÝõµÙ­gFs¥Xj¿}pâ\Z¬Ì\n§×~¡=÷<ë(¡yUíìq›§Ö*æq×ß«½º\n{!xëÆƒ/]–VSUà$Ø‚ÌR+zq”k wOAr«¼`3—r(NÀV´8[Ô€‚„fD‡\n¨‹%¤ž\Z<z¥ªÞŸ¡’3{ÄÄŠ}Îý)Ü9Ló<É«j¨ß†¶sÁwîSÑÚ%Lï´[È~–kw›å‰µæ|÷AÏú^ÔdÅÔæek¿ÛaÍÙ	Gä:\\ƒÑòÞwèžuÝéfdôvÄÄÖÙ×r†<}Õk™æøÅ0\"à¹‹ô½Ìé¹™|»è¬¥…ÇØÎý¹Iyþr$D“5šÄÐb˜s£Ý·•ìQJ¢lÕéÛœçû>½z[t‚ËQ«ØV›2ŒÛŠ!1HH¶wùæ¥©Þ3—Çÿ\0[qÕz@ß84ôW¬óòµ±­¯ãSÒÑì;)by¨‹U¬&tõ1½ìgD»®‡9mƒ64öZ7[W¤ÉRï(ußZÐW¬æ”íŽ®ÊËcMóœk¶\Zåë¥Žo±¨Š®ÖìÚ8È<T:\'Ñ]Íh6{Ê»*«ìeƒ9!_W·\\ÖŸk£Û½.(Áe‘.bDxK°\"®ô±¸0Â˜ ñêÖªú~„eôFL(/Eó¯EÉmßVç›æEk5“°³[9ž»á=‚œÍúò3\0·ºüŽô;Íò…€Æ¼ÇŸè9ïKÚÌ›ôPŽ›\ZûŽ#·Ï>Ä¿7É±“*r\\>_Î}Î»½<ÌÎŽÜ‰ŠÓ;C¯Ç—¾‰7Åg)Ô ~imô}ÌŒ¯31<ìxî¯,;ý&¦‡ŸæZßñ‡Zú)sÛÈæx’È1—u8ªÚU\rHöÔ5€ÛN	Û~KMnÞÔÝ=stË\r²«ì#\n‡¾f8rÖº©ƒ_W¡Ö«µÃï5×¢_;«™þ¿<egZ½ýVÿ\0rˆî–Ep¡ï©u*UvµlÎ{GÝWËïyË{^Á²¥s”ëí,†¤£±i6	Â­nU¸JÞóN¹gÌt:ëújd­ŽyÓ[j³U¼ä:ªÒÆÇžÞg‘#Ë8X3&9ÁœÉuä¦K\0(Há¦›U^³[Dc„8EVÕ_SÐ‚¾˜‰Åœú\'ú.+xqw˜Hx ’Õ7Ìðß	ßÔy¾ñ“Žç{¡ßDúKRï7Ë,ˆkÍ9þ‡ô½ƒêôM9¯\\æê3;~#·žŽÂ<Ï%Ã9R—¡Éòþuè¾sßêNftvfFV™×ò=~<ø\Züß’*oÇë­ž½™®‘1“˜§3 Y9‰fF\n}WÊ}W›—r3œ~ff@fd†¿QÐéÛ¢ªŠìëÚrûmé­]msaKÑc\n= Üáá][º‡3´IkZ>GÑ(Ñãw6:<ã¤ª«Ø-iÈ÷Zk¬Êöº÷&FÁ€aB!—èÜcÆ¥¥0€¨Uå°XÉH+ßS4Ûr«Sf¾ÀïX[c ^ºë»º«0J¶\\~ÑÕ«õß6ê¹B«lÅšŠÛÚÕgfÌãž\"¥zvßÍlô½Üê3ÝN¹òŸ PDƒc0˜„‚$ÔI…„8SZÕfìAc@@ÄxýKu=NùÌšêŒÌ3ÏFóŸFÉo„×æùK”²ùŽ»á=¬œöÈœzFÿ\0Ÿßç—¥5ló|é–¼ÓèyßGÖ,ŒÓY‰Â£¹áû|òì Õæyf&¥MKGËù×¡ùçw©™™Ñ×1ZçaÈuøq÷ÂaçxÓËôô]øÛ÷úGÛÈœ×HœÁÄÆ)˜É˜’\"bQž©å~©ÍË·,Î?0fÅš¬ÚÓg)JÅ:ë=VÂt×IfíÈ{nÆ­ˆóÒúÏ-Ë]u~Thsª½Ë(_¯G5Áú-Èïu;q»é^kÒN\nõ^Þ—´Iìì®–âÄŠÝ†Û-@^M…LHë’ëaX\rÒ2–üg¯¾¹Ï“ÜÛÑÖûIÕÚoÑõÊ¬ÑŒíæ\n”3]ô¬ØDYÄZSBè:Ž.ÖÅ:nu«ZÐn×Y·Ç\"Ì§„)âZÂ9NM•^†<Öm	!èñú¶êzžŒMtæÏ¢ùÏ£c;ðj|ï0Öb9Q\n|×ÜðÞfÎÖQ0õî‡}ž—a\róüøÉ\0ón{¢ç}[&\'M²&gsÃ÷a×ä‡™äØ‘š”´>_Î½Î»})‰ÎžÌÈÊÚzîG®Ç¿7Æ’‰œòý_\'èûS‘šï™˜,ÉØ_›ÔÆ:ŒÚY“C;ý±<WªèzŽ~kñ1ÍÂ%	jÚœ!Ú¶´ôôº÷Ó´³Çk¿¹¢Ýr/G³ZÆÜJ5Ø£S¬ë9Ê¢†ˆóçÓØ¹©ÍuÚh<Ò;C<oúßÓ×æz7í‹Ey\'µ«·Y5ÎíeN¬)«™|­B}ÚfX½5B÷ZÄ#M7{E¿,\"«õŒf«pZVñ´Ý¯½z3ç)õ\Zòâ³ê…ÈS%X%&IM°\"Ê)9µªÕ:½í.æ3`L-ÉrÄÕ+”Ö@ÔÖÅ´1N@Y‚ŠHtyKU}?F·ˆ˜3ŸEó¯FÅt•.Tó¼Ö­‹\\¿ÜðÞ\\NÏ\'1í½÷<=,ÅžwH9¯2çzÑõrr4Þs%Ôvü?qŽ=Jüß\"ÎAR[Àå¼ëÑ¼ë»ÓŒÉèì‰Œ­§­äºìxý\0|ß¡Z:|ß/¼Ñz>ÌÆf›äÆ:^o{ž\"/+“Ï¤ú8ôÙôüßEŸ3A‰Ë7Ž@LÂ\0™SF[ø9¯§e5úD£Æ­÷Ê\\/q´tsÊO\\¦Ìky\r6ô„y¦Ç]:6è¥NàõRÖÊuÄÕ‡W`·ž_è­Ã%Þt<þP<®çbž‰‰¡éèÔö¢¯Ùmø×j³éuL·U-Ó^fÁuÊfPúîµœ¿mbtÕ\\,W¶a(mœ‰ºÄk§1~¢¦Ûoìr·Fûzmº)\\EÔV¹RòœÈ5+!ØQÓRO¬öâ&[›Ú’›±‘”\rŠö±&©’Eg¡é×z,%Šc§1¨È”y[U}OG3&·ˆœ\"}Î½)é)Ü©æù¯Y@\0±Ió<?oÄú=«0=”ÄÃÛ7º=æqéLYyÞsHqÏ˜óûý¡êÌdë¼fHgmÄöÙgØA¯Íò^Q4£\"C˜ó¯EóžïNs#£·\'\"´ž»‘ë°ãô\nÖyþ\"j¬ìèÔi7\Zý8ÉÊ×#$3¢ç:lùºe¼y<ÎCam÷»_Àjf{¥ékÒwuè˜`zÆÓ¨¹ÍtØ´å×ÚWwgUÎ^µ¶³¤V*ÆÇA¬êÓd|¯E¦—y^³•ÉÕÜinôm¶:/Œ6Mê,:)´tœŽ›ÔØ«fRçtýßçòús¾šé5ÍŸV¾¥õÝfÀQé¬m¶Þ¯?®gx\Z}]E1ê›jµÛŠ;ö±×7.º#]L®iÑ«u©A¾àL*æ²ø‰ÕU3xÙŠa\n«x\n…ªì²ZÂm¹rºNÊÍédc.SÂ¡Œ¦&™-m¯d&½¤±Òir$AVÕ_OÑ‰‰­²2ÏÑ|ëÑq:ZW¨ùþk`±†._3ÄvÜO¥Ú¶í0BFÓ¼Ñog_HjæxæPt¼ÃŸßè}/^&3NŒÌ•Úñ}¦8ö3\ró¼¬b]IL_Î}Îû½(œŽŽÙŒÊ×:þG¯Ã¿æz`àò<ð;s«}«c®éõbr“‘,Î›˜ê³çê…éâòj»j¼oÙ)ïsr—*q<!g<ý5ÝozêîÏ6rûîk]jõ<ow_’èx¾2âéÜôº©íõ•¬ôî;§oÅæñÓkµè«jš:^ØµvE²šßÍtrz§Lì®h\\çw²Ž¿àîpsw—kØÛlU-rw:»³Òõa¥ùž÷u¨«	Û–•[mZÖy¢¥ú™‚§ÔÚ÷ú±)«°¬hå<ÑoWº®g¬°Œ«Q7¿¡l²ËNg7«ölÆ\'^^•Z;˜¦¡¶„”„>ôÜ{Üî12i9lš€5¡f4½.AÖ°†œc,[W(ò*–ªz}ø@wÐ90³ŸGóŸFÉt”îÕóüÖ	cLüëJÍd£è¨¢r˜—¡nô›Ùèô7)¾_Ã¹òýCÏz^¼ÄÆS‚ÎÓ‹íqäìZ¢ó|¼ršÐã9;ô?<îõ\"co¿F§7ºWA×ò=nyz\0y¾1kvR/)Óõ¼—¥íÄÆi¼æ@§¨åº¨Ã±E€âòá°ÍAƒ …µBda3‘£Ú­:öuè¥oHôo¦Ÿ­à“¦ÝGÔs9Ü$©tÖÞ±Z‰Úôœ–ãž:JmÏ?›™Ž}\rù[­èÛTú»à^?!‹rVr»ÔXvµm—1×ë8¹÷]/–z.J²í£³eÐÛ*ô&ÓÄ¤‹\\.å ÅƒS ¡°ªé…\\Ùs}\Zák6´v…Û\\ó…KBí5mWv;FÅ+Lˆœ@à‡ZÂÌk}KBQÀ³*¾j¶$³åÆÉÆTÕ4¾(VR„±M\Zl«n›VH\r’òÍoGÎz]Ù#:tÆH¬‹¼àï­=v³Ëòr½hüóXôz}…15¸DâæÉ‰t]G1ÝÇGLô;ÍòØBU>mÍvüG¡êLdë¶fCÒzþBöyzÁ(ü¿Z¦5˜ÎCƒÝé=c7ZM¥>O¾O?5ÒË*·[zøøÊrIóîC¯ãýns#Mç\"Y_+ÒeÏÜWfËƒÇÉ„_>W?­ænïso—úv\\’bÅ*;ª*¹m>ËEÏÖÎ+{Wa)mzM—=Ö_Øá®ôÜ—.=V×Ü§{s«ÙR[©ÓVuï[tÖ’l¬×u2„liE8ÉÅHh~Ú¾ÊW±«§ó¹½@)ìú÷Ñ¶•í·a‹”ÁHˆæªfBÓÞRçé—ÒßÑî\\×‰U;võ{XŠíæw«KsÏo”–¾ÈRRlÙ)7Sbf!M„\ZDmH6ËÚ§2:T;e0\'6IgSQ€É¥a€(À¥…Šö*Ü¨Õ“`Â9n×<»¯®¡DövÄf,Š\'+«{Ùy„sòû!ycÍØðÑS¦ÑŠFpVNõ)írÓ§;{‹‹u‘†z?.öŸ#ëî§™=y9®Lbÿ\0wä¹ÏÉí-ñãÏ?TáùX×lÌÎŽ¼ßè:ŒùZ°©ìöœÇ£ã…˜`s`D&×Ÿr!èûy™šo™Ìjñgxµù+a\ZùS]+ŒªX¯g†]°×Ï£·gÝù×£qyÙËôú,póŠ/»Íè\r]†ÒÑ›[Ý|gèŒ±RŽ3¸ò©ÓbÊ»¾Ý¦Ú€h£h«õ¶5mHÆmO¨³Ê5:þ¡|xèéºíNG²æt­ö¼O\\ü³«ÒrEÞ‘îFºU;öi#{\rùÈzue|»Ég»´-[n)F™Ýòå¾¬W;³ÙØL³Q¸œ´”÷7Þ¨±…9šíˆÀìUjYb¥s{:šÙ•fö°ª·zÅ([+ZK³%ê%.Žb9ó5„L±5=¢«f°YŒ–BØ(G-ÔcÓÈ\'y¢ôý,‰Ç91—Ó#0²ÉÉHFqsaf=¢\nf2bk¸Z—Ç?³Æg›æO/Ô-ßŒGIÍú>¬ÆN›ff(ŒÌQ™0öœÈns!NtüÎ(èt!×Ìï÷Ù>w’Q’DH’<û‘ë¹KÛÈœÓhÉ†ND©ÌÌ‰Á`F:û¶3ƒy™èöõç>‹Ãæ;kÃ—’ã}GŽ[ ëÓŽœ¿U™VÝ“OÓÏjý6ò#Ë6ûN[¢Õ·ñÞs{=[]ŽG·ôyiTèyÅlhíU:NÇ“ÏÝPçoâhç°[?¯×r-YõžW±Y.ÍÕ³Ê½]1<¶Ã£]iÏ7 –iËcÏ£_fi­m§ŸèÕ{M?;îc,¶ú4„³.,Ó…NþŽäiÒÕç7õ‚]#[µ°q5¿e’ÑkûmQZ=7JØ-v^t6:«­æ[¢\"9r6ìYrà@J\01jjb^)­f²vg”‰BBr×ç¾’{éâ¹Ùr]Ý‹ÌÍ{$f\'2ŒÆ@ÌÏ6›ÐG¢ÐNkÉ‚bo°Z–G?´æO›æÈ–|ÿ\0Ðrµñˆï¸¾ïJ®fiY9\rÎf=s331g“k·“Wß”ðy™9å’À1$yÿ\0Ør—·™™¦ñ1äÆ(˜˜dâQ,„,s2MzŸDó¿Gâóc2¾ƒÁo¸]z•*ÓÓocÎt±íÅpm:¥ZbÑµƒÕv[\\9ï&z3£»ÑíÞ{î[­å¢u½7uZ}7_Äç<ÝÃO]f”óÂ*µ³æý·mn«[½+C¦åbCŒR“‰Dõ]J¯®N­ëk¬óÿ\0ASÇîöœWM¶õ+Ìn°†žLÖ‹šî(i¯Õ{‹\\¹“ÕßÕoÖB)kGÍY©®û:û“ï-SMŠ£&¶×uÑš,rà)rÁmY¦§!‰6µšì°3’ˆEbK7V±i:ý‚Õrï¬;££Åí44¿&ŸSc¯&³êsžo]h²Ì´{©‰òÍg²Ñßo)ŸR±®þO¾ô0ËžÖNcÎ@È9/MØG›õ!ÛWµÕÛY\'~JÏ\\¸£Êz>Ä1Â_Ÿ6f`‰\"$ §Õõc¦¼¼uP>I®èóÖ¢g›žšZåÇªª>uƒÕÕs\nëQÍHÀÔnÀVQ •m¥.;¬ÖßFñìª²NÉ•Ñšç!Rpv)ë¯:®qµÓ]ÔîGné[Í5Õ=•+läçR.U—eL+K½ùÞ¯Óù<ŽTF›6I^˜^ÔùGaÖújèåoNÕ“¥ô¯ÒÔ§Õ\r¬ÀD’nüÿ\0Ñ¸žâi\"ú®yþ3Ø´3­KoiWr@¹{|\rE}–ªîÄâìÚ¢šI¿Ìï4Ôõ›:Sï*Îs|u»iÎ+Ù#0€½E.Êg>r±‰‹kY	Eš£{Ö‚ˆªk5RúÖ‚,%;&¶Tˆ1#!ÁBr\ni„Ñæc!/®‡5jRåˆ\r¢‚†ªÙ®õA!2$9AŽ‰˜¦é©œ!Œ„È„š[#@Ä0à…0l%|æ£]»²åz¬óÈÉ…§Ý,éJ\Z¹!‹beBß7³E–kú7©zòR¡u&ÐÕT²ZmæJÖîÑR’DÇP&2´›*z§*Ï\':ê[«-ðXÕM6ït|gw–üÝ>†ª\\ý—?OñŽ„=Múòº´E-Ed|Ó:\'K6FÊ«6²‡CÆlò:Nk¤ÔÄn*ÚžƒUº§ÑÕ…]“[M†‹eÃ€èl+]ë·YoÐÝØB¦–Ã”Ú\"ÍŠî2´P1%r»RmU´G*€{¡aºzÝÍŠÄ 12ÖêöÙ5ì Õ5¤uØ¶\'K‰Êö«\ríKœ‚,WM‰}q‰fàÀE“k•S\'¢Ë&­ªfDšfDµUébk<ÄÁ°Ä±ÌA@ã$C –›äJ¦FpPHƒÈ–˜ !åzº7~wW£ÎîÆö\\÷AÅÌ%“–y3\r1iÁ¯:–+§JV24Ó3-¤ÚR€XajªÌ‚fHMH#,‰läÎVõÊ.nx­b¤»Y‘J*æºžÖCNÖÒŽ—¨vˆÙ#%Ãq½ÅhµW»¿cöëÕSfÙ9Yb£y¯½^î¿èœ¢ß´Ùøß²cÎy£žé5ë§EÅÔ{\nÚ¯3IÙWÓôhÝŸ7Ñûm\Z,Ã‡Ù²ÊÒíÅƒB…±Ù€€´ké¤„›é\rNãå1²bhZ¶°«[¬\r8&ªµNN¹¦MCÉšÖuÍÞoÍµíëò\nÞ¿\"»ãZ>ÈM9ebDšš–ê§jÙd\"ÍQ<€ØFæ«õÜõk×ÒóMGW¤VóùÓ^ù¾y•~¥³ñ¢ˆö˜ó.¯Ÿ“¢S\"Ng&‰‘™‰d4¥n#†ÍvîK†ÁöyqØ¸Š]8ÄãÄÃf	Â]Mš;+Î½íÓ}PØÌQ™‹¥UÌ\\0¬Ç€†M ®âekV’e’.é:)›íÃ«f²uk*5·h¶ê»ÔßÜ5-^ÝZëÆ®+µ£ }+\Zê•k+u:`÷@tm™Îí4u®?’wÕ·ÏûCUK‘}/é¶»\\£—ç}+aøc½——zðwwZ½û;IàöüYl¹Ž³«§:~Z÷Bëlyÿ\0m‡&»bêúÎV$”l^UYHHC†ÑW5/U…“Ó´ÃÈ+jCÁ‘oK›e[u` ™]ª°Š¤ª,W°ç9Ž£‚ÖùÉô½Œ‚d\'˜‚=Štû3ìC&µ”ŒmÓ¶(­j°0éÛaòúnW³¹Š˜éëœÌu)ÈšÞ\'1,‰‚7^ƒä¶¹ù}Žuû/.2pK,ÄòDÅ9˜Ìá;¿1Û«Èžÿ\0_\"aÔäb‰Ùk\ncÚ&½Ÿ/Ä!˜!ÏÎ–{}]°ÑiÊ‹«­Ñu¶¢êµšvÞUd”Öˆ›-¥qtYJÂ‚¥Ã¬wtíá	DêvÜÍÒÝÊuzlì©.]dVÃAs`AàëôouI>~>[é~kÓÝèÖ(o¼ï3NÓÈwÖqûVÏsE\ZíKo»á³¡›½ºú]ï˜úG›eDæêÎ›|ž“·ÑmÕÄTßë°ï¬!RGÚ›d;ÍGA¦VtôU¶òß\"Íµè‡Wq«f#±…0‰´õ:¶mM-é¬¸ù LF¦K¥­[•ä$Ä¸$+˜T>­Š“ó_Hò>©ÆO«B\"[a‘2³ë6Z@áÆ-aÎÄ9Bt¯TµXt9Î‡Ìzºàg;½8œÅžf`fD†Fem18–Fa‰m=cÄûÞ~NÊ&8üÁœÄT`QÌñÏXñ¾¯C33¯ÑÈÉo31FDÀz~÷‹±çyn§˜ã\0;š=îvÎo{ª¼+­¥¶¤OC×•æK*™vI7À’”9\r=cQ·1ÜÝÕßgÐ¼£»[nÙ¤,ùwÜWIÎÞœoq«ÝÞ­¡iÓœ[\n	m•g]1²çØl»Hƒiæ½²*õ]_2Ø1{-qµÝ XŠúnÕþbÎÐ|\'uÊuK[ÙcS‡?l°,ðPkuu{ý=é¤ÖoyÌ{ôX½Í2+´¶Î¿qçÞ™¬£ºŒNT±½¶÷Aº¼*9¡žrÂbÀ:`Aà–á€ÎlelW1b¤XI$úvê±í[©ˆ5G.‹WÇ½3ÌûzfFzýÌÁæd’<ÛRòXäÊËþNY\\“J°ƒ×v½¿?Òú~®dæ“<œÙ#[cÒw\\Ü~GWÚ€<O=7Ïvê§“šé™‰µV+Om-V×Êùñ,‰˜54 ³Îy—iÅú¾ff½9™ŽòVS™ÐmyWâó¼/¬ï6šeÏ}.ëE½‘vµWiBÜ%åfH«uÞØ=ni•§XÕ’HSŒ uwª‚aÏl9{éëú?é3æÝ^Ë¼ø‹KSO­»¥µ~¦žÎi}í­ýS˜^þžÖ2_;ÓsíÝä;\n¬åú#v+åŠ8z½.¦©zK:IÓ§Úrýig¦¯j9±”B\'\ZŠó[\Zšû%«ŠÚWÏ©[™µÓ•]ÔŠ}:¸˜s:«\Z·ÐUöªêéèïéïÏ)=Ê@ÚË‚”&ë¦v†¶rsà±\rS,ÅˆmK”Ú²Å•Bj†Í[Bâ¸öƒÒï™ÌÛ§ „©È%!\"KŸ=#Î;L#ªµYüE\r\"Å[ž_©àµÓ”ÌÏGÒÌ˜­³&Øõ~Ò8¸Ík<Üe“9Ïoáß‰Åê>—·10Ôæekè]oÝùÞ.†òÅ›s“\rynŠõOßœ‰ª‰Œ*bae1’\"öOõN^-ÊÌ8ø\0­©Øjw§)•ô½½{Zìã%–]6¥¬&!ºàBì×Òß­±Z™eeUc«V+Z“\rý\0Ã€öKt/ù~!×:íÀY«cYz*¬Û·¯zÅéxÅv/”mõ6×Zß¡mn^UÞ’µ×Öê¾»m¯³Œ¡¿æÖ»Ý÷#¾áÛ¦v¡³³Ö_Ò,i·åiµ½\'\"næ¬ƒe¬^ÝÂúÚ›«ÅÕv5Þ|»cB{s¬Ûz:êwtuq=5ÝÑÆÑõ,ç‰V»„ÔiV+xb|¸àšÚK”QQ Af¥”4Æ¥¬DÄ %OT›•\n—”R5úž™fMkP8˜’3\'œ·üý©ÓÕØ—ù~q„Ëš¶«ØN|ßÒ¼Ï£]fwú9™•¶Lb]uÃ÷>–§!øs²`®DSó\r÷Eé{3y“¯[è>è>‚Y‡4²­žzïÌã3Ô÷ò31„ÜDÄå™0)î¸^—,}f¿;ÉX–*¥¡è9í»-]›vÑCm*À.è‚¹`zËqâØ;LZU•Ê•+Z9·ªñq¯Ã‡]“—­ì5Ïó<\"ALØ^:Ò:h³§5{]V¯dí{XÜ­œ³¢GÌSÚf£iw)H¶˜‡çšuW©·¥å{s¾<wôòTÆë;žO\\|Ê‘½\r\'¬Ñç‹èmä©tÕìï{Ð×f×CµíÒ|S/ÓØö}^Ãi9yßA:w§UQtÇbÊ¬œÝZË¥Y!žx01j¹ƒb†&ê}j“jÌj Ék$¸q«ÚršéÄ	G¥ß9˜ö®«¯Î8üz*s&c\rýOc£Þy^l”‰ìÔ²ªÇ™zg˜ôë¢ÌÎîüÌÊÚb`}yÁ÷¾w’–¬±Áù™S‚@0Ñnô~—µ1™w™8ôë}Ï½ƒÉ•aÈD$9á»¿-ß«C=þ¾Dá1µÕ÷Ÿ‘4âr7¨Ê^Ô‚+ÄCOŽìõú×7{¾¥v›ØZ]xÁšæRjkÒ5âš÷=ïŸéo]öDú¾fbŒÌ4½Qê;Á9\rK{Ôlµ·V~€–j¹«ºëØ¿E¶ˆc]°‹‹8É`P>OgZ¯5ÒþÓžÝç˜km*J1°&ôZþ¯X->°óIÄm‘‹ÕÓkß|ny[\rvvã{ÅÍ¢nÖ—¡µdì\0×MSsFoUdá3ØTµso¥Ú<‘ÇúUÍŽ‹c«Ù93žVÑRò[Ròå\"BÒX—M €ä·RÍjMbÅ¤ò]kx×çþƒå=UD‡» ó1ôgwÂzw7?§ê9}%eyÎfö}œú7ŸçµFe^Ý[I³Ì½/Í:5ÐäÇ¡éäÄ•ï®ô?ô;ÈTàá…ŒÉ¹€1G—h½f¿_¡åÓê@ïÌ#ÔXß/èzý‡?ÁXfL\rž/ë>=Ûèædôú9„ç®ùW²òðxªöš½ú\'3.âsz¥þc§ó<f\ZÎ3EkõZÑjº½fúêo‹®Ì«ÌgZ¯ª³R‡¤5¦ê±¼ÙƒÖJWæž—åûöhç¿ÕA´ËW~¾Ë>Mdór§”êji¦§gªÜinå»ÿ\0/ŠÔfgg¡›}OiôVu÷¹<ØƒÀ(H­gE§*…bvûWº.z¶!ª½b\"®X×%GË=g…XÕØê7ÜùPÞêvúti—Ðiöéëú.c¦ó¹i‘êl©².ê¢Ì\'­§±Dè’+Ù[©qágQµ®§Hëh×[%JÈ­º¿?Þ5eÉ‰­¡I,[e£$S´—Õiæ¦±1‡.­ŠÖG¬òßDó¾Þè‰Ž­\'3çë¾iéœ\\\\·\ré~g«‰ÌÙNL=îú¿ú×å9\\¼Èµ^Ì³ó/Ló^­´ÝéDÄ;(œo®ô?ïüÿ\0 Õa‚©…˜\"\0Ö›Vpä¹“-FD\"DÖ=/—w<7¡ëÎfoÕ™˜–ïÔøûƒÉónk¸áúzrc5Þs Ó§ï¼«Õx<Ã1<91ŒÔ£u¡´ŠÞms®;­w*·Ñ¸Ö‰éÝ>Õâ¾·Š¶zÆñðìr…\Z6¾E°Òöz™Ûî›Î:œ¼]®ª®ã5mªßsd|ç]¡G=ÛhúCã¥å{öFftt?Ó¸>ó+rÅù5‚Å¸¦B2V“–ïi^º›£kzšºÝÞ0òrž¢o#aÆz_%9yVÿ\0Y9å·‰ßC§2ìëÚïùîƒÈÊÕ\rŽ¿Õ¹ˆfÚVvZ•¬Ë&ªƒ,êA»ÍU¦­Yªsž‹eÄu/I±~¾‹QªÞl¦÷ŒŒåæ15´£YÍ(À‘b»ê5a‚lI\"­ªÖâøíî‹Òô J5&cGSÛóÝæSòdñí´Ìé²‰Ç¼zžö<üÝºZ¾5ØE€?5ô¯5è×ž!.ÿ\0N2b¯3$¾»¿à{ÿ\0?ÆXá‹XS\0X¦ªYÁèpL41\"‚‰ù·;n§«ïÎD·“‹Ôjv¾g…Íù¿«ù?OnLOOddã¼õß!ôþO?rQœ|&J&Ž†Ã_OÈ&\'Óö£2^Ñ9NDÖ±1“™Ž²3\'ÌÊ×¶ëòäÒzÏ—JÐ³4å9S‘e>?€ë9OK×ˆ(·ºî|ã¸æò·Ì`zO™crC9	Ÿdº|Òw)/È-\\Óªõ÷‰wt«öZý^ÏK¹F<þeÈzošÔmné¶œÙýnß£{ýóÊj±KmÞPd~ÎRå+k±ZQÑØ¡ÖY]ÙŒÄÜ7Âú¯;7ÌìíuN‹a­ºbæ)¸©Á¦œ,MÕ¬ÖiÄ&Äšúê+ËªÄú¾œ‰\"^þ¡³Yù^1ù?«yæÚs™“ÛÓ“˜ôÎ›¿ž~°¶×ó8\"Õ;@Ï4ôß3éÓ1žïJr2µœÌ4ëûÞ¼óüL[M‹`DµŠbÓ1`Þ‡ ³\"”	ªÚr—¯äÇ«ïÎd,òrÌ¯Y³9åøU<{Ú¼s§±×Ý9ôAóþ«Nû$|ÿ\01¹†Ök¶:ê¯!ŒŸOÚÈœzdf9ZÎf)È˜æDáŽVVÝwaä\'‡/´g-Ôðùi°‡D1MSåÈü¿HäúžÜA‘ú’z—?‘#cgË¦‚ékiìîa¨Qä\n\n\r©mAÆh{š•ÑÄõlºé»­vÆq½™åÎðžÉRóÍ–®þY[Ct\rú&ÛW±òöÍž³cÞBUkºÕb,S)	\ZfkÚ”ŽÒ©JÍ©i¬l¨A~¶9«8\rƒÒØ$šr\n[”åR\"\níE©*h·|Žšñóéúp&&dÕmÍ½R­º>OŠî/±çô¯;ÉÏG¿3$bY	{\0ë6žg	¶½‰—y¯¥ù§NÜäÁwz™•¶fI}{ÁwÞ‡‹`ã–5-	†…/Rm¥¨\"¥€b‰àûÏ2Û«žÌKÚœŒ˜î‹³Ïë2|ß^]êÝ<¶fwú™.óg¬(ÏÙJ½/Æ3¨fËVïÉr3Óö§3äd¬³ÙaxÆ{PãÏâÙíÝy\0õüŽÚÌNi×™0#ôŸ3ÛcËêXó|†-ªrvÃ˜­ø(˜õ=‰…š.Wqâ{ëîù1«§‚ÜXA:²ØÐDítyÐÜ]nžëI¿Î1‘˜ò½nš—˜k{N\ZsÙé6º”½åRó6·¶Ômû‰bO¤l©úÔáf3’¤³0@äY(3‡;Iº‘&,§”1Š\ni¨ršad²¥Š¶¤¥Â÷¾YÑÓO ½C\0¡f]g\'è9ÏURÝ?7Ì-nÆJñØœõ}È\"c$[íºŽ»ó¹NÕKakÌý/Í:öçg·ÐÉÈ­³\'õý÷ÝùÞ$‹Ž\"êÖQ10Ö kºØh†ëšáM& …\"ñ¿Uñþ¾üŒÎßVr&sÏDó¯ZçäÚáG”®?¯ÐÖÞi‘>Ÿ¯™˜ï21G§o¸¾×ÍñÊFg!×luÎü“3=?k\"aÖNBÍžÑâþÏËÈyÉçð§Žzôu~Eë¾u£å³3¿Ú‘(k$rc×vîÿ\0Êñ–~¼ò½ûuÙ1ßèÈÌ,§}¡ì²æèU¹Õðp%µ˜÷þ\">7¹§Ème~š^d*½QþséúÍ\r€bù…õè£Q»%\"ÆNì­œgèœ£žJª¤zJßGÊÓu»Òu]ÆœÜžƒ	p;ŒÖ=¢ÔWV]RÒY\rZMÉCY;©xr¤–Ù¢VcDæHúïªËQ8Ê–Réz¯+ïüÿ\0·¯g«¯\"`EÑó˜´ìÊÆ|ÝTòr¥¶¹‚J$Jl½7È½_‹–þNk>ké~i×¿70]½Ñ“•¾dK®»¾à{Ï7Ã,˜Ë%X®ôLÒòý÷CèûSšm“.¿Ð|ûÐx<©Y¯^wÍ»;Ðö2&:;g\"g,ë¹˜ìãÅ=}nhc)ÌÍwœ‰u‘8§¨ôO)õn7$ƒL×^¤ïÈó3Ôö³21˜AûG‹û?/#%gÉçÑcÉ²óÏBóÝ7å\"sÒöó20…gèÝ\'7Òù~3TÕÎUü{Ôü§«ÐÌÌìíÈ!Q;ÝN]‚ù<—ÑG9\'\"w:9©E¢XÓ›‹>Çã¯ÇÝ²S«qsYK«ƒ–åƒf\n–¬z¾o²æ\Zó:}.…çÞP±KÊ®—²â»®÷V–ÑzšÙÓn´À\'iRMjìßmUé×˜¯ë#c\rÖ–Å8$\"PÆ*hšÄ&¦!&8©Êbš|I5FÕk2øWi«ô» „µéˆ!ÌcÚ@Åc‘˜³™Ìt$£ …ÜúWšöÜùuL‰àáµæ~—æ}[óÙ“Ûß‘1[ÎF;ëû¾¹ó<GfNxW±^Ê&&\ZòÝÿ\0Cé{Q9šo˜O_è>}è<>T©ÏÍåškU=OrbcMòbg,ÈÂó\'<ó™ÎDº‰ÌHý›Å½[›‹r³?=U-Ô/Èã3Õö²rc1Aû7Œû//—ˆJ@\'Ï}Ïµèäó3Òö³3ÌŒ\'Ñú>w¡òüVÁ„åÍsÝ/7ÓÓ¥£²ÖõúSfD¨Ì˜­â`–y™hÌÉç‰#=Ï:ìsïk=>ÑbºOÊ\r€bÀ Ðïè3ˆã}‘\'f¬O°õ?õn³z´\"à²®áIê‘¾­KR6êm§ft”„Å˜¥l\0TL&ÈÉbˆZ°€nCÔ+‚Õw¢äIœõ=˜*é,Q“õÁ!Q™˜³É‚if$£¡Üôõé~¯¯/Ì¹æÞÁtoÉfgwtÆem“õë;Ï9ô7Ä9ÌËMKÓœ˜¥åº-Ž·Òöç3/hÌ’zïAàûÞ*)]æóÇÍ\"sÓ÷c2jó#\'9È!ÄL&2q˜˜+2aÔÄÁ3ßùÿ\0O”z<Lyþ:é[¨_‘äç«íDä™˜‚ö_\ZönN`7Ä`3Ï}Îöèås3Ñö²&s1gèý;Ðy~3\"Q9ùzézVêf_NfA™‰fL= ‹1œËêŒÌŽXÌÃ<èyûRzêØ_šú¶ª ˆ\"jÙJVB8C„9m[ËLê’iåš»­F»¤ú•¬éP°€`!Š°4V¯°Bh{ L\0˜¦‹q‰‰¢‚–Õ14ämC•¡(¤6ëÓ~\"D½è!\'q˜IznÛ,yžbiìjL±ˆ×ù‡ªy÷GW>B}ºäH½JbKõòÖlü¯*Ï/ÔU³Çg3Ñô³3+\\ÉÊÚÇ­øÞß›Ïõi¡{‹ÏMŠïAi£Î:z¨Äço§™˜<ÌÅ>ƒ×ê6þwŒ7uåºk£‰Îï^2b®\\Ö|þ—Ï3ÅHYÀ¥.™z¯-öìïDäuvæLÎÃ^Jýª ¼¿	­T/ÈòsÕ÷\"cæ&/cñ¿LåáÞ–˜¹ù·¨Ht^K´åzûf\':½œÁfD¥é›º—<¯ºmÇ/Gæg¥ìdL:‘œœ}w^ÿ\0›åÊ.¢f¥Œrå¿æ]|æfuöfD‘“?Z~‡åù¯«j´fÉœd˜“EX\'®ãû>iO$‡4Ö]ª:W§v>;ì%ƒ…\"Äf4 B™È“ \0ŒLX3TÎMLH´8%-q87¡õ‚Ö`¹_›úOôvT˜žÞŒ˜’óe­é!z#T~o•5.TCLøîÃ›Ó~„½¹‡¤ÈË®ã¨à=Íól–xyV£Ò<ã»¾33£®c&º#2g	Új±=Õml¨ÌÈÓ¦c1e“êlWíòÃ´9Ÿ;ÇWz¿õú3]ó‘.£®ä»œ9;<˜óüˆ¬ÅÑy§ð}<¦dz–dÂœœ‡·¬my.·Ìð—¯Øk òŒÌõ½ÌŒÂ33&bc&cDæ`ò2Q8õÌ˜S—¨õùãÝG™ã;Ïûï*ééÓæOo¥‘˜îZÆ|ÞšÁÏ3Ê°¦) )\\Õ®¸æ÷ÓÍf.÷útvS‡Ÿiûþôë{O7ôžLš—×çæc+Xa5Î€\0±C¥ Þhih4Ý¯š§V¤\\lýŸÃ=9Ü½1lR(LÈÐ­ªbØ!™ÀLä*, h$NZHH^ÂBÀ’Ù¯òKóNÞá˜ôÉ‰zgiÅúô¬[8|Ò§vˆ9¨r)k6bïÈKÔï0vR2U¿UñßXââÚž•x^õ&¾=/7éús™\ZudÆO<æcÒ&%,ŒÊÖr\"q,‹E»ÖuÛO?ÈlLgÍÎyŸkÄ÷úù9›udN7æ^ÅËÃk\"x¼ÃS\0*±N†|aÏí§šÎg¥ìdf3\' ¾§Ñ<“×8|¥PØëyùüž&=ovs!g™0™“Í…öÈœ­¢\'C8ôÌËSë¶|LDŽñã~åý¾ŽFgGFdÅig\'èÜ<Žpù¶V`Ð¥èšµC`›^KéÜÝ^Žž‹E-…C–î¸^íz§ú®3³¯b¿\'\ZØ`tÁŠF¿CÔé©P×ìãËëoô\r?¦æ/åÿ\0\Z}É¶%émÑ0‡!XÌÆC0LHœ…G\r	F&ƒSeµ.CVªg!ÃwšžÞî^z)³œ.ˆžœ×ªò}¿>/j›ÍÆTnÓAºµ€¨ô=?!O[SÑíç¥|þtFß3è¼ßKÏÏÓdO?\"Ä—,yN®Ýéãõþ7»ÐäfÅ}5‰‰½\"bRÈÂ­G6}F|ß¢lÉÀ¼ÌÇäM/.Ðõ¨ïö9œé¢¯šž–Óúß!ØqùÄQ8räŠ¥„>j)\\*~-<z>·5!36:æ½›Ï»Ž~;šÝ•^?#ÎŸ=?g—ÎŸ&9œée¾dz`œ9ÂèéÌçMŽù¡êÚ£o¡ô<os9x02Ê 9¾ÔwúÜÄtÁG;>Vœ¿©ñýç\'\r˜Èæä²\rZ¤írlZóêhíÔ«áfd¼ëÒ´pÞƒ£ßV½-w$²pKrÂÀ`\"+[S5ºn³K¤q¼/¨yñ4¬ÕtÏ¤úŽûicTq01!YŠÕ„2PBD\Z•8ZÌÌM»ñ.®ËjjÚ‰‚E7&ÄÒ¬W²ç*Ü¨;¶Òšw)¢^“\nï®ùjjžÁ[\rbr2]Ó[5„ŒÄµÚ®ÑØŒËŠµn\Z¾n·VÛÓ‰µÒ½š-µ±P(zs‹@ÐdÂmÈšA“)ˆ˜!ª`5*hŽHH%LRÕ58jšÁ‚†°–Äfµ98[T¡œ¤¹È—˜SÔœ=-Œ*X‹\nA˜“#Áq’ž)‹±Oi	j¥Ø5²•p•Å4ƒ\Zi\ZZ™	¾s*SÏïµŒ´±oqz…évŠÍH½\"vL´¶†	@BØ#,©xn8¾3Ðù†¼ñ‹\"6Ûá>£•w\nbëFDÀ,¡€$2 ÌÌÌÁ+\"U43‡.ªÖS½add)­È¡fµ™ ³ZÕLU·Xlj^ÖS»EBÄë=-@¹,`-ËrZjã«ZÓ4xÔ¸’ÅµjcôµÊ@¦×Š¶$1)žLRY	K•±l8˜KD³êÉÃ¨†¥´N\Z˜ˆ˜0†\ZÄ±SVdJ¦b8,X­.\\‹™Ìr+rS6)ÌÉ­Q¥NµŠHQŒ»2%SS0¢„€Æé\\$\r3W&\"’°,c\09žò›6\nj$z^kt €Ç‘„ÌZ2A²\'S§å»~J——ÕèyÅë¹\r„/{°Õ“˜ØA	\0‰€2D„&8ÄäÄÑƒ)˜Õj¥ÀI	DãåšTì×r¨³ZÓQZÕf1©h§_~Š¦X[EQ™‰¥èx˜€>µ”UÈj§½\r¼ÁmP×f½„6s.j´¨\ZÒÚ– ã1 [TªÀ5™†Æe%šp$\0q™\0SRÝT3&D$Ð`)éj\'2Y™.]˜¥10¼U\"Ê“BÚ –¢À„âr£ZÀšJ[5jb*V2Á‹`ØbU*S•.Ð˜T¢s&†5š‚Â\\OKÐ\r`K ã(œ˜C„GãSªC™éõ-y÷éÞtMk’}« óŸFÏSŠpA!$\0f2@B¯“OSK\"a4\\§vD@m(–Äë‘\ncnµ¦²¥ªÀæ)­\r;ÔS{Pð¯1‰©õl\'0CIMSe¡@Ë}È¡È@ØKGdHn`ròb@X¶bA¬K;\"Öf@22ZNÖ#SV9ÌÃ¡ÊC2	956”ˆ%ÉzpÁ– ”J,%;1…J –9‚@	zZ™D³\0!ÈÌ`‰B!F	¸ÑaÍajÕÚŒš”ÄÂijY-Æ¦Ü ™wFf¥Q40jLÇ\0vÑÅ	¬KéHä³312! pk6ŠÄ³Œà½+Œ©ã8£}í^íYÞæ\n*Ç ƒ\rd&\0ÉŒÌ`Ó1’Þ³\nX$¹k·RØ.2\0Ž%ªÍKÓ˜\'6kYhkÙ¨j˜Â¥w^‡½.e|Ë\\à¦è‘¥]Èt¼ÃŠÝwT­NJbÕ=;™q\\À“)‰`0	“Œ”!ðBÐ˜ç3\Z@	‚f%,Y,Ñ†8ÀS’™äÂÂiLÆš¦&X\"ÑŒŠ&yDÒhd€\ZŒAm¯a8bÚÖ	\nn¥†@µ`˜SE2±]ô›—n3*WÅU$Y,Ú¶Ü¥NL»y#I…,Rúé¹lX4\0Ö`r­–§)\ZÀ†e‘af9%²IÈ÷œ/.VÓTfÏSòžæ_ªÆa¨LJ\nDØ1\"!!à‚À—5eN]!‚‰h»Bð*%`üŒiLY¦¸ÌLmÕ²ÐÕ·Q7X®úœ©nšn}g+b¡Z-FM×³580\'=®S^Ê.Kä|äi((™y“,Y‰f@$s%Û˜bs’-Dä Dà3F£Nf%¥¬¥9€!8k ÄÀjy\"˜”b1”²$@³0X	©ÔA½‘)¤äNŸVÂr$,ŒÈ.Y=)!ML»IF³N±¬å¹©uJ”jNàÁÒªQ3GNåt1@ìÂh19±ZËF3”‰mB£q\"6šÌE‘”•Ëõ|û<û“ô?q›m=™Ÿ¡Q¶[	\"H	\0Ù‰‰ÁW§AA’)ªÅK¨X6Ð(r—¥éÓ lÐØ­iÉR¹E».KÜ{5afVÍ1L@:Í;”µÖ+Ø–¢ŒkX¸ZØ¤á‹4YÉÍ%`C,ó!‚p@@B*ó5b2)Ð(˜k&\0MhÌ\ZÈe2˜Æ—‚iÈÌãSAYë46¹‘’˜šP%™„„°§ÉöU*ètµì’33VÊ,\'‹bØKM€Å\0ÛC„µ2ºvæ\"’Ì%Ù“,š–Ò9i¸ÔÚU¦\nhÒôÔ¦â	hrE986™14±f˜P˜Ä­ cPQ-f£qJŽ;Ì}O‚s¥¿¯dÇªv¾Cë±¤T1l\0#ŠjŒVbr VkT»T¯&‘ äÃJjØŠ¦°TëZ•\'Ð»JK.CéE”åØ\nN¯‚¬\n,Õ´•ì\'Èj,W}³„–Õ0,fEÈ-‚™Á€A`ƒ€€+¹oL£”5f‚	ÆL\n\0…0bœ\n1”òrXƒ‚D	€<¦\"AM­a9C«€ZÚ«\0er¼‚˜&\0Ë®ô¹956”‘5mVjlY‹1E¯odºöÆ¡ÊqJvFF­‹—1UMì™^ËKškk+bm¬úò\ZÚ¼×,È%±Ojg&”,Á\0*`Ky­”¢c\0«Ø[9NÑ8÷>“6þçóç¶ç[’;Â[p$¢E1\Z-ò8ÔÂuoR¸š&q£œ&Uª^_®öõB]½ÕôuŸ‘îù¹½*Å{|#Fõ)nâ+s]½mIN¥z„—è]7‹úwÛUlòåžCë¾=ÙÐ]?\'Ôtoè`qçyÈ£GI¾–úþW³©ñä:ý~‡ÒüÇÓ98&D¹ù\rbW—z•twU…gw¤ìT!Ø™uë{=^×Ìð3Ï=Î¯nrUÞ›e8Sq8ßiÛpýÇäGÚqHãñYézÞ¹°á;Ï7Ç©À÷þy{i7¼æÿ\0«§ÒsÎóØÀdÆT§ÀòÝ7\'èûNöö\\91mO\'’âgÖö»Nëïø<ªÏCpÃ8„ò=¾‹U™Ó×—hâŸGé|SÓ¸¼íâØ<üØQ¨ªWQ}þ–HÎ”Þ§’É¯h=ïüÿ\06Ï)Õê\\ùi ½OÕîs7›æ.Í¯=Ä—§èö]‡?ÐùÞ7Âöü_s¡YÕÚìV)nÛG¶ˆõ5y~;<{×üs·µ©ëôZÚ°Mû|õ\\þv¢Š8z_™t{;å¨Ë$X\0y’!ÌÁ¡eÞ3DÈ½º¶¤\\1Ltf3‹âz>wÑôC®äý.}?%é\Zl6îïWÛòÝO›åÆ¯gÎBóµÌzž–×®¯ÐðñóüG®yÎšh÷ú}\Zú£ëXò¸Ç=Ç;z§æ:ŽŽD[CÍót<ßkCKÓ÷tn9ñ„½‡³½ôÿ\00ôî>‘.n2[\0å^«å]=úû´w½ý9ulóüŽ>{ÙÉÏ\0óŸHóº9YÌîõ»ÉëKÏñùì!\ZMâ_žkã{.?M¸l˜ô½k~»âþËÅ¶ó¿DóÌqç÷úƒ¯«ÒŠ\'Îò¢$Sld¹STÑùç\'Örž—µžÉã~ÉÏÍŠ}~N ˜Ÿ_Ýì;þ½óüŠãšÜ²ó\0Ìõ½í§kO¬óüžWƒöO0»Ót<õÞŽ^3Ê?7ô_+éëÖßìîë.ïCÌòü×OÝðýùêžWéÏF‡Ï\'›âYz¥êö½—Ÿz\nù³Ï¦9âýþ•}.ò¼îoÏûþÐíÎ·“ôëÛ]|òyüƒº|£,£Æ½‹Ç{;³} ëz{7ôzãàò|G]ßp>6²M\\2Ë5ã#Þvœ¯U\ZŽN71 5²2W0¦™M`\"¥ÊvSÈi± Ï8çº{ÒôËØ<{Ø¹xcY¶Œ#ÇÔ‘×ÙO«§s“Žy¾“›œfg§èwƒ£óxç~…çúëÎ¾½žÎŸWb›äùóã¾Éã}»OÌôÝ^Œ³;Ë§2Ìíç1¬xÊOÜßúw˜úœ¶óòJÌ*õO-éï×mµ;nÞÿ\0TrÊðMlŽ3|ãÑ|çn®_2;½?j!/+Ä%š…\rN8ÞÇŽÛ~\Zs=Z:®YÑ>¿ç]÷Ççóý=ÐõtúVdùÞTÂ3ŒS’àóÞOªå=/j}‹Ç}‹Ÿ˜’ôòpøüäzþßgÜðý×Ÿä£S²ÖåŸ—Ng«îzQÌôþgŠ¿5ô¯5½4vjÛíìö!òü¡ò¯Tò¾žÍnÇ]²ììõT°<Ÿ›à;þ¿ÑŸGóH+¡1>//Î9Žÿ\0€ïôv^±âþËŽ)òïOòI…o´=¯GOXÔ[óx9o?ï¸C´½3Ì}<½öHñy¡	Žd!~=ì^9ÙÛ_)ÕôvzÄù¾/!æ^‹ç¾‘¯§°×sàÕäc~¡è¾7ì™ÞdÈH…\0!š{Æ£\n«VÙd,[NKÒ×œsÝ=ézSì~9ì\\¼„ä?›®ôŒ[\\ÇMÌÕùÎfz~‡yÒó=\'›ÀÏ=ô>ÓnrÍk=»z»@¼žñÏcñÎÍ£¥æº^ž¿E‰3ÌK@“µ:OŒ¡õýOs}éþcéÜ^tLg?!)ÉBü«Õ¼§§º…š³ÝéuùÇÎ<ýaã¾³—6Þc9|üóEó­º¹iÌîôúâãã<»\r÷™wxåÕ—œ\\oeÆo¿Ô»¿Ô»­î¸YŽçL–cÍ è¹Þ‡]}/\n<ï*\"@$\0§­¨ó¾S«å}Os:¾OëG•ÌñÈœß³´îxnçÏòië¶š¬²óÈõ}ÏDé¹n§ÌñCÍ½+ÍoM\rª¶{{=Œ<¿$<·Õ<¯§·Y³Öl»;½]ky>/7ÀwÜ£“æþ’W@B|^^£Ê}ŸÇ:º×ê>]è¶ÃË{î\n3ÏKó_`&,U¹ÅÍÉð]ÿ\0ßÛ\'7›öv1ÈDÏ{×yg¨qùàX8až7ì¾5Ù×_*}^‡´Òòesqltv“Ö©QëyŽ?\"Žfe§Uí~îP‰B²ÆŒ”á\0\r4D,k2 U–Í2iœó½;ézgì?ëœÜÏrÏ—”ä&Óƒs<ßIÍÞžm™>Ÿ£Üt¼ßEåùïó¿Dó½tç¬ÕµÛ·­AG“ÆÏöíØz~g§èëô1˜ó|Äœd»pC¤øÊ_Óö÷þæÇÁ1“ÍÆuÞ†O“zÏ“ô÷kÜ·g òôÇqyžYè; œÏ32ç:ô?<Û£—‰ŽïO{ž<\\>aÖôC„Äáq½¯¾Ü;”Þÿ\0W×¼{Ú¼Ç—‹C³ÕFÑÑs½^–&o‘ƒ86-‰JZwËu<¯§íÎãOì9áæÓéJÃ—È\'3¿Õìû®ºóü„é·zL£Ì³3Õö}«å:3Ç5ô¯5ÓMª–»;=•NO™åG•zŸ–tvk6Zí—gwª¢Ío\'Æç¸û€ïôgÒ|×ÒŠèÃå+ÉýoÎ7éæºž[k×Ý´åvú™ÃaêÞßòr¢å;8G/çýÿ\0Ÿ÷ô–ÛSéºtrêÏÍÀwÄ¼°\\5yÀø×³xÏ_fft}^‡9ž¯æq>‡žèÜí¼ÓÔüßÏñyüÌ³}î¾ïY<ˆ\"¢Gf&ÐDàWÁdÔ±MhH$)±lš°§\"“Se!ç<çGÎz>‹½{È=Ÿê6º|9üàUž—¡èG)Öyþ|s½=+ÌÈKÓõ{~“šê<¿1žwè¾s®œíª¶{5õõÌù|“ã¾Åã½{SËôÝ=~†2>o˜.ØÎi>1^Â=?o{éÞeéœ|ügRÝ4;ÉýcÉú{µû]NÛ³ÐõV¡Þ_ƒ10Ôæ@ú\'ëÓËæOw§íY3åø˜¶%\"CgÚq[mÄ1lïô½›•êëùÞWÉ¡èÇEÎôJý(H|Ïdf— LjžyÊõ|§¥íç°ø÷°sò’Ý_“‡Èó3Ööû.ç†îx<¡Ðïôçæs™ê{~…Ôrý?›âšzOšÞº+U­öuû\"ˆ<¿%~[ê~WÓÛ®Øë¶=}Þ±ZÂ<¯œà;îÐôsÒ¼ÛÒSè˜‡ñyjä;+ÓË^ˆôýV¨Npìúý&óÎâSÒüç—óþÿ\0€ïêŸNóOo œÎ.K–9Á§Æý‹Çº»3¬äúÎŽÏAó¯Eåø¼ï9jãÑõ=Î;n3Íð¹Œ‰q´÷ïú*ˆ‘+&a@mH…sSf¡È°ÐLc*”DU´½4œ§ ^Ëz7œúzß‘ì‘ê¼îGŒRŽ½½¦×_ó¼ùÒnÕ+ÅÍªôýN·²ò-ÿ\0\' ùƒ´×ºvº­\'¾[SæòŽ{\'Žön=/5g§·Ø‡Ëó““Ò™å×¦}/\"sæñ„=Ÿ·½ôßÙaÏêqå¹–«O…îñÁþMë>M¿N»m©wg£ì­ò‰ãó=\\|«êùÈõ˜sz/œÞ¼Ìæwz~×ž[œ©_ÌÅ/RÎ½Çq]ŸUÃ¹.ô=/dŸ+Çón{¾à»»ó¢çz-z=##<Ï\"c ]õìKÚó¾S«å=/j=‡ÇýŸ™ˆ³_“‡È²3Öö{.ç‡îx<ÈÒîC|j,Õõ}Îë²ñŽ——Ïï|®æ†¬v:Ý/ÐÀó|µù‡¦ñ[õrVêG¥íu|ñþ—´áÜŽÎÙôÏ7õ¼¢ËTÎ/3*[¨?%¯¾Ðú~¸°6ËF¶‡ù~}{xù?ô?ïêŸNóž›zÜùNa‡ªg–b=<«Yçä©ãþÅã½]™Öò}gGg ¡ÓçxÞ(=éû›mRYËàó9Œí}ûÀ½û:Ì(²Àƒ#+\Z›úA™@Å\\K—rÅH†yŸ¨Ó­|z{®{·¯M;{¯?Öí·œ¼±Vß70AC\\ë”wëòÙèéõi¨¾ä®oÒÉÜ<ÎYXŸŽ{Ó¿.]#:»9|ê!×/±ÛXŒ{òâó¼]jûýnZzŒuËÇSƒÔúw\'×rq?É½cŠk‹ž¦:ûùlêIœ¬uX;×5ÒpùKóŸEäƒƒŽ¦{=[:œuËGR\niú‡ÛqðÇÚóÓlî…Ý¾‡|­æùU<¯Öy­ºxŽ…Ûn¾¾°H|ÿ\0/0\r\r®ô1ì9ó®SÑ4}þ·/ë¼OqÏƒªXO7\'—L~Ÿªþï›éx¼èSSŽ:<ö­G__”OOG«·M›¼Ç5éåk‹… Y—:,•äú¿fã;{¸áÞ£]uEÐõqzF§ƒ¦Ì\r[U%òw¦s]Þ‡-Ö«¢Q·rÃÇ]Ë‘ó|§s½\\ÄôŒÛ~_:˜­¹iê$;k•íy¾5/öN£§™ëw·_Q™<W\'ç¾½ÅöúZ:Þ9ùšÜÌç[ÏxñoÎ£2Ua\"HXÁXTz[6jÙ¤2*ñ#r$nr%(±^ÅPbç2k+Ù¬›lÕ²ÐÈ“(Ú®pñ‰súöAjuTí”æpÄfÑäd9…1IÜ(›Á”æ\0ó \"µšé¹µì2Ba©bš 16	‚ÐôKiÄ°J]èA\Zj8&dä\nJš—\"ÀŒÜª‚Mª`4âÈs‹<\0KÑ58&61lrÈKÒ‡\ZÜÐ€ÆJÌƒ’Òž‹2å/¬ÓiÝ­.N%C¬ršÌ©jœ·HM[)N–‚„ %UŠÖ@¢F¤äH†@B]ƒYÔD$	­OzïŒ‹U™šO_ìÞEë™\\N@Ä¢@ˆH!-\0ªádµY¯eŠÌ®³w€£I„4%µ&	¬„ÆXBÑÖr“s”ç+’S1È¢uw´¶×hâ½„\"ÚMpÙJí+(<‰¤*j$ºBW %LH¤y’À­eÍëcX3–×{B`B\ZÒÕKyFR€8$æ2C\"p%hÄ13LzÓ`†¤2$p321‘˜ÖF@^‰bÔ97\ZÙr12\0§)70eÈ-€žL\ny‘dHiW±ZÄ³¯j³G^ÅtÌ²«uqŠö.TM…£ñª`+$A³0ÐµF6‹DÅ“K`J#)¾FZ(É`¹ïõïsZ2t=Ô<óÑr ‰ãÄÄÒ \nÎKb†Å[ ©©ªš½!ˆ(L$%6ÄÅ!ÄØå6¦TjAŒT\ZœÅ0&µºh¶‡%–¶¹£bµ‰o˜[“.Óv g\0f%9ƒ….D·˜›Q–­‚[B\0!FµV„‚§á42^LK €ÁkÁ–9›f“ÄÖæ0M5ÈCÐð™Ì¥JE”M%ài±ÉuÀB^”Þ áBšˆ–\"`†’^§K”º»M¯f¬¶ÆK¦¡£}w„S»I6äˆf&,S@\"A;QR\rQ±˜Ô“@P@ŒÃ—,Y´BÁiMä¾‘æ•˜LMž¿ÛòýFW05´\r‘4 HB¡çcj¥¶‘ŒS%D»ƒHZ,†dµ±LÖaHEõÓ´b—©µÄ¸’ƒS“Ê·)Ä½-<‚ZªÕ”Õ 1¹Äº¼–Ø¶ZI‰¡g2ÌÆ”ÞBT°PfÒÌH0HAc™5b2)Nds–Ñ dÃ	YDVH‹&Xåº½(rš\0%¨dfRÌ\0K•-d2©¯Kª@¢\Z”5hl–0cC	äÖäÒ­¨49 ul¦h²@,!é©›pe+´±1€©‚LL!F	Û\n‘j^2–‹ š‚\0ÌÄäãÁ‰h\0~MÅoùûŒ!k=Ó}®ØeC±ÃÀò\n@é¹/Î•b½¦…-e[táÝËKjžŠÙ8šL„¹†J\\´X‘70,V™É¦¥ *¶2ìRºŠ²8‰\0ÌZvòfäTÕÉ`„í*Ny8™NcUærY˜•,YbrÕ±ÊŒHy™‚­““OÉ\ZR³XÁK01aW³Q\"é¢ƒ‡\"@ÖØ‡ RÀ6FLl) sæ2`k\"X”Âfå6¦c!…^ÅiÐ*@,PäDå„Äƒ×8Ò,Ö°ž	ƒGNÝDÙ$´ì¥ªhlÖ²ÖR¿E21!¦DÓ	\\Â-	MMk(x,ÆŒ¤‰Yà@æ\r¹Òõ;n<<®ŽÉ•\Z»[¡Šö‹UìV@3 &™“L\"•šç*Ùh‰«j¤»ÀQh¹0M‹Dâ1N@ì\Z˜äà…‰Éd3-¬Wš´–©¨,Áà±B•Z®Â¹ZÍ2]%²ÐÈA\"g!¤DÓŠ&ÄŠl06‡ …‚BÌ4Ø˜¥€Å¡xX™dKGBí£p,-¹´ì¿_d›rÂ¥8	uwËdÔŒ‰‚«¹sA’V‡\\Ä¬ÅV¡äYHb€,ÄÖBHx16–å¶\\	G^ÍTÜ³€±]éj,V°BõTÈ–à¯%	Æaj°”Y‘Ê•¹,L€¡¢bÚÐ\0†P&™™J<ÿ\0¾ò$i_s6öRØ‡²½-Ñ@HŽX³i¹Ðfb?ÿÄ\03\0\0!1A 2\"4B3#05$C@%&6ÿÚ\0\0*M›¢#å\"g‰ñÿ\0V>Ä5#wÒ‚jàÞ7û7DôïÇêW%}› Fàq=œ®8GKšÙÌ‰£V\' ŽçT7A»køìF£~SÜ\".w‹v(\nÇùÄ›ù;¯þŒ:ŽíñŒ{?F Ÿ¿sÌûò›âÍÓµ\r>ýîû¦îüY«]åÃ“7Iä7Å€ÔëpÞî÷òÔP¼\'&îtMÝ}…Årõ²jû;@ÝŠ“\0Ì=‰»òõ\ZnèìvÜ&„¸\'\r#Õ}›ã‚á›nŽ¨îß|ŠhÕnåÁ¸OÛ²DÔ·ÃÛs/vÁa¢ãê(¬pB÷í‚Õ»r¸ÃTJäiÚt\rò°m†ƒÅÊ%\'ˆÛ‚ŽÎÝs>æï«9}®ÿ\0é¸èãúãÕ®Ý¸ý›¸:I¸Ñr4¼íÇ\"ý»Ñ¨öÀGfïÉÝ·9rô6jr“fíªbÌ}‡É¨è÷â›ŠjåÞ<2à¾Ø\'í\Zûð¸gˆòE5w7QErÇ’‚á×•Šv¢=‚;ðŽÌ_\'ˆ»”ï£w7®(-šÝ¹nq¸Ü/(èpÕ«êý£Ùû7Ç‡¯«®ûMåp*;·[;·ÿ\0N¢ÇÙÏÝ¨î.“T/7:ñµã±£À¼nŽÈnŽí\\›»vjæo²v­oÝ£Ë“SPÄ¢ŽÌNòb;§íçÍ»Ý nã¡rjû#¢Á7nxÅù¸\\|A\nˆkË—¢š›tš€…Ü¹\r¹äwp¸jç2›Çf)Û9“ti\\J˜œ£ñúAÔ;f£½@ö ‚bä#ç°h_õjq[ÆÍž›³ÓwNò55ÁÆü^þnàyräœòtE7Vµ`¥Û±ðg‰L\\»`†¨y‚bv9šž}ãÅú¨ÑBâ™¶Èùa¨Û/ã”ä\\r¸mÇ~N‡p…ÎßŽ\n.rhÕ`¹)¨örwà£°Ù†·â†·ð·)Û•Ž­Ø¢¤QìôÏ©¹Ú¦£å.­l£¸#ä4m†ƒb4ú7r¸pMò	Èo…ÃK¹Aaxì(l†÷rŽ‹·.Bâ±Catº¡°Ô?õ°ûNÌß—lÕöû¸91?öµ;E\Z;¤AwÜ6[¹ØëqMÝrW55jw;poÙ=7q¾ë“¸E¢P»‚%\rìQZtNòMX£¹NQí!Ñ¾r¥ÇÉÞ-Ù¨lÅÈGÉqÉØ\\?[0[\\ýS7NZâ7ap7Caþ†l…ç}Ó¶}¹rTn:°GTýZÝ†Ïð%7K¤Ù»µ5Šn‰Û³y4xÑ93whÐ±RêšŽë—B7nŽˆî4¸ìŠMÅ\rSw/Ó…Ò&!ÃsØ.(ø±ÅÍÿ\0WÛ@ñ–8¦¦¢³”{I¨gŽì»zû?Å‡P‚fè#æß–+”?\\bàž›º)È ›²Û¹É¸Ü/uÇTÑ§Û“²j!ŽÃp.ënÁ?ÀlýØ‚(&ïÏ¡ç\"Œk6øèS|Ÿ°+Dí›µøëqÜî6å:ðˆÛ€Šåú]Çn.; ›{õM¸ésFþJ)ˆíÀ\\]µøkyÑßº2çx»hüq7Àè×ŽØ#äPÜ ˜=×!²b(\"ým>ÖïÁ	»¸èäP¹»a­Øi§yL\\òŠrà ±÷”í†áõrbe\'ˆA?Hþ¯Ýw7²å¸æzfòoÁM*M›°ÙÞ#`t7c°¹ån› ¸Ý¸jâàÏÕ‚jã„7;ÜÛÝªwE\r“utJ)ˆíÂãuf=‡SËÎ¸\'înÌX£³Î\0~¶ì<>®DâÓ²ûZÝÙ°Q›†çÉ«¿wùl7NÙ¨ìvÁ\rš‚åaw7ÇlÄW(§!±Ø\\í¸ä]ôz;A\'ˆÝ¥?Äø”¸`œ†ár¾ãÍû0§jç\\Í´ÊÔ7résvábœ¶MÐrßQãŽ‰¥n7pÍ·®xn)·¹F‚>K‘pBç#´{Â;-üÜJpöŸæž=ÅF™âì\ZJz±ÞÖý8Ð]»–ÎúqÃo°\\š02n<c>Ü4;=6âŠ\r®¯·qÙ›·7›±Ù«dWqð‘&¢¤81¨ÿ\0âwnü¡qÝ#¹ñ_n]â7rf¬j:¸,AÍÍ\\„õÂrš‚rÁËv\\ön¸Úâ¢ŽîQÞñs‘Ñ5õÇN\r7ò\rÛ,1%$ýÕƒÚÝ¤Øê¤Qlñ ðáÞwŸ$tw×Ï$Ý…Ç@Ë›äÿ\0/ Ö¢4vÌA;g\ZÕ†¼p‚ç¼ìÔP¼¡³“vzà\"…ßG V\"§Õ\0Ž¬Cæ\'@5r:.>ÎGÁ›Ÿ%Ç.QìÕÁÏ•Æãp¸#¸\\Ûºz( =Ø]ÈØo°G{šŽÅ1Î÷·twvì»ëÂ‚Ü½œSÓJÝäáìgƒ<_²k“ÅíO£çÃ¼‹´äjS<[ª?AÜ7wyÖ6iÄ¤ñeÏNØlÛ°ïÜSpÁÝ°¹¥?o¨NBî$XÜv“ÄhB?­ÞavÊ=Ó®åèŸdc|Â)¨êölÝP:¹nQFíÑÁ4éÊ(yop®xuÜyXÜ|Z¹;&¢Šj¸B÷\'¦¢¸(m‡´êµiÄ­Ö\Z„ÆêÑ¡Ñ¹ÛêÝ¤Û™T[>î¿Ð šp÷ý6\rÝ7FÙþ-\Z}A÷}‡\0\\ìqä|ZtæînÙ9ÁŠ¢Þ¥ˆ¿Ô’ãþGYŒ~¦•S[Ô“œCƒnÃÉÉ¾!8!{ü†áq\'¨Œ“Ç1\\\'øý\Zä¸aÐrØ1}NËÎ÷”7sw+”äQòl±Å}S¶àopFæ¡p¼ †å9;É¨®.#ä5N \'hïnÅ•…\n>Xbì=­NÕl]´IëëÃ–>Ð‚véÿ\0±ÃðÛ·\rœ†É›ýŽ×È™ºr>-»ÅÖ£\r*ëç­wm¥QDlúøëšPÞî+—„Ý€Gq¸GÅûHñÝKâÛ†>ÔÔno—&ãæÿ\0þm8\'jNü7`‡™ñêoQpÙ.;!w%pœŽÃqv:á‚#Dý‚h¼#°Üh…Á\rîmÅAÝˆïÂ	»ã¦œ18{²,5ºíÊÁ}Ç€\\”á¤Iú¡·NÙ¨\'\\ïÙõá»’‡Š	û0`8bûX]\"jåûp/mö•{h)å•óÉ|0IQ#i³,øêYYCNi`ôÒÑV²¾œov\Zrå²rjä¯²ÃÛ\"è¼B?ÀÝ¾ÃsqÝÛîíÎãÄlÔÏ#ã—ÜßŽ­8;{€EÉ¸nß{\nrT<º+“sW7;a²mâçl¿–läv[ ›·;ƒv7q²\r9MòúŒpä¢pQ\"š¸v¨øÇ¸Ø qölÔÃ©ñÙb‚~ÃÄíãgùåÁÔ3~_¢.oÇiÖ\ZÚ®ÏMšf2Ó°]#ìÚÁ³­*øå¢VMi£ªoiX\'lÄw7ÃÎí¦ÉŽF&ìï«nàÜw¹Ûðß·sQÙ»5¸®7œ1Cmœ7°C°wÏˆßŽ^u³xNØ\"‚5íš†è¢™³‘Ø!²jàa†›ÈÀ^N›î€Á3»”[8 ¶GÅ›§.û8)‹‚›°OñE6ûð·iÝ¾MÔ½sÎ:ßnT~=ŸÝéÙjžê†SZ±×ÐT5®c˜ådT~E\rü›¸iÄ®\n\r$Þ[²~±³Ä\'X6Ùª:¯·	ÞOñnÁ,0.CapNÒþ>ÌÝº(.7ÈÝsqÝÛ7{Ž·\r[ºÇR›xN:P½·>áv+–íÉØ&®[¢Ø,{aÔb£Cn~ÉÚ6$äÕËéá¾÷F.rH}§wl4\rñ>|pÝŠµ;Çuöç‹½O%Ôâ#5m/ñ·Aêe‘³¬÷V27ÔþÞé½4üc\\#º+œonÁH“<Sô»b‰Á«ì.ˆÜá›`6w“önÜ¯³Šf«ŽFòj†·\r¾íòñÇaBþnÝ}°ó»”.è›xÝÞ#r›qØ\" ¹vÍ»‘†$-ÆËùäÝ Æ;†ü¹195ívÇfnÐ[ÈŠlœ›º“bœ‚oŠ\Z!³6Ctv–ÝÂõ7ïT‘uª­‰\\ëF\ZÍÏC³Ø)ékë¤­Ÿ³Ó#^8Nß‡/©Ü£¶È Ž­Œ»\r‚pÓžB>OØ#åº\rOÐ”Ý¶¸J‰k€Û&ñì.:!äÛ¶G}»ÞîoçµÛ!¥Î¹é»\\ï\Z ŽÂãpìnßb†ÂîPÞo7pôÁífÃU»’£NCtS¶ŒÈê¹në\Z³üFáI¶ééÞñ: 1@ÝÃ¯kp_P½O±QIÑ¬´©ÙMS4ï¨}‡fþLž¢¯îôÔxS Žî¹Û·ÇíÁGTÝ¾®ðjê¤ðnÌNÛËQÜëv	Û5<ûÝªfÜì¾ÅD±Å iÌžcD.Á&¡â±\\_ÊãµËì6ìrÙ™âŠ	û®.7ý¼n6åÛ5\rŠæáv7‹ø“DÝÜnTiè\\QÕ3È\'n»›»öznê]“Ó¼±Ñ5¯\\‹°Ár¶¾Ö¦üº+¨}}9Kžw2Š‰ïtPÒOP&‚Jw­Õ\r?âÑÀS“QßŽ9f‹ë\'ˆÑ1rýšS±ËÎ:„n\ZŽs´qL¸ê™ñg‰ñjåÞ`â€X#s5K÷¬n‹ÎÁ`›Žno;#´{#²‘\rEÜ¸¡w(\\wnãn]·Á»ô?vnÏ ‡–ÉûÆž‚Ü9;@<“·ÙFŠv¡‰Å95.ßgjàDÝ…Äâ“QN_d6¾Ú 4•*åô–mh¬¥¨„TSÔÒËI$pÉ3©%þ^¡•5ÊÁ üšŽEæç&§oÂvíÐ<7-Û—Sv~Í\ZòÄv)¾!9&Ü3rŽ‰ÞoÙ»‹°÷l†á8\\Ý°¼^îî\\›­ÃÍæâv¸)6Ü¸Ù}¹é—»a¨_c¥Àö›±¸\"=ÍLòfÃÌï&Ñ§\rWOLóDj|cNØè˜ŽîÙ¾AK·/ÝÛýøbá!wÙÈíÏ#pªi™[m”32GFCœU:£s›-¿)kÞé¨($¯–šÓEÈ½Û‚Ž©ˆ¡s–Ä$ñMØo\'‹P	þ8à¡b(êÝn´‡DÏ\'y/³¼cØþ¶oÈ\Zp5Cc³w¸ì´Ç‘Ü6Nòl6£y\\ÝpN\Z^·;ÉŽ!5ÉCnÿ\0@½ÞCDÑîÇFùkŒŠ=œ¸=T~Bî#òvÎÙ«™<Z‚‘\'nôÝÝ¿\r:b´&ÞJÝ…áUSETÊë\nzdFð\r,Êc¦Œ.ovè¦\'&”CÅþ?m–	ÍÄ1c£µ»;v# \\lÁIpÐ”7û\Zï,uÆîvñ»k±\\¼!Øâ¾¡qÁcw\'bqMÚóªiì;‘Ý¶mü7dQ“pDàÛŽ®+†î±À©{<-ØœZ›ºä&\'lSBÁH4—n7vò&¢¸;BtsQÒüpY½È.1Eí.SÐÓT©=7HS}7”~œ¤j‚Šž˜^|…îA9\'&\\ë¾®Õœ…Íx¿H‡LN\\qÀºK¾È.NÍñƒÙl·pñ(¦=¡‚¿[÷Ctu¸íË|o;spEpŽ÷|[w<7uû®Q¸,=æèîiÄ§í\Z}Í\Z}wóÃövÌºMš¹—Øï*nÏßˆñ¹Éé©ÞEÕa‚Ã[­\Zùëë%°k m•”Mµh¤tµ‘Ogú`LÖÅ/PjÑÆ&´iiÈ´)\\óyEÏÙ7~J‡xòŽÙ7Ä\'ë6)‰ÇCâ6hÑ¨o&å4{ˆÕ«”1	þ,X{‡Ô\"=¦á¿înÅ6»øãî¹‹†èn¹vÂæ ¹à#¹¸hÓ³näì\n†…‡y)×G±Q~Òm\Z’îŠŽîxfîNQ®dM\\Ÿ>~Ò¦©7LòNN\Z5ž‹‘tî,§ôèþÊŠ‹^WhÏ5›YcÅMeÓW§içu%…âþ4fHìº\"žJ&…¶”Ô”Â+urŠ(_Àò7ý_â†ÇÇ†ŒXÔ|ãºfÜ›³våûÜwÝrƒ“ôlkpJ-ÛÈC~8\\ß°,na‰ÃN•Ã[ŽíÙ\rû›½çSs¯ú¡²+€0AÔìoÇ\\{;¿}Ó|w,Hwz=p<^ŠP¹vÑ\'îäÝ.‘7[¿úhW2nÄà‚4\'#³v¸¦„Û±Xfd´•–MS¿’¶kYE´r:Ò´hám\\Ö]5=Mm=}£Klï³©iòÙôßŸfOu´6€:^SvO\\}Šãž†]À\\¿hüˆŒ%­Ô7o©Û\rGOX®NáZV¤ñU1Z¿—¬FØ­([ªšÒ®¨›žy;9lµFýûEù®7·G P+Ð¹«”n(oµüð5µ¸Z³×clZ1Ú¢jY­JÅIž:XæŽDý¯TYgÙ2>z<L(\'áQ™]xË×^<ÈMdg‰…M$q¹®\rñLš\'HíÝ4M‘‰Ò4ž£ØÞÇ±Ø\"T3Fä6üˆƒÉöÇ#2—ºÑ¸ºÑg§SUƒgSÍ\ZtcØöHÐŸ©bvã@ÍõNE0”V	É¸£{QGuÍç´\\SÒã°»·8àâÀ³Ï¶/ï`CÅÛq.fÁÿ\0$íÜ‹ƒ+Ì²vXty\ZÑ‰Åa‚áûÉ¸¦¡²+_^Fâó¹\\\0°Bá¿Û‚‚+sy\\/µE‘M\\¶D2ÖV|OM«mîž¶Ñ¡þ_PNïÁ©³OdÙCd>ÈŽ=93ŸNÅmëRÔ£m-·S$t’ÁFÊ6ÕM-…GCe=GäSYTT0VSÊéè¬š!µ´^žïŠK)ÏžÅwN½¾>¤ñS¾Á\"šYª)ìŠK)µt^š™ÒAfRŠÊ«2—òjlë¯“ËÔs9¢[	ì†º¢x,xl†ÍfØµ–Î²¨?6•\rDðÚ°Pªú§²È¦±M\ržÊ¨éEŽ¦¥wRVNÙlfÊµÚŸ£‚r3Ë‘LØí<¡§úŠ®xNBç&msQßï¨ÐnŒz‚Qýqþ´ÏìQÕÌÕ­CÈù\'nõkKÓ¡¸n¬úOÊž-tpÝrä4_bPò+¶7œ¸Ýî;®âã¢jÃTSv+œ;8[x®øžœVÇõZÞ ©†¨ú„P×TÄûž¡Ô¶$t²Rzgõ¶àÛWÔ3G3ýC….[.*H\'ŠžÍ«eÔÔîm—Wô­’Z¯NÙUÔðÙžŸö²²Ó¨²2.?_©ØzRÛ0ÓÑUK%e‹fÖÓÅeúa§§éÿ\0bÒ±ê¹zÓÛQSRÚo}E‰M[NÛ\ZÁi¦<íê¹Ö¤”ÑZ-.°¨m8)¬º{JIè¬æÓÖNaùpÈÚkvªVU[Oó\Z§¯«ƒ…Í\Z‚+\rq+”.çýü&îä6j:—x¿`=£Tt{#Ðb¾±h6vÜs\ZòíÆÎOVì¸ËÊ«2“ñiš™»6\\ºáäPÜ­™ÚnÃÈ½ÇÜWŠÙF‚7ä7Bà†Èî°S0>:JhÕM5±ÓX”tï¨§Žª6ØtQÇ-¦e‡E©(!¡[ Y¶%&–8æc}?D$14Çü\rx†8Øl*\"öÆÆ2K…ï‚ž:vºÂ¢2ÁgSÓÈ6šê\"e…B$ÊÐÙ,:\'>šéâ¥³éé&§³©éf‚Î§¦˜•UU1AaÑ5ÙZæD^bdQYðQŠË>\ZÒlZ,…‚\ZŠ*zj¾ŒlŽ+‰²RÙÔô’OfÓÖšk2š‰5 ³S7(ÜÄä.;„tX¡yí;ÿ\0¨nÔäEó¦á¨¬=£Ã‚=˜®#Øì¾ÌCq¹@§níëäêÖ\\Cù¦nÍÙpÝÁsÏ\0â]¶Í¼.Âî[¢îäv;\rï*=¯j(wp…Òì‡‰½«{‚|=ÈqÐlãîÜ†·N©»&îŠfÜÜ[¡Q]Ì»7a©>I–]+e“v5b˜Ôlu`)¾gcªÇÍ\\#å{oã°ÝÏvrEÜ„Sv;•õûZñ;³BÇAsv&ï»VÇž}Õr¢\'1º6$¤ƒñ rTÈnÑ¯\\ß\'mŽ=Ø.F‹.vè¢šŠÜÍ¯mØêt¼l¸¾K‚à«ZÓšŽ¥·ìj:Ž§³ÛXØQ“¢µª¤¢‚‚wMG•¹\ZäB!n©mFTÕÉ»ÙÇÙŒÕòJÊÿ\0ä^<}ŸpVµ|ôSZV­M$¿gù1pÄ|[¸\\³|Ó®±¹Û·P°Lÿ\0A¿‹Ê(®yEË—Õé»7g\"† x¦î›³†›\'nÄ7(m²*Þ›%=ö\'¹;flÝ¹M:ºÐ\rÝ±rçÂŽèˆ¸ö5ÝÊvíÚñw<²p‚æM\\ZóÏ5£jA5=U·]%ÃUCdÒÔØ¦¹ßÁÒõ[bz~I\'¥}-¥hTØµS¶»Qü\ZIº6,ÕZ,°ëd©d/­¨®¡‰ðÓO/F\Zxê­5a×Ë;Cê-Jë5¶‹`¡Ž±Ö…µY3dŸò¬w±âPÿ\0M~ê‰¤ý«,´–…­S+ª½C4´ê†\n¸¥‹òí‰¬J©ÿ\0$*Ú3W%]ª§Nójw‹v>-X€\\A0æˆl„@ßŽ8OLÛ{›¥üsy¿†÷ùE5rN¿Wî6.À§lÝ‡Žíi×†§x§yD‡“—È«v\\õ—RAù´2â˜š›©zbÞã°:ðSwuØ]Ž)ÇFùV‹«<:ìV8¡³µMXbŠn× ¹Ep.åé·qW§¨½CóýMã%E=4>ÌÏ!Žª1•é²G“ÛµK²¨¾Gÿ\0çlÛ.\ZØlXië+þÀUúÑÙ¶lU±XñRG,Ô4–¤¶%dï’Èÿ\0·o´>Ò¨²h)\0¤ðô×îŸÿ\0ú/PCžŽËÆ¶ÒõGœ¿§ÓÄe{­“WdÃ[›6w‹|~µu?‹¥|¯¡Å£\r‡š:7ŠpÅ½¾#¾yÙ\0þRbªŽg3;´®>ü‚‘á³™$áûýZ4ÃÚqÊÑíá¾ \\ÄvÇGïÍ8ÜSü¥¤§{…\r(M¡¦L¥†’vÍ[&ù?ÅžÓÇ7FÅ1}±Ðj¦˜˜êæAhÇ<²×Ç¹„µrHiÇUôÄ…=^\nJ·¹9Ç%¥¯eC_1Ü\\äÞÀŠû]È»/“apñ´l–W½þŸŒªº8ëb›hQ±±Æ,X¿6h…D4x ‹üq’’ÇŽŠ­WÑF()›OK\'§X_EGŸ\r%’Új„ZÖ:”41ÐCU`G<¶}—œÙý>Éê+ìØëYMéØó„ñ˜YÖSh-”×WÔ@*\"³¬æÙêÒ²›h»_§ã|¶u™e²-gÜ!¢ûŸà6V¶”Ñ9Ô$}ßýöiÔ\\PNÙ¨\\SN\'º²•µlžÇ-T4\"™6‡DÒØû‚;ÐÞWõ¥Œd;‡hFŒjØ}X}£D4‹†\'lŸ¼{7NçdN²}bÒçxµ\rPD¡‚ãêwà¹nÎ¸*Ü$¨‘Ñ—±c\"i¨©p K›80BÜW“1iX4\'¢¼I¸­×7—<\"†ë€…Ò&Ý¸NÖñÃB7C{‰ÑHØ»ŽŽ8aÁÙ¾.LñmÃ@wû\r¹>Sh›¨Ø}…ßq´ž-ØœU1ªd\'ELaƒâ<øpA7}:ô»f„/æãy\Zb‡aÔcqA#ÃQÁHˆö¢}¿VmÁýL¹»—¨\\æ·«\"ëÊºÒ®´‹«\"ëHŒÒ.¬‹«\"ëI€•ë­\"êÈº².¬‹­\"ëH¬‰k·\\}šŽ¥\rÃÊÒÆÚjRÅ+ðT°–&Ã#‹)ñk\"Ž5-Xpk}ï>é0Æk&RhîK›†Ë\\NÉÛ6â‚ä\'øŽÇ-®š£ñÙ×f3ŒØ2\Zìò7i«z22A$n¯×\rWZR›ã=@…í­ÌáãUQÐm=Gä4»$f¿OTÙpKX*8ªŸ ˜î –^„tµ_y•aí(y!·Øm&ÃÄ¦ù.]âÑíÞŽÈ-××†\"á»õMØv”v»9œrˆÐ)ä°`ÆBcáÛ\rYÁð>-ðú‘„lñ	}q^£ý}Ç~ÓÛcÐ_]Ð_r‚(¢«ZÃ”\nj9f¨†&´\0¶õÇ-8þ¶ydÅGîUGH˜Ù\0Ñƒb›ºå®çŽÃºD.ë¿^~¨cXì”ÎgD¥C3ÕÓK–—.;Q|ŽSµ­šŸ¬æŒ±ÖeMéT¿ôÒ9k-×HÁøÔ´½ÚgJoÓXs:Ÿú+Fò^0Ä ›æ»}]â7û§x´i÷;ùÐp\Z^W-¹»vÑ­Ã´\"¸j™ýJ¸Ôp\\;Å»0;\ZÁíÇI?S6åˆø¯Q~¯ö¾Æù÷¶â˜W$kË¼]:m`amÎÙal,¤9£Ë¬îöÇíRjúxñXeCb˜57Mÿ\0kŽÃºOì6¹Þ_U_àè2Á½X+Ü¥™ÒGHüôçþ”¸Äú¦tâÿ\0çE­Båß>¦<Ž‡ãõˆªêŸÈ“ãÁ\0•–qj´|)þjj£3í><?“$îtÊB‚opò\nM\0Ùû|Ó¼Y³|Š:Œ.\'jŠ; †ãnÁ{nØvNA=r:ÄM‡V:ˆv©û4à†Ï8ÆÝ,GeêOÕþÂ¸ã…cüõÇç&Þß\'jÓà<ÛºúÚ/ë*m#{²—-CIÀP¹N¹Ê-Ö÷?KÎââ…ÅÞ›Øýøâ¦2l?ùé©ä„º™Ï¨™FSBè[øî5u†IêéÌèe53¢—M/QßŠ÷Â ¥¦0*ºcP²¹ÐÁNè)óD%‡357ãªÊs:cLqSS:7ÕSš†BÒÖS°¶ng’%*	Û7oº:5‰¿³ƒ +¨_a‰T|¿Öo…v—l6GÅãÑ¥CwÖ5RÏ+½Gú¸FþJ;vÛç¯ªoŠãoäí˜9ˆ\\v¨÷M\05¸»BüˆÒµSÓÃ7ãÛkÍçq²=‚÷ ;†ÎÛíy¡¹Eù\Z”ýÇ—\"æœT‹‡…Ü•Ç:6Æ8áº›™­ÒìÙ»}‚>CölØ!£và¸ìt¸vòÕqÚPE4iÉMM¹Ú·ëö¹;f.ƒ|~ÍòØ7Uê/×þ£q¼]cüô|PÆâ†«“ucò±’¾*¦nÛæ§,Mœ¶IýMÆQ3Ì’S®xLÛÎâã¸\\ŸxCdô\rä†‚Ac²\'†è)*Û±ò;ã¤Žl,üø±ÎÙPòû.6/Ü\'®0GÉÛƒ)ê?!\'‚’vB­Å6é¶Á=lNñb±pÅ«náaí€¹X«‹Ê¦£ºnÛ\\|XÑákƒwÖÍZ|Û¨¿P\ZvÙpGSSüM_â(²h“¬ª,ÂÉ¢O²h±M6E\nmBQ±èqŠÎ¥Ë—TSpGuÍ¢çu	=XŽ»‹F­›ó jš­¹lù:Œ{ý¸k}«„;9Þç]Ï„.©ªé¾*·	*ªzƒ5Sæ¥£“¾±Ùéªú¦Z¾”ðÏš/Í”¨%ë4*Š£êçË4âÿ\06PƒÚ ÿ\0ë4ÑŠ:#ƒTç:š¤Îfª•²SÖ¾Y&ªÊöU9òÔUtK*Þd¨©è˜kÖ©¨Ì‘¦Y:tðKšÍ¦L\'‰TeTõ&=A†.¾X2P\"œI•z†n³¾£É?Å›3Ï—Ø,{Ï´‹ñ[÷á¯‹ÍÇf§\rSnÇWh³S¶yÑºø»õÇ£]ç\Z+uêÔ;y±>gÐmÉíÓüš5rf ëq7í\ZP»‡¼0~OåÕÕÄ[\r.%ƒ{«lØkQ°£PQCm¬n‘NÇbcñç„k…ÎArNƒdv•DÌŽY:Ÿ‘im[ñÿ\0:ãYÞQüù?èHX\Zé¤’;?õ”ÿ\0Ÿ]ûí-™U,p0²¢­9ê+’ŸõQÀÙÀ¤ñ>ª Èa´ÑÃÕ.ŽME\\u)êDÎª‚N¥%@™Óg–±ðÔH«„\"iZù)-taAý•se] sK<‘ÂÙä“§XÒã-\"1ËêÔš´x³G£°áqØ„ysÏWKí‡•ÍÅsÍÛÜ;\n5:æ¢¶N:±\r‘MpG´lF¬GÄoê/Ô6í±>añbjûìŸçË¶nÅ¼°Ð‹›¨ç“¿›*Ÿ-=4š\nw9¹Z.‚ŠÃ[f¾ªfÙÓFÉ\"Œ®9oknvãcäv¸öO¬©t3É-t.•’GS4.…Î¢¥Fº3ÓÉMú‰æ®¦3,,eOF’\'DÃªž	:²Ã<®«ƒ­eT8ù’	úÍ¥šgÕÅž6¶ µÑ>*xã©…D$u;S\0§Ñ,•0IOLèÝ’¦ÒS¹Žt3Á<pÈ_</’J¸_$E•5(·#_ŽJ8]\nÌ*E<Æ¦¦)LòC<Æª¾7¶¦`ÖäkÑñmÒxý÷‹ñî)Œ|5ÜÝÈÛ´¡sQCa¹ÜsÂf¨l6LÕ\r¼Ztvì\\¯¨¿PÛ³›ænÆêß¡ýœ6¢›±¡Ž;Üò°OhsYJÈœtMÖìÀ–ê8GsâÝœ¸%p¹»›Æâã¸\\¾®¨ÜÔW7;Êòœ†Èl8ˆM¸£vk¤Mó>\\päíÓLGw!pOA\Z;Í¹—tä|[­Òx¶ÍàÝÅÜrtYF:±×»eöâàœ†ÈèšQÕFšQ>¿Q´ƒÜÍø^¡ýC·›æ}[ãŠ:¼#½ÃÇ„7D{aqØìWY ÔIíþS¤(-‰å–â¾­FâÙ»³³‘qÞ®n…1¯”‡L^û>¥Ñ¦¸<,nåÞWÜ‡Áa«®±Òà¥ØaÈê†§tä6fÅ;fápN¸¦¢´{\'ïË·ÃÚÔöo€GÄ\\ÍGfÈŒ.ÑÌ§ÇÞW7›÷Bá¹Ø\\}ÁÂæ5\r.vìÐpï)#c¿¨Pî±~`ñnÃPß tÇV¬p\rÛÂÁ®ðUEž]%LUFV²&šjMxá£ºä¦…ÇNÎTµÄûB±²ïPG‚ÅY¯Ð¡ä¹w•çwì6\\,Ë{¾Ý†á³öGÇ\Z÷;§lÔÔwá¨íË÷áÇFíŽ{üYs÷	þ\\Ú=¼SO·ëËNn+’Ž«ŽÞ/lpGd.mÑÙê2¾¿F”ýù\\úƒôŽÞlO˜ÔÐ€Àé™š„ÝñBî9+‡hˆÜ-ÅÆç*ÊSR£§k†QŠuÇa·%n\Z&mÊ:­Ðº©ý[B£Þým‘ŸÖÂà©_Ñ-x{nçì…Å?Ä ŠÝr\Z°×y»”nz\Z»¨Nòçdÿ\0PD{ŠhÐí÷xÕÛ9TTþ<vS%köa¹è\'ïÂj;1;fÙá4¡yÜìuMÛ{&µ!ÆÔ!Ahç”››xÜ ŽÁ7É7}Ë7ìôÏØ\0x±;CÊ;ú‡õÃu‡óZ†ÇmÀÑ7È †Åä»žÇNAŒÎ[‹¸ohÝ›À‡ßítcÚ×4Èòd çpyr ”ƒ‚Ð½Û0.wCl0Xë½øßÉCU!Äýø\r‰ÁÜ•&Ø.	ÕÛ\r_gŸqÚG‰_Ô}7A§fÜûŽˆèÝÈGÁš‡ uÜ£´k‹‚áŽø®0ÒxØÉ3›‹M…í\Z!þžp¸ys¢æ=PÖé7oìú°è‡^BÓ7¨Xì7X4! Ü;Gfö„Û†Çd¶Á:ávë‚\Z§lÇ~Á‚(Ünnƒ›ŽÁVM‚’0e˜!¤lMŸRzaŒgM´òøÎf„¼Ð½Û\r®ÚìFví8¢±BâNÕ}øØc§Ûì¤ñÙ«—lÛ¹>|TÂçªZ`Ó¹“fïÌˆ]¿„ÿ\0õ¹‹É(Â+Œ/Á­ÁZwöø ílé¿¸Gqíç’˜Ž*?è‹Ðý!£ä¿íê/íyºÌªŽ’§ùÊUüå&_ç)p6Ý.ç)0å*m»J,ª„x§\\ý‚À•ÈÞþ\\NX ¹+Žx\\PÝËìßoÄ4Nð^ÖfQÃ‹ê&áÓGâ\0Œ¨«Cœ\'y_ºwˆX#~+ìýThöbšŸæ1ê}NÄbœ5å?o«WÙÞ-Bã¾	Û1s&ÍH‚:¹r¼c¸.B#7W@#¸G²ª#4RÙ“‡9†#f3<¸jÛû\Z¹o\nOù!ŠûIyßÔ_¬vã½ö/ÁáP\Z9c§Ø¡²ãŸ³ÐÅû¡¹Ø\"œ‚7ö¾©ØFqz–^”QÌ÷DØšƒªæ€F‹R˜Ðù‚k¶j)Ëì/à\rBä\\SWÝ¾|È¹ææìwá†÷£±Õ1\rß³.“n]æ±Ô\'j©7{€Ás°atn)¦ãÚæ‡&Œ8`QïæìneÑh  ðß/¼»&„ý½Eà;qÞî,O‚´®pÜù¹¸û-Ê7fŽ·nÅ°À!¿fÂ¢\\ä­›Â?é‹$“>rÀÐæµ¸–¬Ç\0÷(dÕ©÷”v>,Ý9\rÂá¥á8¢PñÇÞÔtiñGvïÃ¼WÔî›åÊ—èÀ¹—f ¤\\Ê;µ?f ¶vã‘³pS»$ŸlŠåÉ¥7¸¦öóq\\…ö»”ÝÎÑêÑ¡GTß,SS¼äñàlõêÖ;qÞûJj>-ÜèØ¡¸Ý}¹ÝÓšê§¸I!/Î[+ä|sÌ‘ë‘+^¸åÛ}±×‘¥åVH[}Ë]!þÂ1Â6ô:îtÄ¤4°¼§fË²*y:‘¹øá›¢Žè¡³Û¥Åë†ÀjÝÉÑ·}†éè!¨åÉ¸æ\\Éåõ>,ºR™t—¢	ú5›\nû…Ï\r\0ö45†ƒÈ®X;MÃuÅÇ°]Ê;º@}¼q`óDà¤÷mÀN^¡ý|ÞWŽì±ç´ûyúG»×»uÍÅ;Ê¨\\Q9¬Šd\0>B&ÆÍfg¶/id˜-Ñ_m3a­Ü¹UIÔs0\0œ\0÷9Î†ÉÒTÆÕÖ{À`j}CB|Î*¹êÏ1Û®Wf£qÝpŽÄûî\Zì©îvœº˜åºV¦jØ.p\\Û¾ë™5<lž1LÙ=\rS¼ŽÅ5<¦ìÝ¾ù°Y°Y–mF•ÈÕÛ¢]¦áºãý§; lx¡¶ëâ¸ú°ûšŽ¦O3£xn¡úPþ¾o7Â…ö&¶xÙ}ZŠuÁ±Däå8þ—J%k@k1È\Zç85…ÏsAOnžÖA(r(b¹¿šúO	Õ1\\qÁJ)l:ÈÔ•,À4=°9Òªw`(¼N÷ðäÕÍÅÕõp÷í$5u3Ÿís–oiÌcŽj{qQ7(â¦«¢£®ceFæÜVß\"vvÌ_g&ì¤Aî\'MÓt/ñn‰»ýËŠÎp$…Û­†ëív\n=ûJ †×žéÎgßìSÚænÝ·2¯¯GoP~¿·mu_ÆQ‡2‘F™GƒlÊLeÑáümX¢d}@_@ŽîYr¡½Á\r³¶L\Z‰äQ³+JÅ5I‹Ìc+žÌÁ¬þË°¸\\\n¢1,Q½ÑÆr±`]¢}@Bò&Ó1¡Å¬FT÷ÈT$F¬¹s=Èvnÿ\0eÊçëÃ·2e\r“¨)|ZûFü^F³l~äØ¬˜–Hes\r,½F\0š¾Å7~yy÷?gxµríÂæO —Dñ\Z&h]¸RÅ‰cZSâÅ5î…÷ŠÙÍû\n(!þŽQÝ‡P¦lœ×;E›p_yWÑ¸õë=ÖÍÝìðGÄlWÔ!ãÁLGs²ûVÏ#\'³Ü\\àì\\¸©¦Æ‚³hçh`Ç¨¶¡©ƒ;žFx_™¨{\n®cb›2Q’åÅ2.š}@bsÜàZ±HüPs•„òùÜ4<­8j‰Á>Rd˜`#f…’FN:Ó3ûœQ¦³í±Á³?¤é‰êÊK]€\nƒ#z®J1:¦î¹zrw‹Òp\\É¸Xû‚;µS5,NÕ\r.pé–¿0s3íÞwLòí77ý!ÑÜìÝšŠnårñŠg\Zý¥8-š6f«Pþ£Ý`|Ü0xÑ«\r‹‚ú4iŽ\r\n•¸óh;\n‹*Myø½\rP\n#g@eÆD­§¬Â4A*á*ÖÌ{œÆÈh_’Ò±˜99ÊéU’èj^›I)\r³*ñm…_\"²ìßÀcö_ÅÅùNpb©©M›9ëg”9cŒÒh#÷t{ôlnö‹¤õªÛ«\0r¨…îG+ ¦”(ªuŠoëŠ£ØðN(níS“ŽŒ\r_äÝJ~á}†ÎòŸõ#~ Ä¬Èàå—#ÄÁNCD?¬íÀÜî™¿o=¼öžÆìÄJöŸ.N¥£ÞÚmðö³Å»½AúOuóú7dµ»k†:x“F§ltnáV¿­%›\'NR‰_SpÕTS6C´{ÓtA¥ÎÇ(n2¿+ZŸ)2Rèî~ÌÝË”äö¶;6–5ÓhY\ZÀÔnæã¸¹ÝÇ²+t]©.x?Ùa¥´˜(È(q•ÎµƒÝ%äÝÝçœ]4íê2ˆ`%ffQêÌ•°ôã¦9Û)¨Ý–8çQ»0>Gw¦¡äÿ\06Üûœ0xOÜ\'xÅsu\r~)íÅœ5Í•®UPÊCŒN¸nnf‡Då…ÍÛô:ó»Sv)Ÿ³”wÿ\0ëÊ¨Xh6bãÔ^ÖÍÇÞ6_P†>8hw&#·wk¬–åé>óE¸Þö¢§=)óâ¿´†õ@‘ó!>±!1Ã¦#q»·(#p¹Û†‹›Žãd|FÝFç,ÙDõØ—Iš:Y=½1–š%S‹c¤Fçhj\ZÆÓU²b5¸yK³¥s*@Y:SbKiš[-IÉ5L„º•™æêæõ.ü¶èýOìyMÝ¥;É·=ö	ÈjŸâÏ¢wµ1Ø§…”9j1%”^%E7°ÞSnn×c¯=›u-MNñg™\\\"=Èè¦CTÔÍ÷¡ðí*Àù¿k¶dgGè¾¸\"n:ãs…Ü“2Ë€\'b†û¢Q\0£¥çfMü7¼ÝÂ(,t¼£yñmü”õ²	Ê¢¡Mîÿ\0|ãTÂØ0éNÜì—ã#Kt–Xü€Ü·f	çQÆçmhvXgÌ£Àº¬ªbdO‹ûægöDÿ\0ì¥§T?¦©ñêŸ º 8œK.\\ ¸¶£¦æÌdLÙ„¹ÓG¸j<S›ŠxÍŸL­‘N¹½„âˆCT÷»‘sŽ¼\'ŸpMNÕ7Ìê¸+@Ä;y¶Ù7qä½GúÏuƒóŽ÷;õGã Å\r†üàŽÍÕ§}ÜØ&ã…ÛŒ5o’7Žä&îPXëŠ.J‘Ø\"P\\öqõmÃdSün«%°È‰sâ0U6$Ñ¼:²¢ŽW5Ž¦’c]0w½§YÁBMªˆôÞì´ùÝÈ!ýR=ÍlŒs1t›5ò¶5]/YEýoûJü¬l„¸LÒ¢prÝ?tï ŠÈç{@Øo>…“ë`¼“T®-4íÁ…QòuÁb¸;5a ¸êÛÛ¹Dj6Oß€°ó:îv#ÞÞm¸MßQøëçÆ·?õÇ³µhC°[6?}Äê‚…õ¹·ow7µ†ÿ\0dÕÉ¼¡q_gw\r»nh6n¢i\\é¿\'¹ÍIEª*5~Ãr•ÉÜ§H\ZJØ‘Š\rXhæ¦á²“˜È*Xó©›,n¢\Z7qµ£ç™Ÿœ”Ú—Dªª:‘·H¿\\TÎÀ\rS·\Z§W\0jí¸¤èÉhcÃ“#úšþÙ9sÁ(àh¹AqÂ7û\n—,Ùé¿³tOómÒŸfÐ™w¨ÿ\0_uƒóŠnˆo*‰.jjj+o<¹>+n	½†ânÄ_ÉÜ&ëq¼ì‚+“ÞÕÃ.¿Ä[›+ÌPNÙºµ9}—{X³â«sÃìr\nANf*3Ñp8©Ûš*2“yÚ^ÊhºP·Îg\0Âî£¤gþ™Fe+\Z§6˜ ý¢8‡y„ýÆí¹Ú1rªa.vVÉã1S³+QÐUÕâ)ªœ ¶XbÁ`ü^n¿*k³ ¹q\\\"pÉ7P¤òèÙuŒxÛºõ‰C°«æà†Éú¦is°Å‚æìVÃ“»v¸;v—#°¡³vG{ø»xÙ®®ÂFI«Ÿ°A7D½û\r“´Cs³v\nz††~\\Ù]hHÇ~ÆÔÄTOkÆ`ÂŠ£în,13Ã«x8C2…º¡çX÷†IYŠ¦(ˆË$¸õ%E¹bK£œ‹JÙ?f¦ïö~Äáswp÷IˆpÅÉ¸ƒÎ[±UM.…íÁu\0T•…4âÖî†ÛÝq¼\\øKäcCÜ.]†-Øîí¤ÜlÔíž†çÅÞ@™¸^£ñC¶Æš:z¿äèÂ¥\"þJ%F™iRmJ4ëN“7ò”xR•6Ô£Q×SNÿ\0 XbZ™µü\rÂb§fù\0ÁZ´t\"_RNQ¶kÞ™hÚÔöídN¢¶iêÊ(í~Êf¹ñ²—Æ\\5Gpš0CÈ!åÉÙ»Ï>Dìó(d%“ÃÕm3²78k¿ãTíºÙ)d$4ã¤ñâ©ÁzÚé}[k´œX÷6Ù‹È‘ùñNv+rÉ²¹³eÑ3f£äâž¹î§\0Ýˆ\"¢ªƒèõnC.G7SÊ)el)õl`edNB¥Žpž7 C‘Ñsq½È\\ýÆ„œN\ZM¨hö·RT‰º\"}¤{~§vïÇ¨üÿ\0W(öXßô8CD6jÁ¶ìj\Z-‘ÙŽ¨œ°ÁiY«ös£{lüS,÷úL\Z`ÅRZÓS¦dññÊÃÝÀíÙÁ7í	¥=Êj©sCaŸÓ•’AZf`Îa4fÅŒHêƒŽ/Õb‡¹¹rÆ\\C˜ÜÊ4Ÿsœóœ=´àµ;ÚÈX\'I*ˆµòq5bk°Nv,nÍGS»ŽãRÕË†#ñÉLP	»å fK³HI¶Š‡áXÖõœÒÖÅM)Žàé¦¬{âk+™–:¸¥M!ÁÜ½q†‰û1ÞÖ#¨b·XiÃI!\rÚ½Gà‡o(^7(öXßô8Z&lÍ¸+q{nuÄ#±M¸®ÙMJÉÇJJWG4rÅ˜KU$y]bÉÒr;pGË‘°òí>MGu½ÒÃ#Ý$:,ïB™®²6*]”DÅ2@·GD<¶OÕ¸û¶;:º…¦zÃì…Ø¬S=²Íú©™ìv¸\"fÄºxÉi/1ÙšÇ°&­ÏÚ¯2‚×sÄ¬>\\,5AuNÕTÀ\\N\n‡X‘[¬Á¢¼â˜ñtñ;A•ƒ5N_È•ÿ\0²Lg|\'ñaŽ {KZqj(l‰\\ŽÙš±£Ã“wrv¡›sÈÛÔ¯¿‘(öX¿<mºã`Ý†ÎEÛq\\à¸Ü.\nÅrSw-o2SÉë9>6Ì$\Ziz°\\{‚\'ÝÈ8¸ß±û·Dí\'iÆG,`Áÿ\0²	z‹Ê¢(žì€â$0­ËÚB%0©›ÍŠk1{F\rEHüÄ{$ÿ\0ô>àAR{DGËÌòjÔüøé¬È†F¡9=vÌöªg9ÑçnfTSµï²YÓ…Û”v>LÛÉGU¸©ˆG!Ç5Ÿá}\\¡EtbK1-dq{LyžÑ;ºÑ$nœþƒ“+[+CqÊš¹uÇV„í¢ÁåÁÝ›¸Œèï$<½Eúÿ\0ÖwFð¬ož<Q\\}[±\Z¡½Ã´ì…Üpp¸n.pÅIHÇ	a1˜È˜Rÿ\0[‘¼oc‡¸n‡’ŽÝ»;s¿{d¤’6˜ª˜Á+Û,t³žå+3¶>#ŸC»\\‰NX£„Í-4ú–[²†œSÙŠc“ÊcŽlA2ç“™e´õ‰yè&É”62ç44*¸ÔmsœÆä`G{F—<˜ïŠÙ¼¶þW±™#ËŠ³ÉÍ|ìf|ã,/jtŒê\Z–7=¥î‘Ê*F¦¶6®¼mSe¨t1¦7¦Õö¹È#â‡²?ä<dá£®ÅÛ”ÝýGú—=œ®nvèöX¿ô¶ÅÛ¬5;¦ìŠr+{›¢íÇ8ûFürWF$Óºó¸8Q\\ßŽ²n‚WŠpÕ»ç†©êF\0§ÓÁìéZ¤di¯sä æ¹eÅµÍ˜#‚ÃPœÜâå\rñU;›¥À-0È”öû†\0:Gf8\0ôøÜS x*Œ{§n0RC¯Ö5†®fhŒRGRwnçnEüõ¹Ôñ,k‘R’Øå{žºHSec1ÊÂìZÐâç)\"v¥Ä\Z8Ôtá‹.årë¾£càÍ[ö\nS¯(ìÏîSW©?Zç³žÃqì±¿è\r–;s³S·@][VÚ8,j¹å«NE7\\¢¾¿c°Üvpææk˜`–7ä’íƒë˜ÕOVÙÍÜÈ‚Á7Êà‰Ê\Zñ+¨\Z\'*‘Ôl8È|j&ÍýŽ1Ó)CâP`ð€\r	Ð,ÙPÀ¬Éá1÷”2A‹AMÛ‚üVmQâr¢ÌdÙkŽ\ZVÃ¦\\šÊš0G{@sŠbÔ)\\ZÚI¿\"<=Ë“yM888ª]„nòaÌœàÔÖ€hhÌ³5­tÌ&ZPop¹÷lšíãÓxÝø£ºá‡ÚíðL:Ks3ðé°üJ|\n›EJ….¤¦BŽ›Ã¦Ìi)×áÓ(é°}8L¤¦\"J:lE%2e6\r£§QSC®QE1œ¥•±2¶©õóYŒÉP<MÅiˆBþ+‘y+ƒ´‘‰bŽ†\\àeiE¡í­ÑM	Â[ß¸¸n{6´’\0:Â05¡SÓt›;šBé¹áº1C˜¿(b*q.›2—»˜ö¯ÊlH¾¢gÑÓÍžD6“H …Ù “w¹¼‡Úââ\0`\nI1=!‹ÞIˆçXFXÄ/êÊË£Üì€\"™²:¦`7ð¹É’°º¯Ih2¡µž\'}è³s£\0Ã¡‰4&ÀÌðÓˆßqvFµÁ×{îá«ëÜ§jŽü}YŽWjS6Gl=Ãa³S÷_gbZRmÖ_!¶	‡V‹°»„ÝÜ¦Ÿ¢”im][ª	›*³³õ™/·tS¶\Z´va§%r6EÝ¸íš!0|_L\"E?q²¡Øù@FBVlÆi)éIU\01YU‘I#ãiÊH1 øðêCbs%90‹.	Ï‰©õP…Pølèã!!Á:¡=î)’)XŠÇF»¢:ƒƒZÖæ24çÓQf)™Tm½Ž‘ã@ÍºÍ%›¦êÖ\'lß±[!Øì¥•BÇHù!:[,2¢¢>¤NŒ4a‚ÃÏj$uNÛùÀ#kn7¹b¶\\3É«í _O¯Õ¾Ö»K˜}·}†ÍØ\'ï»ìáíáªOÊ—È#»<†Ø§ÝºÚçj§ú^@kÜê[3¨æÂÊ`È¥s¶	þ#Åp¹8ÜPÃÎ/ä®9Àf¸nô.æùf©*Ü‹‚5? À2_îy§ymn¦­0Têés¬Xæ†-YðgJi\\Û.\"E›NÄØÃZ‹ÃSê\ZÑ4†BÂ±D qGwA`V \"á‹¥z!Îà#Ž-qMÌ˜4pÀbe©væê7wh³	šÝ$­­~f+°ÔÝ4˜SCÐ;VÉ¢2…ÔM:Àaæ3#.=îEö‘·;fx†ÏÁ7f›Šrjlô|—×€Tž•\"g‹Âp°Ô”.;Ü|C‰4ý%MìQE¥Å;fxÍÁ;D<—qq_kŠïw*DÕÍÎqrOq=:S2˜`Ö–ª¶†¾Vÿ\0 éµÂgf©~Vº«¦ÊlHÇ«#$ÆJy„­sÚÐê¶àéÜG[LÍr\"àåºqOn`Ä8¹:\r‹±@`…<²©š(ØûUî|;J}²ËÔ\0eXâ¢:!ªn—7DHU¾êz’Ìíâ°Fà1uò{OF„\ZJvJÒJå;ûú†r4-ÝÞo³“uh+†êÙvj\'„6	ª@‰GuŠìÄò™£\\£AnŽû!¹73Sq_™66±6ó»·n¼§\\äÝï”.=ï»d/ÄbæÍ¿…;€¢hlLk\Z|y	ªµ…ôôïüŠgB1Ë!,nWH\\ck¥Ê²7{\"ùb„œ@Eíh26Eøä“kqX&È‰µùQ&œVŽ[-‡UqBŽw)LmoM Ã&FºC\"-Áê)·rwd™Ÿƒd¬lf®âõÁ‘ï|ƒ	Ü±Ág!µ4ç|mÊÛ¶¸vóRsœ¬(ÏØìÝÅnZ}¼l¾ŽÕß.>Î8¡³vj~ÇDV:›Žˆh³v)º œŠÄN(ì€`vBâŠ%ÊÑpPîäíØw¸¢»{*«:™Ù$eLñ(«õ¸äø\rnnîÔFÌ££¡Á­3°ÛíÒY3»¥ê\'K&xijªlØÄX99ËÖcU4½V:Lœ\nÊPhrË™><~gFå‚åCSDÈƒXÆ\0ª%éFdÍp$¢tÇìP	º&?3@MÛu)Ê(ýÉº0.ââ¹LÜ±º êàn:¦Æ©¡À\\Ø÷Nô@t®\'<ŸÙŠvÜð4GDÍCÄ\r6¹Ûóõn¡…?c±òÑ‚”¦££[¢ÆàšÜ¢‚#»œÖZ´q§úŠ™©Þ¤v?äS¯ò	=EÛ4oQO÷yAcq½Ú(jâ¨e5DP	-ª6)=G\'Ôr/òI“}HäÏPÓ¹6Õ£ÆC®æiz-šv¾©ÆS4æW¨é‹Ÿî…6¬”š&ì›¥Ü¹V?+],‘ÞÖ8°Bÿ\0m˜1{È{Üì+‚j^“ë)ß,,“­#ò5Ò4­Á%0ä\"Pæõ5û6Mc˜\"àñOJ\\€ÊÇTLç<b‰À„ì0Ýh#J¤~ŽM\\Z³ˆÅ#} eáy[Ü4sß•5ÎÁòeL‹ÝWÍL0õZP¥5I(‰¤½î1 QßïÇÙQÜh‚)šµúÏþ¬Ú¾n\'çU/Í©_›RmRüÊ•ùÕ)õµ8Á]PÙ1Æ+¹ŽÜ…Á@ œ@U¶óXêŠ¹ª]ÞÉ£·åaŠ¢:†ÜvÜQEnªsÑ×ÁjBië-é¤/‘òújÉé]CnÇ)\Z©¥hHÁdŒi|%’å-!ÈbU«3ã µKóª—çU/Ï«_ŸV¿>­Y’ÍQQQ¶¸<dQ°°V‰)ìñWP¢”º“ò«%ªÌBt™ULÃª&”¼‹¯*ŽW–‚:îóùêeY´Ž™Ï³ªˆeTMhÁn-ªÉYQùµE~DËòf_‘2ü©×äL¿\"eù(æ”Ê©N¸¦§¼FÊŒ\'6_Ç\'P†ëÜ\'ŒIvª¯tnþRb{d\r`Âš7Jöµ­ŽÒ¤“¦Ù3¹Àà‹‚Ð®~çÄù#±CÍ«Ò¥:\\6ÝßpVô™iouîAPÉÖ¡\ZÀ¸j°»n¬¬ŽŠ\Z«Bz·®)¤…Öe¦Ú¦|p×‹¸:ÝoUÂ¿&l?×cÕL$©zÝ1À‚ÂàbX\0£n*ØÒ‹žÛ2¨ROÕü¦~ª\\±>uEºÜ¶z³ªCá›¤Å5dlRÔI)¸ÝdÅùï£Ò†¯Æ`l€ÓÌúy(ëÛ;Áñ_/V³žÃ|_´3H\"ÈU¡Y$²ÒHÉ!¤þ·”77•Åò{^eÅ1Ìz«‚2öÐBæPRGW`‚%Ê|yÃ£Àðº„»0×7Û‡èá¿&ïÏ!?P¸ºMÙâÕêuçÆâ›µ…&j&ê¹ãžFø\"±\\WW6†*ª©*åÿ\0k\\Zë&ÓüÆñØ.¶-Cçý–|Ò?3·L9Ÿ1Ì›«ºG-¯ã¤î°VÖ†Ž\\ºßø\n9¤¨–^ÿ\0OK–«..«‡3d\'+›²Î¡“Ò9ê5,(	Ç¸¡u8ÆqbO²™ÄC<N\n†&ÌèiòÉºaÆýÑGbŠhÀJKŽ]\0Å5žý‚¤ei¢0èål—ŽÂŠ:6”èF.§÷÷O\Zƒ‚ú”7n7\rKÏ´.êE¡ªÚ“=zà£µÅ7k\n\\¯a×›ø¸ê¤scŽÑ¬5³ÿ\0¾]”•l«ƒ°Ñ_\\)©œâ÷³eM_Ðå@¸\"\\u‹°¦ff60Åê‰Ýéï˜¾Üoü?é³eè×aï›aï}#ê`›ìº¶Hapsmyzvwq¹‘ºCÊœb‹úacÑ£Ö*#O3\n	»›†û.\n: ñ•ïÌàSwó.ˆNwJ¦rz¸w\r¸X#¥ÏòNÕa¢z	¨\rXŸà™ºæE\nÙTIÕ¨\\#µÅ\r¬·å­s7[ÕyGÿ\0†Å©0Õ£sœ\Z+*úÒa\'Bk:I%,±ÿ\0´Æ¨ë]])ËÉÑ¦r7ê‰Ýéï˜Ý‡’*Þø?é\Z(_Ô†r5Q‘g)¸T\Z›1½)cš‘ö]WYz†OgxTq˜¢\\£xz:©£Ït-9›4R¾P‚`GqqN;lø·›ˆFUŽdÇ¦àE\\„()+±¸TÈd‚F‹ŽèíÙÎ¢ž‚;îÕº>l\\Ç¡vÜ\rÆîÞE®“£IÜ.\nô§j»qºáÈ¬pUrõª;©©eª}?§chþˆ\n‹•Ê²Çž”w5Å†’oÈ§ºÔ›1#ÔþŠ)³2h(«‡£5ôvDõb+•‹øZ\"\'ôì.4’Ñ¿°´Ó\nÆs#®u$nN¦‘Š2ì«Ô?»Óß1¾?nJ·þú¬Y:”2=ÏéŒ]À“?-Áµr5ñYmÎm×ã[ßNÜòìNŠ)r&»:2Ç•Ôä!²jž§¦…cÜ$.˜ÄØ^é.yÁ®”\"SF®“[ƒºzAìU®þ¸*£•Ø™qÍf²@Ñqÿ\0@òÝ=íÛ†P4rÁ£Sc®A;w(¶·¥ËMwÅÔ2u©Ûª;…ÁGwjÍÐ¢î£¦5u4ÔÑÒÄQÝÛ5[6o@÷z~lÔêyDLlÙÍSFH¢oJ‘¬kçýv¤mtXÖoä¹ê)ÙSu)£©ícËXÃñ\\î½Cñ;½=ó†\Z¹sê…xïôó³SÔBdB,Å”mÂz\\tAÊžÓ¶ÛvœjîúýåËÅ7vHèÌ2õ[Q¤Q·+®ÁTU\0Ñ™É\'Ï‘a‰ŠGD³æS;Û#cÅ¾ö†K.	®öåXgm4d>F~:¥oX´\0.(#ÚÔ7äìŽ¬ØÃ·7@íë›¸)Éê5ê	1žóÚ.°äÍIÁBâ¾ÎÑz‚OëîôìÔQNÙ›Ož)Xb“¶À“-R®~,¹¤]+‰ct©{}µÀŠT&’OOÛê\n|ð÷XÒg¡ÜÝê‹Ýéï™ÀEa¯¨>7\rû¬:2Z›c‚ŠgZžÜNRÉŸhþ*üéƒ\\K}r´V`V)›Ò•?º&VªºŒƒUÔ1Hê—JšZ¶8à£8¶W·;ÚÊ±eÌ:(ƒÎò£”ã0mPÒ…™cü–Î§&ìâ¸jÁ;[¸DûÎÂáqÕF­Y:•÷qÛÊôü‡«õ;£¶+rW¨5=Öÿ\0ùÈ§\'ÃíVË2Z¶9Â¾GeŽI€-¦qT®q.f€L]ƒd‡:ž3”£\Z”7«ÙÔ¥îôùÆ‘\rÙ¨>\'w§¾`:7Qö;ú‡áRY“Õ\Z«¢—ýÔÆwIÓ¦Ž2jj\"ý\\Ú½@é_\"’G~7i»KaéÂ[‘Õ”¦Œª‘§3µ{SÎ¯“#f{œá‚Ã4\0KÎ!ÅÉ®È$ntÙH ûžÜ@“\0_‚>ôÜ­GDÝY&Rè†\rX\\{þÉÈ ¤lÔB;ówìräá¤zÝžoôr¬©:uÜ;{ŽÁso|ÞëøÐ;bŠ‘0ûU¿óûlú5˜þ4ðISÓº6MÕÅÕÅ\0Æ	B«„HÈNnÁ¶* ÿ\0Ww§~(ÕÕÎ¨\nÎw»Ô»Óÿ\07 ý­\\¿gÈÃËZÌÃº6g-’:Xæ™Ó¾Î¤Êü$:>d\ZV±‘ÉW&-ïâ7Éi…$ÒJ©Ú:â×I€\02µ˜! :É4„Êìq\rÔ-Æ¨¨ÃTò`ó)q…áÏš<õC=ŽvV´9¢LS*“$Â8#Ìñyì¾Á?b¾¯MÐ5:þdóxÅÃS‘Ú¦^•/lq™\râèÞc‘¤9…cqÙ}íöáSÝéÚŒí‘Õ=3Å[ÿ\0ô;loúU§-5[ˆ‘ÍŠuøìÂ–på4x*gÈ×æÄ¿C_B¬é¿&°¹»q?éîôïÄGZïPüB;½?ó8¸ïY]BÚdé“ß˜TGÒ™AdN±¤QÙr1:Œ±³âH×>k:¡ŽHaŠ6ÃêW`Ú¿ý¨óì#êo‘‡»QÐKRèßIi²tÝMO¶S©ñ+&+–¦Gš9â«¡TµÌ¨Á’5ÂQ££Ìö\'ŒÌkÃ†~œŽÁæ’™Æ&3#nöÍ8”ë†ÎÔ51;w¡tžI«dÄíŠ¶¥ÉEÛcAÖy^/ ~j2¶¸l¾Þ ˆôû¨§üj¦¼I¹Þ-ÙZ–TõuFÁ«ø\nµü\rZþ­VŸdTSV=¹˜é#bÆJ„é\\$|q{eiÈÜLxÿ\0[§dqØµù*6¿´ŒÌÏàj×ðkø\Z¬€ª_ÀU/àª••I%:ÃÚÕêŠwíôÿ\0Ër’VDÙ-ÊXÐ·éËŸ^×¿¯ŠsŠ25Z	\Z€ÌjÍ]\rOçW¹Ù-‰(gÊ9$‚‘¸°eeÕ-ÏüygvyoÁZéTvÓ|„•M3Úè)ÙPù´i%â\'\'a†;D4M‹ÍUY®d´äÉ¸8·¨ù#’(üÆxß1D’À¨…«sx¸ïw\n=ÆÅ}G‹¶\rQìàŸª\"á‹–§lUºüd¼Ý`ëªnJ›™}‹&zÆÎÝZpõ©;ìKK¢xÅ;Å»tGtÑ‚åË’¦Ì,uVys´´{cS.¦xª-RÓ$³J„e1Å†Í´]\nàçì•Çq{W¨>7w§þeucic«®–­ð³4„µSIÒdsbº¾ÒìQÔÍJFyÛÑå®€c+ß$J9ºŒ0ô-;>µÕ€‘‹-x‰×±žU2ufí§ùå†š1ZUF1±ø¹ÌÎ#v\"Fâ#‡Éø­iANÒDo!9­QÀÄbk;éá\"¢9\\Ú&0P6/÷Es‘ño‹¼P:HœºUÃ|ŽíÝÈ…iÉÔ®í±Y’ŠÖfZË›§ß­Ü·c¾(ªèº5]öE­ˆåÚ£²å5ríù;VD^º,½43>VÃõ†E†‘M$³ëÙ[\rÜýÎß‚…íÔµ[ÿ\0÷XG-Et²I;‹[sCi+q3Ç9alÅÊ8€N%<Yçê6àöIÒ{žÊ“ru+2þM\'J·Ÿ±xV¹Ÿ²Ä³ÖÚìlV‡l¿vÜûSÉ*ÑÖ\nyYSRâˆ0Lÿ\0ë“>!‡Z-%-\\SD#¹Ù5¹ŒtpF°î?ÖQQ\\|FÃÇê=Äí!ÑÈ](Å£o¹òä©NV9ÙßÛCN’Þ	.Ùô«¯ã’‰VÕV/ôY¶É‰fŒ_Ê’†ê¡¡Ì¦¥d“~JÒ§}ŸY,Î•ÔÄ)¦¦Ìˆì†y)ä³mvÖÞ(ïvîá\r.õÄ=˜b…$ÅX°=µU°¦ôÓÕ$Æ5[Ÿ!ŸQ±ÝFá]X$¹º:Ò’;B\"Ò×7¹–«¡¸;º‘ý²PË„WóéÈÕ·ÿ\0K¶Ÿä\\|‰ÅhÈÊˆí\Z?ãdŽfLk]ƒYY©®c‚¨Í•’Y3Ei–È×f®iÑFÌ.Þàqsw*² Ó2\Zàö\rQN¹›rï·Ðh‰ÃAãõ›ÁƒØ<ˆM>õi?%g13«#4Vã3SöÂþœƒÛÇr‹N‹ðçÿ\0E¥%©ja©ŒÝÉM¹È#´ãKNUhQŠÈ%Ñ>šu³ÅPÂÉ{ ÙÖâÏ!;tPò+<‚õ\0ÿ\0Ç‚å5¹Mg¶˜<1êpòûFyØŸùÔóÓM#]ÌmM$Œ£ÃÙ“9÷ó9ì«€€Ö—,éXÛ¬ª†š±O!9Ù[mËÔ«ì°âÉCmÿ\0Òí³\Zš©å–¡jÀ?[Î¹Tá’±ÔÕôÎùVXœ›ƒn’#­º,°­0Ôñ™»(ãÏ\'céžÇÓõ0¸vZ>è0k`†j¨Û\r¢Ù9‚oˆÔ\0ÄìÝQÁ9G·xD}­òvãG+uùh»l¨ú•ªÓ¨»¨$êÑ\r¹+\r¨¡ã[JÊÈ\'…ôò¢	ä§}ŸjGZÕÏ-ÁA;i[‹#ÃªŠ¶è±´àêh\"\n±ýJžêRZ#MRÊ¨ÍÎ¼yÀ\Z³Aêÿ\0—ìÚCQ\'Fg‘H\nüh±¨³#˜2Î´,ªŠ«V\ZXçõCL•’Õ³´nç@1DÚ»B,nôøç`ÿ\0Ù3ñ5oêTöRÇÒ§¶ÿ\0évÃ¬ÑÆÆ‰iN8‘#dO?úmqèfUMf›6zf¿#9Ån§§ÎÚªWÀè=C¶›ªE˜¶I[kÃÇwaupzln‘Kˆ4±Œˆ”Áíj@†ˆ\r\ZtÔQÙ—K«\"ñKœW¨¤þÞÛ<d\n­™©7î°$ÍLÅ–À+Fµ=Žßè´ÙvÁ{\n	Û,\\6¶, Äj¦?é†¢ZwÙÖ›+›‚uÜ}œ·A3oPüKè«\r+ª-j·ªOPKhm8ªÐÀ£¢pdª¶ÌŠGZB–µ¾Dç5•U1M%l¯Ø’ôëÎß²³cì„f˜nÒŽ7Jù¨æƒ²ÜÍœí%œ´µî(ÕIùŽjég.ˆ8>Œ‚*|E\\RÓÈÏP26‘ÓáKk²¨È¥¥ŠXÙcCž\nF£8bš£0Š£+if37¸¡tƒÚ÷\0ìDQôØœ™³|¾£fl‚ÇF(¦nŒgØNFë^^­w`Vyi\Z©‘¹$£§]ý—QÕqÀMÕZ6TuÊXŸé³ígÒ¡#eìnžÑ±\0‹NÅéÿ\0©’:7YÖÈÏMpuÇÈÜ1»Ô?sy¨”µ4ÕaÂJh©x–7«uÙ¨ûYç²·™ÿ\0«²š^B—mZ§¹½–\\}JånÓ²iºqÊÜâÑ¡†êÞç–5ŽÏS8ÅSÈÞ£áëš\n™¤N-ÍÔ)¸ ßmLxå°˜V\0rþ¨#,Íg2—çÍ>f:OscÓG’5ˆO•Œp[qÞê¹:qË!‘Q›Üš‡Ÿ×\råos“5pñ#‰ÑÈ§±Êþ¤œÙ¬É@Ô|í&tëFèïu‰/N¸nnã‹¸+BÌŽ¹•4’Ò?ý6u¤ú\'Ã+\'bÁQ¿dÓíºÔ±\\ç9¥§°K\"cøÆ\"2äa•†ê¿1°U„¬‘r5z‡â÷PÔ¨¯‰¢–Ôƒ%+•#ÚmŸ‡ÛŸ6ôXÁÛ³Ã^Ç\Zjç8GÙéø±™WÒš‹Y¯10O™ÖÓ†[¨¢Ï7Sß/d³\r+3VÁNC²?;\nn\"•æ6RI4ÉØ¥nw•£4ÊIkË“ŒsÒô•,x‘¢5-i†£®è%xd´ÏêD¹º ‚²}6.^šŠÙ­Ø\\ÄÝÑñfëaŒ›•¥\'N‡·šq’™ƒGy[¬Â«”wº–N•C5ZÝÂâáµÕ4‘UÇ_fKBïôÙv‰¢‘®5rc|W*Ò²›X¥…ð¾øãÊ¤•˜ì\r®ê—jÌù?PDã`¨Î›µÞ¢ø½ÖÆª×³Ž‚•Ó¾Ì¦þ6ž ^Ûu¹h{Yæ\\Ðk©ÅM#lg9õ6L´ì¾È“©A/¼úƒ(«ì°£ËIÍCˆ¯“\0Íc&”Ìõ]GI–3G[±~Cú•\Zc°`uÍMGaíMj~*{C*–¶G¨+gr§¨²aŸ6FâƒX«âË\'ôÒæ¶ìŽvDüq\\©dŽ *\'g#PuºB¶êÔ\njõ°á›ð˜¤]oÉ–›¶JŸ¬{H0u½1òeŸ/R•rPÙ›â°¹ì6Ñ°ðXaþ›Ðè¼®Q¸,EüóSI\rS+¬éhž£½ÎÔœQÕeÊ\"Ç²ä9çŒc[´Ò\nzž˜Ý`½Eñaƒ¨[M]_D!ŽûæaŠ4‘ç«öÂÐÖz€ÄígœpÈZè¤èÿ\0)PÛ_47Ø39´ì«òZ’™«»(¢èÓ+F§¡jOWÔ.{}ã™“{Èqb£2U:`«PjÁ(nçà«ëË—UÎ!™Mº‘ÐÂ-)™ž,•2ˆ l#¨Àéä55fd÷´$Mn/TãtÚT†¶÷®CÉ¨óÃGoÑ¾e42x­÷c/m“R¿†)ÖØ=ŸÏ`V¹©onÁ¸,QMÚìo¯±£ª3Á%4Ÿè²mËžJ	¨¦ÞWÙ9­z´lGFµ`Çñèl©ôÙp\ZGóLÞƒ˜Òü­§¬Ê±ÓÔÿ\0-3¢U2Jì—ÖÊò÷<SDùj\\DL¶Iu7k<ðÄµVÅÑ«ì°§éJÈÛ/vwßKZ£r­Ïú}€˜œdcã8G£m>YHh£€À­rÌ‰÷ZU]I\'QÃx‹©i„+.\np¾¦¤-¢×Lâ#…ïX†Ž \nž\\ëž*bv1á)ÞF.âöî|¹\Z‡hÙ¾e\r°ÖLrr­yz•½¶Øšº\Z¦u(ùG³ÓÒa-Üv7aÝ_AtuTsQ¿¾‚£ñj˜CÜïön„ì7ró©´ÐÏ1ž[±EGî6uGâÕ5™îÅtÌDæ#§.H©ªƒ[oüÔ™Ê¢psû,/•9÷Äñž!­š®«J¯­k<ÊëFÓm7\nÎË)áµÖ‘4ô½–f•0Ê×¬ÊÛÿ\0¥}#¢lõVDu,§²ª!lý)§TÇ™¯Ø;­™­qA>ª0ç{[[?UÈ`¨`CúÃ¤’g6v5˜â.|„)Jc\0‘¡É+ú.TcÚ…Â65ÈÝÀ8»„ÕÈò:0-ñwÕ¿°¦­‹Ï´	ÀJìò\\o±™–”PS”Ý[3zr£Ùcµë‚Ý}SvÆáÛYLÊ¸*)ßM/}…QÖ£;¡', '../img/rec/b.jpg'),
+('3', 'Harry Potter e a Pedra Filosofal', 'J. K. Rowling', 'Fantasia', 'ÿØÿà\0JFIF\0\0\0\0\0\0ÿÛ\0„\0\n		\n\r\r\Z\Z)  )/\'%\'/9339GDG]]}\n		\n\r\r\Z\Z)  )/\'%\'/9339GDG]]}ÿÂ\0°!\0ÿÄ\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0	ÿÚ\0\0\0\0\0ôÑ6—ÒQ Á”á(ãµ\n)i »Å8€Ú¢T„©IzL·•Q†¢°MoDÜÙ>l7½\r²©2ÝyN‘¬!’ZX‹`n›G–ke´°ãdµ2©1²Ž¹uÔ0ñšåK±µ\09 p °â¯©ã­ÖˆÚªKL¦2IÅ¿h\0¹K%àØzB×\Z\'6Ômtî^H6›§§f@v[è}Õš‰A%ƒJü´FeÖêÂZ7_ŽÜ†×>U\\ é,É¤ºé!ÆžyiSÝO\0„ì€0‰ÃKuñPô%)©,×´¥°Ú#­É6“[0Ñ5BËAÓiµ\\DÌÂU\\Ú=ŽÂcRm-¦j³­¹&Cï¨ÊB€4’`’–ð\"®°8ãkSˆfdØí>AOHim´\ZŽóÒVm‡l´@\0)N\n6	¨Ë„qÈû\"¶âÒ†uëÇ”\r¦ê+	(KÄuõ°¢IZ¬ï-Ã(kOaQSfyè²¤L”¥­\nIp “\'ršèl•€JjBÝJåˆ¯b€äEÆC(L©o„Æ¥²002Ët%Å<Üx©j\"dÌD9X™R•Ê½Z·8É!!Ã[!Ù-;xí¥œ<ã%Ïq¼ÒTòÚ×W\n=mÃ¹êòiç_qJ#iÅ*tYJX£71¸ñ’ÓÌ©Ìi]½óÀUíÀ(§SÍ¬:ûkÉ¤ØU0”ô&Û«CËšK@Ñ€lçÒ–Ûb±•\"ŸO°tÐÑ²·Ó¢\"Ú„Ãr¬KÎšÖI6_qÕWÎŽ‚…¤ÀuÅ-¡*d9QÞDÓdŽµP¶ÛJ™$Ñ/G<AâŸNuG ÒL²Ê8ìu\\b¾+.5>]T&$¿“P²\'ßqÛ‰&1¦€!Šì•ÒMù·…ÂhD›™ƒ:;\'¤‚BÖ¶óŠRbË\Z¾3 À\"J”Ôô1.4å²°—«¡iS’æ<·¬4j§Ç×Ñ½Õ•[È\'¥E\'LáV¥…ÓFŸ£Ul7«Új;ìºN³i¡d<%HC5¸û±a=×¦?\r0Û\r¡rd–‚Ö²µ63Û	 ©À‡ƒÆ9¹¦É’KDêjT¨Ë™\nTi3@f\Z\Z*›‚\\·æÅÔÚÈ¡~¡énèÐMP>¶õQ˜f¶ÚìÖ@\r2Úß˜p\\¾–é¼!Õ%“Ãµ<ÃÏÈ”ò*Yaù³ºE<›r\'”ÒT Ûs2$ šw8ËJBIÄý„f4·`œçhÂâDI.të_ÔÉ¾HåÃ²ú5¹2§2Í[â3¡ç©X€Õ*60s©vöÚººì”éÎ2ôÄG±iÈu³+¦Ÿ4¹ÏI%>+Šªê±—\"Lše#KHf5\n£D…[¼r†lÁ6²\0;%Æò§5Xˆ¤¿M©¢•2áÙ¶£\rälŽ½èÇÛ˜rZL	.0\rÇ©#UÐTÜt§*sµÐ]ÖZÖ@­‘*{2¤º–pêÒÜæ›†¹òPk˜™’¢Ò±NÉµ’(Vê Yß6Õ53&É4äïIõXânèN­\rºµI}è‰%$Ùz©â¥hÔƒ“n&¯C>šüÿ\0]Ï½;%&¤†üˆæfªÌívW;Ù´Â:!e¨“}¬~šÒƒÓ˜]}Œ‚…*Æ±©;—ä¡KM\"ØoBÓ“—„{Tº×1ó•Ix’Ì·}}¡¯¬¯–ÔWˆ,’âdMeÇVo:	ú&H%Aí…ã:;F|sÃíez\'­”§ÔdÂ!ùqŒ”LÞ+W×%% ûxÌÚœÖê]\r¹ŽXÛQ¥‹Xì?Úñä8ú—²TØ®\r.¡£t8á:·Ç<Ç;]CZX¶Zÿ\0RÔD±%CŒ‰„ÂÔ©²™ŒìÉPTÚ¢¼˜Uæ‹î†ìÕ:W™¼ÓQêý¼3y`Í¶JzæG$Æa2Ñ{Vm-å·Ï³.UÖÎÊº©ä*-[DJ[÷Ôˆ‹qq\ZÅ·TÛ’ÄDK[Œ\Z™I8ì—KØ Ö‡é}e¾Wãj“ßºyFuµ\"\Z¬¢Ç9vr\Z~ÄhÑžJ¤\"ÉÄ¥ÖmÝµµ“‚ð’7ž¨º6IÅ´”(Å‚f6“MNWîºM£i“%¸Ö5”©§úbÆ¦¦LJ†ÔðzUoë_§yç—ÔY²Ý4´ÃIœf·9Ti½yÚ$ù›¢È½MªTU“l•	ÄFèF#­Q!-Êe,A–ý«v6x«”í½¥€L¾–Ð³\\Öf¢;C)Ëh$õ}D¶ŽL“£çÜ_.Úfáw>…Üi§­‰Ù2eG›ÎílÇaÇR”2¬—HZ›HK\rÇSÒd;Yjêªüe–\'i½yÚcùûÏ‹¿QXV=2JPzÙÉKÄùÏ/íÛ8µè)NV M°YKP¬,‹ˆùw³¯œq)P#`œÏƒ)¸ì±Ïù‰oÖ½+N¯Ik”¢Åq*ã*ßW-é:+¸•P•%ôÊT»_Å†ØB¤ñ~ê=¼ã	†ÊMùkT•·ãL)9KëžÙ…ùî8¶Ï{á0—V:í×q^iÎÃöÕõTuÉGž{<×m—`ë‡dº®\'æšŸD÷&ä¬4 „ HQÎ€§àÿ\0¬µéœC\'œ‰}ìcYž	\\qºg£´49X6Z»JêuOjÑû&ó>wÓ!”¦#Þ}æÔ}f†çÖjJ\"6j)`§¸¥+È¼•MëN×•ä¼	e›õ¾¨¤ƒCÁËÇ0~kÊLím$XìÚòÏ\'zo¢»>6ªCJ_(òæ*^‹Ú1¦)iBÍ(BÞ\"³®L¨Lòì	ôÉÜ{NÝŽÖ»lûô\\¼ãvOCZ9)HW\ZwhÝ]‹¼§‚ÑÆõÞ¨Í1ç.e\nÙÊ§=eÑÛJ™‘×ÍW“øÙ*›ÕÝÎƒðâÃ5ë½| ã-†Ôâ´X4æœÇµ4pYv§Ë¼ÿ\0Ð^\\˜»)4ñªøW}}s¹…(–€`!+|½Y	xÎ3CÑ0Üz:&g}E¨¨Ü.¼â÷ýfl¦&)hôlQ¹¦â¼Rš\\mmçÒìÙc<±OaIrïDõ: ¶¶ˆe@úŸO™8*WMê®÷y¢(°ÏûTù LI2>rÌ =e£ôT‡¼áÊèû¿j›&¾WŸ1X¸­È~W§úì(¯\Zµ)\r‡\rEgZlŸÅ½ÔãqÜäZTLÇ÷M­ÌŒï\r­8}Ï¿Y…ó»î“?Yu_Áx­Õz¯ CÔtI¥­éyÊù¾Î¹Œm¶œ†{§[¿!o—ó\"Uê>þ8ß—¢–wÙúÕ¡,!•<¾oÂ«SZ•ÙÅËú÷®ð¾³º÷·¸Ï5ÈÑC$§{é­¤¨Ã‰³Üaºf€³6CY.4ÖÓ]Í°\rÖQ\"v#³é&jcð*Ó‰Ý;Ý€,GÄ3+{Õ‘#f¾qÌ¹ó¹½DIûOFÙ×ù¦¯Ñ¼óÿ\0¢ûCŠK\\þ™ÖÅÉ¨ù’c»[é¿B¹Åü»¬óžÒÖ¸”lØá<ÛZü8Sñ=\"¡ yÆØ]Ë»\'=å=rès¯»ÿ\0h’H.eç¼÷£y_{ÙV§	*áñ¬¬î©ŸåÕïgó©Ÿ†ì:Y2bòÊã‰ÜûÝ‹|#‹@)(“Ñº+lè¶Ü\'‡¿IÝ9–=}ºÏøÞ®§Óþ?2ÓÚÒ¡ÄU“½Zc²žxÚ½Ø>’ôJøß•â‹<ÿ\0µu†1·³i,ÄxÏÌqçg}­u™ó†i\'e¡ÓÛÍæ(ŽˆÚQ\\¬Çyo?=¤^zâÌ—\"BB	â¸Ñt;ž_BNærÉŸ‡ë·ö3crzõCîÝæËžùR1Øã5\rOé=ë=š‘‰ä/ÑúAgÓŠ£Æõµž—§ä<Ÿ½ue©Š›Ñ­å:0Õþ:¯r/¢}¾Uå}W´ô«z«Šr:¿«4à7È¼«nÚ·þ;£´ªJw³5G3%5{BìÐš_+âššõtß@ö…9<4nÇ‰‰æîzv+Ó²ñØäXb{¥œ^K\0âôoIé°QeþoØõå©žšè°q»—\nYð¬ÌÎ…éž>YéË{6¢CÚšêÛë9ZÍ±—ãx¸nDô?£‡7òeP—/×Ú„ò+˜É]ÎÞú³L”òO(±2›Úš>oÎqY´¿œêš™Úh>áÍYÑzc£5æ>eRýDûÞzâîÆ4T’gÇÁréËæÍ‡åóìJgâ»­›<’´âèzßBÕyoÏ}¼¦áÍ¿qì;càüé=iÉ2¼ï½ú–ŸÆp*ºÜ\\ØÂŸo¸ÚXù£œßÑ{ÁÍ<w\\VÖú®§%—ºõ\Z¼ÕƒªÄîVßzÆðrO\'±.·ÙÚÃ‡åL/¡úKQÇxNq½7¥¼É¶öü·Í9©™oUñ\nÝÿ\0½ŠÂI¢Ê«„Ój·œú¹J\\¾i…)ØÎÓ¢™y_ÄkÎ×£?n×›v½£A–óã2j=­®_óº©ý_È8‡lôvË?ãzú¾—Ñ(³¬G«öÖ*ü±ÇÉÕ{‹l3^\'Îuu¬ÍXÙ=ÊüæÖGÐxìÈ;¿`+”yA‰pý«§u~Dç(w£zºÛŠy®½­Ïªx‡}ÏaìØòO8—›öW$åríýµ1¶â’ærÎ[3¨Ôg^‡1rì\Zgd{ÝÌ¼ÿ\0¯¶8àOä÷Îóç(òè½¥µ_ó¹ÔzÇ‰ì»†–Ïãªê®•é[ï$ã—cì­j)<k™•õlÔ>&çäO°ž‹¯J®í,`ãÐZZˆÒàÌ¦÷fÇ“y9™ŒûSC!ÿ\0\"s6ÕÒ}U3ŽùÎ®/Lõ†gÉu3;çyoÉœÚNoÚ<ÊæCß:µƒAUùöDÑáŽeÝgù6¦äû½ô+*þK\\¨:î‡.,ãƒ¸Óç<Óm´6GÆ¼ìU¬í•¶sÆÆÐ*}	è¹^Zãïtÿ\0KèÇü­vkÞ;© ¼“ÆR(úCtµ\'3¢fî¬Êmu’2ò¨½·Ñy?“˜°?iiMÏ$ò¶×Ò=O{‡ñÕl¿ê?#sYúo_?å>döoÚãËüÃ×ÝGX ŽGÌ¬;-6Eí­‡5·g`Jfc¼[«y­j¡êz²ã¬«Icçˆ3h}Ÿ´G\"óš+}9ß¦£	ãªú¿G÷[ÎæyvžÕ¸O’¹3´=ßÒÎÞlAH®õã>ÆÔ½E<.¯Ù¶s|÷È¤Ò{3§ò¿\'±`÷´5$¿#ò„?Ð=qa“ñuqô~ý¨äÞr—“÷n—Ë|­ìß´|ñÇ=_Öu³+3Ïd_QV+y[Î-nxŸ<L¼ß{³KU|ÖÙ>¥3¹q[(¥R{3džWæöëý%Þ®Rg€ñ´\nI÷‹ÞmäUF÷.£%ãJ¸¯xô+`\"ò¯#ÅÕ{ÏÏ<\ZƒÑÝ?Q3Éœ©æ=·¤wÏ¼ÚOauŽ_åÓ¥û7\\“òW#CÛÏ^Øc|cÉrçŠ\Z‹_j|ÉÈÝÏûCîú>¢zŽ½éÂ½Î{qÖìpyîƒªó_%)™ÏC_·ž‡Í«áÑÂfe¾—\raÙ0•²¨=½G1óSP½\rÝÕ›¥¨Ëq˜TþŸïÖ¯ÔÁöþ÷Ï>rMwCõ¾ÐÈ¸t/U“õ>ñ¹â\ZmMÔ†|‘ËÜî=\\îæETúß°s&ÇaìÝ;©òG\")]Øb¼m\rØÓ‡ñþÕÙÞù“‘9CìŽ­UdÕ}×àOz£y¿\r’Ódhhø†ïÔz<rtÌ ôl“]ËkƒY^«u¢çUîvwykùDtÍvËíDïÝÓ›âÛ*þg§ÓÞ€žÇ9Ü\\õ?\Za&a}½ÔoÈ#‡ð|ÝiÉ©÷nÉ&:†™ò_-Toyl\\â>R*ßUv®_äøò®½—¡u\'ò+WìKþmãøQ½Ú©¹Ï<ÝôÍBüÁÈ×Eìm©æ¼ÓQ¶çµèH×e¹xÕe¹W-×újãEæžTR©=BŠh¸\\«E]Ðúª2¼™Úþ•·s‹Ö?•ìÛÞ§Mä‚g¸wN]BÂ™ä±ª}Eß,ËÌ½¼òd&­=¯´u¤\'”ù\"0ª=Ñ´3yÆO“ùb {Ïr®7äÆ+½9Ýù—“£ËÐ{2ý+òW\'v~É¹å~F‰Ð>‘\\Ì3ÕåÞ>ª=Œ!ÃXk±z®§‘æßÔÓ`p}o¢Q³É9ÉJ¥ôÅ®+œÒ4E]¼ï/àxšÕ·ë\rð\Z·ò¸õžãÖšì}×\'E¡Êù\rºSzxâW\Zw#•‰öcÓ¡´§žxæ)TÞäÜ­Ä´ÔY~Näç[ïÈäÞHf»Ò½÷›y)—µþÃº`y_Žº¿h]r&GoºúJÂ*/ÇÆW—\n:GÖ¥0ØéžÍÂò`½-KœiTûyƒ)TÞ›Éó¨†ºÁ[¼ô$ìgž2ÿ\0½Ñðª§²^ƒô®£–xù¡Ó½Y|êÛåž:*Tzqsÿ\00-3ÏÁ÷>ÚchBq2®\"›Ü:ã³XK-ù[*«Þû±Ê¼ƒ\Z¿Óû™ù—w^¿´b_”¸±/Yí+®9å´ú^f+2žXÂªÅ$ýCGb8ìì½ÃÃ/^^VayS÷šaS6>³=#!Dšþ«è¹µ~K«œÇ£Ùá´æ}•×Øç¾Bln=‘vé§•øÔéýUè	Â·Ä[:·2> ïZ³a\0rÿ\0\'Ó™Ê öÅ³ö÷ÀÚ_“¸ÛÔ¾ýÛŽ[ãøuþšïÜÃÈè.‹ëË ^RâiwMíKÎ1åHç¬ôÌvz—-¯¢¡©M$›ˆ‘ÙI=±Ï¥!vÛ!œ«á5Ó`T’¬W†ê]ó†ç\n[ôD¡ä¬¼ªßJ[ùû8õ¶÷v8¶ö£Ú·ŠRy©õ? f†|}Éˆ¤Rû¯qb†ÐP°žWÌ£Äö&†u†)6üÇÃ¥÷ÎÝ<ËÇð zo¿òÿ\0\"¤ºo­.Hyc†¦Eç³´^~ó´sÔ÷9f«]”†MÓ·OSx¤›<UmúÆ\"É»}íi´¼§œÉ©ió}¹êl<Íœ*þ¿éK^jå¯Dô-·Î=Mì®¡iÎ|X…ë=§xáÆò‡R}è©¡jóÓRr^•ô´Ã-Ã®ƒälXK‘½a®Ÿo¤`&7œüÿ\0*“ÞûTó?B…é¿@rß!†º×«-Ì¼¹Â-ÏUh9\'hµÐ¸-£U1­ã5MH¹Ju,\"‘¿NÍ!CÑêêÝ¨_Æ1ˆ™Oë=¼ofÊfô}›<_Î®#¶ô3Qœ·¨w\\ãÅ„î¯ÚW¤®7áö¥Êº÷æ€7å®ÓÔÞêÜÙ€–h3ó6\'^×vÐi¯ïZB3òS~ïÚ1ñôH^˜ô.òc²ú–Ü/pdÈwÕ·96Ö¹yèšÏ;±ë”Ï€ÕEî’ 4¤²(Ë¡ö-=òi‰Lñ>j™Eìm$‡«<qš(ŸÑöGŒñó3w’ù›*c%î^§åî:nhýyµRiù<ÛwÙ¿×/ã,ôœg¨ûÞ¼\0Û120<ÿ\0ËÈkûÝåìÉ-G2óç\0{Ö].¯Ïœ!=/è.]ä‹Û½?pCÌ<\r.Éõ•±q.8üïDãx¾7[®©¹ƒŸf›C­Ï”–‘»ÏE!˜úý­&Zdx·[œ70½§VxÛ2!öCÝ³ÇyõL«””ö\'MÉø€™Ýí¤˜’£Qµån ÁÆ÷âÈ\0I¬É5Áxñ‡ÙÂ­Ý˜&ä_0ñ·Pä9G?÷cæ?\\.ééÛZ¸~váÈ÷«­Z¯ó®JÛ¹sžWUÚªiôuùtUßí3-´¢ŽºhÇêfá\'«^¦>gæ“á->ÓÒ©Š¯çÊ\'WôM´µyã‡AÌuÊhXgt]“¼kŠkõ“¬´›ƒ7À\0wãª)x_`ö`\0 f(åðþ‘uí{LÅÛïJ®°P¯ó/…!Ìl¯Vô½Ÿ&òë»ÿ\0¥¥a$pþ&™\nõuÒÑó$êîièø”Ô÷ôÔ	‡e½Ì°Ùˆë¨ˆŸVÄ#³‘¸+rØþ[ˆDÄ{CU\rš%fÄN¹Þ­¦›>RÃú ò>é>§©²ƒÊy\\:ªù¹ŽÇê7V\0/‘y#Q4ÍÛË§?®r.*Ë‹ùÐ•kë½@TxezõÂÒÌO5p\\ä®óÜ¯ôr¹_N¿ÐþŽ°ç«â¼E•ë]\"ªÓÌ<ã\n§´tª¼eÕ0Á5Ó3QZ1Ú˜Hõus;>‹Ô¶JŸÎ<Ô¦#ÙšXQäìòcuÏFK>S·.ïj+µ3áÑf1œ:¢\'cè¾Ç¹P\0Säj‰Xopôí)ˆXçÙWæç¾NpLõvâÒº¡-mm)´DZß:Ût›[«G\n”9/Gú\n×#SÆ8r_®të Ï¬¡ÖÊ°Ås¬ÓñZ%ÅèÔpPb$ÚgÕÕˆëÖM™›EË9£ûKAP¨^OÍn·è‰î>ò\Z6Án<º‚¦ó‡/™€îäç£ú:€¿ÇÜ½cÕ{g€o\r\Z×SÏ /-æ,¾Â7°4RI¢s`ç<Ÿ´!J‚ü×dQ¸_z?ªlë±¸9CIzGŠÉZÇzÑÃb=æ””—å_®¦5LúÛh^¯†ÿ\0``JZâ¼ë‰©õÆ¹‹ä\\ÈÕý¥\\ƒi§•vü‘¬”`Ôôªaúod\0ŠùVµÌ§¼w×À`êª-t‡+\'ä,—¯8\'¯ç*ß\'h½Di;¦*¢4÷ÍJ\0ËåÝ‡¦¥sø‹*Wr±æœë8^ºÜÄCÍrñfM­Ëäs>ú\rÆÓo°­õ}vÓoÒ¤\n\'È¦k~ÎÒ.º‘s…­znê\ZZR\Z¦mV·¨ø?ŠîÇc¨tkIJRê|i€<¯¤=´P±´STWõ¶ù/$ã½Ÿ:ôæMÏÛ=¨ç¹gz•RžyÃ	!(ç\rWrÂsit|ßgÒ6¼šû[¡ ‹Êf«#Ófëâ63%6RwõÞ¤‹×&4’®gÏ2Nªõ×L˜u^-ÎcÓ·QA@ÖÎDF¬/oËÜÁG×¤ÍkqoSÊ &ºw #]H®’°´ÖøçìÝÃõVŽÑ[½kÌì½Ü0µ)&‚Ja!˜6Þwº¿¡«æØ·0¾êû3ÍDŸ†å¸„ÖXmbóº0\0	ß5é™ýr:L.WÆ¢~Ö}f`…âìÁ1Õ}Ae$Ú®qšGå›p_Ÿl®qÁ9ô¾Ú@C˜Ï_öàÃl«s3ÌÅ]ÇŒð¾ÒÚ½›¼<Þ÷kòöDj\0$¡!Åù½»Úõ=‘Rw«	0«%Ú·Æ1Ýßo\'a|ã$fA­u¯¢÷[FA€U\\¬†M³þÀès©ñ…3×}póéjÂ¦$°ÄYNJ8Î{ƒ¥ Ï×ÅyøzŸjj(¶æ’¸œBçÀ´ã~qí=ˆ`\Z]šÅz//%\0\0\0&h0ÙšüÍO&#ê¸»¢‡HäFí®«jñ±7=J#yûŠ-)\07{«ô/_˜“ JÁñú\nxmHg×{–gÇµäŽÁêˆUîÄ•\\ˆ–6¹,An%•…uuemM-´ô(4Ý%À3õ0jã”õ&G™y?¬ô¡H¹¢ªÏ®GF”\0\0\0\0\0eåÌ,:{=]Õ½%^—r¬ë;\\¢Ï]ØWFkäxéH2)}Ñ½~*Ì‚sNN‚ruŸ »Ü”pï5°ÓýSxp¯e*v]-[6óT$8Ë1ôV€$šKm²Œ%P¶›9Åµ%äLó7ö6Ù²t•è2òÝ\'F•\0\0\0\0\0#	ãþfª>ŸÓ«‘‘¬äÕ‰jÇÐ}³nº\\õ]lxõ¾:¡$È‡TõnÁ¶É¹ÍÀá·Iæ-ßô™¿óÔ‰÷þ±½¸:—DfîÍUsW”úYY,\0\0ú²¿k²+‹´(æGNƒp_ï*jt!Æ_ÚÈ5E_b\0\0\0\0\0\0TžDÂ7ßúÔdÂÎrüJ6ƒ ÷=­µ1Q¤3Çy“Bž§ì#¿&BÕÏ9²ßir¬zÆŠž)È šU;ÒÝô0SY>›FLÄl¤H|Ê¬t\0\06BCêÝï;h¤V\\Çz\rà>¼ÛÂZžFb_Fšû€\0\0\0\0\0\0\0œ¸Bö&‰Š¤eñ´ªµrz•UÞŸEåZ„’H!=+Ö*èÊ˜•Çó®¸«n×\"O\"ñÌe=>ïÓ[ËÈñ]§“6;Q¥°r_LhïéÖ\0\0g4mÀ«ÜÜf¹N‰™u¶ôý’ù¯ØºNE°Ö=˜ƒ\'©N[2@\0\0\0\0\0\0\0`|•šïÍ¤¢#ŒÇgšrM4¬“7Ã6^_‰$	:_WNêÎ”~ FÙ¶»þÈ\'o°‰W6Ÿuß®¤8ÒÙbÁ„²Üp‰/Ã\\í€\0\0#_W\r0ú~“U=Ìç‘6öÊykØð<u´õTüÊî6æ£é-\0\0\0\0\0\0\0[óo,è>‡	Lu¶šß\'bÜ³L[¸h1_Ž’I$‚÷D^ ø3ÌrGVÙ ºDzLS†ý4G×ZV–Ä™	I3nldÁƒ7Ox@À\0¹LÃiPaôkÜ»5¹O-izvú·Ì^¶å\\qÛ¼›¹%ú\'À\0\0\0\0\0SÍx{Þ‰³m\r†ë|ÃË›Sí/E+9œa¢Sð‚%Fv\'Ð•ìPAÎeŠQ¤’®Éy-êåÈž²µ’˜ÐEê¢>øe‡ 2ãPH³õ½–À(!F\0Ã1kSÅÃ¥Ñ%¸ùï v[þ¥Oå[yƒ&Ÿ@ö+e¥Ú·&]˜\0\0\0\0\0	Gr³ËÙÿ\0Bí›d1YæîJ–’\ZØ?]_YR–¬”Ã©‰`UGš´p¾%^² v­ÙN¥¨‘³Z+‡TÔ8×Ž´ãä–$Ç‹]ˆ‰¤èšPêT\0\0`&I‚Á©k¦ÓY?-~Êç~Åä¯As˜ž˜ÐÈ¹~ª²âT£\0\0\0\0\00Ì—¼ßé½\\Ø*8ò¦Ûm)g¡,±gJÌÅÁŸ\nÚŠÕ«ï|†|óÜx:Ù™ê:ºdrãç*t²å:˜rg¾ñ­<f=US0.:(ZÁ’€¯=\"¸”.-¡4ÎZ4KýK7£Î9¨]»Ñ Û94\0À(ZDt6M.~K»Øµ-Pqï?Dm¶ÈÑ¸•EŠ—&%Ü7 Nj$Ç,ýÒ”%rù6IN(ˆ·]%²Ì„óÜöÒñé$ÍÜ“qHhó3P­µ®¡Â\'A˜\rCØùÁ.XÎ#1Ûufµ6q’‘ic_ÑÙÊ\0ŒÀ	A\ZÊ1êmÆ<åÍ»^Ìü×C(iä?u–ìl!À³«‰\r±&\\ß`4‘2° ì÷3Üi¡™DÐofMm•­—ƒ>õ†¤ñÍ©ÝnI·tÓk3BVµêœ”\nky¯ˆo“÷43Ûª¹°ÑÑi_ŠY[u2{ÉYjàZ÷1å§Ÿ©ÔØ¶\Z¿Çüç×õ{ÁPŽåUŒYë—V©ÁÓUÖÇgmF‹Ò‰\0¨ù‰QÒÿ\0q²˜ÜuˆXäÌÑh¤ ôÒ\\qeU>4¤s§ú£É<þ+¾·ãÕ\ZïXŸŒjéþ²wÌüZwªnÖ<£‘/×þOÖ÷)wþÏWÍ¼ýS¤ô½—™ñu¾›à<Ôú¯¬¸Gž!+½zÄ¹ïOw~7åUvsadÚ¤_—â\\ÏÁbÉë\\”F«ÉË£ª­¥NŠ,eÛä!k=…’¹Þ\ro¿´Èy”ýEdêž¹nøh¥Ãñ-×Zà]·%Ï½\nã˜sŽïÌ©¼c½èž{ïýïÇ|ÚW©wZòuWd¬ÕyçOÙü½Þ;\rw•3}Ë˜í~~ëÛSÑ<õºê<[®ê¼µèù±6>BÖœÃÇž©ìsÙS;\ZPæÅºRÏåž±¦<+\'¤+I]”NžÂ¦<‹j|¾—ÑDŽAT”Ïi¶úgB)’ÙHÇ”Xófkí-æ¨ãI’”Ÿ†ô½\'Ï])¬§Qêß&áý“Žò7¨<á»Òp¾Éé?ÝQõ>½~Ÿ(PhµóÆº~ÑåîéÚrÞFë]¾¯Éý×–³Ñ{gä^«è>nç}ÏÏ[¶½“çnÕ¹ç·ñ>;õmZäWM}œ75çW13nYSRÇJYÐ[©Ü¼M$ÖjYzòŽ— LÅWÛ¦±Ùn^qd´ó‹{®]Ý®žP\n\"MÅ†s§7Õ¼/ïo}Yå¬´ù‡”}/Á+s×q|™eûÒöÍy{¡Ùz\'Çº®×å~ñÜsÞ;ìÞƒç^Qì£‹ó&¯‘z¿ ù;Ÿ÷<iæzïÉ™=&[×Çã¿IvëD·<»3Îá³ØLÔQBìú*ˆzÑ›+ziO„×CJ\"ÞHî@/€3EÃBë®„…)PùíìùæÍ•®äHBªê;¥õß–q½ú“›s.áÅóþµò·U€öGàZøÔÞ•Ö£Ì©ô¤ÉÞ<×÷(ôž—™Tw„ôv/²òN3èÎ%Õo8ç¨yÏÙZ¬çŽß½Ìvþä.»¾g´4 í„œ.J/5Ê)uPhÎ˜Nºrï²£°~B‘\ZwwP_*§R´€Æ³¥%´¤ÐÑßºûÝµÚL™\ZËx‹uêëfüY„m‡Âó–Üô¾£É]¢ùÇ¸ófýU”ò¿ií¼¶¿Ui+¼]±ìÞ_Š[ßLùK1¸u¿-ÔCÔz«çÈ6~²æ¼+×ýgÏ^dõGRò.ÙæTêik9¶T|îé<÷“¡Ø•9wÓ(Ú=•EùÆƒPl¨*˜“ogßÌ¢ò4€\'Â‰ÓoÝ|(IÊ;e^Ä»ê~{êL­›ÉPìïšÉæ\'iìjjîíosÜ¶ÊÊ]¼\r\rï¦ÚH…Sk°ŸŠ§ÕUÑ±/l9]íÕÔ¬•6ŸE£Èdt7vy‚ÝÀË5º¦É1žTíUó¬Ž7¤“!OdÖW9>öÚ\r5Š«Ø´”]‚{b¾Ç8eù»¦G29ö)ù\0ÓŠ¶\ZÙð¶¯É•*ÁÙš\r¶ã„œó­Ø\\ƒ‡ËŠË¢ ”ÖÎT•æ®,j-šjÂñaØFvÖl%L˜†D Ù:KÄÖjÎrPêÅ;lä X=æváWPÉªØeàÙ:ª=6ƒRõÆy÷Ý•ö»ŸqKrs6}N:Ä‡W&}<;!£*L›kUZ^ƒ\0\0ŠrzÐY†p-Üì	%0‚mç«oJ¶lt[ÕØJ‡)øâlÈE.QP\0\0\0ö¦H\0AwŸát×Ðy1×g­àPÕÆØaž½ƒlô÷aÂ–ôHm5×d¤¼ëŠ\0\' k	a·Éec*½ûDÏéŽŒ™·Và\0\0E!Ì°£Pˆ--ËYvãBŒÔé¯º¸¹ëêÛ;–ß•K•\"túõOx3\0\0\0öæ’#«ùË×	Êrê™ef(tÍJ‰UR™8M\ZhÜyÈˆU¬À“5	ë!hf	sÚw˜i3dé:¬²]Ä×´@\0\03j™ š„ÙD[­±V„°…L™)dƒ‘,–É$ìøBkÀ\Z€\0\0\0¨¶0†{ E1ª\\-_Î¢ÙÃ‹\Z19{\ndiÕçìV—to¥&¤€ïMTä3ŠžjÛÈyKw¥nä«IÒ´Î€ÛMd	k[.<¶kÄC53mìe½5B¶ÆÌ–Û*‰®H jÞÑ&j\0\0\0–Ý`\0XŒ¥µ=x‘Î3“’´Tbš,[.¦:ÖQÚÌŽ1w§\ZidIMÖÎí¶Ý,—<D•,É]OHn9}wk¦P\"\rY-Çš\\\nå×J‡(àË«]„i•‚Ð­ä­„Ã“$:Ê\\i¯®na‹K¢\nP\0\0\0{]\0aÌí«icB˜Ü™ñ#FÃfg³T«½c`gZ\'d¬\Zd-\r<\Z2;íÅò]ÁaO¸€ï\\zD§±Ûì@%WHu-•SìB›]\Z0¯z·	éO8²Øv,É¬¦C±¥©v™ˆV\Z f \0\0œÏ9Ø7\0çÌ,Sm„]1p´B‹ŽÉH¶‘9–u†‚6i+i”†É­’I2#¼Úè¹][CŽ7Ô•)ÖÎ_TÖ$€!\\iÉÖ»&Š3°æ†Òû£:fMÒ®k³m.®ÁÕÜç¢=~‰!@\0\0Ìò,úšo¬õÍxÀ-^¦HKh¤Ïº6XÔ¼†ƒc8ÓjC	dÂDƒCrH\0,a´†›\'ço5®¡N¿Y½	 xSPiª	Ñb^\"ÒíÚ$ŠfÝZ›Ð:Ý”èÐåˆöÉ‘eH‡+P`\0\"òîe	\r’]õ=‘—›°æie:P\"DÚâš‹¦}¶Í¥g£!Hi\r ƒªJ\rçeÕ,že×•©ësÈÕ´Ô(¯.,xî0›M1êâa¤‘,˜š ©ð£[?^§%Z\0U(¶Y˜\0a¼ÖãD…O¡»Y7àÜ6XoD“0G8ÊŒ›‹¢”Ôeƒ¦¯A“\nŠg>l2›qŠæÛyÅ¥Ö%2ëÓ¥n:Z€J‘SÄQågÐHØkoí!N•.eŠ`Ii_YjS†·–„¼ã1mœˆé¼éa¤™€#É3!Õ‚n½op<çÏdL£D‡mk2‡¥ÄzÌöY[j©®h%)ºü:¦\\U”(\n\r¸ìù2Tf;«ÍÈ±V·¨,À©å|ƒÐ]æä<½Žï @y­¶Í2ªç-™•Ôòìá,8ôˆ¥gÞ,i’Nºò·0\0*23&™JkÛû¹yÇ\0òÙ`´€›hfZK“£B²ø`‘©j8\0F‡\rëxµÎ)÷SÓ€SïÊµØ]Ô\"å:.¹`|ñÊq¥Ä\\Ä¹6ð·›fº¶Ú¹QŸ–¦Ú­´º\0Š	»¦ë\'½Jõ¢œ8ÏF}`%¦Æ?ÍìZR›\'ô¾žå|v:ÔÓ%¥JRA¢ÍR%¡–ç¥%\nµ’Tv¢\0@WDzÑàªÇMBÍù2_Z[K6\ZGw³ö›9\0`|­Í\".+€Þ}ÉŽ‰ÒzÆ±Çš¯yÉ‰—3“‡K]hÚSgj”±\0ó%År<«%ÇKaneüÕ˜2U4¡iuù\Z¨Æ¦š-*M QÆ`$4Ô™€DJcS¤\Z\Z¯“Z*Žu¡9_ÙSo	 ùnKÓúæ°\nß\"ò*•°m)RuätTô¯6¶âN’ÔW¢°ô\ZiÇ$¨±KPYCÖ/°Ü2vá)|8²ÊùT•Óô/C“pÔZ³%!¡¤ma\r!YdšÂ™9£$7ž2cÄ7+Ú¶v¹(7®5ÍŽQ’›Ka¨ñ¢0Ï¢}\r(3ç¿0Õ%\r´ù‘-ZŸDv‹y­m²”˜L¸ˆªjŠ«bš\\úø!OÉz²•º\'Qeùg8b¢,‹)AÆ›l„´4ÁD˜äÞ}+KDR-À®:Ò+”˜ŽÜð2dçôX\"ÑUÒ%BméþÝ0¸Ÿ•3Œ)„¨Y8 ïhôu–ÀF[ˆˆ¤´ûNR·OO\"þÅ›WÙb;u*DjËä¸juI“+Îà)æÖôhP ÁÕX¨!‘¢4‚HFpã	9“š!¤RG6Ðˆ\"H°¸ŒÁ)ižÅ’#Q¼HB\\‘ ôçF:Oót´û!£¢\n_MêŽô.®N-Âã>KªËÄç<çÐ6²·Y:Xr^væY¥‘sœð[Ìgpá(ÞÝ<´24Da Òs	I©!ËT) Ø¤`ÐÚ!¾ãSž2\Z5<ëîÕ(®ºAK±yò×ú~äùo’²m\0\n;ÇZ(-Å»5.iØAH}úº®Mæ=WÐg³=ÙJ¨®¾B´’„V,ÈŒø·”F—D[ÙÕÚ¬;¢#B\r”å˜4¤Õ&È”LÒ4ÐB,f(•\ny\nlâºÜgªÎÕNÊ˜äÆŸ³ôlö|ûæ(¬¡³gc¨½k5œqº8ÍÌw©ú÷Dè4½U¡º*þæÖSêþ)©óS5}ºC¶²S–†Å…äÀ•ðN7)@âRÉªd1¥˜d\ZV•õ€–‘™Œ@.ÕiPm4q„¾pØ˜irÒf°.å­F“Ö;»Õ>Sá¢2Ï¤YX\\ìm\'«•ùÿ\0g´í}û ˆxíU‚›&Þ‰æo?\0^ÅèUpôÏ%Êx·¬¶ý¬‚ ¥fè®(´«óÏ(xY:×•9©²0‡/Ü’m\';\ræ-Ö6T°’níFk\"‰šæBÎÈHºmù\r$DGõ!”òGA\0Ü/Uq±èvìxÇ¤p•9yïM:±:Él!OŒç–øÒ\\z»wGY¼ue\nÄq\"à£V±–›s3³´ó—\'`éš¨F‹YRo$ó)Z‰® ±afÊ¯L\r¦¢\nB[»¹2+ šd	ïÝ¹\ZÔ\Z£$ÎUŒÏKêbùS‡U0B~úþFTt^¹/Çº¾`Â:‡¸ì+âÛ¥¶æ5Æ|Á™pÞÒzM¶rbªš±ese£MjªmUÎŸçU$ÁaL²ëíAºët<_sf\rÛØA×LŠÕÐ”°åmZI-ÚBTÛ¶µÈ]Ô”Ê)ïWX€Ù%.Zº ïª­²^!¢€„›hÛîëùÅ[­õ.Ùæý5G³û,Üåë@Ñ’à|$m£§ö]¤Ìî¾cçHÝ‰GœÂ1e¶ÂºžWQó?3S-C)-ªT°ÃGÙtZªøëR\rˆôuÉ\0–«©!,¡Uµ)ÛNG­Û­s-…y“Òá?,0úfÈ‘Žÿ\0Ô®ÐxÃŸÂ@hêw˜¼£Ð¬œ›kØ6~JÙz·¢BÏ\nÊºN5ËÛCAvQ´~È´‘O¡p*Y,)‰ã¬\Z¾ÅÊ)»>æ‡]YLœù²Ô	Zk›znE­Ó¬„6ë+’” 5g.Bˆ›¬«\"\r¶‘tÃ‘)\rš\'La‰Ž®ÔGÚ3§÷´Æñ?,\r¤2]KŠÍô¬¾­üçk¶Óp²ö9y«„ÖC®-¸nZ\ZÖ½a%-”•ÖÇ±®av2aÓÁ¹¥‘žÒ×•ðš³›g%\'NÚNÚøRgª´W¸ôYI€ Õ€Ÿ-DË®UÕ\ZMmÌ±Ri…­Q^X±r5ÄÕ1©ìhS•ï=,y+ƒ’˜BöÆ’³ ßïyvWGÐŽã¸d|ÍÒbk}2–p)ŸVwRCV\n†ê*sk(m³&“¬GÂs*†%ÎT6ƒs-dÖTÆ« Œ½ÖŸê6PÄJƒ	6”L8!Ñòœ–à°5¤½=\nzÆ\\™mÄÊn<_Uí—Œy³%PÚF¾OGË9Ýª¸ü§`ê<š×áœé€MLK%Õ»9f=Ý±I‡A‘¡š¨ò)1¡¯rÅmœÞ)Ï6_’“0Ó\nª5òšSVLÓuSS4’\'Mp™t¢R4rõFDibJ`)¼µDIQ–NE…ÉlÎõÎ­Æqœ÷Ç¬&1&Ó§Ù»Uš´Ó³!©¨ðÖ\n{®†|º´;dùÙýšncØçw¨Ð8O1µÕ_Õç:|ÞMùÆvs¡l×@Ž¥J	†‰wU:)\"@Ð\"|†˜•&ª¦t\r­o4aDŠÛ9òTÑ©\"<’§[ë9è—ò‹g#þKÒ­ãRÐö,Ï`òg?bg¡üù6©£u÷lnáÇosï\'0¯°K©\ng1çœ-¤×$[PçW	Ö†ì‡šb,VÔUôí6ÒM6‹iÔ=\"ÁT‘¥bÃ‰\nïF\r\rÕ\"Ò=n€ <[elähOO@,vW1›fú¥êØ»­Ìç|mž¸%×§]{)÷ÏA½¿ô\'‰±q»Ÿ<©Œü×ì®çÔá ÝŸyõå>3¦€a-³Ê¼þÍ£ÑáÖÜÓ2£ÉO­¦!Ç0G\\ÒCi´{\nËRšš™IŠ«],R÷\niŒØÐ·³JØ)ÞŠÓv/ÉD¬™7=Û{7*ûogÍ1y‚¬_\ZæÍC´Ÿ*t§_|¢ÔÞzŸÀ(ôÏ™ôWæ×&%\r(›2ûÞgªÑ€EÍ<±\"ìª‘¸¢T¹k‹\n2\Zx&\r,vÛCL=Ù9ˆžðÑTW@R\Zpäi­1ÍÚ2¢TVU³žªÇ,§ÂŒÕ‚ã­¦XH•g|‰SÙú\"Ú¶È•ÁÉœïÏT\"ÍÉó^uÕ˜Ÿ}åroÔp²y—\\®§mO9¨öîã }DM°çóƒ¶é­F7—%e*<È%‘GXÛmÇhÐdâÖ§Ý²Á4‚ÕIÊO’— ×Ho]2Â[†ÓÑr CŠÛŽÉ~tçÝ~ªÃ9¹ô=tš&rìl_¨æ8ª©Y\ZpŽ»žP5´î~wšL•4T8ó®v~Ë©è:]Âüç!Ö’Á%àì§Ä‘\n¢2LPé8°òÝe¤ [#0di™§¯¢º­Q°ÝK°²®P}×bTÆCF»;›D4ÛÂTƒ¶P¹OÊ›aa\Zº}Ö=Ê?hÝŽ˜íRç+ºFã­8Š˜zjÌè7½¤ìîlŸç~gÄ€—ž3)ˆ’òáG)qV’6é*RÛõï6ë²’e·H4lÍd	(F¦ÇhÛ¬)¦:\nt6ìJe˜Õ9,Ä»û‡m-_uqá!·èé;ïV¨(ÊD«z÷3útŸ\rq+««Œý^!¯Cð;R‹RÒßq\'\"Æ|ˆÍ8íÕõÆ\Zµfá¦‡ßqÆšA–ëiá4HZ^ó€AH\n\n3$¨ŒÉ$‚C4ÔuÖä¤¥ÝRzâ&US]W’Ì=©ÓÕ5«ž	U1dÑ³èN‚Ð–§Y~Dø1t<“£è]ò‹9Ý8­.“e‚rž‹qç[òUu²ËÐºê¤›‹S„óÈ[Še°”¤ªëc´\n@\nRI\nR‚Tf`HC(iAiUšÐB@{}0V—F^·žÂ¾Ú³Gui\ZÎPÞzNBŽrÁ»9sa¿“ÆÚKó6B,;§\'ÌõÜæR¹AÕ¸µ·*YªöSkžûòVM ÃÀ’@’\0%V1Tðl,’I\'Ø\n¥å¤’D–Úm)$¡!:\\Ä©iA«ya~Ü$ß¸¤À¹A?o¸›ÎÛÐ‚ªws\'%‘	2,á$–þsËÈUQjïGÅº·-	—&9¶¥¥ÇZi¤[j¥º¹tâF\r¤’„G†ÌvŒ€J\\@%‰‘ÖêÁ´MÉ¶Û$¥&àKd´LÓUUÝ6Î›e`©’m&Ž\"ˆ¥I–{¥ï,ùõ5øCè\rñLRÛa×ì•Q)x1çcÖ´˜õóû\'$ƒBüÖ\\yõÌÒ óm¨_­çäHtÌ>¸‘¢C–ˆˆ€\rR\r Á›m¶ÒR@œ% )FÂfz´ånãðvÙ®$­¥sê&i’Ež®Útí&n‚ã#Õöˆp‰IrZZã}…²A3	—ìòs-!ÚgÃ$\rZÚL§Å½S¤ƒ(Úi\0‘‘4)7ÒÙ©\0\0ÒhRI$6Øi®\0ÆúÖ[æÛCäÑš\\èpÖ}Y#•±¶ô³ï¡&”NUD»<§žùÌ	K\"#.²lO·‡¥n¾¡øqHFüÅ5	%ÝŒâ®®B™[†\r&`‚P’Ù$-°°‚pˆk`Ú	Mƒ\r\Z`Ñy¡Ë³hÊZíšY-ºQ™‹Smä’ZOc®äÙÅµ~c®úZ)ºÃ¦ËùW–³Cˆ,ˆLÄ¸µÚõ.Ä2s¨ÌãÃlÐ©O¾ “®¼©&õÕ[F´‘¨m…Ò”)\rN!\"Q)$”$ ˆžŽ`H—©­£µ=·cCm.»©â²Ø™Öd»Ë¹qYXAêžŒŸ)¶Z%È¤ðÍ\rˆe•<\07\'éëOÐ#’Á·&¶½–×%a×Hin­Ý$Ê°´¶FJi³IYh\0”ò  ’‚PÙ%Â\rHêãæ®Ráz„B3’ÿ\0/ŽQ˜m)Ñô£–Î_ŽÐÙÚ±êmœfØŒä«×\næQá2˜­ºm¹;j­ÝNvÉeUsqž˜âL4Ù˜uåS&í™Û$Ù’\Z6PD•,Ì$:Ù‘(’A“ZÔÑ‚3Õ£1p¤—i~kR–e–²M¥{Ý‚ckùŸ=‘pøïýØ‰Px÷9¯ŒÌ(m6Ú\"¦Âøaœ<vbR†rOÏf$d(8ë‹*Ûªæ19›µ $ŒŒ!I¶€ãDDDˆÍl€kJ€$¯T2öN û«Ïº°äjH%‘Ô­TÌ\'–º¾1š¸´®ÙúM`ùÒx”äÇ‡%,0„3&5·L\n¬7¨-êrs¢D.-î÷Ï°Í ˆ”µ¿/YªÑd¹…2ì– \0#ÌÛA²‡ŒÊMF“	ãdjr8‰z¥el&=\n¤¤C\\é$Ð“—Õz“ëgcçžI&Ñ/ú/¯¥8\ZÄqö˜7L”¤Cµèò£Æ\nn&Ç5ŸnÞ½½Bêà.m³°Ô`\Zœ|íaäëÚ)’–´‡3%A¡„¥°f•ƒdÃí ÂÛ%$\n×/\'2Î:ûó±Âlâ#˜CJ’”.ûxó‰(åe ¸ŸË¸-„ø}§ÑŒsŸ¸ÊÜLtÊqãUSÛ9l¶Ô9•5ˆ8LÎ‹š5….SæA)ChCIQ²ÝR’¥\0¢qµšÚ$­$m Ã`\0“q´<D…©£ [\'»†Ðm³1mòx¦‚+˜Z]lÆŠÓš}#IOy»BÖzwå¤5-ØÈ—-Ó¨)×žˆÜ…RK	®nF‡“Å‚d˜\"\0\nq×5šP`ÍD@jdÉm… HC³\" ´šBÕ°Øfr\\ƒmD“±Íaa´—â¾}:ÝqR!ÂÑìîjÛÚZð6E²˜¦i™LéÊ¨vÖ10Õ³¬PÏ%&¸ûuõ—Ï¶@\0\0\0–€WG@p3*!¬\'Ú5 ƒâmJJ2	4¼ÚÎÇfäwÅ¸¸¯MÀåf2Üb:sÒ)×[.^“a506ì±‰ó:tæêÛHUs¤êQrý:nÕ\r™ËndÕ!ÑÑ7+©Íòl€\0\0\0¤ÜYÈfzRò’D`(Of\"ˆÂÚ\0$)I0`Ö”¡H20JÖêác{‘>¸r$ó$W¸ˆ¤›Îš–¡Ò^Ë—¢Ñ3_#Fz¿Œð¦l%ÖÅC)Œâ[×ÖYI\'Ÿƒ)MuI·U0h#\0\0\0\0À7æÚN[Pa ’ \rµºFjH\"2\"6È\0¢3)»N‚£ZÏ,·>Ó{{ØÌZ…†@š›äÊîW,òÄ	–«¢E6_4.ÌQ¿cLÇ¢7.-sÚŽ†í’+)9L@\00\0\0\0\00šì›)‘ë ’’ ƒ0\0\"3F²4‘¤À$€„˜N¸CŠÏ`É\0‹stÌçÍ7QsÛrÚXÏù—·åŠÊÄ›r[)shÊ\\¤Ëv²s‰cU½€Ô×\"Ps(¦`Á€¤\0\0\0‹h)R-m$D­€£\"@Qd´­F#P dDïŠ$=ÎèM“bgH°JÝLB•®KZ\'4˜žlÃ¢RåªŠ½jiäZ”ZH\\x\'hÙo`ç#IuŠ®hÚ”f\0`\0@–R@ŒõrÛušè$²\0Ò£K4¬ ‚HŒH\0’®÷=µ:9Œ¥¶Àºêâ q¶#Øì‹¨i2™X_˜s5Jý‹øÒ$†çÂfÅL¡ç¤ÉÝl¨ê¢Ö¼ã•ìä¶d2\"`\0âB@•Õ{\\šŽB…’‹–ÒàQ˜0%ÄQ˜3@‚M(	\0¡ÛSoÄæÍ¡(%«W¼Q!šàÍ®æ~OdÙ>]˜\"Ö°S…¥u;›†ûíÄ~Xq,_ô;Üü8‘£Å°r‹·ÝŽ \0\0’@\0`\0«¯v¹s“5æq¸<…,t¢3\r¡ \0	ä\ZM@‘™™\0i’ôdøK¤Ç¡&£$ô]$VÕ†Å–ÜëtN!M>·2^d@ª‰j´§‡\ZcQ$=^¹ÆÔ$PE‡\Z31ÞµÁV½\"!€\0	H\0\0þù©qÆ¬2{±hq¸ü®”àCD†Ù$!d`”j`\Z;‘3W\'\'VjZˆ‘Ó¬L·\ZíNÂ–ÆÙ¤×eËüÆóõÎ3!ÙSjY1–&W©èú|:X±\"Æb4y13á$“ÈŒ–\Z ÌÀ£6öò¦»6Ze,e¼«Øm-€D£\0‚ÔÑP„¡\rƒwÝ€Þ!§d0—:$™mFƒºõEÍ²b™®¯ÎÜjDW#Ø¨­sOW&nz=l8‘bÆ‚•WÁ\0Ð’c8Ú@ZØH3\0±í]&kÓ­ŒÃ‹ã’\ZÌyj;Áµ²ÒY&\0¼*-Ô6„šƒÆ¥GƒÛ\"©Ö°I\\¸iIZì]|6R:úê´RÛ™bû%‡óW<Pv±Å’/\"V±Sõ¤sºÈ$8°bª$ á…¶Ñ¥°´ ‚A$€UÎ¯¤læš,f[F\'åÉ%:œÏ—#¸4 2“!zþaOLŠ¦c¡†Z–üû‚u4’a$5zq@%:ÎŒüÇ­çD—óbCÐÒ‚;4ÞÕV¢Öí¨lKYZˆUð•\n¤<£¨­$•1	$›Ž$ˆÉ“§×¡i&Þ®;ŽÉÈ¿+0á6´¶dÙZÈÌ_i}`$Ôª4õ×\'BH\n\0úØ®œYL9ÓµË]û“ÄfÃ¼ùSJj1$?5ËŠ©o®Æ)5XA€lÖ¥ÙFD’KH$Â	 Ð7T\0`ÊçÒ\ZKÉ¥\rÉFä§³žUiÔ²iqf„­sìs1×&\\d´&X*¶96åJº»J“ª´ëœã&¢w¢„¼!¬§öÍsCÒ!5\"/šy|d\Z\"3žV—‹^R\"×º“¯dÔ¥$…©B*•HQ¥*m Ö²\npÁÇ¤¶6ØjA­jÃùñ‡”—Q$È$Í%\n”ƒ$; ˆ–”=LB¡Ñö®ÙÇ9Â]Žö=Të‡mÙ§BœËoÊ‹Iòo2ŒÃ1™sn–™q¸í¥–  –µ-Ã\0#1\Z(l	FMƒ[«\0­S=#Òæ!·+rŽHãˆiq[°eÃ$Å†£A!…X­”©l”hûäIé½žFz«ÉP­FŠ)÷²Òç1:47çEa\rp ˜‰Šl(%vö°±[-¢2QXÃ ÖêÀ\0\0 \ZaA>ò‰!DóhuÓ	#0ïsî¶“ˆYs^*ã´¬„[}K Ðb4\\BŒ&¸\0LFwý³ÜPÇ<o–ÒÙo-‹y CÓngA‘)Z*ÚÎ¦âYÖ›n1()í-kA†TÅT—–\0\0’“~\\‡É5á%LnÎr!¸–­Å-tÝG¯O7ª¸Un!¡Ðf7°ä©\r-šô“&!N[f²H€Ï¾¤eM¯p‡ÙGD¼z\\¹L™êíÑÖ­ÚNoÔ¯Xò.ÊÏ›ePÒ bl›_%¦ÔÝ<U»$’\0A;6Úp\Z+-2Â	´‡°mÛeD§T£\"$èýK¸v·…a–ëm?ºÉ9kzËlWWÊ˜f˜Ç5M¶á$G‹íx®I6•æ^|¥Íé—ÆèŽâÜÑk*d:ÈÍó‚ÙÖy¥Þ±]€£`\0 s°lÄ9ñé˜5¬$ÌÖã³¬¦³[Y”\0@\n\n!dó`LsY%KSŠHÑûéxï4©æ[™vµæ·³Ù®×á®1¿-,‘6LCöÂ`Ú+|\\»Í¬´Lz=…U•žÕ¤­¶èù{Uõœ‘ú6âEˆÜ—”™ðëâKƒhŠ‘c’\n7Ý“gbÍUlFÒ€\0I(\")³ZY™†£’‚–j\ZFäyõI—%«:§Ñ2Í†ƒ³[dÜ”Ü§\'=Nh!³ÜHŽù;ótç—®Ò,§ˆª‰¢“ª–é°œç0j#ï&“-Ð·J3:Kc¯Î@~Šâ}MR]•6ÑÚú¨1À\0€\0\"\ZVôÒqjT8àÌ\Zûöº4Ñ<,ëwü¾)µ)\rKuå­é	@açï!4‚ºÏ±ÜäIþ{äs¾—5¦\'9úk#Ê‘Ï¹È‰\'Jº­ŽžÆÂtÖ²¼)?K>\r\\‡¯\n™éB(Í)âdŒ‘	ä$vAÕ¨X¦¥º›¸õìØ—¸FÖRRK£RÎÁð¨¨U‘¥É(ƒ\Z7·ÍN±Ï8C®JèóBˆ–›[YÚCªçØUÀMo<ÌvN ›Åª\\¬8Î2íe<ÓeG²¶®­ˆÊMçÐ @,‰)Q$Ô@Òfô™LHqÀ¡X…ƒ\nÓÞ@„RšFÃ›DÚÌ°úŽm¢\\dŠKDòÓ¡íÅ+Á±ð–¢Û¸ñ“B-ÜÎƒiu+9U‹ÃLe5ž§ôB§Ú\n©¢a»%¢ùßÅŒ¦]*¢½£uM€Á¤€$‘¨(H|¦E}óuH#‹ÉR%ëàÃ)1#º^i\nqn(8…;u%€s#‘4‚HöÖ{‡òÆÐƒu¬Rn#(Óéú½þ.‚(ÎrÈÑ\"”–:NÍ÷£ÇqJRe\n~Â‡â­ù-J³b®\"§R“ZH ƒ*Z\rO,­z>ÛËu×JM¨éióîRùé\"« E\"¿‘XÅÔ¶·#¦ÂÂ¡–ˆ5Þ¼ÿ\0Ò³D†:]“¡+ÌîÝ*²j~Š¹´VØõ]£Èa-)!FâN[N—òˆS‰AH|ìe×WÆZÖJ# Ù¨ÈpµªÅ»C±S”Üz„–ì§#™Ç`5é›>Fa·èÓŒq.0¦šÕI\"%HŒ‘2+dT‰¹^\r·ƒÔÞ)z=¯G—‡¢–â Ðsz¸ì7\Z‹«z¡Ð±%r‚]å8IpRÚå¼õ’+a¶ê‚lol’Óèâ6ÚÜ–©ÚÎ‹&ÁåÈÅ0@Ä—HD_M[òÙe³Npfµ®æ\"›¶—ælƒRH€\".\\*f!I\r­ú+—\Z­%ðIÒ>¤²µòlíDf™¦›ê€‚d4f Ôxõ°ÚäL)m\Z—(åÍ…*å\\¿å6Û’bµN•Û\\u+.¦¹\"sNp®j@žud~ºk‰®#iJk3WÓ•TÝì4@\0ˆˆí\ZéîC£ ¦ƒ©Úk6’ä\Z‚É)É$¹”RŽTWBô\'j‹˜‘ÃIeÈP`Cm´pì(\'@y°m¥2d.h§v{.:ðK¥²šùòº?C”UõöwoÊy§ã\\€fëÂOVíÜã‡3B#8i6âKp€\"K³’žŽð[	ßÞKLwj096Ócƒã)à:^µÞV‚\rDe1këâ’	Àó\08§X’âi!s·ÞCBQ,ØŠó1†‡«ë’·\Zª™ o”Ýu7¥Jã¼²0nôïSÓyþVGR\0\0$À dJ%£y5×c”vUºØ¦ªq´Ú£iž\\hù~=ORÊ(w]¾ÕõÈ8P`Æ­„ÚÒ¤!ú¯<T˜tLÑØ­(¯¦¦3zHº¥x¤‡’˜íÊ­OnÝ*cÎÇb]\'ž)×}ûÓ<ûÂR²FƒÜ.Åã¼è5^bJ˜@ \071ë€ R\'<Üx½\"i¡“«ÍÍÖ²À=[•ÅÛv\'œJüÑKÔ·Þ‹jD·¤U]u{(7ceÊ8sKµ°‚ÐPZšª$ªMµcª}å‚bC¼?9J€üO*T´³úFBžò§-K­úŸ³Æ©â™)-Ö˜•\0\0FÏ7\\`¤Ì[­ÂŒÓ–vÖ§]`íØ+ùÏ1ª¸ê}:×j¦¼ÏNù\r÷ÍC\\-¤TTAI´f™n³çînAV[®)Ô©¨oÕ£kuRÀ$C™Zw~°“2Cíáø%šJå«ÔýdëWäÌj:·¯ZižEË‚‰ª¥\0 Df„š@Ÿ;–6ˆóCœ¡þ„2¸r ÝRVÀzu­Åæƒ¡m²Ü\nž$ýÓzÒ_³v5}sqRâ&K2ÆùöˆÅ\"B9\0Ù¬X‚‰&±8:–ã´ôêm•ŠóxN\"ó¦ÞqSìÔÊ¸ÌxÂ·ÚÛPŽr‚[b™¶Šuª’Òr$PÛÆ³²e¤6âaàrƒi‡­Z¤Ã‹$ÙJ™*úÓf{\'o‡\\Ã–‘ÛbR·ˆßS#7Ár,\0ú$<ë«}ÄF­u˜æBÑ¹O¼MÇ‡gFïoîüÃ”f—,Ðã´•2cúC¹ÓËÓpï1zï¥±¸ß2AÆ­ˆS/å¶ÓHlŠÚ˜&Ô%M”ÂmÔ±ƒ“\rÝ+1‘¯“ºÆ·[šrHvC)‹¾¼±_ùämU2ä—œz2\Zçœ6r\0Ü—^yÉFPë&ÀŒkU„Pú§:JURô\Z¬ÂTµ Hz‚®tY½ª¢ÝÏó?Oï–ž*ÊÐ™ºW	¤!¦Ò#6²`•)õJ`)–¨Þ¢và6Qá?} ¡‡‚\"ºÉ=.º»_ë:šf˜;Ë‡RÓÓ\')¨ðyo\ZTKRqé¸˜×ÕŽ¥É$Óª°uÃ²„ö¡$ƒãøg&3\Zuý°y™ÚMÔî{…®BÎÒtµ‘6–š$BA€sM\'$Ã‡ør/Yz[´›lØÙøªLt²ÃwöQÑcEÝ»QEMÝ˜¯©LùæEQçÜû0ë§W2rÚ}õ¼ô§\nºžqa$¹ñ%¦D§Cl×ÜÄKÌÛ>ÁN[µy9´Î£Bñ²dÉL¤HºÌÅ4‘YbÂ­VnÅisÐ–b!— 1w \"«ã*êž2¿)_nªãý›…T³é}%\\!\rvÖ¸/¼ëÉ.ÃÊªO¹âÎBd­×Ÿ”áVC™B± ³Ô·Ëäæ¸Û‘á*¹!Çôèv`‘Š‰=æ‘Q¬›2<hì$GŒ«;\"Kr–ŠY›ÌG`èb;–H‡\r†Ðü»\Z=[²]‹:†æ¶Ûœ¿œT¹¹­MÚ;–\'—·Ýï!U¼‰§1¢SÎ1Žaëk:s…åúUÉ:$?-ÄT˜§ØõÛ—æ7æ\nÙ[Ïœf!0ƒ7-nÖâô©™–Û}Ñ­\n==Í.$	NšD§Ž„(‰\nP\r¥1’D{Ü²tÒ3FU³rWÏZ}qênˆžæõ<ÛqÚÙQÀ‹&ÖRR	ôÒr|\n{¿FO¡ó•SRÃ®œ—&8ŠipwýæclÙÍá\\-åIžê‰Vnºö¥Áu•w o½*+ýß½6dig	F„·)he¤ÀuòuÛ˜Ú† ìH¨SD‹£ÐFÆÝÆ±jm\\{,õ&Ï\ZükdK¬ô¦e¾+Ó3ã4†¤K´nEvO–ÓÀªc¾oãUyÛ>&	Drd¾ëT·=[|Ûk“2/srNl–J¦ä)\0õ2¤õ®ž~;Ë8äöÜkyê‹tMe‡äá™$›i£°Yb&Ï¾Î×„4Ûpˆ)”KÞ³;‰”yÍ1Yí«9õŽNò®B¦Õôn½Ákoz6±¦VâÕ%ºó>kÉÓª»eè…¹]Àq*”Üµ®C’Š›o©ÂXL‰kå¾ZdæH@Ï‘K2H½¹½‡è›¿4òÆW)ñ#­ó®½Üo[¯k…ÐF	KmÈ4ÔL½ måÙ­5dìÊÚÄ°¢[,Yô:ÌÕEµ´ÌÄg¡Q_ÚZYWáPÅO¡¹w|Kn=©­­˜ï9Ê9UpÑ;ˆÉÏ8ÌyÌJykv`‰EØ»©2Dó«Gó»k·vŽ´&a¤ŽÃuMˆØw>U’Î(ä,ý	èNWÏ“iwÌ«Ó,¾´Æ‰%(~x©Š	Æâ´ûj*ôG³V–åÓFŸ¹vÙ¹\n‰S³©=tª–*{]Ln³2L”À1¥>Ö/ÍðkØßú)qÂØäŠÁm<ã®Ë8Ð¬½)ÔÑ@¥¤•Æ<ßq[Ÿ‚ÂìúW!—+.v´·Þ.çéöÑ§3šæ(H$!Ï8±ƒ’%¡4-MD‚\nJš$ª\\ø­ŸdäuZ®ö—,½¾eÛ\nË;‰¶ë·™Ü?¤µòVØi“r@L>CÍ&g º=lœ¤óîb¼Ù¸ë²W\rZïaNbŽc¾°…s¿\'P¬€µ©íëM\rTS¸fÐ\ZõbKe\03ËòŒªJúÈV«Dé„ÓT¤„3Òq	7¬Õ—ƒ¨Ýòê,m®s42öôñ»¶ÔÊ­Ïédäû‡@D‚mˆ®<âÚi\\³ˆâ5Ýîâ½ÙÊL“ŸÁùíjzJ¢ZßûM,*½M±SÊì\0’‡.÷¶æ+•çrP–úßl“d¤¤!š¾j†ŠvWN“M¶–kkCª!½b!e=ú$³ ¨—F!×#Ii|ð¢™©Tþ²êØr2c;-Ä6‘Wæ_R>þd’«ËxÆÔëòœ¾‰ìæ\r¨ì\"E‰2¦Óç;$-Jf.êzm£Y¥j–ÅCê\\*Çgko¬ÛmIZK1ØmíªX€µ°Ã5ì$:”¨•`ì´G™IWdîªŽM<gïó\'zˆ–÷ÖÛ„Ý¾ŠŠgpioF‡4!KùWÑ§<üÇå<Ì¯ ò\r}£†G–Ë÷oT\"KPØT·P“‘\'‘9‚Á¯½ö|™dÒf‘}pPó[§±·¶·½ŸjæãÂS6ð\Z¾­.\\Jä°¸‘,XrK2à/JæZ]î)4FÎ~éI°LMT»kZÊ›Æ×ß\rø$óð\\mIuX«,“)`×ä<•‚l½!éKNÄvBµ†ò~UÃ2=5×äü—±y“,W:#-KŽ)S-oít\"tXÑÑ&Ú>vÞ	X† †v¢Sr¬ŽMy¹&ªNÅŒó\rAÓÓÀ¦uý ±Ü¾>‰ë{Šx÷3=‚q¦ÚLgÙlŸ\\a.{¤r•\\Üÿ\0*ðã6ÛH[~´îˆ\\r2q—ˆ%âiU­ù×´<\ngo±ð¥>‡c%\n”@3X%®}íŒ—ŽJ¨ YFnÉˆ±ícÐÞ~ÎZQQ*CÕWjÞo£eeŒµm•‚ú•g+®bLªûeOßw	r	7khBØqðé­ÐÌÕ4Óž[óóÀƒm8^ºìíÈ@KÌWY’H6é üÑS–î]&*¼«’Ó:¬¾=Ä…2PqH%*Ö|¹w(€Ã+mÇŒM¤$%Rå¸¨¬M#­¶³¬ÒÐÙPÞAR®ŸWV“Ãœ›iÃ¤ãiaz£MbíRÒ	²JôÅ©—Ýn$¸Å+™ùO–Ø[~¼ì¥!N2D\r,4êqSæýŸfa•YÅ\nƒ: ³@3qö’IŸ µëqC¬ÁŠ˜Aæ‰*±q™U­‰If¶ú§YÙy”:ñºöƒOI¡±$r-\"õ|¶\'£µÚôI²†ûˆxŽ¹²œˆ%:U¨_˜xÞuâ`ƒçÛ½mæ‚ÒÐŠò›Lt&<H‰cÌý[tÃ‘fTy+*`Â–Œ*Q ›DÉ­M‘9ÊØD´ŠásÎÇ,Â¥”‡ÐéÜŽv©ê‰õÅA:nYçek:·ycÖ¬âÉŽâØ•2[ŽÊJKSiÀ«ò¿ ¤xJ6Ùö_~4F\'\Zm¦VÄ‰_æHÛ5Îo‰çîv¢0£X\n2	Põ’Ûm2ìg¶¨À‘6×.Ì™6ì•H	´s9©ªr¹‚²D{\nçU® 8I›×«“ÇAÒ-f6”I‡å;%â\\ìŠë–ÝW–8¥Y©A”ïPúM¹HeI¯mÔ²ÔLRJ9Ç?ô5g:°mñç,I€ff  \0h[äµ4U³Q¤Ì™U1„Xµ-sƒuæá1\nml;˜¬*$•Xé³U·\"VpåìvX«p7ûý‰F\\ENh¥¼ÛŽGu–¬X.{ŒÑy¯fÞBÉÍ¤}ÓŽB}Älši¶Ù…!“Q½æn±¢çÚfÐì\'Ñ(\0£0 `Í\nQËCëŽÂT§–ë¢cÈE‚£XÖ@epÛ°—QdõaS=&Ú÷4Þ¥H:+=Ä£ÊX/iÒôóy1³$³UM»‰\ZS¤QØ™(Þ®ó¯-æî)!aýß´5ÝUfzâÊ^\ZBY©m÷V±óŸ£2²è-ý™é™˜PP\0‰ÃAÈCËš%»(¤Þ4\r§-ìF«Î…Ôj!Õ¿o_ö¦»BîÖ²&ô%û¦{\ro¡”WíEm|wºC0BVå¹&ä†¸O!çÕu-_ }ÒÉuU–2ZH‚ID›^½¦kü‹%»µfŸI\0¸Ž/°@ÌÌ¼m¤ƒ2	©\n(èzÂRÏ¢óÄ¶îŠaÅ‹\'2ê¡ö©¦^Ð¦iL±ÎL¼Êéå_ÙÄ@¦Ã½ÃÐrké*d¿Å!Þ”ªè´e‡aºÔ™?‰×æjÕ%ëM·¬eCjD%dÅJRÄ–†€\Z¾—ŽÓ=æ•u¦¦¨Úaàs.m‘”†ÀP0ao4	-ømóiß¸±ŸXdü[ˆ±Y¯ —Ïo†Ý¾vÖm^¤³×QájîNUUÃ²oz–Â¦jéö”³s¡N(ˆ…`Ž™R‘È¼ù[]œÊ‡}W¡‚Hu˜M¼¶«uÕ!s¦JÊIÖl9¿4ô\"Ó!Meyç|¢;J fduƒ&Þz4£`Ö•K‘Õ{ßžë%4ˆÙy±*¹k íÄ¶êãi\'¹.úEŠ¢ólf•¯]ÐAu¤³m(,ÉÝµÈÔD%¸ªµ„x¯0ÒÂ¸ºf§µgXl›ÑÒ¨®VJjqeË³=éko#s¨£à½ÒnJ+ñäVì¼³ˆ$µ&2d`-Ô¥Cé4Ûá‹½µÝtš‚©¥µz®b¡Ð»-0o©nf½éaÈÝK9üÄÙ\r[Û=×Ï+¦µ`‘zµ.;«é2ŠQ5—JÕ²#Sù&Æ†Þ—½õÄXì¾#·#9c\rÇi\nV?%½ÛÄ\n¨‰hÖ\0ö”r6q°ù\r×\"æ•„4I\nDÔ6 ¶ÔóE0¦n¤\nÖ\\Í&éuõÒ\Z§T×tJ‰—½“;•~~š%M¼ÈwsúµÔ,uÆ²:ÓpðPBú5Â–Ä\nQhTWŽÅ/)ó’ÓØUúêæ¬-¦ÚÛ:9Pç¢ˆ•ƒVõdìERè!1È:ÜõÍ“’”5Ìž€O“J#RL”fûs\"$ƒ¬:nÚL]³ÌÀnÛ;Š±iA6Vg+.ÇVïR¥¦š ²^nt–î6{üsº­Œ’MÊÖq[Ý@A@­¬±Ÿäy»‰¯Vu¾År«t0QÃE{‹m\rURç5—õQt<ôÇ q¿BÊ^~Ú†V##CRPÚC„d¤šåzÔÚÍù3´ù\Z7+­uÑÚ‹\'/mÆÓCÄšfÛW/£åòøGæ:Í%Äuj»W<…®Èêw(ñ*6¯HÙ6ÛZ%•#Ë²V§-UîI¹‹­)V‰l-mWKe¸8¨;šùLÏm”Ã´Èúe­Ê2²$s\Z1+$ÍEBë!æ’¥Êe&¤6é-MË°&ÏŠ‹ÊI,+/ÁU=ÂÛM]EŒaíNoI–î»¢ùÝFÎ§[e*eŠëVÜ¾‡%²z,Và8ãÑÚ[^Oª.ú^w(ë&i(äóDëPÆU\ZŒÍÕ­|Z+H—umºÜ\"Þooaù^˜¸G[²è•t™ˆ†dKI ÔVLL‡uak‘	6­é´åFë¶B ÔË­Ì¿]iR´ÞXTOèv)êt:Iv†ÿ\0O»òóû}ÜGkÉþ¹Žß–zÇG¤Ñ„WÇÔè@(ØcÑž™)Æà/>©ÛÈ~IëV]fÏÉëµêšþAÁ=´æœ#¡æÜÙtžƒÏüÖ^Â¿åÜr¾«Ø3|_ÇUÛ=!jÅl¿â×)–Ülºû	a}·çñØƒMÿ\07_g:¾T(×ÊÊC\rºwñ­a¶MÊ÷GôP…oãmÒ¥ÅñßvßNá\\¡hôZöâÆ…£Úãsó·êã%{­,–?coSÎµ=.W‹öÛ.å3Î8MWi×øâoé\\K‡mì{¦u-çö}§¥I±ÆúŸ]àdõº²8«]·˜øÄ×P¢6ÖbEôjWnî«jucTÃ‹Ðkš§zèY¡]]K6Éé¡èvR Ã°ÈÀ)Hªë~œIÌòLë+L;xÞ!ô\'Y¡ñAéZ[É´Vêw^Bó³þ™õ>\'Î~¾æY×è»]‡%c¸i¼{iÔ{;¼ÇÍ_¹LðFç¹ï8wê6![îÈ<Ýcì]Zùÿ\0˜ï}/¤ùÿ\0÷¦£ù\Z±þ‰¿óµ‘t–Ó;¯¹çZË,ëÅT8	{Hõ†e­Å=õ»l‹¢ò\0¿)½N1¹ZÌZ†}®‡é¶¾AßõRÇUö6ü_ìYÞT¯èúE¾À:oÛú¼öï`÷cÇþÎÅ–\Z»­ã9ç?Du/8á=¿ŽÏ‰ú÷¡²Þê·¡q³Ò©ñß1é}¢¨Óùgêý?€\'{~²öŽ5g@ûì…½&¾Ä®æh1N´Ý´I®ÖÅ®³²PÔ;²ŠŠCû,yW¿u™»´DÙ‘gHÏÙÂPÜØzSc&ÏÈ½‡7¶£ŸõÜ+ÒÌÖó,FƒÒ]ÏÜšçÓšþ9À½£Ã{­X´ëQ|oÜ{Ç1óÇ°&s>áâNèž+åÞƒÚºó¯B;6º\'`ã`ÑûOåZRø§Ùšo=o‹ð0ö^ WøÎ®KIS²æêW<÷æÀŽë(Z‘`Ñ[\"º¾&XžÛcÞbÝý<êz‡Þ†Æ=,z:ñ\"ß w}UÏuVQÙµîÎ»‘ÔeüÑÕl²üq=V×§näÈ`g¼-¸ö}…v·I¹î|SÓ=;IåoksÞìÿ\0/h½ãì¿±õÎæÞ“mWÐ:—òÎ‹Ùzÿ\0zc¶ùã¨l|Òýa‡ð“Úñ/3þ• Ûu.&u¤ª‰27-UÇŒtÉºÒÐYÉ…³´æˆ€ÿ\0\ZBîiL@U…íÝ=t|ÐìZ>Ð;‡C¼ò¶(Ÿµèò¨¼cíÉ>VÐXª‡‰Xu—âõnƒÊt]_™¼§Ô½Ï/ÅÌÜµ»í™n}5§ó·ª|ÑÅ}ïÌ­øZnÓÙxWõ’J§®öŽ;åÛÿ\0gk<uí@›ÏŸ·žÜ‰óñ·¢ûÏ;àiî­¹\"CÕîY_UÝX»VÕm^žÖ5EÓÔ6ÕÍ4…C¬a^)¸ËOŸ ÌKÖmøç¥õ~ÅyãWú%eþ§£Xy+é.—Ìx–õžcIÓžn?[èFóß}ö6_çÍ‡º÷ü«ÌVS½\'Â|á«ï½g7ºñ/Ý¶/j®»wá~jèõ½Ô:·òÍ×´õþ¨ô¡Ù—à*_{èx”îŒï€çØ¦NØ>Ìè5ÚËŠ¨R¢µF’u{¥)uèTYÜÝ„zÄG¼ÞB§§¾Ò`îí1*Ögâ·Ö=æÜ×¢öv^ì¾‚¥åú.˜×ˆ7ý¶±ãþ‹¨g¸m¢aõí·“85ÏÐm7Š8ï£ýI#–×\\UøQ«î‘è\'ÇƒQëÎ´×-ñþí]‹Ð9}”kO(wÞ‹Èü©kíýƒgYúßFïÏìÏ ýJÎ\'9{­ÊøÉõj/Ê®l¨{Ì¦q”J»µ…[.E-‚^‘qsq2]W;y–PìÝ=WÈÇ¢{+VNùûŒú¼QøG®z¸xªß¡w+>;Êï=KâÎ¡%®×£óß–œöÏdÁø[§t~ùlËøÿ\0)}y¦ô|ÊJôw/?yã_Aé¾ÊËl#âïUt|Go=·¦ñáõ­T‘âN]7ÐÞ…š†*8§“îd”wêæØ×FU´]Û¹¼Íˆ±\\»¼ãÓ3“Ó‘[D<.”Ö½ª•KK„»Î0âd¤_ÌÕ§}¹çUš)©¦…©ºuíþñÈ tghòÕùî%Ü®îÅ‹É9^u:ÖÁe<1™ÒÚV P[ÇÑ¢¹SÎ’â¾—¹Õæ«ë¶Zø9=ÍÆ‡NþOSZËš„°ÁÝ×ºo±s¬æµw“ÌëÌûUèœÑ.;kÑo¡æ+j§ÜšåîJni“;Nô9ÙŠÈ›=Î£‚PF¸­(äìÛ›ÊôÝÖ~ãébœd–\"\"gk¶Lj˜ÆÓ&ö•ŠòE‘b\"(æ5¯‹ÛÎuOFG.c²ÐcØ«³Ð±WÏ&l\\™‚‰Sä+¦ñ¯\'ª±Ý´»*÷ìT·ñÇ>òÕúú8á0 ½-oL‘è·´¹ôjù/BÑtÍþ{Ï<a(HR”Æó¨°Ë(CŽy®_N¦¯ûÂÖn\0TY¡FÕ*n´sª3Zd™Ðåu·ùšdÔ9i°¾wSgE&&ôÞmÜú²Dù€¢G-FRá¢DÇîjÕ`×Abš’¢2£V²vjp¯è+›U½¤¸´ï½\nZÍm’ç±c¶–H$‘g¾Ý;*ZrŸª³L<&:«¤t”1˜ŠbD­0#0Ñ1ÆšíÏ3WŽšvSõf¡C§Ê4¹6KÞmyöZ‰›Æëa´ˆÔöVô»—ä²™m]ä!-eazãòÍŒ´D\nnvîJ3v·ñ˜k0ÍÓr\\³¼Ùçb’«rÁ/¤hjUÉªçhß¾ÛJtAœdº¬üt>mñ„“­-®K_×Ü~ƒºë}‡_—ÙA¦ÍÏ˜ëp6=37Í(ÊT¤W´û!	ÎÎztÉQÂ¬ b\\S[jÍ’¦óBA»\Zm²™ú7txffÇp‰šµ´Òrê@Ñ,¥>¢KLZv¿šdº°-1ÒëÉ×QÅC	)·ÂØµ-žrÏB˜¬–?V-Äç!ÝŒ>íâ^JË£Úò\n¥ÁfÊyhcÙÍ›C1ìQ>1ä\"H•¥váZžñÆ„GÀ\"ÂÒ’CsâDšå‹É‰G:MHN$M›>l—œG:çº›%\0ãª$ÍÖSÔh®c·+yÐfáiT’Xn+X6z2ÅÕG)¥iŸÆëmU^ØÑ#\n¾¨åxÔÎC‡K\nKÐ—§ÑÊ:îUŠ¨áQê\"¼z)è·–±g•šHŒ&]µ´}e78~mN¡(”mÑI‹	ðÃÒ¤?&L²¢±ÙJ˜ôªìfVë0ó1e»¦»sÑµÒž^s–QÚ>x]JÃç´Óo]‰«Ý¾œkzfF}]G˜çµófRH‡M 	Z—•{¹°ŠqŠ&{%&A½er›)çÆe9_Ôi #BëãÍòò\\rQDHaDÙ¸é2ÒVdò.ÓM0Û–‡\rwT¶M°§5·6ýj|‡«î%FÃPmQ°vC¨;j%h8oC(ù\rÇ\rŒ¯EÑ±ËjäÆ„ü¥YÍ—:Ù›«vdµUZˆ‘aÚh_³&G6Ec!J[‹†@\0&:nX´¨pá‹ú¶åÝÕ)°·M†”aV	ªi\0×lE žM´HËGAëz¹‹“Æ>Ò¶Rs¸¶\Z¢FN­ÑIa}„Òóö/kôYªµ¶}¸Pùæÿ\0A˜6ÅcJ“\"cú&jlÛ—:,Èå[Š¥r4åO·©ÍððjJìj\\¹–˜ˆ¤•ÆCT‘Žú•ù+””¶P‡ˆBdE]³°|Öõ¥L†7ÝÎí×Ÿ¬ò_&ú?bóJ®Çç)F^Ÿ¢Æ—¼Öç°Ê4u®12dw«áóÍÆ‚/4(s`6¹‚â}¶®É·$­©Ëf–¦š+¦mªïu9ž¬XH¦‘9-®Õ%zÄ“‘Ù~¨D°§’f¥˜5$X †ZeA×C‹_.[G6ÂîëÐ¤8ó’ä¾-ú=9)2g?Ê!Õg¶k›ŸÑÌç”zkœ{[\Z`€ûì”wr¢ó)Õf¦[vÑr´Ö·fLT(©S”ÙGVT3–¹:ÈRüøìÇkl*$éè¥:¸5¯O¹d)˜é†Ûá:Q¤6‚i	@tÖÌ…ÅJ\"1f,e”®ãÔä…:\\ƒÆFåƒ\r£žyÅÍuËÑ²šJ\'wônFÌt\n³¨†IJndKDpl©ç™–¶æé´v²$IrºOuáæ¨kå*}]ÝŸ\"”„Ä«^©¼|í#™ýò ˜eP—BvNB3X´›¤ÚZiNÅM”™ÄL¾Ìx¡â»G¤ï²O!ñ—Ñ©d–ë<ëÁžÔô|üŠ\nX¬Ò\'mlc^Õ\'0ìt8ÞŠC¨«Ç2Ü§ Ìz*¬¶öë™%E\n:Vm6Â Ñ;c*ªºdŽpòH9o¿/²°hœD!]ƒ·¬»Ë•¢Á›íÞµ@DM!ª3Ý˜jˆË%¸Kfß¡;\"žãï¢¶ì£šùÚ¢ÌFèÊú˜±õÉ´¬ÑYòÐ¹1æÈ¸c;Ÿz|àÉ4õÕä™«u¦Z#C,Gz–½Ðp&FA$	¯gám\r´\"4*ÒK“C6lUÍˆV,&`C°C)DEªÀë’Âl]š!Á\\íeD¦~í¬Uõ^¼íV†]yÕ¼±Y¤ÎR°€¥ÚßÄƒeý2jrÇ5öaÚh«ñl®.Î3,1¡¾vBÔˆ¨\nKÍUUëJ#	R9¼“A¦sµ³§B¡”…\nÄXÜVZÂx«l$°¸‘í XCh«¶{»7PjœsàW2ÚÀ‡L³ÒµŒ7Ó½Í–Øåx†‚S:{iÙ¼Û)I‡®láÎ|jÂ0AÉRc_»I]´«+‰Ñ#<ºùw²LC,¤FŠ‚8\ZaÅ®Âw* @§¼Ä.Êª;EÛâ¯ÐÛˆj{´ÖŽúJ)°rfÑ¹ðiåX)ê¨í¾ìºÃKººƒ\"_Bõ4Ï7s\',³‰ZWÐ§f²Ì8j\'™{r¦-ž~\"ªAÛWÕÔJ°zÒT–€|.{€–ëMGn%9©Êè‚9¥WœÕB Ó5&j¥.D®¥›e”•6ú¾Žîš¶VÄ³Ö+¯„û3?K‰eW*,w&œ&§ÜNØ&âÒ¿ ‰Ï¡n.î%jÙ|]6s\"Ð§_»¹´²T´¿žv§ª-$iRl§HH$‡€¶a*¤†¡Ö!É­±\"g$qö¢™›O<ûëßó[öÚ`æLÖ§1wj¼ä‰+d)Hª¨›*˜ YjñˆI8X9h­àfÍùa–ŠYcÚ~\\ºÉš:ŒËrÔÑ&EÄ»+©UŽ\\ºº´N‰^Årž‘*t‰*hßuO\ZBÔÌ4Æf´¨µJ}ô¶©±–\'7\ZL¨ŽÈŸwš—\nêlÚX2£ÉDœš¯iÃˆbR†ã„ÔINÔ6“´´«ˆ³­±PÐ\rÔZ ë\rµc¥ŸŠì‡„zŠ¬ÌY®4ãÓ%Ì“dáCºœâÉˆPéš]šŸµqÅ¶·T·ˆƒ‰j,q¹ à7=…ƒeÞ`Û­…-Ç­£´Ln¨&%l«œõ”vötÕÕˆ7#JSkCM”êò‘.4xÒ§ 6Ã1,,bµ,_hš¤ŒÊí®¡RE’ë-¥íŒ±)Sžq×dÉ58»ÙH®…¦¤ºô¹«uÆßFjA\"481I1œ˜#œ…WEÅVM¹\rF3Ÿ5Ié0ÑfËW•¢•n.*_7Êª8±äI‰»\'«&éP}•4ÃÉŸµf†Œ\Z›ëaš\\í<’IÅÙ?!j}åº$HvRaÆv=”€ëÀÜu›kJEƒ§P\"ÌxÈAbeØv¢…sp31Û*ö#Gp9b“I¹^%ºLK\ZA€‘\"êw\'Dt˜ •‹Õñä¥{ÃªÌ<ãR4Œ0Å\\X´Ý¥üLÊU-^ÍR$­sÕ*tHqd&c¦n©J}·Ý	JÞm\rÅ‡RHK‹ËB,ÕkÎØ¥³foRÂçS‰h4ô¢“É6·³ÔÌH±DxÄ†üH(]ýIƒ1PlÈPÐ£Ô\\¯ã«½vf\Z&VÃV÷ld\nÂbÛÎ}øÓ©ÏÉ³‰W\r÷æªêÁ”µ¶¶¾”¢PÂD‡TÜfã³™e¸¯¥”>Õ‚%¹$$L3;i£‹ERÉ€ÔF›C‘›šúœŒÄ\"{sƒ1YEnU±­0DÍÚ¬±]ÛA€pÚ¹Ž\"Ã°»o6rä©ìÇ¦¥Æ^’ú-Ž¾²Ö§’¥>h&eMQ´\r@„tÇb$ºûM4Â“ÎÝXJCá)LÇÛ7Ð¢vÃS Íçâ…×¡·ZaE:ºÑ,¸Âã¶VµjSç¯L[Â¬¤N¶|–Ì(ÌL~­«dÔ?!	[òzjÔÊŸq)®ŽGf¥‡›&Ô¹²“YI%¦™`Ô&ÚC,ÿÄ\0\0\0\0\0\0\0\0\0\0\0\0\0ÿÚ\0\0\0\0í]Ð¢~¦6762½³üÿ\0ÌO§>´îhfRåCMQ:©¥+j.,DÁx1C	Ú±ºvôÝ–Öµ•0÷šÉJñžÏ skWTR¥\0Ëqš-Ï\n%©VvËD0¸7ªÊ5öÖ\'œ6}SKsøO\"ãúV¾b´vC:Er[N³Fô‚¨\0²0iFÜáhãŒ’vÆQµ­8Í0<°½=*ƒá<“;~»¢Þ>ÅõW‘B5%1É-ÎÔX …aögAáæI#;!oÁ·¡z—Ê¿p—„ò%í{šŒùzqöQŠ†ÖQw¯7Uâ ¨(^‡KB\'+,!-›Æ–Í~`=¡öRWÍ©³Xù_>Û¾zœ®Ÿ§2¥KUÆiß(@˜)6èi†LãÆÕ—`t†™æùÚ=››¶-\\Õ–Y¾\\¿aêáºW3H1ÅÝT\0:Ù­—(H¸{ë\"3rcô19ºê*Õƒ#ü¯¡õzYt¾UÇâù¤÷ªSÜa›“¨±ÕJ\Z&mi”¡UªÒ·³Ch2åËÌ½ÆþatFV¿7Ò;ÍëúVšÎÎb—·GÌ}ˆÍ69˜°Ú”$Ñt4™]€frÁÙÙezæ,X±hÕmÄZä^ßè¹}N/úw ¬”‹\rš<÷[z3ôï˜²ÚQI¯Ÿ½µ›»”9ÉyÝ\r›ª74zÔ›x¯Ê÷üßK­æ9?Híç@ëÉ±ù6qF}[+&P‰ž_Êª¤ôþ½Ý¹AYš´“O¤UyùX1oci”¢\"ŸÅWco˜ÑôVgŒf‘N•óTÑÜÌ\0\0:ªÝôžŽ³’Vq]\05ûŠ‹73•}\0Ò¥›’’¯Þäbîêónú$=n<—|Ì´½‚ì°…t ðÜ·zŽGé~™¯;G˜Wµ¡–ƒ7s‡BêÛ™F\'ÓypÔ:záw»[·•aÐ<ÅŒF”‰2 3³Ýqü­÷M[+›8´è<eX¹¨êƒL«2¯§ç/x§&!¯è]*VüìÖ,ËDÓÊ \'ÀÙîy^;wÕ¬˜U9ìóýv4à±øó`nád»!BÝæKÇoLðpïÚìò“ÞìÊ«å1•s• í­FrÍå|î¿sÃWÖwµ¶9qãñþÛKU¨pŠHØ%EbšÑå6ù_Smùzþ‡+ÍûpråØL¿+›³¶h4!Cæ|ÆÏqŸÀÏªwÂùøüb}¾ñä÷³âLKwÃ† »oÝã1 Þ^CGu^‡Èôï”>SÓï<¿-îb÷Æûp<÷”×îó:ú¯h$|Ï›výÎ±ðßB~Z®•ÝÔ²–+Í-^y´ätuùý/Aæøÿ\0OÆ?:ú8vü¿†?K~‹O#Xp¼–¿tßšWÔúÀeX¼³íºþoõ‘Á’÷4R]…%Ü óþÆã÷˜ƒÉiësÙÞÙäWê<ç;¦ß¤ò¾i«Òº->:µ/“ãu{•|þ};³×Ãù™NÏÐüÇ‘úêq9²”ð¹F§ù}^SÝ|ÿ\0Ò+“ãtõ°7g?ÔxÖVdìúŽo˜ú-î=Ï#èb¹¾\'O»ÍàçÒzäÓOÎ|óG¡ô?Ÿåú¾V²Rjp»Ž¸6†ùcåû?aúGG™ó=oç«Öhñ¾W“õu|ÃÖùAë+—Àõ^/	§ÞgðSé=[3_•ãº>Ý>Õ4¤Tx<†¿e¨BÖž?¥ÜùÞ/£t—òÍ\Z•ÏU›Ç³Ôyo£Î}w›ëúÌ|õQY<#½ò¼ý+§0òûIÁà:ÿ\0@ð¼:í{.Œæ{Â¿çÃè}¥¦ÛÇ5ëõü÷Ñº*ùvó×K›Ñïs¸>ÃÈ{^§Íýožôy3—[°µ`ñ‡ï×à+é»ñ|ÿ\0/Ð‡Áö½ÿ\0Î9–ßoÙùŽQëSóEÏOì1¼óÞàþu‡è\0ù~Žÿ\0/g¡å´+¹çý“ôþ›æ^©xùÛuž™ùK½ö_N¿Œþ‡Ò`ðÏ bù¨}(¼Î|œß¥q¼N·Ï£¡öŸ8ƒô¬ùÎ¢n˜iú\'ó^Ã™ÝÏºö^W×oùç|°Vÿ\0Iá2{­~O‘:™33éžgËúß$Ï âðßz/_Ó³üó¿~gßèùæÎÇ™úSß9¼¾«èÎ0ýz~e£é+òL>w~µåz”ü÷¸ŽgKÙ?çi÷Åæ¸TlK>‰â/©æCßWƒîû…üÔ>_8ôí{_9Ñé¼G¼ê´¸æ½ËçÎq}z~e§é‡?3ÐÄ©ìz\ZóÞï{Âú/P¿žlö“ƒæ¦¯Oädð\n÷á»¾Õ_8£Í}7kç¾—Õ|åÞÇÀ}d¾*ùþwüëÐö/æz~‰)|¿ÐÎ¥ûÄÏóÿ\0Ué>}Ôõ|ÿ\0	ÝôÓågg.®ß;«Ö`òÞÙž½ìCç#ô@ùß©ô?:é{Ÿ›»Øùfu8˜t›û9Åô-™þq§èÌ·x^Žt¯×vK7Ïý—{Àéõü/%ëºÓ›ã§¯ñÌ÷}/œô½—#Ä{M½ëÃçcô%üû­é¼“}ßÎéµïSä»9:Û¼?¡éOÎ#Òyýo˜è·˜¯[Ú™¼²íøÔû?)Ã÷z&?=ÏžïôËç]OmÆðÞÇ_ƒô´>zAW€]¬ôß7gºiˆËð½ÎWWCÔœC½—“ì¾Òw7?ªëqùÜocØó\\Ïoâ³û¹9>N½Öë‡ó¾Ÿ³âx¯_»ÁúV¿Ÿ¡£Àú2á{­¿8? È[0fñß1ßåâ_Ð5£çM÷åàýcç}nÿ\0œæúwùhŸ_Øàyÿ\0uàº>º_ŽæºèHÏt½g7ÅzÞ‡ƒô>¬<¡åð~¯¾.gÎ/èE¶›Éó7w‹š½Þ9ç´{üž×uþwÓõœ/9éKÎžo[Øäy_gáý7x‹ÇòGÝt‚ßóŽ­çx[Ðð~‡ÔW‚GÐ3xOWß|¯œßÓ›c9ÞoÝóÛ÷ùµ}ŸãIÿ\0AËà}?¡ùÏGÓ«ÅzF#«â}__‰ôþcÚï\"òœA÷]!aüã£ëùþÖîðž‹ÓßÍô¾ÔzŸ™×Ôlcyž;©àåö>>ûÆbš~„:ïzŸœô=Aø/Eè^Õõóø>žzd^c^ã·–Ïç}[‡ÃúÍÞÑzYá2ý\'‡ôÞ‹Qëù`}1Œs9=¯D^7±ÌNþg«òÚ¾…>uÕõÿ\08è{9óÏAé?†õ]qùøt}¤;ãy0÷^¯”‚ð:ýnOê·øoGèëÃeú?éýHo¿—‡Ôu²«Ì°ìÞQ†¯AÞðz~‡>}§Ü|ß¥îqø÷¥¾#Ôö+Â\'½é,Ï‘ãÙúÞV{ðZ}†Oê·øIè«Ãdú_\réýoö×ó0úÃéG—æÚßŸçï¿èWàŸïÄ/è?5è{îwƒîúQåy.÷¤ž\'°éC×Áñ½¿AêxÉ?~Ç/†õ;ü?¤ôUáñý7…ô¾£çKêü©W §\'å×Ú€ÿ\02pÊðz=¹ùNw»ùù{vø>×¦¾%?©<:=Û!v8^ÐzOÁQùÞÏ\'†õ=é=xŒBŸúGó¿¥ö~YŸêGQãò¹Þ×•^q^ÜïÁ¿ÛO;Äêrï9¾AþÝµr“á7{9£Êùÿ\0¢ôýn:™ÊñßAãùOU¿Äz^ýxœ_@ÑáôzO!ô-ß3Íõ&T}ü¢7¹ÓçyDû¦‡‚º/œ°ô>§‡½=Rr<¯¡ô_S™óßIêwrAâµr§ºéû·â1{ý|)é§«Õó$}Hê<þOC§Ñ#Íe÷®Ow¾W;Íúo)îuóòqµú\"<¯\'Ùí’vy?<ô~¯£ÉM¯›ã/ÖöqøŸOÜ/ƒè\Z‘óñ÷ÝVü²}Iµ)X#©ÝòÙ}îœþÞê<»O›§Â?Ök’¼={‚=.Îý´§+ž«ñýŽ½æðþŸ¸^½Ò|¬ÝÝXþp_QÓ#Ïå+Ê°é¡ÿ\0_;Ã;Ù¼Rõ£Ïò=ÓÜËâ;¦k™§Î}¹ÍÐËÍªº•^S¡Þ¿‡ÝélÑâ8Wô^´-7òŠä–mO£›â_ìY3çš\rž3¥é9½[œ/9êºÒý+¯æÞƒÖ0ÀÎåŒ‰ó>¶yN/¸å\'Ðk7åó¼Ž—µÓ¾óü¤xmÇÓ`û·«À»Ù¥Ê!\Z#èÏ~É<†pÙ~ˆñsüW°Þ9ÛU…É/š]þC­è<¿¦i½¦¤v4•fùB¸Å—ªSÚi?Ÿ»×•©øq£ÌïG¬ÖUáv{7vŒž#ß?›ÚÍÈ5IpÒÄWŽí§ÒèÕ±õEuŸäùy`¾´¿Záñ­õ´Ù¥•ÏÏËâÙ¶ó= —×â½é­Ø{\nàJ…,â’ôøïQÒ;ßÑsÔæ“ó1*»5^œ‹É?Ù\0^‡)Üü¹y¹DªýŽñ>ƒØð¾åëÑ‹ZxÒK» ‰q)¯m7£°L.é\'á­7ÙIz /:ïp…\'X·g\'.5õfÃë·á¾†ÍÇâ}Ãng×ËÇ$—%Öw¼ÏA©=Tû’Ñòo=ýÊ>ë«‚ß`³¸o9ÜNW¬è]U÷8£ÖÞÕƒú——6þ_6I$¹C¹âO<ü.·Aïd‘_\"àˆkô/Î9eëUºm¸fÎG×í’7ÑùµõwDöÅNåõøüú’I$fØlyy,}ž¶Ç¾¤WÇ¹*Ý»£ÉNQõŒÕLæÓ\\®/µ|“oÏåî±–>/×jPóñ’I$è…ž¦ù}@æ¾®\'ã\\ÔßKH·¤ŽPßc²½›TNgµ9\'CVžŽ9aå½i˜¹U$’I ôF˜×ù<½ŸC¾XÜWÅò¢ú¬ë£læú5Ž—‚ël^¼¤›u»ÛÐ)Üäõyý\\îT©$’I[ ‘–nw \r!WâŠAôìHºWHå/CÓž×|ŸOrM½mX9½|/Ôå’ú#¹bÎt’I$f˜6gº66åÉñ,êoJ€³vÄúo]0ØÓÉ\'W{ÏtçDç#ÎûêÂéÏ$’[XÕYê×	fâ£øž@Ó¼F²õÃOm©SÙkº×Ï›ä“´OHR<¯¨ËËóŸB,í˜*I$„É)ÍÚË„\Z)Rïã9‡fª¥åé+o há{ŒXÔfÚÊ’v«@Ölþ#Õëâjß§Ÿ·>y$’\rmÕ î=D¦\'äYKsF+&ÁéöÌ¹ï{iÈXt†I::[“¨)k+¬È’I,Ì³éK·4 5‰C\0“òÌº_re[k©Øiç\'¶>²½µu&½Ï¬C.èm…ƒV|Ò®£\"Þ½ŒOVfÛÃ7ÊÅ¥./3§¿e£CÌCf8äìÌ\Zö‡iv5Ã·6^¾ÙÀÕ”uåÙ—QÝ€³cÔN¥:.‹Íò¸Z*á9Ô]§±üN?¡á_oÏv—Êô=!ôÜß6>§W›ì<73ßxmÿ\0è¹9ýG“ö¾{Ñ¶A&½†G|ío€ôaù…ž¡—·NulÓls8]N@z>|ãêêr;~cèóÂú¿=ØäzßÜÇ›½ç½›¿DŸ)êø¾”åU=›k;‹^‚³ËæÏ’3FkØ:¶Ãš8†®gG¢ÎAez÷ü×»:œQå}žãz~7²ñK¾Ï3£ÎôÌ»ŒèØ8¸[77/æñíºY7£oÒRöpy¾£Ïzìã3™éøù=·gç^“ÓåzO+Ýãu|»ý—‹%ðû(ôguf§ô#ÚŽe/²E›“óÙ¤¥‚îôn*ØÂ=ÚÑä;Ä}<¼ÍOSàý¯‘éyÎ¿OC&-/ÎŸÎ?0mêh¹j\r[¶`åÏAËÆÇ|îh¸JZvÁv£¾¨ß*ž/¡ó•è9¾¯Æzÿ\0+¯Ìô5ò=ŒèõüŸ¦ä÷ø=ÞaõO ˆƒÜØ¡ã`ß¦µ»Í­òí5g¹êy3EôhäÓšP÷ùh7g<Ò®æµ.¤’$Îê™9zUp´Þ<Ý2ï#ÁGQEÝEÙšÖîÈçâ•}þf3ë\0ëB£³Ùà‰\Z’H¶ÜhF\'t5díq¸=™ýOŠHAQúúÌ‰×~â‘ìËC}žjÒ³ªƒJÌyÆ¤’	”sÍýßÆVí†4ß8‚àT=zVš}nGžZës»@‚ôÖU$tåfZ$‚WÏ.ý3v¶‚ÖN\"ñU2\0Ó®È´MúwI45-d*Ôã„Z\0eªóÁ’H%-o Á;Î¨¤Þ¬/møÊµffe–ÆcsvíÙ%î©©ÀG\rt•-T	Û„I –	Öoª=H¶^xwã„“Œ³ÔÙt«tzºeêrïQÊ6ÑVl¥J8 Ø–2I\0äµ>–g°-8eâîgËqµqt,g¤×/eQ=“œÇ¹ªÙ¬hi;±¤daH¡cª—zd^6V|Òë>° XÊõÚ®h‰îÆKbÚQ¤¤ÕLúÐ€’T lË,žÃº¶¼ˆSÇ]äUˆŒ+¤ˆŸ°}Í[67\Z•W¶£éYŒA*H°Ij¼°]¡¤27MØ…Ï\ZEŒœè*â*;×-dW¡‡ÌY‡•Š¢[™N´H{Û²Áv†Êf¦X.ïÆÑæ¦-ªÌ0³ÜÕêî·\"ô03æh¿d’UžH÷ÜçÞh·éaŒ…¬à®ç¦µæhehõw4é$Ñ.Œn{”«ro,—n1Í3P½æØ0¶S)2y	pV6	bÏXlÞÀ$Õ}æ7óô¶éu’2 »%Ú(]¥²	ž’¸™<Š(”Š¸i›ýèÛtA@™Z¶ƒ5…çÔ”\Z\0âù]Ì1§œÝ¤*Õl¼Òü\r&Ð¢0›ûóf¡€vBY¡­\'…‚t»	»0€5äYŠoØRê¯I‹Ñ\'ŽUÞZIa‰vzCÓ1«)KÆ6bMaéÈY¶mLVdÅij±P2–ýGWC[Éä\"ŽèU˜ßÖ]	W%ÀÈ£¦Üv¦ch5,Ô!µ Zùê\r\ZŠà…lÐ9›SÈ	 ¢@ Õ0»¿[%Ôº«Ì\"!êÌº’ Ò”·9Vœ‚ÞíðRÖD »ÞéH“ÇJ–!ŸBX‹(~f›º[Š‚gË,àoÌÝ7šÜ´g\"±”}Šå ]¥—B»×¢DÔñWDÁŒ(‚¢/M±Å2ãÒæœËšÊZõçÚÐÌóù˜${41\"í6T+½”ªž.Ju^Ø,ªËÕ<Û3g¶Wk6ÝBN§RL«>v®¥QkÝTœºuU&öhºHßŠ*¦µy ™Ím«\"f’Åžá×6ºd#¬Ê$œ·ôx¼¾/Ò{-•I-:\n gŒŒ&ÖP\Z1Wcµ±¶9ñîÎæ¿&[)f¸ëË0+Y@òžmJ¿!öoXr…W«IDñn1vT\rÐKîu÷9Ï#1ç\r•˜VË)„ÙW¹çãüÀ¡®ò}ÿ\0°²QhÐV€¿ÚÈtô À‡Ðôö‡5ì¼ýØ(È¨Xªó[Jf”+Ù§Êøütæs¸ž‹ë; RËCîÔãš4‘[âT%éz\ZL‡—¯WÏÕÏ}•EhneÚ‰—-Cç<ÞlæNï3Ùû,Ÿ¢É!~BºÏi<gU=^·º¦Ë¶è´›îæ*‹;Ò­¦yüÇ\r5X5u:¸9Fî]½çä¨¥…\\Íœhë˜æ2ò!ÊCX1[ÈGU`ƒPßçþï>ž~ÇÅtëÙÒmaë{[ÐV°žR®ÂéYs=lõe58ùèÐµ9‡•ïYV²æ]ªã>sä9VìxµÚó¯côê6Ì~ëp–£°UùZ¢K¡Bš—zro¼ØLÝ˜óë]7dgÉ•\\O“s~x9ïII¬cyÞŸ¹•¼þkÒš†yYF˜r—˜Öô2žÜúùÐ´bÜhß5îç-Üb	xþ}Èn£»ROD,cËGÑr2ò¹[ý·`<Üº««&®ÝÛzR!m¡×xý&™‹•ÔÏ‚†O9á¯d†ŒÏÑC»[\\Ó™¯·È[™è=L±óåhs£WS EØRh,èn›<›¤ -NuGtOEšÁQ¥gjžÍÃ\\ic™bÛÝ°n™+JwÒB;¡†„¨W’áA0H=’¤öšÅtÂ++ƒ›×ì:ã°1	“WŒ«HÑ°X@¨ý_C§ÉœîK¶?…æ¨*).pIÖÒàÆ¸R\\Çé;W\\P^kß@8‡v}:K8ñÓ›.X;¹Ðn}ø\\@Ü\"²9/¡Ñ¸¥6îT)!~ÏzO?8õt´bne½ZÃYXoWo\nðé½¹ó=(ùÆt€…QÝ—KL°…rIWDÍ\ZPÞí×p­½\"ÄÚîŒhYM.èc[ú9Íö\0]/)æ2g†5rYìÙRì¤º’‰ºt8²âôð¼æ ºÚŽwIièÑX0¨ún¬¼šÃW „À„Û®íšt²îì¤’¬ÏNƒ’×Æõ¥<Þã;irÑÓ$CëoF­“×¤ÛD/gÉ°*ú´¼îÊºº²(mcaXð½F¢òxÅUÚÑ.¸Zºz(\nîßØ»µfÈž°œ¹Ý¿1I›îåÝÃ«k‹%ë’Ç‡ÝìÏ\'€H;¢œïCVR‰Ý})ZèQË^¤Ãag\'çòüÖ¹\nK¸GFE&æÝ]qú~Šxì®d¾G[#ÚÃ\\ÑÔ«\nyÜï¢\"GjïÏsFB:±¹¡¤ÞÉRstúiâPqÝBŠä7¸²«[™Öh	Ú¼‚ùû=_w1rUYhò<Ó²d!’È¡ÂÍ54\rEÏw§ž{º2eåWSzî¬‹½¾Ð9Ë½ý?_™\r°dVÿ\0%ÌmI-·*Y$´hL“õEãr]ôz	ä]öN…ê¿`Ê…x¬¬NÏJä:ˆFYÖn?.ÊŠ[\\Rˆà­Œ°¼ê™â–!×Ùu’èþÀÂ‡éªíKžOÖ®Æô7N½T©ÂÃRY‹4è2»©`kƒ^™Þ”Î»nòó ·«¥d:»	âøüüõÐ×ÔVÇåUU×<•!7SŽB±1”s™›Ð»ÅÄ»·v·qS¡°…ŒéQ˜r± ÞýË¢]/„G\0\ní†Ò:d‹:;æ§·£ÅÁ¿Ec—O!3GP4íØQ£ÍÊ«6»Zc.¤‹æâ£ceªŠ]ÁtY²ðq}wKÃÑrÅYñÓ®ÚÐ×Ð¥\\xòy40Ÿ\ZÊ©$®.Ñ;D™ÚÅA ]‘*Œˆç>×É)íë„äŒÑ®í}=*–eÇÏkÕÚNª’IŸ“KšÃ,‘Í‹\\\"Ï.ÊUyÍj» àVL¡57CÝ] ÁÏ[ˆ«AÇÊ’I-Zõ0’-°«*ˆVƒ#e„_›){›²²·˜¡Ó±ææ%z·FeÆ€·V“Ž’I$•&é­ð**yÂm‰Î(o­¢‡`~í»ës‡¦ÉŒ™Âˆ4iŽ—%ÕÔ‹µr3õVn»XLÅ¨êŽUÁá€öÌS‘j±Û7ßkGî„Iç©È«¡n—.¤…Ito1ý¨4#YØÃ”Û»à®vèp+tÝc;³’®«\0ƒŠlS˜rI.äYÚ±Žny,BîÂ¨ÎìîçŸë‚ï\Z—½{ª«¿xpnÕV‘3X±Ï\r•$»’H9”Tý&ÊBË—røq›×SOe¼fŽ½/’]B\\FH¥1¬1v—.IqÝÝ@BUvæ¶UÜ	c|--lÂÆî;ªèï\ZæfìØÅaP[^@7¾T¹%JB²ànjP´ ieÍ·<ù¿ZéYAƒ±î²_m•YyÛu/zf—g©5º•UJÁYô:†oÓ.Š­)©J@jåMZÐ*ÏM^÷h\ZÚµ×0;A‡+©±¶î‚%*©í¹‹_K\\’-d4oW‹œõº’ª±††…YÄ¡Í‡£YÝ­K’¥ï8\"r„k&lû[Kék–w(Vne7Ä–âµ(n×Ôc‚ë§¢,G›¸S@.J©{T4RKNv¾Ç¡®íð¨D„Û.²x9«;Í2uc¥ÎÅŠÀ±ä&\r¾•%T‘ÚÎ@…wun¹ÑÕsd*MJ\'\\¾¦>‰¡Ê ë™Ë>Ð,\0“€®ì‚IT-¬: 3’Ç’†Ùôu˜¸Žr‰÷S/‰RyÝÃÍqlëÈî•‚äÊ »¹RI¥žÆÝB’‘Êe7£¥ŠORDUê•y¼6~höME\\ÉËìsz\"«—Ï²$•BŒÚÛ«ª+”¬hwMäŒ}†uHZn¦áôí!dÞ”­¦îgUÁvÎMÈôI$F±–æ:ê…t<Ûéèb0?¤Ô êôÄ| £ú\0¨sOHš\Zâòu®íØsÂ%I)!£S®AºÓ*.BºË›£©©ç¿±‡&Û«q]çùMÍÚ¨ñèt©™÷¼ù¡u£fURÎP ¶è*•rˆ›%«±ÅÐsSÌØÏ?;ºe3|®ë¬yèZ=…ž>‹X#Ktë*_@§mÐT¹w®ÅE%©ÎÉÒä¸y+ž‘„ÃºWË*væpNžÙ½õæP7¥ƒ™JzÛ¯X(¬*îä¦ÁUÜ[ÛËèäÌx{ºØÆŒÍóþÚó€\\êkÂí­§á@‰7p¹Â:´»Nz%	É*œwK‹Ò|º Õ•9»Í¬èù£ý‘‰UEÔJ»í:ÙŽ³ÁfÝ<úîsÊªRAqHš {0­;ÑËÛÕkX8ëç>‹`«˜6š=iÖìà«*¢Þüúyã§SN‚Î–»”	GHÎRbÛ©HÍ¡fm<ry^•©\\À\n9¿¯f‡52]ŸHZ*Ê:Þûº¥Jà­û¬èA\rÚx€	¤Ë1aæ˜CŸ™SšÍîö˜í!CTFKéC\n^y©îJ¤hÐ\'\nýPæfâ‚ÕîXÉ/©ÊÍ“#‡­èù;\Zðº¡ë4èæ\\ç¡Ôt9Lƒ”`LÓ¾ÖSÞS=Ú£®¤’Ï5ôg+Vbßëg+ ù…{›n–ŒÊsÝU–K[Ïs¬«½R@Jä«\ZŸ:,Í‹Ï§ÙêÉ“vœ×êVöÇÀ.´¶ª¹Ö¸ˆ¨ú2;²Ëª’K•$ªÑó$ÙE#Õv‡œýMÊv¸wP:GbRÖó©Þ3u–úÀÎ~nÎ›©$’`ß*´_ËWl!Ì=NãÅOzÒdR‚tîìê‚¨ÊHâcn½:fÍéN$î>IRJ¾vÆ›ª¼®ríÕèúØ@/0ªC7£dW ÙÊ€îv?l4`°qKµªêC‘wI_E•0.-;\Z\"\nÌÑ·*Œf»;’R®ÊêTW)ÛÎŠ¹©Û|éÚÕWou×>]åÜê˜.V»ZUˆZ´ÆÈA:…¥X„‡$X6¶†Ëœ‹ßË®ÛˆÖý2sän]÷/l\rçc XÕ¥¨ìçQárA\\¦ÝTÎÒŠ¶)JÓƒ?sAGÜÁW¾è°*óäTÉ$r¢Í)8[ú\00ÊH	*iU@°d1”UHÍÑÓÄe0\r­ºÄïÏ«C½›š0Ø9L ’j­½¹”£nJ\0”Ãª‹Í íjÐUrHã\Z×ræ ÍtÁàóù›»&-÷&` „€•³´žnØÛ’,;uJ”£º\0Ó*ê\\pÂYìºÉKè5_ž?7ê:ÜÄM…\03DÙ¨.u·aæõ-·%-XCOBT ¶$CLŽ†ÆÇÞ¬ÕUgTÏ2þ²K¤ôÚñ«’B‹gtyyºFÙ.•ƒ;¯©%Î†kœwŽ».4iO\'gPri¹wEãözI~<ýyd8ðæi¡z=¬¼ÅtZË•yùo•ÑhÅ›G>	Ô¸8Ñžºöð~nVî˜szRÊUñÃ°¬¹ÖÎˆ•<9¢[;“Ÿ“®ö]I“m{µP¸sa©UfFi×ƒTÈÑ—.ê3†¾ÒQ‹ªÛ4\n‘—2˜w§·Ÿ&0Ù©·U0em¤úô†kÛÝŸ}GUjuÌÉ39må1™V·Ò:2T€\"ÕÝÏÍæÖ¾ËJTçælRúvÂ„\\½gGuÏP^µSºú*+8FÖÛò¾Ó”¾cÁµ¢Pçæ¡ÐmîW!¯­ÒmJåeu¥më¸`7—²é¥\\ÈÖjW{¶.e1ÖØ<KÍW7£Ï›Nè0sEKÐÓÙ¿ž1]C’ƒ´®ûz¤Q`m´Ž Ê\\^†óõóB^’¦ì*æt’’•ôšTîeÐ5‡}>hev¾›†5yªjìÃBfmÙžØ0ŽK»Ú*á•Ð¢´?Ž¾“(\';©…e6òeºz®;[nq ìáçêÞYô:T»»…VÊ\"V‡áèÎN¦½@Å¦D6Yl›=¨]ÌEEŽÝÈå®¶5î»’Dj)s&“i.îRç3/7¨î—!êjeQH»€,“¿¥YôpÓr†ªÍù+fþNýµ.IDgW‡Y:†IKf–kéy<õW	š%Tª¨R»Ú‡>8¶Ô¸óäÒì]­\\’®ÎˆNŠ]J•håúŸ=ŸºSå¯/½Œ%UÀZ@ûoš¢ºt-R î”©rUÊ\"m]Ô¸D#ÌÐ©èðofò¶Îdq•K’•œúºò¶ø2UJ°ÙŽ/Ñ2¤«’]HLÏ¢^^_\\æù»\\ÞÖ0îcWE\0­Ž¹* ¯~ÕÞ~m©BZòh­}\Z’UÉ$’“ªÕ¢¹¹z¦\\ð¾·=;Ï­<Î‚ð\r0Îîå#§ ó6T !El)Õ¹$º—b¦ÁÓšý°±L›7pzn;ùÓjð…Z_*ôLM‘s›rT¡Ú×¦I*®ê]ÔSÞ©ÍÝMµ£Ý|ÎcÌjãut†%I0æêX¯DGKt<¹eTm%¶ä•*î®]-ínÀB9ç‹®|}ä¬9;¬H%òyÝ> Š [s“‘%åJãsº]›ª½G$eÝ\\¹£š­íÛUÂÖ¬½ñõ«=û˜ps³3§ÕIÆu5Õs’w./Ë(ýV¡«sêä•RîUÜæhÒ[\'\'Ruˆsöv|rú=«_ŠÅ½.Â†$‡§«®\\h¦_8ÃŸÙì(žZ.®H2Iiæó½SqQ>øý\0çôC?!ÞÓçÑY¡ô{T±K+§§œì‘M¾g.gwðë‡£PË’U]É\'6úËÓZËœ¼éÃƒCý›~AyG5Kµ\02¼:ÎÆK5A©Âì&gôÞwQú(nI]ÉG·ê[3sSÖòÂ{{¼Þß3Ì·%eè÷ë(Sï yÀÀe\0–O r;zñŽŽƒ¨d—*®]nºªù’u·pÁÜ~®«tmó8«È,ÙèÇ:Ûsy†V)¢ë‘›¥¡œnžìo®¹	IWTRR÷/£Wg£Îâkóú;Ý«Ùä™\\âÊ,êuî•rú\"Ü-•U|9±êÆÎÊN»,º¹*ÆîF…\n3êè&ì½ì|ì>g-•“B°³ÕšØª¢è2`4²•p1CÑ”gHÎoŒqA…W%Ñ™€:»~OFú{ðO?×ó´y×ëøþ§h³kW=Ík.Ö…lÇ5qú b›Õ\"z†0®ISQóÃ_1®ÀŸD`7ÌŸ6HzÈÜóSùœîÍµ² ›&]9k_7zÌŠÞ”:Ú©\r’äÎÝ›8(é*õp¹½ÞµyÀÆ{oysšÝÊ{­­!´¹LA?Ìí\Z¶T»2!mÉx›ÜNj:<|m-èðÕNNžÞe5<âè•\"¡é¦€@Kämt	Q‘\\ºm‰]ÕäÓÒËf¥\r=ÍÒqÏhË¿§-Çç»X…°*èIiq;Srèª†D\\£d¹2v¸oé7–„å_S}ŸŸë3„ÍX;mNVpùÝ®œM–“IKu‰ÝU¥±Q¬°‚dVé,×£ŽžŽî(/þ®¥#¬Iæ?/{9ä/5^…Õ3ìdrHµ´‘gË\"°«„%Q„bº³rtoãÑjÑpç÷häVE…Ù§žènhv1Dd64 m#Eg6,Èì\0ã\0Æ‰³;‡¥ÁéÀ’Ý­•Ä§qÑ;¸í‡CS’ql3– ÚÉ²±½²£-xv‘¹¡ƒÙàjÑÇzú;ÎÄçó{ÙÎk™;žÜÕBÁKÂ,î.š8÷¬•FhãtõSL¾S0µcK6´\\~OW© °î\nNHŽÖg«£ËQ-dm\nA˜¬]1é®EÃQª_2uºYg¤ï–®–—r„ðõDÎø¼­Ý=OBuæ¾H9¾…\rYsæ:¹5JÉRL‰ËcÒjªõquéâ»»ÉØY´n¬\ZUÑ×ÉÉ­:¡eã#^Ýín´2­{Uèp®q”FÇŽ9h¦]ÄæÕ¶\r2ø=]<îWcF¦daèÙ·ì¨|Ò£Vç°ðÇœ;Vé%,Bdé–,#JI-Çm,<F5å{}VE!ºâu>ù©mòäÝ^qX·š¾†Õ ç-ÐH¤\Z¤HÒ’³î7ÏôVÿ\0!¯Ð0³£[âµYcæí!žyŽÚòºN=HõeÑˆ*í‚Gc`Hl¹“ÛqÖ£óŠôl/+^›.¬èìEÉÍLgžn×©y¥ÞÕ›RÔ¥	¸€ØZy*nÔ\rJã÷šÊ¶ùÝ}æÓé±Œ=6ŠÛp9+-ìåkc%I0§£Z20¶€Œ‚ Ùéd¾*úucÈô&P5ù½Ãç²ú|ÇžV¾Â–ª­*mÊ“7mhÓ­â4ÁNF<„„¤âé|‰É+•éÈ²‡GËïî”âr½>=—£&w[\0Y™©p›!ãÑq9¶íÏ¬$‡µ\\þwVJº’stI&UlóÞ¬óæÙ«Èv{5\\W¤\'±œòÐ9ì`Û„Heñ}]ÙµÊ’÷/œ\ZeUÊ¡D’JÊÿ\07éY’õoò]Î”_—è­í^‰JL;º¡C‰¹/ÏÃwZ´T—3™\r\\R2I%\'ƒêÇ±[üç[kƒ™ÄôM%µ¤+]\\’Ó“ ®vºz8Ö×lÓ¢U]H—]]]AÏ$’I<ç±‚oàn×¢ùÜoJwTMX.\\’QòÐÏ`œÕo®ž‹hYB¨“¤’ $’B/3ë€ª3ÏÝwÎæzJª†`!.UÂœj,Ý>MVž¦žU¬<(ê]I‹QÕÊ•|Ê×$†àó>¶pÃ·WÊËè*\rÊ$’UÎELÝn1o×Ðçàê[q:hjmXw²®R]9Ó-í_–õ÷ +\'~§û0jXT¹$¹+“TYzý®LÉµEœ ÜÜOÕWQL.úI‘ò—õ¶!\'/ÐJâmèTƒWwU.år%çw.þjƒÑ³f~oGlãGLn,Ë?wA5“¦7^oÔ˜‚ø}·«ÕÓC$ª+ Rëš»mœðæv°gGG¡‰y;Z¢Cm«Bµ.víˆ>?vØoÐ”!ãhéàÉ×: ÝÙ\\³ÌÛ—¨äñë¥…„†\n=I\\ê}®ˆÅˆäïÛ‘¼?ELžw¾õX€æË¿zU*J«²°’[)¼.gDy;÷ç.Ü=*œ÷9YíÛ\"Žíðx½ÈLóÝÍ(*ªœË›tJ’¥K;	$dÂÍCË-ù1nÍÕN=YôhKo+Ôk]é‘gÌ®µçäwmmóý­H¢«<@{jI*UË•#$åuÍïpùú´`Ù‚·	íÌZs€\Zš·„5à_f²aèé¢ávFÌE– qUÉU(ªå]œ‚IÇÖÅ»›“¨ÅåÂZÚ‡gÕµ ƒH¥éNÐcWEÉ>\'qDV t·\\—*à]Èe,WÒO3­ÌÖY)\"bmÞRrè‰Ñ˜š®?nù::wžr;’ª×L^m’Ô–\"r%Ðªê³inb~¼è°½,Í]EãmƒR/œN“¹=†Ò\'\'¶\'QGa“d»*’Tºª9@Á$l¬:T‡\'¯Å¡“cÄR7¾Ô±`HcÏKO±¢çôÖeV¶±gu.J’ÆìiƒÿÄ\0\0\0\0\0\0\0\0\0\0\0\0\0ÿÚ\0\0\0\0ÅH]«¦0ª. )YFjsõÿ\0F_>b¨kÆv\r‚‘Ð‘¨â\rØ¡\'NÈïk<¬2w`Ä•pDé¢cD^ëÁÅø½¥6žSv1ˆ\\ÐÅ2ˆ€ÍÚF˜˜õï5{+Ý0FÀà\rI*¬Ò¾éWÀèÙx¨òºhÙæf§2% šHY4Û“3b¤œF! ”³!†«»ú¯£ÁÉy†@Û¨u$žCN4R\rV3)…Ýœ@®®í$ê¶RDƒZ¦{Š†TV«Àrzo£Žò1ˆÙ‚zgd¤dj¼Ôà)ˆ\0¦DÂðÄÏ,¯­¢¢–‘IÀ{ããˆŒ¬2¯wÞŸ7ñm\0èãid‘\'f‘ÁXˆ<‰…‚(„ç’]ÙÃ/S,«$á\'_<<lp‚”çJ(¬ûÜžwÀÃ^kVéË:‘\'bvU N¤w&Ž°9Í%âÏÎ7ó(µ÷GOŸå	”ñ¿}âüÀ‚µbÑ‰­\'NéØB°&L¤IÈ‚A³ÜÝ#ÞŽ›¥](\\ž¿ŸF¦dñGÔ÷ž>$£Í;dr“$ÎN4âN,Ï3$DÐ)­iëPÈ´@…ž/B¤ç>ŒÒ¼¨‚>›ž©1¦¥Mç±$“<–¯]ÕÙà1â ©]È …&žÞìœøDS«\"%gÐ³\r‚Óò8rE<bUŠGuJ»Xµ*•z¯®Ý¼sx7ÁA0”¢dÁÉ]ÐÙÄ§\'\r6éz\ZzÅ%..#68Ò…¦1\ZÏ<Ò¹-oª·£­7òÝ(“¸#F‰âŠM%½µ„P£À§ïP’9ê2á’O;Ú•ŒÉÏè¿Oç|[¯ô¿’¹	rB§k›Éss\Z›§ƒa\'ô¼û@ÛóA‰—\'’ÎêÉ)	Èæ^ùë¼‡Ì=¯Ò=ø¸& V	Ø\ZF@{š·ù“€LYµÝ_ï)ÎŸÕt³9þ	ø”ìp	Š¥pÞ7œ¤?pöŽKæ¿éžå aBS‡{ÄŒb/W,ë×Ä’\'e°Ñõ¶aj²ú§£ÏÍ5X$ŠPÓÏ!šQ±ì^ïÊü¿Ð}OŸñÎŠiæÖö?\r‚Z+­ÎÄ,ÈDµÆ>Æÿ\0K\nÍ¯Úû?ÎéO™Ç„á8D#ßèq™-Í!—«}	Ìü¹­õ„?rB‰®Kî<Ô³–Ôç~#!rÔï‹¼ôé|g¥ö\\§34|-¨ý_ÏqšçÔ\\-ï\0`c»ú_ÑÜçÊÖþ¾ãÎBFOgoëo>ùÖ»{Ÿ„=Ë²OÎ€™3­0Ÿ¿+~å¯ó.öß°àx$ms‰\ro¦~o>3Ñ¾˜Ää˜A¤é0äô_¤¹ï•l}~?rd\"­ûç·ywÎyÚ_Jü¬:z+¡”i“jßI¡SÞw~cévýsç¶Ê+8¾×è¾wWæýÏ¯y£ä¼A])aØíþ›çþXÐúÍ|}È ê¾´ÙÉó›}\'Ý~C{Õ¨Y’pKPzÛÚù>ÿ\0»ó	öÞËƒóÓ¿[ÞxÒÙõï\"ŸÈ¶þÂñ?jù³ƒbõŸ3ŠÏ[õË:_W¯¹6Œ$úÔ·³¸¯˜>—éþC’\n‘)çEó¨˜ìu5ü¯ ·>b¡·ôŽÏG¡ï>Í—ÑÞ]é?!Aö{gøìG¢ù%]Õ-ßú½¾DåÆ8lu}oÒ|ÏW>®ÊùïEè=“+Å3YÇbnÞÄt¾…Ûù’œÿ\0Pàüö~ÝÜÃËxÅ]¿ð¯sùcëïŸ½c€ñŸI—ÇÆî¿Õx¿.\\úÈ>CæÛ[°à¤è~¹ó_š}çÚ¨y·Œr~ÑÒüúÃî~±gåž[Cog ÒÉ‡è­¿™iOõÏšŸHWà=ÄyŽÝþwúç®ëÿ\0Ÿ»ï9Ü¿ÅX»Ò}1òå¯¬£ùÿ\0Ñ½/Ë”z¬|ÏæÏ¦{ù¹/\nä>—é|oÇí}o²á6ÉçêttqGè­¿™jÏôöÏZßGy_=ï~?ç?½|áïÞ7å_aøí£ŸË‹—«í^«‰òÞÕ5¾A«ôa»áþQÐýaåÿ\05ë}k7Ê”}K_¢é¾Gí~—çò—Êvj·ih²áúCsæZó}=ó¿}ðîŸÜ¼ãÈw¾…ù£Ú¼;œúïÇiôvùo.úK£ù£ÛýW+Î÷;|‘ý?Ý<3è>[å½ß«ü·çY~»›åú“Îaöo“³>±çx_dù.¸t}}Ìºô–ïÌ´åú‡æë§Åo{wŸxçCô\'ÍŸ‹[úóÉlõX^\rõ^·ÊÑzï´\r859ï•~ˆ»Âû|*?ÕÞUóí¬,ü¬¾´ò.Ké?™8®ñüsé¿•8¨bë÷tùè›éï™hÛú{æëz¥½î^}ã}ÐŸ7òÙþ»ò?4úOÉ¼š_­ù_Ò½î>WÈ¾‰£Ììœ1ï|ÅSêŸ%ðiþ¬¹ò¬\\xï—ýiáþ3õîWÏ¿NüµÎvš6qB/¥7~d¯oé¬l@=/Ðþã/Ð¿:yêÒú×Â<›êÞÅº/ªüƒÈsôXyW[Ôù†¯`øn÷¿üÑõG‘x\\ÿ\0U]ùYþ´ñO úÇŒùÃì\n;z·†T&ï¬…A§ôžÿ\0Ìuô>–çüFÅš¿Dyÿ\0Œt¿Aüóçc¥õ·ÏžaôÆ7„ú/Ñ?:qKªúa¾rú+æ¾_ë>Kç®óéŸ›2>©ò“ê‹ß+Éõ‡Ÿx·¹Ñù¯ëÊž5ÎòÌ¤Üë¨\rx~Žßùˆ.}+OÝMo÷.Äz¯ þó‘ÕúÃçÿ\01÷½?ž½§×>XË[¿PÉòÏ¦ù¯#ÖŸÎ]¿Ô¿8àýWãÞ)\'ÔÚ+Íõvd<?É¾ºƒæ:5ÎvŸÔ²kËGèMß˜•Ÿ¥,q~eµÒø¿ÔGˆtßCx\'Ùtþ½óÿ\0›ú÷wógÑ›¿.2ï}òÏÊ¼È(¾´å~sî¾ùßœú«Ç<^_©4¾U·õ_ˆGè?<s]Ãòfkézß=Üqù^ó¹ó]úN?•äú[Åy¿§x¿Üú\'Âù¿WŸ¹ùÿ\0Î}/Ö¾húðWlõ)~WåIWú×™ðŸéßŸ9ªüsÆOê]/•/ýSóÿ\0šOF—×mòce;ûþ¹Îö¾;{ß¶þ`‡Ó½w3åÎ—èÿ\0\0æ~ãüGcèï\rÄô ôO\0ó®ßÝ~xúwÄüÂ(=ÿ\0ÔCånFp©õÇ9ó÷Kô÷ÏÜÏÕ^1äõ¯Êz?Rø\'šÔjß\\/Ža…—QÚú/èsCèŸ—õ½÷[+å¾“é?\náþ¢ä<D¾£ñ~ÿ\09õyïEôo‹{ÇÌüÔ{¿¬ÊüŒõCëžsç~êož¹¿ªücÈƒê=”ôþ¢ð3†­¯‹ãZ‚ótž­Òy¯oË¾ŒÚùÚz-*ß-jýCãžmõ%àÅõo‹y,š_Wøžéý?ÄvŸ,Ö†põðùw(Ãë.ç¾‡ê\0æþ§ñ_\'§v¾RÔúƒÂ¼Â¦m/±l|aXå=Ï{>½k—ô]:î¼OÛãù^ÏÕ>iäßOrÿ\08iýaãž;.ÇÕ>ç“}Gc™ùÍê¯{Œ1q¼_Tã|ÿ\0·õ‚s_SxŸ•?Ó;¿(ë}=ážI˜®¯üe	“kýÜ%n“Ô÷mPòŸ=új•ênSÃ>¢æ>fÛúÏÇ|rMï©<Î‹éž›Æüˆk«{Ï7àœ<ãÔy~±õ\'‚ó?Sø—7Óß)iýGá¾;îŸ9Óû_ãZé-/¢Ïst:/j»â¾soé¸¾]¥+üñõËÛ_Zy\'‹ÉÞý	ä^8ÿ\0DöŸ7ò-^/PúÊüÓ†¾¾š¥àZÿ\0Qø?7õ\'‡ùjúS¡ùCWêoñß¬¾Gç¾ÀÙøÖ‹9ßú*O;ˆÛÞ÷¾b}9Ì#ï[¿7}B¾mÉúÏË<M½6L¾¾è¾W¨¡£é?Fø×›rZqÁï\Zÿ\0>í}CàüßÔžæé.“äé>®ñï+úÏäž7ë½ßŽñÎÇÒrùÞF´~ý³óQ};ÌkÙ}Ì}[3åÞËèl/™i˜¢¿ôÿ\0;ó“ªõ}é?ò,ëÅW°÷oš;O¡<ú“Â¼Å}%Ô|——ô¾G“ûÇÊy_]nüuŠˆäúZÇ‡—£ôCòüôä0IéÞÁ³ã~1é|e‘.Ïèò„‚qôÇŽxÌŽýÞMó}¨üÍ\"ú[©ù?+Ô=³ÇÃiý·ñÞ<…ôÕ9­R¡ú?–¨Üú~—¥ë½ÂýïæŒ=M9jâ©RöOUù«›I³û¨<wÆ*Þdê~„‡ÃøMÿ\0¨üÌë}5ÖüŸ•§õe™øûNÏÇ<úR?Ógæâ0}¹òömÿ\0§#ùŽ9e£³ÍÖè5½“\'Äª?¤´>^Rµ[¤ú—È¼8¢’Ô‘{Ä­©¼#Íký-Ö|§š®·˜aôß_·Ç²F_NSàÝ‹Þ7>\\ÌÔúf/šªMhi]_Pí¼¾B[KpžáŸl6þ¨ò\nš¥›ª1‘ˆ½÷òúÿ\0Jv)æÔco£½h¾Vó`yãús•u½ì×þ]£µôl?7Ä6ä¡›èn#ÍåÄK¿÷ŸàSfZ£­ô¯–ùI5¡7¥d¤\r/jðXý«Õ~dôO%æ¡Çè}{ÐyŸä\0Ëúk—ÄEÔúÕ¿˜*Ëôä_4#˜k³k}áytñR÷Bùs=6D7µ½ïÁr\\lT’J7L„{Xy	~ƒá¼ÏÜüO>®;iÝÝÅ…Gô×Mwé>mÇ?¨\"ù¬Åx%=ÿ\0}àqø¬ˆéJ?8%S>Iï{×ÎâêÎT×+[!`\r\n4þ‡á4|~\nÅvÄ¬Èq~›óæué}ÅæËé˜¾kš°Çé~œt³ñ)zO”y\"lâ\'ŸÞ>~ó¤ÓF\0ÃZË“cèÿ\0ãâˆ#\ZšF™±þ•óÉSúÏMgÃ¹fúR?š@M$½— u6\\Kæî\\†˜:?zðHž9â;îì#SQ¶í8ÁV”vï3,Ÿ¡øƒV=sr×†síô…˜íDñ›E,²Û—g¦Ý±óÆ}ÅVÞtð¡Œ¤†Ý¤“300•Ùž­z©ôÒYžíÌ:Óõ‚ñNfçÑT¾fi4væf)bÈÖzt¡•½×ÂA­KVåô’HX±$šE•¬Ê±¡%CÙqú-ÌÍ\Zžu¿ô5R	RV¡‚Ö†)(°÷d§YÉ½“ÇGj…ûŽ’I2Ìš1an‚\\ÌX Ô4Õ=RœÙô”³ø\Z=Ç³‡Ïø4,Á4²C«Ø\0’£™³c50·­yLR¼óH’I2 Æ¾q£‹BGh=F·£lŽ•Ëì]Zòÿ\0<ÏG#+°&¬O’lé>rÒÖÝ$’I*•ÍaÒ\r*ÐèH”~¹Ï;úm•OÊ­vô.t~YB¼q™ÈrKˆ’PÇOG=îz‡t¼cÂÁfãI$’‹>T˜-ÍJ¥’I½×ƒEê/%.¨¯À0E\\yÊµœ”’ƒ6¥Í\nš¾Óä:4=·ç:÷]I$’C›#²šd’^ÕÇ5¿M1üÚfîlÕéÆ2Ë8¸®’Ï¬ñjÁsé™öõ½+çæ²/9$’Iy;<HB­ÆI\'ôüb×ô4üÏ½\r‘T„d9`Ó‡!ÒY3Å<2hz·”Ùï};æªÄšwI$“5 Z7h*h2I/C¬Ý?fïÅrpÉ±™Fw¥+W±k’K2XHgÐúÆ¹ÏAËÃÉš6$’LÍZB4íZŽšt™wrAÜtN¸~‡\"‘EN!MrÑóäI*aI(¹“ˆ”±´î’I“3QB$í[ÌN*Ïi,>“ ËÎ±e×ÎlØ¢vŒ´iU 7j°Æ¬H“¤™H\r;»8ºfgÏhÍÝ¡\"S6‡£™wæŸËóä>ã›çÖD\0úSátŸ¥Îl[ç Ñæçê†¼dÜÔæ· Éë07¦ç÷ùÝœh’z1Aa™š%ç‡GØ^n´ˆ<ê•†Ý©Í-pYôO õ@ó?_òû÷Žó^õò¥Ÿª©q|o]ãBuŸ7ý\rç~çã~¯á?A|Éì^/]“Ö¦ ŠÔ§R°CmýÅ^é©ùÝKÅ¦XY9‘G¬q^ƒoÆ{8=„ôN#×¾ao~ñ_Sâ;_ úÏºžoêÞKë\rãZ_@|ÿ\0éÞ)J:k8/M,4g*ƒgwÖ–®â<Þ*œ×-¾>\0=ZÝ·Égz ´<s+ê¯;n3µòßYòÿ\0Nï<{½ð~»›vüiâQ$‚(«s4ô&¤#6¯²6ö°IÍD\Z1G›‰œÊ§­wìM©Ÿétûô~·çî3éO&êøîÏÊ½Ì}‚öœß÷âáïzŸšêø{!(£‚”¶\\.\rÞa>€{st÷£e´ÃžÍ—ëÞoôOžÏÒisÜÍ¾çžÅòð?iã½_Ï};–Øé²3­Yð¿iÌÛ›“áòØ¢d2Ö·rzþ‹åûKuÒÄ¹œó‹VŒacƒezW›ï6ü×Ó|‡£á}üÇ¼ògñUÂöK½ðo~ä¸?tðÞÿ\0É}gÊ½iu~šŠ9 ½Z›,Ùë*uý¸»å©_­f†-J¡”™” —á¼PÎ’av™‚LBñ»;¦–YqÛ^-\'sÀ\n~ë?ZÀ¸øbWkiÕÄ©J¦RML.Yvåà””r&´ÆI$»:˜!²å—k4;ŽdëàÁÔpnˆAÈ¼-±FùóÕñªe²hØ†B¡hÂN˜šC‚RI$™3¡˜l%N¡àÇF6o«žÉ*³©wã0äaÉ£˜’‰H¨ÜŠ´o)ÀÖ$r†q™ÒI&t•EgRÇ³V£Êtk³}Ro<™\\ñK¡Ð0Rá#Í¡A’„1i\0G\"G)8£iS¤’gH+©%‹&µVZL¨VfúžV–|<£==2Ÿ#Œƒ;.› ¬o\\õÙšds#LˆéÜ\'I$’U ÏBÖ©ÝeB³7ÔÆ§¹[…·4^\\Nn,l*¨!	\ZÑ$s§gNtíHé$«ØK2(xeŽ§y5*¢¾ªSIqáå«ô·\n\\*õxúh`râV† i%NÉ#¥fgI*¹S,8£·,W«X5SS¨-õˆK5ƒU¹ž’f›šÉŒ8*Œ¢tÃS³£…H‰4•f˜’Qaíu‡^;†›-VztÙ¾²‰îŒ—¢Õx(¢I‚¸NfM\n9	I	Èi64{%‡X,\Zlø5R¯I›ë\0F2ÓCÌ@Ü2˜a¶nã9¼‰Ê@¤J<i§9laÕiÉÚ…dÚÌ«Òaú¼K$U­iGË8ÜK&ŽK\n…gšP ÈÝ\"!re*CjV­{š’ez€Úâõé!úµ¡ŽØFÓhš“2ø†JR5J7dÉE\"téÝ…Hæ”xÚV ¥©‡QO W\Z°¶Êè\nú°†à=)Z,l¶ÎàDžT$ÑG\0¢QÙŒ\"9£Ò6Ž8ô€0¯åF¦wj• \r×PPeõ\\í›jÝH¤Ô‰©br¼¢”Òfu…ÕBäp#D£ÚÊ<Š»©Ý…ªUw8s™¾¯EN¾…U%¸§!–¯šredY$ž(1ˆ„\'ØBéÉ™>mª´\"iO,!\rFZ„ƒ=›ëbjŽÃjA·!Ø^5ÎÜ`I$ðÆâ“\0µIšÐ&‚w\'jyV`…žrŽ¦ëJXK1/«jœÙÀšÕ¦–Ùx~Fµ’NÁ3‹(â‚Y%BÓny\'šÞtJy#ˆj2Ò”VR_V×­f°HSÚ3§­âÚ5ÒIÙB&g­8ÒšgQZq\ZØéÏq`Ä¦™GV©„ª,ö_VÒ…ˆ‚Ü¶¢·-v©áðèDžHÒJ8’ð_6Y‹Î,”N›j\\”ó ¯L‡BV=/©á’¼.ÚFOa¡X¾<¯Ä´õ¨×‚«E;1K$yæBÌSÓ)Õl;w‹%=‘jÔ‰¯Î5êŠúÉ©2ÖŽh¥dü×’ÍdÍø`.zX&EdcÏÅ4’Ó’G«„öu/ÃÌE³Nxš½k¶”Á}LÆqT{¨ØÌK•òÙ§¥~ÌTršHJÃ(òÕ v™áR=L=¾¯zåþ¿Äù`†\n‰®\\h©F¾¨h¥Í’[\nÂ‘\\OyáZÚY³ÁV­qB¦N’´™KiÎZ8\nÏ¯z®°®žñäè»\\´Õ©²ú®µ{ÆÜÍdÉSn/…Ø­\nèéæÎÇ]…¦˜Z\\úŠÛKbj¶ýÿ\0Õ£©b×ÅxØªôX¼ùñýIV¯”å$Ê(ÈìW„º:¹¶£Òç\"FH\\šœO2qâ§ì~Ñž7&Éå³ü[WÎJÍõF8Kê©FŠü“1Äu×šó›1BºŒ¬®µsÕ`•™‘!®#4Dp¼rÛö_FÎ‹Uñ#—‚«ãµ ÍegAf¨KéµVµ1œm:¦¼¿Y ]-±µ‘ÏW™;2Š#Z×Ä®®û©U	ÖN`å`ò¾s_55%H ?¥‰©4ög¨gaS›ÇiÝ’%·f¥­,þZ7”ÁÔqJH ÕïßÌ)z¯³ÍS\rü¾\\|í/¡˜ã6«V†³ý*g\n†Í€\'k±‰BöAúTæµW“†È¡IÚ6•/y<|\n^äJ\nÏ©s½zXÞ{Çæ³O¨ÁV¢úZI#hcÐ”\nK‰DÓYm‚ Á‘tì)¥`f$Åè>±›C[Bw\n’Þšv¤5kcsg6fï£ÕóØêT_K´qÐi,šŠŸ3I³£•Ñ•j]?žR•Œ$“tóNÄ×‰ «5ãXYðVÌ|ì/0íoõtÇ‚äë@¾—JZK2\\˜#«CÉ˜c¢k-Q§ã+ÊÒ\0”d’MëýàÞœa\n7n›gâV§D+VÎåýìqkøâvúP\n(ÆÔ³Zšyù?=ak½ˆÞ>c<âwO‰uEVºJ´U-Ú#Îçà©0„¥œkÃ8|n‰/¨sN09ÎW(Ún‡ç¥«G¢°PqqïbXë¦? û\'†XëAjwPòô+VŠ\"2ÂØ3üë–uõN9DŽrA\"Z>YÈ\'sE&ÆÌ°rScS7gØó\\¾O¬{:„aŠ­Á‘Ã˜É¨0±<.E<˜ü·œ»ýUÍ´²òëjõ’‘õ<cœ$Ó“_¿±ÆÏHœân‡Ùô‡[ À0A$¬›žç¡f†œâE¢2ÌÁò„_Tòe,Ù¼¶„ým¶›GÅ¹×e,‚òÀºL6®IËÔ½\ní«Ö™€\Zg%ËàÇUâáŽ(ÁÝÈ\"§GÈA}MËO èò¸º6»HŽï‚VIÉ¶a‹^DÀÎIzÿ\0y©nQ3\"1§Îó±„C\0ÁfÊ8AE[Êó›ê.vgƒ©ŸËãn³f–‚3¢vW^	/T¬$î¯ý© …ÛJ*XØ”‚(¢†¨ÂÇ*Q@\n\Z~{Î/§°J(úûùž`v{Yó¼tQ$Ö¦†Ô‚¼LÌäB··_–8â¯›PDÅ$ŠR\ZÑE4ièr\\Bú[ úÛòrœÛ‡;åŒé)/×ˆ“½pIœ/Aõ˜©AJœN1DÒ;<!^’©™\"ÌÇóô–P”Á+D:ÞgÎàO÷á‰’ìÏŽ\"LÒô]N¤B\")…ævhÞ6„­M9§Í¥ä+èŠÃ%¾ÌÑy÷-vlŽV$ÍuãdÏl§½ƒ“;Š\'›»ÖtÌ%!”œBÍ- ¯»ªüd½ùæm–ybàèó\':\0Ï~!I¤ÝÚæ²]Ñ&Nêïs­¡\'•C2{j¬&25|]½úbZÝÓQá$±sZ3½&RôkBÿ\0=Í¢gIÒ›¼Ó‰ÈX$˜@]ÓN«ÊéRƒè)X:ˆæÆãIrõƒœ¤·\0ºi:}\'ËåavwfIÝíÜ×éÓ8©‚ºgab–8Q¹5Vñš_A›M¹$Üï*ž§0u9²{)Ñt÷¨üídw+NœÒ÷}0¼p\rb1bN!)<•Ê3=ÔÔ}†…£åð\ZLþ#Efã«“³ìèg‰Ðª×kÒ;¦¯zFˆ‹¡vh‚LÄ@Ä™ ±æy^àAzvË’Çb£ÀØ¼Øq²I\'Ñ»IWŠXÓ3\'{~‘0D.ç\03&C8¼mñ\\ïµŸxŽ.c%Ïµ«=|fI$ö¬DÌqÖrBÉÒSõÝ\Záe0¦	‰œ¥`‹;#Î½ÞF—º”…ªRòÜÓWÜzyI$•ÃŽXeU¡3I\'é·ô^ ¬mf\Zò’	db°Ñ,èxWew¯9cá‚HùNmòµ5–MD’{3Š€Î\Z¯32IÖžõ«óÃµ¡Î•ÌBÚgUS8Ñ‹¤KK¢·%>lWå)de·C qºJyÞ16¨3$’J~ƒQî8<Å:IÚÌF\rN…7AgZ\\ž^\\–NHú©èä:JK)ÐHŠVI$’~»N­‰”íHHœ\'’¸°FÅ†Ð®ºù.‰ùL^y¤S¡l:î‘Ùv6()©’‰$v¤×ÐV/G3‘˜[\Z‘¹Dè÷.ÞË=Ï¼ÂËÅ¤¯lhQÈtŠÉE1Ft#“$I9]¤:z·mJ’\'\'V`ŠQ9°6Û?o,#Íâ¼…ÀipJùïIÏ\nEaŒØ†­k’Nè•ºÃnÿ\0Mf{\"G(Œ6#\0qq[n}»D\\–INk§Æº–áhéäRv+ áyâIÒ$é3fÖV:=ÛSK$ÈÍ`Ì¶ÚÏbÇL¥¯ç£€í=Ç—z\'w˜ÉÃ4B“±ºB£Ég&±»¯£)Êê3ca ñ¹ÔÌðpÐù|=ô÷É6Õ¼]ÎË€¦v:FœR©I“¤ÙóíèÙ»nÌ®é‰:öÔè«q0ØŸ™æ1k¼šP&·µ˜ˆ­$\0ÄÉD™Ý$9p±’K2›9Í,Ú:S^»bK2–âÝÕ%W’ˆ×-…‡Ïr4›|°žÌ‘\0\Z&a‰“¦\'\n”˜^GK.«¢\"\0 )Îm^·_§¦¸ê‡*Nü6VI:9Rm\r\\x®ÆQnòºŒ#ˆ]0GV²2M™Y9“0Èç2+¾Ø=l­&W8D~kW93…´˜úéÊ‚´dÒÄ	&tÌ9bäë6ªy]Ø\0Xï1 Ë«ÄÕ½‰ˆÄ^^ä’Zö`„†³\"NÌì‚N“3*Ô““eÕg¼n‚ ¢¾@u>„–NÕ-àæÃ5o3Ž¸„—bI+W…€b\"HSG\ntÌÉ,ØÉ,šOgJ¹0ÒH®™*Ÿ@Tæµ=&^v¼Ãç5cžÐ$•Û\"Ð;›¤,‚0I$ÉGžì²©Ö·>ˆi‰ÇRUöþnýßC.b(8­±X·vRh8ˆC):ab$ÁX’NÉH›\"²ÝÝæë›V÷NLºz½ÒåB»ÐáTM\0lTdúhZ«ÊÉ‘Hà°ŠN“$Ùí‘Qöz\ZØB…•Ó×…·»1äàqÌáj×Ö¯„ôP¥jÀ„“™”UÁ\'I“¤’jõ²©A§0¦a¸îQzã·KÕÇÊ„CçïÝW;Í	<qM+KU)%\nð¤‘2vì’LØù€=Œ5\"‡<X.’xýd›²è*sÍp	÷è©BÀÀw¤º“çÓ9cª	$Q³²L°¨­@U)V¬†òÕ“÷:ù¸eÜO\ZW4è4•j	ÏfìábÙçG’I\"t„tÉ.~ˆôZMVhD7ˆJV½¼¼”Òð\\­ø,¤yA*”ó¶Í–Çª™ÒLœÒM\ZLI™sô‡£–f(¡¯P/ÎÃëSö:râgƒ—œæÍ‘ÖU¢Ù±ÎnÀÓÝ¹¡=,°I2I¦C$’X™kj}Øc®ÐÞ±×ºKó•šFógÄÓÚ§V•xÍ&A=ùdóè3$’Fìš¥M$%C\nšzá+`V¤ªÏî»–e.ycòTº( ¬Q$ÎX¸Ê]eQ’I‘»ãrë:Jr©mê yô%02—Þ4,JØNùü»lóO$atìÜ´Ì§Ô:I““„âå¢i\'‡ž¨¦èP]¯Í³§vsôëNPÆ¯EFx\\YX64ÆãÝ²É•ËÐPˆÐ4â0æ‹¹Éu$ Á¦ÅÑcÍ|ðYÙÝÙýª¶¦Žnp=±Êá¦é)Ì41¶¬ì“+Ö¨×!Ç£Jô©*8P)4¨³Ë\nLìäÞàéªÂGb¯WOR¨P¬Ä‚e¯0$^TÊ0b\ZÙîŽäqIy!ÏÃJé$“¤ö½Ý£¦e?#ÌžéEbg)5¤Lˆç®A;f´º–®H ­‹]åd&ÔÌNV—´;!¦Ä|v,›õHF8Ò)ôÜM¹dÀ.Ô#1»ygC%•|H©2IlçÁ-·¹ÐÒ¶Õêsyj\'ÕCÆ‚g–]\'	X\0‰ÀØÚ­w=9B\nm£‹\nª•\"vf+E33êËVÍú´ÌbSî×§˜ï2iÕáiXØ„”bêµI¯XHrÞwÀ¦D3XJºsµ(2Ô`8Æ6D5ìÅ‹\0³\nDO¡0<‚\"qE%\Z$Ïœ/$K&kfÎÐƒ«33ŽÂªA™f±,Uñ\"L‰Úôä ƒ\ZBäÎÓ’b¡”W <Hí¢M#–dšõÖj0o_”™Úž,Lé)\ZÍ·py5#ƒ9\0³¼ì‘Uæ ’k /hF¦Eôóhfò¶÷f´¨cÄ‰	»ê°˜‘ŒD`’1I<FÎQÉ/U2‘Nd…Ø ›O•ä¯ÝÒ©eôPã‚\'Då«[‚F1¹0V–Ã\0ÈÍ!»;5QDn\ZO\nMÌÓÅ]ûhºþOÍ»”B\n\Z\ZIˆ“«óACUdñåÅ~óÆ$’ã\"Yu•z Ñ+RÊ5i‰LåÏßWçæ[´ž±ÓÏ›¤ç^Wi4•]tgf³`y´ž1tÊÓ@fqäŒ¯ö5ió¡~›¹³Ëë¼ÿ\0+¦pi^Àh³­Å)™´PæC²æA¶S\"Ô8™Ø^Ì9Zs™fV‘²w³kN:·1\rŒLûÚ¸V­Zž,§Ž¦GP\rM}¢ËyãŽHsÙÀ]íLšfT¡ˆqÊ¹[œV#9ÈÒhtšœólâÂ1Høû\0D˜fÑj¹ã¥lŽ8ä9ÙK \"˜U¥^NYög­ƒTU†uBÜâ¼¶g±«nÄÕNÎLg‘¢D‰˜´•\nÍ6‘”a%zl’½#2f±)\0»æG$ÔMà¥”3’rrEÖs¦Û5Î»Õ„²õ‰35÷ÏÙÎ0’¬¢Gm$ãbpvM„HrîëÑÌ4ÆÎäN}\rñÔËÕ|Øk\rDé˜Z[9¨˜ïØŒ´ÄO1¤O4ðÊÀÜ¹ÄyæÞ¡Qˆ‰‘HE¹šŽäÒÙÆ‚³ÖÓš»&Vé©_œ#*Ð³¢°„ÎÊpÆÃS\"š$å=üéHâN¢Ô|â×±$YDPö¥Ë0 u<DLÖÉ˜ªÆÂNŠÉ(Ã@ÕÊ‘2U3i3©žiÆJqŽYç;ØÖµ¨Ó•êjz3Íh]ÝHàöM%PHéÎ@‚ÛÍjz’PRËe ïfE\n9°ùÝ=|X²5ë¡ôŽ?–B’p™\r²Nªˆ§\'vR{2X¦’IGBŒÝTPJò¨\nx5\'±0cI†wUgÇóŠ‚.éÉÉ%h™Ú³cpwµ-	g2I$š\Zå*$é!D×µyýIðß*–âé;?1ˆãI‘“›£¶	5aBå¦°0^‘$’Lêž}ww‘É	›ìÂ%ŒÔêi?sÊe_BÎ˜Ý•Ã2€RN ârÖcÐ‘$’gxa£ 8“M«#£rL­,çÏ\\~Ç« É“šdé_’4”@2DqQŽö¢I$ÉÙ=zÓRyë¶¬è›Y,]Ø*Ö}Þ‘©}2NI3¢¼`È¡2d)Ü¤É‚NŠT’I“Ô\0€ôt…hOr†_WÎÒØËîqyúz.ÉŠÝVBDãe%8]2%g!ÛKU$’dìÈ˜iT7Ñ¦ñ»ÝÐ§±‹K£¡ë^]Zù3¶µîmØSèÙ®Ê\\è™‰\nf”,f×yúI$’LÈž…\'h+³ÖØqt$ÇWã”k\\•¬mîâsŒ„Žýªlòã¡Bí»§Ÿ‘R-=D’I&vdÙšg™K2ÕÝh,XÍ¥¿6·¦Ôñ@†}û6œH¯Ý¨\'c!d-?¢6*`o¼i$’L“*÷èfEBÎ¥ÃŸ:U¡KÚw9Ÿ&AÓövs†<>u™ÓÜÑŠr`vd.ÝF¿7ÖòùYÐÃ>ÝÄ’I$™Ø´*qõ6î+™3_ÄÙé{X<w·»«RQ„0ù—dêÆ¬EA32oFå±:k¬tX¥è]$’I&v»ÏæÕÚÊ¼¤ÓšÊ¹ßß^OÏÖ¯ê·g:,NP™3žÕx)Àì%kÐüú­Î§lûTC§&t’I3Uæ-VÜ¥fp³®|ç¥uGÆùõî{oÓÊ€>/$…$ûuâÏLÉ[=š²í¹jµÊ˜n^4™ÒLì™¹ÊÖ/\\\"È\rÈò}C±äø˜s³ý|¬=‹;‘agO³Th«nc‚fì°jA#¡ªN’L$«ãÙö¢«…^Þ×=ëÖ<ÃW0èz«=–¢0â`KJ\" â,™Ÿ©“ŒCÕÑ¡XNÆ¤¦“:dìãFê›,ÓÌŸ~\\>Ó’Z6qúŽ¦3:t,ÅÆÆí\ZMq“Äè: çN†:cŸNä×e\"BîÌé*õ¨çí=÷ÅßÛÅÉ“2òè3}TiXœçúœãŠhå¯ó!­`ž.Ô½mñ&Ê-(Ê–ˆ…\"I!MŽ3Y­­TtlòtôÓ§éûõjßóì’»‘!„—oóA,éBR%VÍk¡FØá¶¸\rØ\nWd&8ss·§ qAÑêòÜý‚“§Õëa’>…¹,\nÄ§\rìúìs;¨äŒÂUVÌ2Ki\0\\\0™\'Li”sRçæ°æ£»N¾º·=C™ÏÜµä-¡,\ZV(€×Nh…œc‘&r‚zÓ>Sè4vÚîé8´EBÔ1Ý7ì,rYÔ®îÅ©èœ].«#Í,éLÝF^b]©\\²ìÎ n™Ü´Ë5ï ²¢M\'&QÃ¼YÕ÷Ïc?›BnŠ›ú/5C±óœ‰u%Ô×ÅÏCª×¤I vt`õåjjãGa;‰\"L¨=K¶óªn4Ý^W)E]Ù¦2íUÕó­Z\Z–7ËœvPµ²È“°‰¦%$j½€§÷ŠÃ	:DÕ’¥H¶kR×uM­t7óòºEcÎú<½9÷qê˜A‚•\'acf\'šŽÌÂÒŽÀ“E0¢8I³¯bmÍR®¸ùmÈ§ë¶ø:Ý1ÁÂtP^šjNA &”…ÅÙØMìÕb–NØ³] ØcŽ{Ç¢§Õi²³kWk]w}Éó¡µ‘›WSIæ„X,\0ÉÊ`€Ò5r›[†4ÈÍúQ@r¡¦ŸH*çÞ³ŸnÄt«\0WÜôÌÞ: –C”ýL1fXŽj¶Zq<ÄÌé$­Æ:YµÌPË>ffZ™G@VœøÕâÛŒt²ÕxÛ¦î)óÑ:ÓÉ·Ögr¹Ó‰´Õ­Jh™¢LRÆ\nmTøpJâÕèíÖÂÑÏžÆQšÑWƒVÍIª¼Wû=ª9\\Ä!?.z[SõTYð£M6°\nÒ®ayÊf·©•B2C7KWKOµg¡­]X9w¡N9F$Yphíõþl%Žæf{2Ä:4Bw…¦™W––XÄé¯oò¤]Fv}›3ÇŸ]¡•´dz°CS*6w\nºŸ3Æ=W’ieÔ–Õ‡5;¢œÚ¸${8-:ÚÔæ.¶¦%»-|ø&ŽV¹¡IÌ}6\ZØy±$/\rÐêüÒ½r›CJbf\r{\\Û‹¸Í1‘t|ÀÄ™º9ùˆTÜíª6-ä×ŽõwsÐ:±·¤ÕÇÎ®Î£x–^iÎ4OZÝ«:›œG!WZÐL“ôœÀDºŠø”Ï¨\\õèë^Î«¸&Ø˜3bîr©TI<ß4)É´1ƒžë%hY¶­F˜Y¡å„ÃÖÑË¤ý,¼æ€\rv8àT²W=ÚÔ™Ò[/\Zª¸ÔÏ…ÙÍKÖcdœ‘\nØÒIï(#,•zÜü!-.nõ&ŠiãhŒ£»°=ªÈ&¥ºsót©$ŠQ“Ð|ýÞŸft’MEË¥T{<\\R-Ý>p ‰­µu;\0M-f{		ŠuÙÝ/;Î:À…ÉÔûX,ê\'›`’IG*ÒŒvyŠM­LágžI»Í]ÚÃ\n”>ÚI9.|kºÂ¬(Ü(fT’I éyE=ibêr(BZ›\\ü-4ŒºpÑÖÀ›oÞ×XGÏàÐ€S›§š!\06(eÚt’IQêù&MÒP£\\t÷9gq3I2d»kœáwlœÕGBA9	C¼ä÷%I$‚.“’H\\z ¡Ttµy£tÂ$îé0¸¿}$âìXzÜÖnÿ\0>ÐŒÙ®’µYG[6})é¤@º^AÜQn,3{œá§IÉ$é&vî\'*üæù`æeiéó“Å£Xj„Ê{”Â¬HiödÌ$š´eÓqã#‘êYÁ6ÙXHÝ”‰&dÉ:î,(slrØÛU®èr7ikœ´)jV{CPÚLûõòí%\03tÜº!¹¥„M·O,‘;³$â“?~”9	‚åœë¸%kN¦B’Í‹Ùq©ä­ígÐ˜¬æ;·GÎ3(Ìöñb—g.³§I8¦\'I’ì-ŽO=Nû_ç´íTûóhbQRY±5(æ³= ÑÑ¡NxõðQ?AÎ!p6Ù­BíÜqH“:fbdl;ùòãC6²ç÷fçä]W‹ß^!œà·¯ŸFÕ}þl˜·p…ˆîÍJôy‰œ’N,ÄÈØT²«Y:¸¶tptëÖœ6áÏ¹ï§Y¥˜à¬ò–ÔYÀûüù´{ØQI\Z\'-zÝ\'tÎÂÆ˜™‡F­5¡g\rtùÖ2-Y‚ÅX&®­BO$Š²S¡b…½œ’>—ž©aE$mr@¤É:I:IãdUöñêkåêE¡BcÒT \Z·!¥ra)bš±¸MzLG¹¡PË¬äÓ”*ikƒ¦I\"dÈÅF,yúšzÙ÷Ï4WI¨Ò±\rºÔ§–”–^JÊh,Kw®XË†ÈôÜŒ\0gÍ\\Y$ìä”À1¸IZýŒ;÷rösNÄóJ#$¡R¤­›=ˆZÝK-kã6´Mm¶ùð˜¼rØ¨,.Ä)ä‰<±°:xu3âºô´jÛˆ.KdÛ2ŠÛeÍ`T±™@Û™qleW±€î‚Qi,SLÂÄ$é“’f’\"ŽÎyéÓ™G.v¼×^¾=iÎsŠ“½‰\"˜X_L€rÑOü¹€\ZQGf 0›$’D0—ÿÄ\0$\0\0\0\0\0 0@ÿÚ\0\0þ5­­F„íTÏ:+¢¬\0a¢5Ù‹ÕkÙîÖï]€\"ìŒûØŠVø†…{i§bÛ\'¥X?Ÿ?Á†6ñfæ»ý?RÓ{Ù3PÍ häñ0Äbu•˜ÿ\0\Z^«ƒøhùßñ¡ÙŽg•„ï{&0+MÖõ ‹_Ÿ>B°ó§šèv šÖ›\"ì´&Õb`DŠ5¢¤X­ADÖ šÿ\0;ßJ:i¢ =oÓ @:EkYkŽkŽ y÷Ó@»gYåGð²¥Ù†*ØÆ‚–º´†Þµ¢4ÈVÊWÏ’¾m†­M€¬·\"Ì°­n€báÕŽzI]°BH¶7B\0\0yÔÙš+¢<ŠÀóå§›{Æ¢Ã2ˆ\"\0%c\"+4yÐ¦yY¾ý,©TkøÞÿ\0³6{a¶€!$³`i¢5¡$¨R4eækDµ¢÷Ý5³UxCœF¥}_hÈ®Û\"\rµ ?h(F¯ÎÙêš-u¿±xbÿ\0Äõè)…1HD÷¯Eµ=!ÁTZ—]ì—ºÑ„¶;ÙèÁÑ@Z{VÖŒX±`}4²ÌÑkY,f5QNÑä’Û,[~)²Ä£ñylPÌÖ´Àu­²¯ÍµÏ¢ èv@…tŠ¿˜ l)Š<:&mÏ],_áEh£øÏåøì¾¶YîÁÖæà“¶(\Z¦\'ÔPÆ3Bn±g aé£MkQîýè\nqi©¬õ·mïÑ;Æ+,Zëcû›<**‘<ë¿=kDçZ¶$)\"Œ<ùó	MMh„BhÏ@ÄMÇÛ²î/ð%Kügçs\\§ÉÝ½Ùizêó­k¦.@Ú‡²¼–V ¦‡MÓš0.ÇKhÞ2ÂñGKUxÀˆàM±ÜÖŒ¬‹–ÅÖÈ Á:SZkÉá‘CÂM†É­u ¦,Ø;…–X7¤R:•6À,ÄB\0‰BBÞf_=ÎºüŽMö‹Õ¨L^ŒSNOlKVR\\ÈéY‰þ05l\0‚njÙ®ˆÉzaR¡Y¯%J²w¸„‘+¹ZôEUõäçPt!\04Ù/÷¯=˜#\"‰ðBŒ–´Û°bLn˜êoÔX €Žß‘ô\\ò.¾sŽi\\\\ÏÒ,0ÁØ–6ÖM¦¼°ÍS:3Ë@Š¿&­R¶@yÕÝ–rWb\"Ò+×<¦xüÞ²°¬ 	.Ñ@#CùÖ˜«ëZ&xbì1ÏòN¡Q<ŽÐ4h ˆÑˆIà\n®<ùj˜ÚA©®¡Ö^w;ôª	ùþ,ÁÚCÐ0\r<iêÛ&èÇ¿†–Êòå˜å|€**¼K½{ãÑ$>xÚk?D}ïÀ_1Ô«)*¦µ\n¡Tet¶µ­C=þÇ(ç7!fzó-Ï·Ñ§o¨ã9Ð¹+©ÚèŒ{ÖæÄ0v‘¥…#À<Ì-b÷{ß¯Óô%f„©–´¤ByNo–ç«]ð\\iD‡gDÐ$“smí¿\'TnÚlÆ1åy”e²5,A˜ BÖ	ÐÃÖ¢†²\nÒ_·ìQjÃ\rB±,óÓ…¤\rj	É£ç¿%ÿ\0 ÙŸê9é7þÆÅµ›æùç3Õ¥âÇ!º=ë­*1ôÄ)*äÂiåC³6µüˆ¦ªÝ‘kY‘5ö×å€“‚à@žCo×®’DÖµhµ¯{íIÇÑ=Y~9Q]¬–QåFâau›{VÛ,Ø5ÇbÑT½j0—ãŒS‹ZÊYLR«j ­Mì\09¾êvµþ?—äR‹(»Ì1ÝŸAZ	¸!À´¥‚\'†’þ:=XÚï^u¦¶(*Q.·éþ‹Írœ~æÈ4z\'c¤‡­t&[=–ßeœ^=}z€O9À4K1óTšZ¢%aŒiè¹;ƒ¬t¾*˜M4%FÀâzõ«jüë¯Ãã®8_>aè²§{Ö‚}>\r¤ÌÈÇÆÿ\0\'Œh`7Ê‡~’¼¡Mjy¬ãò™<ïô,\'ém½kHŸŸ•GD¤ÊÕ*T\'ëùí9ã8Þ+†0Í  3Ï54&¿ƒ2mÉºûjLZGzPA™ñ4IM´äõ2,=4=ïÌòç¢øõ^´ßÒÂÅ–Á,¡4`þtA6£D™=×2GÍc¯ÿ\0“ô8Í²“ç9¦o\rªFŒ›‚W5d¦ðÂùžš4üÊ\"Ö¥oqbRbs¼¦FCçp¸í€Â	¸	ì)ëfòmÉµ¬3‰Ç¬CY£,œžgþ‘Ïÿ\0þ‘ånå8_­£$×mBÐ¶ÁašªŠë—Rn£a´\0 	£Ñ1ŽÃ+zÜÐ=s)š:®dÏ””)[XöWg•¿,kG‹W†ˆH`kX)^•ù¯¡“¦V~løY\'…Ç*‚•Ë_ëy@8n.Œ}õ¢ „w¡¡ÓEòÈ”UBR»Ü^µ”ÙX¹8­=ú©y<ÿ\0Ÿáè¾ŒÔ¶Ê¬XÉtÍRâ©]\n±0Ml?·[èjy½ôa‡µèM½o=yEé&Dù9L/õ¡»aóœ¢XÍëõ/úûb\'°TV¯+R¼§\'“óæ—hÓ¿!<¼\r´‹S(Çüõ5]]}78Í‰Äq¬ËÞÿ\0‘Vt…¡éÎ~GXUcÿ\0Úÿ\0Ùÿ\0Úæ>dËyÊSw|¿?Å&\ZáÄº¬Ñ—«Ç´ÅKU*U—eWn€žÌ[o#Íò|†fG/‹•©£D\0 ƒ¡ü\\¼Òô³\"|‰ªzú‰gxçŠ8Ïï½h\rkH*ŽrÜ®vq<!Ç,KÍu—ý6H ¤®Ð6Í\';–úìÌ¦Ÿ\'Ä[`½àÁüYÐ-72­ÌºaÐÕçbZ?ÑþŠíä³~O²Û|”»¡9™òëEøVU*É§+Í”•C©|kyü§\'Ê|·1½«E™“És®dàùŒ¾—WÔ1¿•ŽÕ8þçÓ¡2\'ÇÅ-gÑ³÷DãNðÏ>\nÀ¤WJòœ¶nkœ<¢ydÒ•NkÌ;u`	…4ªHæ~›;)8œ\n)X&÷½ÍÂv?‹:0FÜŽH€aQuœ¦J–ê˜jáøâþÕ¹oBs3å’®·e7ašÄ§2»Ú»)IéJO%Ìæg~œ3¾yçñòcuÌ[i+5tà3ctÓ]»ò)­{ÔúEèL™ñ²µºŸ¡K;¢qó)UÔiìÿ\0‘9~_35š,âSàìb×Èædåç›•Å„á²ufxæ¯ú>_ë¯±#Lzx&ø¿òÐý«uîf4ÎÈ½´Ý	ÇÙ‡—k¹	oBsæe#£ÕØìÒÚsVÆªÊ±ï|®[›¾ö)+¯+=€åý	Ìàå,gÅÏ½P|–ue¡šþ338êI_çé«éfTøÉDuút´u8ù„¨³^|•,:ñ]\\·3™˜OJÁ×—ÃúZ.ìæ¹%lÙóOGE8áŸÉr?ag,ÙlÕ£E8øœÏÆ$oZè·èõe¼–H•&=YWg_¨Ý	1Þ¬Åž9wBsæ%S}Ë¿3—»‘ÀäÃU‘FnÛèr’XBÅ{NKpY™´Î‰9ó\\.JÖÔY…y:‡¦99J0“Êô;úªÏK2çÅÌxãê¥ÝãN:`\05Ñ_&(ÚNw›|òMdE?~S/æ­œï1uµÌéòó×U-›•n§B4â¸>;‚:çù¯šú?Y½ïú³øä2-s8ìwlì†ž^–S(q+²ŒÞF]ÐœÄù™Wfgóœ‡6_hün}lÉNe9y—|‡!Æ¹¨r™U˜£æ¹Ê¬òç6$ÍŸ&¼½_>_>(ðQæVLÞ°u®¾®·&dø©‹}4»¼yÆL¿Îˆê„ç¾zïŽ?/WULö«ãëøŽ;šæ2/•Ìõù9MfÞC2ìªUÛ&¥G\\.#‹ù\ni›õ9Þ\\]ÁÙ—ôúÜW*k«;µ¹,…˜ÕV™·ÞÞB\\K+”OJÓ!îèNb|Ô§«™ún&-lµ¿ž-+1¹\nlúD2¹“9*žPØÏÆ²/63\"LÉñÓèëó{|fm~îÏÈËš)Ç¢?¥LŽ’f‰˜’Ùô²îéœ0Äùä9qôX+@Hè´ýYÒLyQJylÜ¬ƒüagô8_EÍ[ÿ\0Ÿ/oE¸¬|6ý&úåù<¼¤}5õ7—‰ZçÏwÉd¹˜×Y—pš$–U*‚,Y”·t\'1>fW}KÙ\0ÖG1a•¿^>F-ó9\r*™rêoPsg•Ssg2$ÌŸ>ˆääYo	E_@üâç\'ubãbê;¿—ç.Éê¹> ãG?D™ÇÎ®8ÉËä~†ü‘gÉñÜ‡Z×ÑÇéf¢]g#Ì/\'btˆù_úWò÷€ÎW$Œ.Àå¸Þ\\÷Ÿ›Ég³D©¨–œä:U~ýmú¹ù0¨>ó4¨‰šK)‰¬ƒ”mèNf|îV.b¡Ç±m¾ÜŽç9\Z^là¹Iv¸< ²$ÎœxÎ®e§Ëd¤æ†TI™>YùÞU+Àã¼‘fbã}:ýrý_ÿ\0SÌ÷õÔFç‰3§ÃJfþŠÜ®òÊÕPU¶îKé2y¶üúŠ·ÉñÜ‡G¥œt¢Éü»ü^E\'¬ÃÅpŸünÆòø¡%–ð¼n_b«U™Àrålö^@•¯)—ÆãÞ´ž3#!DgôNý¿\\¦Q*¸TdÝað\"/!K(Š¨¨ª™IwBsˆ\\|œlû,æð­¶ºx¾™¥úYó™Ô<ôT¼®rsœ½I_\'É|Lç¦LI™>{#á1ðk§Æ«®¡VÑôLß¢¶?%xëéªÈì)áóÐ·;w\'cõÉŸ“¦•ÏÎä9—ºËlÊ«€ÔGãyLÈ\'ÑÇèN$PšêåÔõŸ>BU^7ÓÒ÷»Þ~:¼ìlê_=”,ß;ÂÝ‹)™‹^.e{°üÆz+Ÿå¦E™×Î?Î]¡5åBŽH–Q*º—>]ÐœÄá¢¡8Ù¼•\\’ü¶=iU\\ä³ª§xÖgÑÆ•ÎJp\rÎgågüçÊUM	Ï˜³0üü¬çÔ2ÿ\0×eØçJ£Mý.A‚dÛò<}¸g-W%_jÆYrå‡èNN¯™˜·}-ÍË^+‰ÏÎßUOæ©°7ÑÇèNQ\nWš¬ùñ²™ïéî·¬™ñ£\Z¿ À\"™[ðù2ÙÎõQÉ<BóX¦T8œì[ŒÑB°!œÆX”UV]ËSW †(ä¡éf,©jf™¦î„æ\'MMÏáüºcªÎi-ê™ÇÎ6,èãDœ„ù±ô?3óÿ\0,•Ó9ù“fO^7ŒÍÀÏ§Ösü§DS9;y,‰Rò–ü§‹_W×ÎSÚÏõdQóÙ|w@VÄÎÉÍc-÷ïýÇª&;p× úHýüø¤\0çë:|dVVút»¬£ñkŽ~‡&°n#–²ÙÏuTËœ$ú<B™ñqäüÌÛr®3ŽÆ¸¼ÍXBŠ98zY‰*èšíÌ6ô\'38s]ŽD©J1.—õDÀœlX§è£E™óä˜UeS½}É‹3gÆãÔúúŠ%ããò+«ÈI˜æ;p¸tÕBwô•âŠ¹,\\W+*cSkb­ÀÄ™É‡_ÎÑñ÷bG\\ª},nµóB ç¡†fÏŠªœå7õ—>1)×Îb´ß˜¯dçú®eÎ}NVB/ÃP AüsJØÕã×˜Ú¨Ñ[]ºÆ¹8zVx³-­èNfq%,{ÿ\0q•þ¿ö&}|ÎvUýQ0\'P‰ôA¢ÌùñæŸçè&LI—>DãEŸ]E’¡ò—c°ŽßG˜ec•»áøÜd_ãêh=‰€yŽ:Úÿ\0!U™gÏ|ÿ\0þmŸ9Ëbž¸ÌUã…*>Š¹Dºp\rIúHýü¼ÆšëŸ†™>6(ß5/êÄà2±¹´å>…\\V´åqîÓŸ$Íœ9çùšëàx\nëª¯çYvW…ƒ‘uÒ™]_žXWýžUOB`Å\n”-îÄ®~ÿ\0³d· ¹Íec’äx\\«ú¦`N>$YôâÌùñd0ëZú)‘eÏ\\tèiÈ\\cÄ·Dç23-€Ñ^.5}oöúš¬^„Ã•/Ñqvržð¾k‰ù´®ª~Žg*PŠ¿WY•L¹ó²‰ô‘ûùYÐŸA3.||®(ç\rý ÿ\0RÞ™Vgªò™-ÃUúbLùÁÎwäø^+ª¾´ùuäjÖ;dÚÅ_>V)…hÃ¡~‹±0eX³(ÝØ–e¿\"r‚æãâÉñ|!Ç¿ª¦#qw,žfÏ‡>¬äš³ž<÷#Ê\\VeÏ˜ÐÎFŒÔªÃZ“éóØ¨ä/øŽ6¥Eïè³oÍÌ	‰1ffø<~	+Ldª<ú(aœT **}z<ªgÏ™4Ï¤ÑŸ\"1€3EÑ™cãÊ•œôº	ÊÙÅpWq†U™ø8Ü~=F}1\'!88…ñëªÜ±Ê‹y¿¥»š£ŸàùN­9Ù?Vrù–w%ó4›p§Ñv\'*W´[¬Ñww>ÿ\0ÌQÅ=9)9;8^!\ZÕ¿ªâL¬nJ›9Ôb&\\øb“<”(.[eÏ˜ýZ9¬py	ó—e]Ìä˜‚ÉÁ`â×Þþºªó/³¤”LH# ÇCiôPÃ8ÉŠ\0ìÉ\\ä§Ë\ZÑÇéÏÇLxŠ>¼©òF•èMÐNZ|¥¢œž\'ãr¾\'ˆàªôÅœ„á]ù|^[›ç²y±‘_Ò¿M>!´Ó&Û^eW\'1‘ó:•×BýbqÒ„¾€—dß”ïÖtù øã”ê¹š¼D¯ú²:¯¬I‡N_B°L¡ðì‡1Éb3Ø“.|lÇš+õTÈŽ¿és®p3mù>5R¥Ù;ßÕ¥ŸÅr©†T’&Œ$–ŸE3˜d0?Z-‰9IòÍDúHýX>(c‰±>“£2ÈÊúúCl”Ÿ jŽ\n•8éNµôÐÅœœ«›k0²²²uãÆœü]’é›:Ú·!‰n?k=Ü¾7-ÌÛÐœh¥ÚfåÛsógÏÊW\\×I2—ç¥5dÌž«8éÇããQô Á2gÄ°–ñõð•|í|WÑ¥‘f\\øÉ‹ß×ÓjÚ>3#è3Ô¹§å¸ìD5©ôƒ#ø®$Á‹4Ìó©ôŠa˜­}\\¶,ågËqô‘ú¸ü8Ç„ûVúNŒÉŸ\'+ëé¥rcä%&:™¼¶Óñÿ\0_Ïä³—˜/\Zè«Fo‘¹O-•¾Ò›êÉ¦»ªÏ2É„ã\"Ù›Ê]zV÷ÚfÏ•Tiæ1>fä™’%rÙÃâqø ý#%Óãyõ¢Ì©ñ“¾zœ¡Xã2s.™/ó¸ÕJtaëž_Å}q°Þ2CwjÖ¿NOX3>¦_r³åf<úXÄKçÂŒhèµ*ý7y3å%}}D·®J|{Ð×]o#&yîG-Uñ‘š,åæ^‹ŽCd›½Áåq™ÖdÔÓU•gãYÇÊ§;cÕcü²â¬î[Žâ-N³§ÌWZäéÌCâìu9bWùüuyÏ«uløÖÃþ~¯¥™Sã&\'y´ò•#~ŽÔŽJßãq“£üs—e¯B\"4ãßÐ˜Íüý:˜&$Ã€Ï§™g+>PQ>š&Lø1ØŸL:ÈŸ++ëêM½gÏ›||›/Èä.ÊõÂ™ìŠðNVbÛþ£ioê£óOñÓ5Í7ñ™¸I’ZÌŽ”†ü/äß\'‡ùv£/¼éòÆ¸Eã˜C+2‰cæõ\\®pÍ\\ô@õdøÉüõ¶E™Cã&/o9ú{½ø<z1ë„÷ùrc¢qóoœk,k£ú€Ñf4Ä‹×ÒÌˆ³•Ÿ\')ŸM*|ÆìO§èËçÌÙNKÙô·ÛÖdù¸±–|;ÜÜëc:—‚r³àV(X½|–hèK\nN8gD+21387HD¨er¸ïÅákÇÈ§3¼éò©He×ÑÑ+™ckS0DxeÇYôQºyñs	¨ÍôÜ P_É]@èª¡º¤rwü‡BÖ¥ÌÍjó|áñ3ëâ\n°˜£øéÑår©‰_M2\"ÎV|œ¢}GBeŸƒÝ‰ôýÛ8)Yý~†?YSæ\'›O!nêÍ¶ÃilbýrsŸó\nE^aêÞš|]°ÁãLyp­o>Ò_Æfc·BqX”ñKRc×Nzæw>VU×Ÿ¤Ç‰2‡ÌŒº²ß¥Z>—ƒåŒú\'èL~¶\'×æ[Ë…æâòxÌŽš}6kuœ-õô{ÎqwëÌ¯YåWêèà‹²LHÍZçøûèª\"a‘ú‰‘r³äåê:2|ÆìO¨èËOÌa]T¼|ÃÖyg¼’/Zm¤cW[õÉN4\\?ƒÓõ®ÎŒi†ÿ\0k#(nb„à¥(+Lñ›ÞtùIT1g=Kˆ\'ŸÉs6<UÉÊÃÀùüK2~‹˜ñà\'ŸÞv|zpÃÿ\0ãž\Z¤ëšÏÍÈ•Jï“âhEž®KÆ,ú†dO‘¤â8*k &*º€Âi«ú¥kÂå,ÊÏç¹‹ZµåçÉJ\'ÔÁfOƒ˜Ý‰õÝ8€Íó¼{œJaÎvá9®‹´±¤[®Jq¢Å?Áé¡ëŽÉ0G&qËevã\ZUï²œ„<»„à¥hLã›Þ|ùSSz\'59:ŒXÎ¹¤‘~ÄbÕôÕXÞÈüÆ12a›#üÿ\0‡ãù\n£·ÒrNÓ&ß›ã±éÇ¯ùÕöÚÔ£dO™˜Ã#\\\Zz]OÐps‹äò¾›3—{R‹òÔ|þ&<ú˜\"ÌÙð“\ZÙC+èÚlà¢îúù,)]œ>_3~fG‚ñá˜ÒèÝr#ŒŒvz0ô±º=`Rfž›ñ-«]9z‚”wë8æwŸ>bTÞ€ŸIÅ~·g¬ã¾fáfUuð|EuR—\')Á¾.?þmtÄµOCûç¹«¥c6Ï™âñÐàÁ3«)J}5}_>lâKáU”«Ü–úŽò)ç8ACY•Ë`p<OÏS]Kõ0E™³á†4Èê¹ô0õdá\"€ŸŸçÉqù4	VFEè˜xM,c_¬ÑÅ™oG£ÙìÆëº—ø»Ü~@ô\'1Œ,fqÌïŸ,T7‘O5ó8ß3Äðe>‡€«æø^ª«­eíÉ9Âa*œ‹r—}_Éý:·÷uŸCÉ3Lüâj¯®‰· eSi™ùˆ>®¾®Ÿ9?ÑQj‘ Ùûb?ä&ÌÕÔóÜ%¹íÉcpÜWÆÑ^:U>žˆ³6|HÇŽ,ZçÐCÕ“„‰Ì,çx»°¼__Ä=vã_[-n­[	wF{0öÑ§Cÿ\0$îÚyš:ƒ˜Á§­ò/¾B|©®4òª‘è®ªT-Õ¦=UêëžŽDß³3=ïâø.?ˆÁ¸EÉäÙyáxüjû¼˜’¸&S‰[ýXêéóíºÑ´™¼d™wb[cu\\‡Áá|4\nkÇäSÏüìÉOL~³k®}ÔyÂÄ*ÛÈcmv=\'Œÿ\0Ì¢ra²ñqt%Q¿¢\0$ÚÙˆÎ:i¬\nÙ·±	†gßÈXzYÂœCa\"fŒ¾ù	òò¦,«¾Œ\"®¶ÈE³Ìr[¼KW”á²`þrmç3Ù€är~3…©)Nì’¹	nmª5ÏTF]‰ƒÀÄ¡h\nqÿ\0/É(HNmØ6tðMœe¤V\'5ò¹¿?ÊâÙ2“|ÞŠÈÓˆœƒŸ¤_­?H¼ÚýF\rþZ½X3ãœ_ñ—c,dþøù¶Ür5ùÌ6Ì°tÓµŽíkß>„áëZÌlÎù	òâŠÅDk½YeybÕž½2¨çr®¶¡Ì[òøŸâUÿ\0Ïâxïëé¹+ÞÀÄÀÆÅ«ø¶XísÌL¿(Úç\ZÐ²œL>¦¾Ú¥–¡­–fØN;ÖÒÇX;×òzäønOùÿ\0¢ªò/Ÿèåø{\ZšðyÏž¿ãòxŒÌž„ãqÔ³9»\'.â¤X–c]‡v;Kvõ®ðÙ‡Vž&›?¾JßYPô\'ØíþsY¯4f¹	òÍr!;ŒLÐ5å-ºÒÑù~&>F/,sx¼„åW<d‹¿MæärùÄ¨äïøî\ZšÑ{¶ÜŽ@T1¿È1V,iÉ.P¢qpâÒ™ˆÌÕ¨©Vr9(âÌc @ü·}<÷É|³#rÈÖªdàåðeª¿žÈæ3³1qð±i¤K[“]”;YoúîålÍ ×¨ºXF€´Â­õÍÜ&L=,âÎ\r©gYë›ß!>Xcôá+@léR2ê¼‘h™4s4ùì_þ±š¼ŠrÉÎ/Ò×õ¹ßAsË¬ùî7œzûvÊ³Ägby/˜œ„Äœt¬jÛS§´JŽE†‰f6˜F¦¦¿“4F´øÕ¯#˜—YmÃÌàš³¯ùÞ&…P^÷¬=Yƒ*‡R®˜¸‹Ç[Ååbf	ŽÖOXí!h™qºY‚x¸«è6|ÍïŸ,iÓ¦´¡Ö,üÅv\0£†#’à3¾FÚG$3ƒþ—çç[Ü6ß—â1ë®þó%aMÑ›×¥l†Æ™#•3\0\'Wžµ1…í6«]kþ&üùèŽRcÏv5!ÖÌKåøœ·±ïfV©²+ä-üìLlJp1ñ‘âò¨þ=à½ Î&§þóœ—·!ÏK0§‰nÀä¬Ên¹	òÂŠØ!è‰éëÔý(Ú.ÄhË™óÇåã­ùWâ[õÿ\0gþ€änO!ò\\MHf+ìF­Zæ$Ü¶øjê©‡8œ|Áˆ}XC1¥Ý{ªV?é©¯á§$âïÜä.QËÇÊýœØNWú,É¯8rîÿ\0~Ncÿ\0›\nœ_\Ztú<üžðYæ°ë?ÐœÕÖÞcãœOóÓ^6/ŸŸæ­ÍÛsuŸ>U1Ô©Eé§½Xdž«1O¢\nùjñ¨lFã[ˆ~	¾zÏ˜³äŸãOÃñÜ~-YVÕmG¼ˆÌÎK*Áwëú×g:0¦$HWÂÕùR¿èÅ™¨t»\r¿ï®Úsr-²q§ùèŒâÜ¬‹2kÌ·-òüz8®ÿ\0+#€N\"¼6g5’ŸÁƒ¬rW!#­BÁùk¹,sW¯Ød§#ÿ\0¯óŸBñõ9v¯_”¶›¶AÚ±¥Q–Éè­dt„ Ã1Äóùþf¯ÏÇÈcd¹,p¬îñc†ñáåAÂµkôiÇÌ(ˆyëÒœSf.Vå‰…ROþ/¢ÂÈ\0‘Äâÿ\0ñ%øwãd/¯Fc/1š³.W–\r?YkÊ¨‡úSTãñŸøl-{Z69Å8cn+æ×æ¸ÛÅ™wòùdõTàmÇ(èî	·*Á#-•:Öð@5=R?âÍ•o‹³¼ÛuB¹I™f#f[Šk?JœXÄU—\Z 1WóÆµó*Ç?ü&rüž;EnxüÚ³FMñ9|sW¼y„pr—’†N[rMŸVk\\³&søã¥÷áØÊ0Lä/EE_Š×]8®¿äÈÈåùkkü?ÀT‹ÂòTû÷jV.®#tÌ°Ò°Œ\'`\'ü­Q_Ë¿Ó®B=¸mõ;×UVP*¬ý<áeÏâ´¦²Ë°™bÿ\0ú~‡Ð“š\r_á“€Ü&GÏap™œ¯Üç¦~}ŸúUòŸúø<·#™žßðá¦;\'^<ìŽV~aïcÀU¾›òÕêoÝYxüÏÎyˆL-jÐÍÓ ÏbÁ0Š`ÿ\0•‡#ýx™s?¦3Z)–¯ÐŸ£Àæë_««€Z.Ãô|1£2\\yPPÅmÿ\0ó}&M€nŒÑyüÝ9\\ñŸUï—nBeYfMF1³/Ïµ¿áÅ[ûÑKw¬‡± ›=ñÈ±LeËùþe8L®-x¯üK¾_3äxN«\"GŠ(©äF\nè?èZcù<²ã–Ù,¹89ärv-/RUËÕ‘*á°øÌ[þª¿žZ\'ÐÞÏÂd˜°ð´Q,¶ËVSÿ\0Œ—r9|,¬^ÄþzÊÈåùRÿ\0ÐZöQ‘pµI#ô?ñ­×0(^Ääí_èž&¦+7ûþ9¥B¡AªÊ+@Õ†\n{ôÄôÅzÛtÙ	•Š?åÍ+R¨Øí†µáfÚcÏÛ–ºÒyÞ8/ÑžR~§7ÇdüR¬•Å-5\nÑÿ\0ã²¹¼bpìÃ~Ïy<ç5°e‰²åaÚ†«±^š©‘VÀœ½ËÑ?ÇY‹×ùýl²µQ4À…‹KZòàC±V²\\)«¿àÁüòY8•¼É+@X5Tåé¢×Ê×zÕÃàµmôKÂ<õõ3OšÊ­Œ­s ¹¬UQÿ\0á,lÜÎ«’Jkâ-#£7‘•ÍóÁë«AU{’¨L‹(KÕ¿6:Óu5Q¾îlË:=ë\Zºw³<®TAÞÚ“pª‰­°«^{.íƒ‰Þÿ\0¼êj$Ú¨Züæ€æåŠ,ÂLF\rÊ>E\\7Ï`|õ¸¥¥G@_ ÷Þç³Ó\ZçpÖÎ*ÊÜÂ&]Ü¿.IþDÆ•Ï.Lp«e[k\"”Zì‚”ˆa\'#p;þx¥Š%†¦ÛL»ñ­0pI2µÐþ	èÃOcÌ<%óÊUo±Íì=Ü•ñ¯Ç\Z+ImuÓnÅÙ8•4¬úW¶,X?“ô`þ6Dh\'¥œÆ¬rœ}ºÞMÜÇ#köf¼øÃ†]žæ¶²šk*Õ¥¡gæbÊ °ÙïØ°YËåß­ïÑ~·›BålÜä®®ê¯S°LÝ_ÉžAØèv8Jq{ÞÁ›Þú¼Ñ.9&¨Ý(HDÖDy¨´#ª­n‰Ò÷½ï½ï½ôFŒÓª#XÃžD«…ÊCdå232L=½,y‚Ùv*=Uc¹ZÞ&5‘‘™¢ŠÒæý¿Û÷ýíÊÉÈýoÛöý¿W·Šf·õµ¾…™Y9©¢Úœ8>½U7Ó†jëÏÐ/;_2–XïÍÿ\0ìÿ\0îWÍ—~oÿ\0u9ºï#/ÿ\0{ÿ\0v¾e,™pç]ÎŽ]2ƒÂÿ\0û?ûŸû•sßÿ\0»O%‘™ÿ\0·N\\ö&G(>–œã=]ÿ\0D~†¾M-÷w?Ï×nò¹ýïýßýê2-±¹Ïýê2fO\"¼ö>Wdô\'…C†\\^^û9Û#\"/†O>H˜ìÕù6ëíæ<½™UKNAH•o{ë>ÀáýïØzN1GõïôýL‡Iµl| Ež«ˆDØ0±mòi™cg&ÏÕ“ôEóôWùŽCè#f.~5Äò¼òÝsg¦ô™—Ÿ§Êýð¬Ã\nÞœ»¾oþø—åÛò‡èfMÿ\0/-}ó\\ÝÙ£7‘â9œÌœþQó“/ƒÌk¹^jÌÊó8N3ëÔåèŽCã9^BÎC\"ì‘´Ÿ¦FÈøÕõ7­zÖ}†&-—J9~O VE5~wˆQâ@µ--UfE,qMóð	ZKñÅ”Ûbr—,Ú³U* l‚¡æÏÍ‚\rcØ\n“[Ù´Ø£ÌÍœ”àøüß›Í§åy/ª˜8íóÀp¼oÑ*æ¹.\'…äs²3Åfüåãã9ÉÍÞƒ×oé,<ìã0ïù÷àøú³gÌ?.ù“ç¬32ÞK\"Œ\\Ÿå8¼L¾S\"áÀp¹?>œ_+›‘g\rÁ]Àfâü§-öŒ/œožÂà¾ƒ7*ÅO™ÎCôÝ|µ´u°g’CC9L¼\n*¯Ç+ÊÊ5ãÉ-(A‘1*™IÇIcJºÊ]i¾Ù³¬èç£8e6ûC	Þó,V±k>)(T5­~J‚™£’œw\'ô¹—ü­Ljµ¹ßœäZ¿¤<ÁŸWŽÍ‰~hàùNOèï³âêÈ¿:Î5>w,86žrcßw7ó™¹”æÏ™œÀËŸ>\0ç&Iù¬|dçñÞpƒ’ÃÇäð~‡séJquáÕõ•ñ·}%š§œ«šÃU‘‹^wÅ[ÅÝôÝ|¹¢4	¨]X×=Ó6ËŸ\nì«uL’?M“äœhéQ±íÈZ«¢jÁjû*¯øÎ±~Ð¯\"è]­¶²b«ŠY,‘üobµLùÈÏÓx¼?ÇýJOËñ<E\rôó†œr}vmÓrÈ10°0~‚û&6M¶p—Q=ØÜÔZÁb]flùÌŒÉóÑkæ±rëù“GÓåÚx;›ùKøî—æ›qq\'ÒäqãèÃš¸àðò9œœvÈåü¾OÓuó3oõ6›TLËM™VÞVå/	ª¯³e˜ÔöJ_õD±kÅÝÀ&¬¹)˜ßÂÎRÕïJpÑG[ÞÁÉz”»V¥®Š®·µŠ&|äçÏqÇçªÁZ>œ`X~–îç9¨ÿ\0ÒçgàUeÓç0ù¾?#°Ê*8+¸ºÛŒ¸Kg38p«þ\'¯:|°æW)x®D}%?AÎñüfwÿ\0MÊr)2°øÞr¯¨çyì¯êøžk‘úL¬–Áú˜?ÇÌLË18Ãóùÿ\0%•õ\\?)ÿ\0Òà}ßBÄ,rÙ’Ú2Öê«gž/bäùüü\nÞcŒ‰þ„êè-ŒšiI{2\'\Z|ùóç<þŸ€‘Ìâ«ß[é<ÐŠ¢k ˜ô+‚[ª¹“OÍJ«ür\'Ð!«Ë§ÄaýüŠQÆð¼02¨à­äQªùþO”<>=sèq.¯€ÉÖLåW‰˜Ð@eSó3ž6Uä§Ìár˜\\‡gãÀð7cåñÆ·œ?	ƒO=óÏŽÓ‡ã0>™%‰>¾Û±¾}¾sƒ·ž¿Ì#ä°¿U%`gß]À2çÕ•+­Ô.Xé@CWçþ|,\\ÅÇã¿6–\nšÛ…ÈÙµ²‰–œ`›™Okv³Ã©œ}lPùóçK2Íiåç¡}cKš¦ëfW§Kx/üla¿‡Êà‡_V/þ=ÿ\0?ÿ\0ÏS„”šî/ŽEÇáð‡\nü&-yåð”q¨Ámá	L¥žYÅäþMÃ?ü>7¾zž$®4·\nÏœ6˜øØÞ3~{ÿ\0™«\Zœ{¸Ë~{\n¹“ÆÙÀSƒPÉáŸç®ÃN\0üÀùÚxüz¼~sôªÌã*7ÛMohë,DªŠÚ½³¥¢ü¥Â¾§5,fÉ£é³­UY˜ª™0NÑÖ÷=4®ºP•oC¡-ŒPí£”±¬98·;+©f’ÊþAz\"äZR¡_ŸÏòêd‹(4aC_çù¸º\n%]iAºWZTõªþv-h«bŠ–‡­P CWçX„\Z€º5~@kò\0Gå•V&?æjüBC§{m5Ö.™U¾GøizÕfENM×û-‰E˜¬(¯!š¡¡wl‚1¼þÇ =¦?#ŸxëZÓž:¹çP&Kþƒ&»íËýýÉÅëô­«pÑ\0ÿ\0ƒCÒÿ\0Âãa3\n£5ÕðÍ–ÓJñÕ-&Êí®hÖ•Æ\0`&ú&¿ÿ\0±¿ÌSÉ\\¶c3r¢ªr®ÆY°Y“‹‡‰“K%)f7¯H@¶…ÃUbÙ\'$]coB) .µü™ÅÕè÷±`~C&»–Özíûb”M„­@+ÿ\0ÕðÈ‡¬5õe•þ¦É7½l÷Ã*Œ´Ž€†£•þ4ƒþöÄþÞ×ÌÉZèEs•‘’õL†Æ«)žªÛÚåÿ\0¢ÚkÇF³qÌý=5‘Úÿ\08°ÍA\0òÁëÖöX·éÉZ­ú†++`WQ5¬óXJü\Z4éú5ç3ýßíÿ\0cdùÐÈ\\«²Kïfmb´}x', '../img/rec/q.jpg');
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `turma`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `turma`;
+CREATE TABLE `turma` (
+  `IdTurma` int(11) NOT NULL AUTO_INCREMENT,
+  `AnoTurma` varchar(50) NOT NULL,
+  `NomeTurma` enum('A','B','C','D','E','F','G','Ãºnica') DEFAULT NULL,
+  `AnodeInicio` int(11) DEFAULT NULL,
+  PRIMARY KEY (`IdTurma`)
+) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `turma` (`IdTurma`, `AnoTurma`, `NomeTurma`, `AnodeInicio`) VALUES
+('64', '1  ', 'A', '2026'),
+('65', '1', 'B', '2026'),
+('66', '1', 'C', '2026'),
+('85', '1', 'D', '2026'),
+('86', '1', 'E', '2026'),
+('87', '1', 'F', '2026'),
+('88', '1', 'G', '2026'),
+('89', '2', 'A', '2026'),
+('90', '2', 'B', '2026'),
+('91', '2', 'C', '2026'),
+('92', '2', 'D', '2026'),
+('93', '2', 'E', '2026'),
+('94', '2', 'F', '2026'),
+('95', '3', 'A', '2026'),
+('96', '3', 'B', '2026'),
+('97', '3', 'C', '2026'),
+('98', '3', 'D', '2026'),
+('99', '3', 'E', '2026'),
+('100', '3', 'F', '2026');
+
+-- --------------------------------------------------------
+-- Estrutura da tabela `usuario`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `usuario`;
+CREATE TABLE `usuario` (
+  `idUsuario` int(11) NOT NULL AUTO_INCREMENT,
+  `UserUsuario` varchar(100) NOT NULL,
+  `NomeUsuario` varchar(100) NOT NULL,
+  `EmailUsuario` varchar(100) NOT NULL,
+  `SenhaUsuario` varchar(100) NOT NULL,
+  `FotoUsuario` blob DEFAULT NULL,
+  `CamFoto` varchar(200) NOT NULL,
+  PRIMARY KEY (`idUsuario`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+INSERT INTO `usuario` (`idUsuario`, `UserUsuario`, `NomeUsuario`, `EmailUsuario`, `SenhaUsuario`, `FotoUsuario`, `CamFoto`) VALUES
+('9', 'FÃ¡tima', 'FÃ¡tima Leonor', 'maria.lima18@prof.ce.gov.br', '$2y$10$TfylA.OxYmN933q1oUnItuCyXwW6Ylxwn74xomhhKMOjNEZ7k07sC', 'WhatsApp Image 2023-12-28 at 10.03.00.jpeg', '../img/fotoUsu/WhatsApp Image 2023-12-28 at 10.03.00.jpeg'),
+('12', 'Manager', 'Manager', 'manager@gmail.com', '$2y$10$6KAyRYkvlwj22LW1P8I2Y.dhchKsXJYtDw1Ou8FUY9xx5IGWEG8Si', NULL, '');
+
+SET FOREIGN_KEY_CHECKS=1;

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     //Incluindo conexao com banco de dados
     include_once '../Controller/CConexao.php';
     $conexao = new CConexao();
@@ -15,11 +15,21 @@
     $result_Quantidade_turma->execute();
     $row_Quantidade_turma = $result_Quantidade_turma->fetch(PDO::FETCH_ASSOC);
 
-    $sql = "SELECT idTurma, NomeTurma, AnoTurma, AnodeInicio FROM turma";
-
+    $whereSql = "";
     if(!empty($dados_requisicao['search']['value'])){
-        $sql .= " WHERE idTurma LIKE :id ";
+        $whereSql = " WHERE idTurma LIKE :id ";
     }
+
+    $sqlCountFiltered = "SELECT COUNT(idTurma) AS total FROM turma" . $whereSql;
+    $stmtCountFiltered = $conn->prepare($sqlCountFiltered);
+    if(!empty($dados_requisicao['search']['value'])){
+        $valor_pesq = "%" . $dados_requisicao['search']['value'] . "%";
+        $stmtCountFiltered->bindValue(':id', $valor_pesq, PDO::PARAM_STR);
+    }
+    $stmtCountFiltered->execute();
+    $recordsFiltered = intval($stmtCountFiltered->fetchColumn());
+
+    $sql = "SELECT idTurma, NomeTurma, AnoTurma, AnodeInicio FROM turma" . $whereSql;
     
     $sql .= " ORDER BY AnoTurma, NomeTurma LIMIT :inicio , :quantidade";
         
@@ -35,6 +45,7 @@
 
     //Executar a Query
     $result_turma->execute();
+    $dados = [];
 
     while($row_turma = $result_turma->fetch(PDO::FETCH_ASSOC)) {
         //var_dump($row_Emp);
@@ -53,9 +64,9 @@
 
     //Criando array de informações a serem retornadas para o JavaScript
     $resultado =[
-        "draw" => intval($dados_requisicao['draw']),
+        "draw" => intval($dados_requisicao['draw'] ?? 1),
         "recordsTotal" => intval($row_Quantidade_turma['Quantidade_turma']), //Quantidade de registros
-        "recordsFiltered" => intval($row_Quantidade_turma['Quantidade_turma']), //Total de registros quando tiver pesquisa
+        "recordsFiltered" => $recordsFiltered, //Total de registros filtrados
         "data" => $dados //Array de dados com o registro
     ];
     //var_dump($resultado);

@@ -26,6 +26,39 @@
     //var_dump($row_Quantidade_Emp); 
     
     
+    $fromJoins = " FROM emprestimo e
+    LEFT JOIN aluno a ON e.aluno_idAluno = a.idAluno
+    LEFT JOIN prof p ON e.prof_idprof = p.idprof
+    LEFT JOIN livro l ON e.livro_idLivro = l.idLivro
+    LEFT JOIN turma ta ON Turma_idTurma = ta.IdTurma
+    LEFT JOIN turma tp ON Turma_idTurma = tp.IdTurma
+    LEFT JOIN devolucao d ON e.idEmprestimo = d.emprestimo_idEmprestimo ";
+
+    $whereSql = " WHERE e.StatusEmprestimo = 3 ";
+    if(!empty($dados_requisicao['search']['value'])){
+        $whereSql .= " AND l.NomeLivro like :livro ";
+    }
+    if ($usarPeriodo) {
+        $whereSql .= " AND DATE(d.DataDevolucao) BETWEEN :dataInicio AND :dataFim ";
+    } elseif ($dataFiltro !== '') {
+        $whereSql .= " AND DATE(d.DataDevolucao) = :dataFiltro ";
+    }
+
+    $sqlCountFiltered = "SELECT COUNT(*) AS total" . $fromJoins . $whereSql;
+    $stmtCountFiltered = $conn->prepare($sqlCountFiltered);
+    if(!empty($dados_requisicao['search']['value'])){
+        $valor_pesq = "%" . $dados_requisicao['search']['value'] . "%";
+        $stmtCountFiltered->bindValue(':livro', $valor_pesq, PDO::PARAM_STR);
+    }
+    if ($usarPeriodo) {
+        $stmtCountFiltered->bindValue(':dataInicio', $dataInicio, PDO::PARAM_STR);
+        $stmtCountFiltered->bindValue(':dataFim', $dataFim, PDO::PARAM_STR);
+    } elseif ($dataFiltro !== '') {
+        $stmtCountFiltered->bindValue(':dataFiltro', $dataFiltro, PDO::PARAM_STR);
+    }
+    $stmtCountFiltered->execute();
+    $recordsFiltered = intval($stmtCountFiltered->fetchColumn());
+
     $sqlAlunos = "SELECT e.idEmprestimo AS ID, 
     COALESCE(a.NomeAluno, p.Nomeprof) AS Leitor, 
     COALESCE(a.ContatoAluno, p.EmailProf) AS Contato,
@@ -43,25 +76,7 @@
     CASE
         WHEN e.DataCobranca IS NOT NULL AND DATEDIFF(CURDATE(), e.DataCobranca) < 7 THEN 1
         ELSE 0
-    END AS CobrancaAtiva
-    FROM emprestimo e
-    LEFT JOIN aluno a ON e.aluno_idAluno = a.idAluno
-    LEFT JOIN prof p ON e.prof_idprof = p.idprof
-    LEFT JOIN livro l ON e.livro_idLivro = l.idLivro
-    LEFT JOIN turma ta ON Turma_idTurma = ta.IdTurma
-    LEFT JOIN turma tp ON Turma_idTurma = tp.IdTurma
-    LEFT JOIN devolucao d ON e.idEmprestimo = d.emprestimo_idEmprestimo
-    WHERE e.StatusEmprestimo = 3
-    ";
-
-    if(!empty($dados_requisicao['search']['value'])){
-        $sqlAlunos .= " AND l.NomeLivro like :livro ";
-    }
-    if ($usarPeriodo) {
-        $sqlAlunos .= " AND DATE(d.DataDevolucao) BETWEEN :dataInicio AND :dataFim ";
-    } elseif ($dataFiltro !== '') {
-        $sqlAlunos .= " AND DATE(d.DataDevolucao) = :dataFiltro ";
-    }
+    END AS CobrancaAtiva" . $fromJoins . $whereSql;
 
     $sqlAlunos .= " ORDER BY ID desc LIMIT :inicio , :quantidade";
 
@@ -133,9 +148,9 @@
 
     //Criando array de informações a serem retornadas para o JavaScript
     $resultado =[
-        "draw" => intval($dados_requisicao['draw']),
+        "draw" => intval($dados_requisicao['draw'] ?? 1),
         "recordsTotal" => intval($row_Quantidade_Emp['Quantidade_emp']), //Quantidade de registros
-        "recordsFiltered" => intval($row_Quantidade_Emp['Quantidade_emp']), //Total de registros quando tiver pesquisa
+        "recordsFiltered" => $recordsFiltered, //Total de registros filtrados
         "data" => $dados //Array de dados com o registro
     ];
     //var_dump($resultado);

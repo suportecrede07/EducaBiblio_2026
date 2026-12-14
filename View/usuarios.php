@@ -442,6 +442,125 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 					border-color: rgba(59, 130, 246, 0.35);
 				}
 
+				#btnAjudaDrive,
+				#btnTestarDrive {
+					width: auto !important;
+					min-width: auto !important;
+					max-width: none !important;
+					display: inline-flex !important;
+					align-items: center !important;
+					justify-content: center !important;
+					gap: 6px !important;
+					white-space: nowrap !important;
+					border-radius: 8px !important;
+					font-weight: 600 !important;
+					cursor: pointer !important;
+					transition: all 0.2s ease !important;
+					background-color: #ffffff !important;
+					color: #2563eb !important;
+					border: 1.5px solid #93c5fd !important;
+				}
+				#btnAjudaDrive {
+					height: 32px !important;
+					padding: 0 12px !important;
+					font-size: 12.5px !important;
+				}
+				#btnTestarDrive {
+					height: 40px !important;
+					padding: 0 14px !important;
+					font-size: 13.5px !important;
+					flex-shrink: 0 !important;
+				}
+				#btnAjudaDrive:hover,
+				#btnTestarDrive:hover {
+					background-color: #dbeafe !important;
+					border-color: #60a5fa !important;
+					color: #1d4ed8 !important;
+				}
+				body.dark #btnAjudaDrive,
+				body.dark #btnTestarDrive {
+					background-color: rgba(37, 99, 235, 0.16) !important;
+					color: #60a5fa !important;
+					border-color: rgba(96, 165, 250, 0.4) !important;
+				}
+				body.dark #btnAjudaDrive:hover,
+				body.dark #btnTestarDrive:hover {
+					background-color: rgba(37, 99, 235, 0.28) !important;
+					color: #93c5fd !important;
+				}
+
+				.drive-step-list {
+					display: flex;
+					flex-direction: column;
+					gap: 10px;
+				}
+				.drive-step-item {
+					display: flex;
+					align-items: flex-start;
+					gap: 10px;
+				}
+				.drive-step-num {
+					width: 24px;
+					height: 24px;
+					min-width: 24px;
+					border-radius: 999px;
+					background: #2563eb;
+					color: #ffffff;
+					font-size: 12px;
+					font-weight: 700;
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					margin-top: 1px;
+				}
+				.drive-code-box {
+					position: relative;
+					margin-top: 6px;
+				}
+				.drive-code-box pre {
+					margin: 0;
+					padding: 10px 12px;
+					padding-right: 90px;
+					background: #f8fafc;
+					border: 1px solid #e2e8f0;
+					border-radius: 8px;
+					font-size: 11.5px;
+					white-space: pre-wrap;
+					word-break: break-word;
+					color: #0f172a;
+				}
+				.btn-copiar-codigo {
+					position: absolute;
+					top: 6px;
+					right: 6px;
+					padding: 4px 10px;
+					font-size: 11.5px;
+					font-weight: 600;
+					border-radius: 6px;
+					border: 1px solid #cbd5e1;
+					background: #ffffff;
+					color: #334155;
+					cursor: pointer;
+				}
+				.btn-copiar-codigo:hover {
+					background: #f1f5f9;
+				}
+				body.dark #ajudaDriveBox {
+					background: #0f172a !important;
+					border-color: #334155 !important;
+					color: #e2e8f0 !important;
+				}
+				body.dark .drive-code-box pre {
+					background: #1e293b;
+					border-color: #334155;
+					color: #e2e8f0;
+				}
+				body.dark .btn-copiar-codigo {
+					background: #334155;
+					border-color: #475569;
+					color: #f8fafc;
+				}
+
 				body.dark #modalBackup .form-control,
 				body.dark #modalBackup .form-select {
 					background-color: #1e293b;
@@ -883,36 +1002,71 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 						</div>
 
 						<div class="backup-card-sec drive-sec">
-							<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+							<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
 								<label class="form-label m-0 fw-semibold">
-									<i class="fab fa-google-drive text-primary me-1"></i> Caminho no Google Drive (Opcional)
+									<i class="fab fa-google-drive text-primary me-1"></i> Enviar para o Google Drive (Opcional)
 								</label>
-								<a href="javascript:void(0)" id="btnAjudaDrive" style="font-size: 13px; font-weight: 600; text-decoration: underline;">Como configurar</a>
+								<button type="button" id="btnAjudaDrive">
+									<i class="fas fa-book-open"></i> Passo a passo (3 passos)
+								</button>
 							</div>
-							<div class="backup-grid-2">
-								<div>
-									<label for="backupDrivePastaId" class="form-label small mb-1">Link ou ID da pasta no Google Drive</label>
-									<input type="text" class="form-control" id="backupDrivePastaId" name="drive_pasta_id" placeholder="https://drive.google.com/drive/folders/...">
+
+							<div class="mb-2">
+								<label for="backupDriveWebhookUrl" class="form-label small fw-semibold mb-1">1. URL do Web App (Google Apps Script)</label>
+								<div style="display: flex; gap: 8px; align-items: center;">
+									<input type="url" class="form-control" id="backupDriveWebhookUrl" name="drive_webhook_url" placeholder="https://script.google.com/macros/s/.../exec" style="flex: 1;">
+									<button type="button" id="btnTestarDrive">
+										<i class="fas fa-plug"></i> Testar
+									</button>
 								</div>
-								<div>
-									<label for="backupDriveWebhookUrl" class="form-label small mb-1">URL do Web App (Google Apps Script)</label>
-									<input type="url" class="form-control" id="backupDriveWebhookUrl" name="drive_webhook_url" placeholder="https://script.google.com/macros/s/.../exec">
-								</div>
+								<div id="statusTesteDrive" class="mt-1 small" style="display: none;"></div>
 							</div>
+
+							<div>
+								<label for="backupDrivePastaId" class="form-label small fw-semibold mb-1">2. Pasta do Google Drive (Opcional)</label>
+								<input type="text" class="form-control" id="backupDrivePastaId" name="drive_pasta_id" placeholder="https://drive.google.com/drive/folders/... (ou deixe vazio)">
+								<small class="text-muted d-block mt-1">Cole o link da pasta onde quer salvar. Se deixar vazio, salva direto na raiz do seu <strong>Meu Drive</strong>.</small>
+							</div>
+
 							<div id="ajudaDriveBox" class="mt-3 p-3 rounded bg-white border small text-dark" style="display: none; font-size: 12.5px;">
-								<strong>Para enviar direto para a nuvem do Google Drive:</strong>
-								<ol class="mb-2 ps-3 mt-1">
-									<li>Acesse <strong>script.google.com</strong> &rarr; <em>Novo projeto</em>.</li>
-									<li>Cole o código abaixo, salve e clique em <strong>Implantar &rarr; Nova implantação &rarr; App da Web</strong> (Acesso: <em>Qualquer pessoa</em>):</li>
-								</ol>
-								<pre class="p-2 mb-2 bg-light border rounded" style="font-size: 11.5px; white-space: pre-wrap; word-break: break-word;">function doPost(e){
+								<div class="fw-bold mb-2">Configure em 3 passos simples (só precisa fazer 1 vez):</div>
+								<div class="drive-step-list">
+									<div class="drive-step-item">
+										<span class="drive-step-num">1</span>
+										<div>
+											Abra o Google Apps Script clicando aqui:
+											<a href="https://script.google.com/home/start" target="_blank" rel="noopener" class="fw-semibold text-primary">Abrir script.google.com <i class="fas fa-external-link-alt" style="font-size: 11px;"></i></a>
+											e clique em <strong>Novo projeto</strong>.
+										</div>
+									</div>
+									<div class="drive-step-item">
+										<span class="drive-step-num">2</span>
+										<div style="flex: 1; min-width: 0;">
+											Apague tudo que estiver no editor, cole o código abaixo e salve (<code>Ctrl+S</code>):
+											<div class="drive-code-box">
+												<button type="button" class="btn-copiar-codigo" id="btnCopiarCodigoDrive">
+													<i class="fas fa-copy"></i> Copiar
+												</button>
+												<pre id="codigoAppsScriptDrive">function doPost(e){
   var d = JSON.parse(e.postData.contents);
-  var blob = Utilities.newBlob(Utilities.base64Decode(d.content), d.mimeType || 'application/sql', d.filename);
   var folder = d.folderId ? DriveApp.getFolderById(d.folderId) : DriveApp.getRootFolder();
+  if (d.test) return ContentService.createTextOutput(JSON.stringify({status:true, msg:'OK'})).setMimeType(ContentService.MimeType.JSON);
+  var blob = Utilities.newBlob(Utilities.base64Decode(d.content), d.mimeType || 'application/sql', d.filename);
   folder.createFile(blob);
   return ContentService.createTextOutput(JSON.stringify({status:true})).setMimeType(ContentService.MimeType.JSON);
 }</pre>
-								<span>Copie a URL gerada e cole no campo ao lado.</span>
+											</div>
+										</div>
+									</div>
+									<div class="drive-step-item">
+										<span class="drive-step-num">3</span>
+										<div>
+											Clique em <strong>Implantar &rarr; Nova implantação &rarr; Tipo: App da Web</strong>.<br>
+											Em <strong>Executar como</strong> deixe <em>Eu</em>, e em <strong>Quem pode acessar</strong> escolha <strong>Qualquer pessoa</strong>.<br>
+											Clique em <strong>Implantar</strong>, autorize sua conta Google e cole a <strong>URL do app da Web</strong> (termina em <code>/exec</code>) no campo <strong>1</strong> acima. Depois clique em <strong>Testar</strong>.
+										</div>
+									</div>
+								</div>
 							</div>
 						</div>
 
@@ -1041,6 +1195,7 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 	function abrirModalBackup() {
 		$('#msgBackupModal').html('');
 		$('#ajudaDriveBox').hide();
+		$('#statusTesteDrive').hide().text('');
 		$.getJSON('../Controller/CBackup.php', { acao: 'obter' }, function(resp) {
 			if (resp && resp.status && resp.dados) {
 				$('#backupCaminhoDestino').val(resp.dados.caminho_destino || '');
@@ -1170,6 +1325,54 @@ if (!isset($_SESSION['usuario_logado']) || $_SESSION['usuario_logado'] !== true)
 		// Mostrar/ocultar ajuda do Google Drive
 		$('#btnAjudaDrive').on('click', function() {
 			$('#ajudaDriveBox').slideToggle(150);
+		});
+
+		// Copiar código do Google Apps Script
+		$('#btnCopiarCodigoDrive').on('click', function() {
+			var btn = $(this);
+			var codigo = $('#codigoAppsScriptDrive').text();
+			var concluirCopia = function() {
+				btn.html('<i class="fas fa-check text-success"></i> Copiado!');
+				setTimeout(function() {
+					btn.html('<i class="fas fa-copy"></i> Copiar');
+				}, 2000);
+			};
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(codigo).then(concluirCopia);
+			} else {
+				var temp = $('<textarea>').val(codigo).appendTo('body').select();
+				document.execCommand('copy');
+				temp.remove();
+				concluirCopia();
+			}
+		});
+
+		// Testar conexão com o Google Drive
+		$('#btnTestarDrive').on('click', function() {
+			var btn = $(this);
+			var statusEl = $('#statusTesteDrive');
+			var url = $('#backupDriveWebhookUrl').val().trim();
+			var pasta = $('#backupDrivePastaId').val().trim();
+
+			btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-1"></i> Testando...');
+			statusEl.hide().removeClass('text-success text-danger');
+
+			$.post('../Controller/CBackup.php', {
+				acao: 'testar_drive',
+				drive_webhook_url: url,
+				drive_pasta_id: pasta
+			}, function(resp) {
+				if (resp && resp.status) {
+					statusEl.addClass('text-success fw-semibold').html('<i class="fas fa-check-circle me-1"></i>' + $('<div>').text(resp.msg).html()).show();
+				} else {
+					var erro = (resp && resp.msg) ? resp.msg : 'Não foi possível conectar ao Google Drive.';
+					statusEl.addClass('text-danger fw-semibold').html('<i class="fas fa-exclamation-circle me-1"></i>' + $('<div>').text(erro).html()).show();
+				}
+			}, 'json').fail(function() {
+				statusEl.addClass('text-danger fw-semibold').html('<i class="fas fa-exclamation-circle me-1"></i>Erro de comunicação ao testar conexão.').show();
+			}).always(function() {
+				btn.prop('disabled', false).html('<i class="fas fa-plug me-1"></i> Testar');
+			});
 		});
 
 		// Abrir navegador de pastas do computador no modal

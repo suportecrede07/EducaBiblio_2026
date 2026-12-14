@@ -1,4 +1,4 @@
-﻿<?php
+<?php
     //Incluindo conexao com banco de dados
     include_once '../Controller/CConexao.php';
     $conexao = new CConexao();
@@ -16,11 +16,21 @@
     $row_Quantidade_prof = $result_Quantidade_prof->fetch(PDO::FETCH_ASSOC);
 
 
-        $sqlProf = "SELECT idProf, NomeProf, EmailProf, MateriaProf from prof";
-
+    $whereSql = "";
     if(!empty($dados_requisicao['search']['value'])){
-        $sqlProf .= " WHERE NomeProf LIKE :nome ";
+        $whereSql = " WHERE NomeProf LIKE :nome ";
     }
+
+    $sqlCountFiltered = "SELECT COUNT(idProf) AS total FROM prof" . $whereSql;
+    $stmtCountFiltered = $conn->prepare($sqlCountFiltered);
+    if(!empty($dados_requisicao['search']['value'])){
+        $valor_pesq = "%" . $dados_requisicao['search']['value'] . "%";
+        $stmtCountFiltered->bindValue(':nome', $valor_pesq, PDO::PARAM_STR);
+    }
+    $stmtCountFiltered->execute();
+    $recordsFiltered = intval($stmtCountFiltered->fetchColumn());
+
+    $sqlProf = "SELECT idProf, NomeProf, EmailProf, MateriaProf from prof" . $whereSql;
     
     $sqlProf .= " LIMIT :inicio , :quantidade";
         
@@ -36,6 +46,7 @@
 
     //Executar a Query
     $result_prof->execute();
+    $dados = [];
 
     while($row_prof = $result_prof->fetch(PDO::FETCH_ASSOC)) {
         //var_dump($row_Emp);
@@ -54,9 +65,9 @@
 
     //Criando array de informações a serem retornadas para o JavaScript
     $resultado =[
-        "draw" => intval($dados_requisicao['draw']),
+        "draw" => intval($dados_requisicao['draw'] ?? 1),
         "recordsTotal" => intval($row_Quantidade_prof['Quantidade_prof']), //Quantidade de registros
-        "recordsFiltered" => intval($row_Quantidade_prof['Quantidade_prof']), //Total de registros quando tiver pesquisa
+        "recordsFiltered" => $recordsFiltered, //Total de registros filtrados
         "data" => $dados //Array de dados com o registro
     ];
     //var_dump($resultado);
